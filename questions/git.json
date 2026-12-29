@@ -1621,8 +1621,8 @@
       ],
       "explanation": "A Scrumban nincs hagyományos főnök: a termék értékéért, a módszerért és az elkészítésért más-más felel.",
       "learnMore": {
-        "url": "https://scrumguides.org/scrum-guide.html",
-        "title": "The Scrum Guide (angol)"
+        "note": "project-teamwork",
+        "chapter": "7"
       },
       "checkedAt": "https://scrumguides.org/scrum-guide.html"
     },

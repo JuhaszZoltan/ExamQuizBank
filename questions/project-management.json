@@ -30,8 +30,8 @@
       ],
       "explanation": "A projekt egyszeri vállalkozás: egyedi célja, kezdete, vége és korlátozott erőforrása van. Az ismétlődő munka üzemeltetés.",
       "learnMore": {
-        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
-        "title": "Wikipédia: Projektmenedzsment"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment; https://www.mek.oszk.hu/14000/14009/14009.pdf"
     },
@@ -64,8 +64,8 @@
       ],
       "explanation": "A mérföldkő a projekt egy kitüntetett időpontja. Jó példa: „a működő prototípus bemutatása a megrendelőnek”.",
       "learnMore": {
-        "url": "https://www.atlassian.com/work-management/project-management/project-milestones",
-        "title": "Atlassian: Project milestones (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://www.atlassian.com/work-management/project-management/project-milestones"
     },
@@ -98,8 +98,8 @@
       ],
       "explanation": "A projektvezető tervez, szervez és követi a haladást; a részfeladatokat a csapat tagjai végzik el.",
       "learnMore": {
-        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
-        "title": "Wikipédia: Projektmenedzsment"
+        "note": "project-teamwork",
+        "chapter": "4"
       },
       "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
     },
@@ -132,8 +132,8 @@
       ],
       "explanation": "Az idő, a költség és a terjedelem összefügg: ha az egyik nő, a másik kettő közül legalább az egyiknek engednie kell.",
       "learnMore": {
-        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
-        "title": "Wikipédia: Projektmenedzsment"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
     },
@@ -200,8 +200,8 @@
       ],
       "explanation": "Erőforrás az, amit a projekt a munkához felhasznál: ember, eszköz, anyag, pénz.",
       "learnMore": {
-        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
-        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://www.mek.oszk.hu/14000/14009/14009.pdf"
     },
@@ -243,8 +243,8 @@
       ],
       "explanation": "Két feladat akkor végezhető párhuzamosan, ha egyik sem épül a másik eredményére, közvetve sem.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "a megadott függőségekből levezetve"
     },
@@ -276,8 +276,8 @@
       ],
       "explanation": "A projekt a kezdeményezéstől a zárásig tart; közben a haladást folyamatosan követni és dokumentálni kell. Az üzemeltetés már nem a projekt része.",
       "learnMore": {
-        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
-        "title": "Wikipédia: Projektmenedzsment"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "KKK 6. fejezet, 14. sor (a lépések); https://hu.wikipedia.org/wiki/Projektmenedzsment"
     },
@@ -334,8 +334,8 @@
       ],
       "explanation": "A leghosszabb egymásra épülő lánc számít (kritikus út): A, B, D, vagyis 3 + 5 + 1 = 9 nap. A C feladat a B-vel egy időben elkészül.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "3 + max(5, 2) + 1 = 9"
     },
@@ -368,8 +368,8 @@
       ],
       "explanation": "A terjedelem a projekt határa: milyen eredményt kell átadni, és mi az, ami már nem a projekt dolga.",
       "learnMore": {
-        "url": "https://asana.com/resources/project-management-terms",
-        "title": "Asana: Project management terms (angol)"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "https://asana.com/resources/project-management-terms"
     },
@@ -402,8 +402,8 @@
       ],
       "explanation": "Az érintetteket a projekt elején érdemes összeírni: mindegyiküknek más kell, és mást kell tudniuk.",
       "learnMore": {
-        "url": "https://asana.com/resources/project-stakeholder",
-        "title": "Asana: Project stakeholders (angol)"
+        "note": "project-teamwork",
+        "chapter": "2"
       },
       "checkedAt": "https://asana.com/resources/project-stakeholder"
     },
@@ -504,8 +504,8 @@
       ],
       "explanation": "A feladatlebontás (WBS) az ütemterv, a költségbecslés és a munkamegosztás alapja.",
       "learnMore": {
-        "url": "https://asana.com/resources/project-management-terms",
-        "title": "Asana: Project management terms (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://asana.com/resources/project-management-terms"
     },
@@ -572,8 +572,8 @@
       ],
       "explanation": "Az egymásra épülő feladatok sorrendje kötött; ami nem épül egymásra, az egy időben is végezhető.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://asana.com/resources/critical-path-method"
     },
@@ -606,8 +606,8 @@
       ],
       "explanation": "Mi ment jól, mi nem, mit csinálnánk másképp: ez a záró értékelés három kérdése.",
       "learnMore": {
-        "url": "https://asana.com/resources/project-management-phases",
-        "title": "Asana: Project management phases (angol)"
+        "note": "project-teamwork",
+        "chapter": "11"
       },
       "checkedAt": "https://asana.com/resources/project-management-phases"
     },
@@ -708,8 +708,8 @@
       ],
       "explanation": "Priorizálás: előbb a nélkülözhetetlen, aztán a fontos, és ha marad idő, a „jó, ha van”.",
       "learnMore": {
-        "url": "https://thedigitalprojectmanager.com/hu/uncategorized-hu/eisenhower-matrix-hogyan-rangsorold-okosan-a-feladataidat/",
-        "title": "Eisenhower-mátrix: hogyan rangsorold okosan a feladataidat?"
+        "note": "project-teamwork",
+        "chapter": "2"
       },
       "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
     },
@@ -776,8 +776,8 @@
       ],
       "explanation": "Kritikus út: a leghosszabb, egymásra épülő feladatokból álló lánc. Ezeket a feladatokat kell a legjobban figyelni.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://asana.com/resources/critical-path-method"
     },
@@ -888,8 +888,8 @@
       ],
       "explanation": "A jó beszámoló három dolgot mond el: mi van kész, mi akadt el, és kinek mit kell tennie.",
       "learnMore": {
-        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
-        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+        "note": "project-teamwork",
+        "chapter": "5"
       },
       "checkedAt": "PTT 3.6 témaköre (beszámolás); a példák sajátok"
     },
@@ -931,8 +931,8 @@
       ],
       "explanation": "Tartalékidő (float): ennyit késhet egy feladat a projekt csúszása nélkül. A párhuzamos ágak hosszának különbségéből adódik.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "6 − 2 = 4; https://asana.com/resources/critical-path-method"
     },
@@ -1043,8 +1043,8 @@
       ],
       "explanation": "Gyorsítani a kritikus úton érdemes; máshol a plusz ember csak a tartalékidőt növeli.",
       "learnMore": {
-        "url": "https://asana.com/resources/critical-path-method",
-        "title": "Asana: Critical path method (angol)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "2 + 8 + 1 = 11; 2 + 6 + 1 = 9; más feladat rövidítésekor 11 marad"
     },
@@ -1077,8 +1077,8 @@
       ],
       "explanation": "Projekt: egyszeri, időben határolt munka egy meghatározott eredményért.",
       "learnMore": {
-        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
-        "title": "Wikipédia: Projektmenedzsment"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
     },
@@ -1247,8 +1247,8 @@
       ],
       "explanation": "A Gantt-diagram vízszintes tengelye az idő, minden feladat egy sáv.",
       "learnMore": {
-        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
-        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+        "note": "project-teamwork",
+        "chapter": "3"
       },
       "checkedAt": "https://www.mek.oszk.hu/14000/14009/14009.pdf"
     },
@@ -1326,8 +1326,8 @@
       ],
       "explanation": "A terjedelem észrevétlen növekedése (scope creep) ellen az segít, ha minden változást leírnak, megbecsülnek és jóváhagynak.",
       "learnMore": {
-        "url": "https://asana.com/resources/project-management-terms",
-        "title": "Asana: Project management terms (angol)"
+        "note": "project-teamwork",
+        "chapter": "1"
       },
       "checkedAt": "https://asana.com/resources/project-management-terms"
     },
