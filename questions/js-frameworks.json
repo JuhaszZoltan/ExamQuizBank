@@ -153,6 +153,633 @@
       "explanation": "Kattintáskor a router a böngészőben vált nézetet, frissítéskor viszont a szerver kapja meg a címet. Ezért a szervert úgy kell beállítani, hogy az ismeretlen címekre az `index.html`-t adja.",
       "learnMore": { "note": "angular", "chapter": "13.3" },
       "checkedAt": "lefuttatva: egyszerű fájlkiszolgálóval; kattintásra megnyílik, frissítésre 404"
+    },
+    {
+      "id": "js-frameworks-011",
+      "type": "single",
+      "level": 1,
+      "question": "Miben segít egy frontend keretrendszer a keretrendszer nélküli JavaScripthez képest?",
+      "options": [
+        { "text": "A felületet az adatokhoz igazítja, a DOM-ot nem kézzel kell módosítani.", "correct": true, "why": "Elég azt leírni, hogyan nézzen ki a felület egy adott állapotban, a változásokat a keretrendszer vezeti át." },
+        { "text": "A böngésző gépi kódként futtatja, ezért gyorsabb minden más JavaScript-kódnál.", "correct": false, "why": "A keretrendszer is JavaScript, a böngésző ugyanúgy futtatja, mint a saját kódodat." },
+        { "text": "Átveszi a szerver feladatait, így az alkalmazáshoz nem kell sem backend, sem adatbázis.", "correct": false, "why": "A böngészőben futó kód nem helyettesíti a szervert: a közös adatokat továbbra is ott kell tárolni." },
+        { "text": "A HTML-t és a CSS-t kiváltja, az oldalakat kizárólag JavaScripttel kell leírni.", "correct": false, "why": "A felület végül itt is HTML és CSS, a sablonok is erre épülnek." }
+      ],
+      "explanation": "A keretrendszer legfontosabb haszna, hogy a felület az adatból következik, így nem maradhat el egy-egy kézi frissítés.",
+      "learnMore": { "note": "angular", "chapter": "0.3" },
+      "checkedAt": "https://vuejs.org/guide/introduction.html, https://react.dev/learn"
+    },
+    {
+      "id": "js-frameworks-012",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszköz mire való egy frontend projektben?",
+      "pairs": [
+        { "left": "Node.js", "right": "JavaScript futtatása böngésző nélkül, a fejlesztő gépén" },
+        { "left": "npm", "right": "csomagok letöltése, a projekt parancsainak indítása" },
+        { "left": "TypeScript", "right": "típusokkal egészíti ki a JavaScriptet" },
+        { "left": "Vite", "right": "fejlesztői szerver, és a kiadható fájlok elkészítése" }
+      ],
+      "extra": ["adatok tárolása táblákban"],
+      "explanation": "A fejlesztőeszközök (npm, Vite) Node.js-en futnak a fejlesztő gépén. A látogató böngészőjébe már csak a kész HTML, CSS és JavaScript kerül.",
+      "learnMore": { "url": "https://vite.dev/guide/", "title": "Vite: Getting Started" },
+      "checkedAt": "https://nodejs.org/en/about, https://vite.dev/guide/, https://www.typescriptlang.org/"
+    },
+    {
+      "id": "js-frameworks-013",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyek szolgálnak **böngészőben futó felület** (frontend) készítésére? Jelöld be az összeset!",
+      "options": [
+        { "text": "React", "correct": true, "why": "A felületet komponensekből építő könyvtár, a Meta indította." },
+        { "text": "Vue", "correct": true, "why": "Fokozatosan bevezethető frontend keretrendszer." },
+        { "text": "Angular", "correct": true, "why": "A Google teljes, TypeScriptre épülő frontend keretrendszere." },
+        { "text": "Laravel", "correct": false, "why": "Szerveroldali keretrendszer PHP nyelvhez." },
+        { "text": "Spring", "correct": false, "why": "Szerveroldali keretrendszer Java nyelvhez." },
+        { "text": "Express", "correct": false, "why": "JavaScriptben írják, de a szerveren fut, Node.js alatt." }
+      ],
+      "explanation": "A legelterjedtebb frontend megoldások a React, a Vue és az Angular, negyediknek többnyire a Svelte-et említik.",
+      "learnMore": { "note": "angular", "chapter": "0.6" },
+      "checkedAt": "https://react.dev, https://vuejs.org, https://angular.dev, https://laravel.com, https://spring.io, https://expressjs.com"
+    },
+    {
+      "id": "js-frameworks-014",
+      "type": "single",
+      "level": 2,
+      "question": "Mire való a `package-lock.json`, és mi a teendőd vele?",
+      "options": [
+        { "text": "A csomagok pontos verzióját rögzíti, ezért a repóba is bekerül.", "correct": true, "why": "Így mindenki gépén ugyanazok a verziók települnek, a közvetett függőségekből is." },
+        { "text": "A letöltött csomagok gyorsítótára, ezért a `.gitignore` fájlba való.", "correct": false, "why": "A letöltött csomagok a `node_modules` mappában vannak, azt kell kihagyni a repóból." },
+        { "text": "Zárolja a csomagokat, ezért új telepítése előtt törölni kell.", "correct": false, "why": "Új csomag telepítésekor az npm magától frissíti, nem kell törölni." },
+        { "text": "A projekt indító parancsait tárolja, ezért kézzel kell szerkeszteni.", "correct": false, "why": "A parancsok a `package.json` `scripts` részében vannak, a lock fájlt pedig az npm írja." }
+      ],
+      "explanation": "A `package.json` verziótartományokat enged meg, a `package-lock.json` megmondja, közülük pontosan melyik települt.",
+      "learnMore": { "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json", "title": "npm: package-lock.json" },
+      "checkedAt": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+    },
+    {
+      "id": "js-frameworks-015",
+      "type": "multiple",
+      "level": 2,
+      "question": "A `package.json` ezt a sort tartalmazza, lock fájl nincs. Mely verziókat telepítheti az `npm install`? Jelöld be az összeset!",
+      "code": {"language": "json", "lines": ["\"dependencies\": { \"chart-tool\": \"^1.4.2\" }"]},
+      "options": [
+        { "text": "`1.4.9`", "correct": true, "why": "Újabb javítás ugyanabban a főverzióban." },
+        { "text": "`1.9.0`", "correct": true, "why": "A `^` jel az új funkciókat hozó alverziókat is megengedi, amíg a főverzió ugyanaz." },
+        { "text": "`1.4.0`", "correct": false, "why": "Régebbi a megadott `1.4.2`-nél, pedig az a legkisebb megengedett verzió." },
+        { "text": "`2.0.0`", "correct": false, "why": "Új főverzió, amely a meglévő kódot elronthatja, ezért a `^` nem engedi meg." }
+      ],
+      "explanation": "A verziószám három része: főverzió, alverzió, javítás. A `^1.4.2` jelentése: legalább `1.4.2`, de kisebb, mint `2.0.0`.",
+      "learnMore": { "url": "https://docs.npmjs.com/about-semantic-versioning/", "title": "npm: About semantic versioning" },
+      "checkedAt": "lefuttatva: az npm semver csomagjával"
+    },
+    {
+      "id": "js-frameworks-016",
+      "type": "single",
+      "level": 1,
+      "question": "Fut a fejlesztői szerver (például `npm run dev`). Mentesz egy forrásfájlt, és a változás azonnal megjelenik a böngészőben. Miért?",
+      "options": [
+        { "text": "A fejlesztői szerver figyeli a fájlokat, és szól a böngészőnek.", "correct": true, "why": "Mentéskor újra lefordítja, ami változott, a nyitott oldal pedig megkapja a friss kódot." },
+        { "text": "A böngésző másodpercenként újratölti a megnyitott oldalt.", "correct": false, "why": "A böngésző magától nem tölt újra. A jelzés a fejlesztői szervertől jön." },
+        { "text": "A kódszerkesztő közvetlenül a böngésző DOM-ját módosítja.", "correct": false, "why": "A szerkesztő csak a fájlt menti el, a böngészővel nincs kapcsolata." },
+        { "text": "A mentés elkészíti és közzéteszi a kiadható változatot.", "correct": false, "why": "A kiadható változat külön paranccsal készül (`npm run build`), a fejlesztői szerver nem tesz közzé semmit." }
+      ],
+      "explanation": "A fejlesztői szerver csak fejlesztéshez való, a látogatóknak a buildelt fájlokat kell kiszolgálni.",
+      "learnMore": { "note": "angular", "chapter": "1.2" },
+      "checkedAt": "https://vite.dev/guide/features"
+    },
+    {
+      "id": "js-frameworks-017",
+      "type": "single",
+      "level": 1,
+      "question": "A Vitest csak a teszteléshez kell, a kész alkalmazáshoz nem. Hogyan telepíted úgy, hogy a `package.json` fejlesztői függőségei közé kerüljön?",
+      "options": [
+        { "text": "`npm install vitest --save-dev`", "correct": true, "why": "A csomag a `devDependencies` részbe kerül. Rövidebben: `npm i -D vitest`." },
+        { "text": "`npm install vitest`", "correct": false, "why": "Ez is feltelepíti, de a `dependencies` részbe, a működéshez szükséges csomagok közé." },
+        { "text": "`npm install vitest --global`", "correct": false, "why": "A saját gépedre telepíti, a projekt `package.json` fájljába nem kerül be, így a csapattársad nem kapja meg." },
+        { "text": "`npm run vitest`", "correct": false, "why": "Az `npm run` a `package.json` egyik parancsát indítja el, nem telepít semmit." }
+      ],
+      "explanation": "A `dependencies` a működéshez, a `devDependencies` a fejlesztéshez szükséges csomagokat sorolja fel.",
+      "learnMore": { "url": "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/", "title": "npm: Specifying dependencies and devDependencies" },
+      "checkedAt": "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/"
+    },
+    {
+      "id": "js-frameworks-018",
+      "type": "single",
+      "level": 2,
+      "question": "Ez a Vue-komponens a szülőjétől kapja a `count` értékét. A gombra kattintva a szám nem változik, a konzolon figyelmeztetés jelenik meg. A szülő ugyanezt a számot a fejlécben is kiírja, a kettőnek egyeznie kell. Mi a helyes megoldás?",
+      "code": {"language": "vue", "lines": ["<script setup>", "defineProps(['count']);", "</script>", "", "<template>", "  <button @click=\"count++\">{{ count }} db</button>", "</template>"]},
+      "options": [
+        { "text": "A gyerek eseményt küld, és a szülő növeli meg a saját adatát.", "correct": true, "why": "Az adat gazdája a szülő. Ha nála változik az érték, a gyerek is megkapja az újat." },
+        { "text": "A gyerek saját változóba másolja a számot, és azt növeli tovább.", "correct": false, "why": "A gombon nőne a szám, de a szülő nem tudna róla, így a két érték eltérne egymástól." },
+        { "text": "A `count++` helyett `count = count + 1` kell, mert a `++` itt nem használható.", "correct": false, "why": "A két írásmód ugyanazt csinálja, a kapott érték mindkettőnél csak olvasható." },
+        { "text": "A gombra kattintás után újra kell tölteni az oldalt, hogy a szám frissüljön.", "correct": false, "why": "Az adat nem változott meg, az újratöltés sem mutatna mást." }
+      ],
+      "explanation": "Az adat lefelé, a szülőtől a gyerekhez halad, a gyerek pedig eseménnyel jelez felfelé. A kapott érték a gyerekben csak olvasható.",
+      "learnMore": { "url": "https://vuejs.org/guide/components/props", "title": "Vue: Props" },
+      "checkedAt": "lefuttatva: Vue 3, Chromium; a konzolon: Set operation on key \"count\" failed: target is readonly"
+    },
+    {
+      "id": "js-frameworks-019",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy Vue-komponens egyetlen fájlból áll. Melyik részébe mi kerül?",
+      "pairs": [
+        { "left": "`<template>`", "right": "a komponens HTML-re épülő felülete" },
+        { "left": "`<script setup>`", "right": "az adatok és a műveletek" },
+        { "left": "`<style scoped>`", "right": "csak ehhez a komponenshez tartozó megjelenés" }
+      ],
+      "extra": ["a komponens címe a böngésző címsorában"],
+      "explanation": "A komponens egy helyen tartja a felületet, a működést és a megjelenést. A Reactban és az Angularban más a formája, de ugyanez a három rész van meg.",
+      "learnMore": { "url": "https://vuejs.org/guide/scaling-up/sfc.html", "title": "Vue: Single-File Components" },
+      "checkedAt": "https://vuejs.org/api/sfc-spec.html"
+    },
+    {
+      "id": "js-frameworks-020",
+      "type": "single",
+      "level": 2,
+      "question": "Mi jelenik meg az oldalon a `Home` komponens helyén?",
+      "code": {"language": "jsx", "lines": ["function Panel({ children }) {", "  return <section className=\"panel\">{children}</section>;", "}", "", "function Home() {", "  return <Panel><h2>Hírek</h2></Panel>;", "}"]},
+      "options": [
+        { "text": "Egy `panel` osztályú szakasz, benne a Hírek címsorral.", "correct": true, "why": "A nyitó és a záró címke közé írt tartalmat a komponens a `children` értékében kapja meg." },
+        { "text": "Egy üres `panel` osztályú szakasz, mert a `children` nem kapott értéket.", "correct": false, "why": "A `children` akkor is kap értéket, ha nem attribútumként adod meg: a címkék közötti tartalom kerül bele." },
+        { "text": "Csak a Hírek címsor, mert a belső tartalom lecseréli a szakaszt.", "correct": false, "why": "A tartalom a `{children}` helyére kerül, a körülötte lévő szakasz megmarad." },
+        { "text": "Egy `panel` osztályú szakasz, alatta külön a Hírek címsor.", "correct": false, "why": "A címsor a szakaszon belül van, mert a `{children}` is ott áll." }
+      ],
+      "explanation": "Az ilyen komponens keretet ad, a tartalmát a felhasználója adja meg. A Vue-ban ugyanerre a `<slot>`, az Angularban az `<ng-content>` való.",
+      "learnMore": { "url": "https://react.dev/learn/passing-props-to-a-component", "title": "React: Passing Props to a Component" },
+      "checkedAt": "lefuttatva: React 19, Chromium"
+    },
+    {
+      "id": "js-frameworks-021",
+      "type": "matching",
+      "level": 3,
+      "question": "Egy üzenőfalat tervezel. Hol legyen a helye az egyes adatoknak?",
+      "pairs": [
+        { "left": "a megírt, de még el nem küldött hozzászólás szövege", "right": "az űrlap komponensének saját állapotában" },
+        { "left": "a belépett felhasználó neve, amely minden oldalon kell", "right": "az egész alkalmazásból elérhető közös tárolóban (store)" },
+        { "left": "a megnyitott bejegyzés azonosítója, hogy a linkje elküldhető legyen", "right": "a címsorban, az útvonal részeként" },
+        { "left": "a bejegyzések, amelyeket minden látogató ugyanúgy lát", "right": "a szerver adatbázisában" }
+      ],
+      "extra": ["a `package.json` fájlban"],
+      "explanation": "Az adat ott legyen, ahol a legkevesebben férnek hozzá, de mindenki eléri, akinek kell: egy komponensben, közös tárolóban, a címben vagy a szerveren.",
+      "learnMore": { "url": "https://react.dev/learn/managing-state", "title": "React: Managing State" },
+      "checkedAt": "https://react.dev/learn/managing-state, https://vuejs.org/guide/scaling-up/state-management.html"
+    },
+    {
+      "id": "js-frameworks-022",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy Angular-sablon részleteit látod. Melyik mit csinál?",
+      "pairs": [
+        { "left": "`{{ name() }}`", "right": "kiírja egy adat értékét" },
+        { "left": "`[disabled]=\"busy()\"`", "right": "egy adathoz köti az elem tulajdonságát" },
+        { "left": "`(click)=\"save()\"`", "right": "egy eseményre lefuttat egy műveletet" },
+        { "left": "`@if (ready()) { … }`", "right": "csak bizonyos esetben jelenít meg valamit" }
+      ],
+      "extra": ["lekér egy adatot a szervertől"],
+      "explanation": "Ez a négy feladat minden keretrendszerben megvan, csak a jelölés más. A Vue-ban például `{{ }}`, `:disabled`, `@click` és `v-if`.",
+      "learnMore": { "note": "angular", "chapter": "3.4" },
+      "checkedAt": "lefuttatva: Angular 22, Vitest"
+    },
+    {
+      "id": "js-frameworks-023",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy webshopban a **Törlés** gomb csak akkor jelenik meg, ha adminisztrátor lép be. A szerver a kérés küldőjét nem ellenőrzi. Mi igaz? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Más is törölhet, ha a kérést a böngésző fejlesztői eszközeiből küldi el.", "correct": true, "why": "A gomb hiánya csak a felületet érinti. A kérést bárki összeállíthatja, aki ismeri a címét." },
+        { "text": "A jogosultságot a szervernek is ellenőriznie kell, minden kérésnél.", "correct": true, "why": "A szerver az egyetlen hely, amelyet a látogató nem tud módosítani." },
+        { "text": "Ha a gomb nincs a DOM-ban, a törlési kérést sem lehet elküldeni.", "correct": false, "why": "A kéréshez nem kell gomb, `fetch`-csel vagy Postmanből is elküldhető." },
+        { "text": "Elég, ha a router az admin oldalra csak adminisztrátort enged be.", "correct": false, "why": "A router is a látogató böngészőjében fut, ezért megkerülhető." }
+      ],
+      "explanation": "A frontend elrejtheti, amit a felhasználó úgysem használhat, de ez kényelem, nem védelem. A jogosultságot a szerver ellenőrzi.",
+      "learnMore": { "note": "angular", "chapter": "12.7" },
+      "checkedAt": "https://router.vuejs.org/guide/advanced/navigation-guards.html, https://owasp.org/Top10/"
+    },
+    {
+      "id": "js-frameworks-024",
+      "type": "single",
+      "level": 3,
+      "question": "Egy React-komponens részletét látod. A három sor mezőjébe sorban ezt írod: A, B, C. Ezután rákattintasz az **Első törlése** gombra. Mi látszik a megmaradt két sorban?",
+      "code": {"language": "jsx", "lines": ["const [tasks, setTasks] = useState(['mosás', 'főzés', 'tanulás']);", "const removeFirst = () => setTasks(tasks.slice(1));", "", "return <>", "  <button onClick={removeFirst}>Első törlése</button>", "  {tasks.map((task, i) => (", "    <p key={i}>{task} <input /></p>", "  ))}", "</>;"]},
+      "options": [
+        { "text": "főzés: A, tanulás: B", "correct": true, "why": "A React a kulcs alapján párosít. A 0-s és az 1-es kulcsú sor megmaradt, ezért a mezőjük is, csak a feliratuk változott." },
+        { "text": "főzés: B, tanulás: C", "correct": false, "why": "Ez lenne a helyes működés, ehhez a kulcsnak a feladathoz kellene tartoznia, nem a sorszámához." },
+        { "text": "mosás: A, főzés: B", "correct": false, "why": "A feliratok az új tömbből jönnek, abban a mosás már nincs benne." },
+        { "text": "főzés és tanulás, üres mezőkkel", "correct": false, "why": "A megmaradt kulcsú sorokat a React nem építi újra, ezért a beírt szöveg nem vész el." }
+      ],
+      "explanation": "A listaelem kulcsa az adathoz tartozó, állandó azonosító legyen. A sorszám törléskor és rendezéskor másik elemhez kerül.",
+      "learnMore": { "url": "https://react.dev/learn/rendering-lists", "title": "React: Rendering Lists" },
+      "checkedAt": "lefuttatva: React 19, Chromium; a mezőkben A és B maradt"
+    },
+    {
+      "id": "js-frameworks-025",
+      "type": "single",
+      "level": 1,
+      "question": "Ez egy Angular-sablon részlete, a `names` értéke üres tömb. Mi jelenik meg?",
+      "code": {"language": "html", "lines": ["<ul>", "  @for (name of names; track name) {", "    <li>{{ name }}</li>", "  } @empty {", "    <li>Nincs találat.</li>", "  }", "</ul>"]},
+      "options": [
+        { "text": "Egy listaelem: Nincs találat.", "correct": true, "why": "Az `@empty` ága akkor jelenik meg, ha nincs min végigmenni." },
+        { "text": "Egy lista, amelyben nincs egyetlen elem sem.", "correct": false, "why": "Az `@empty` ág nélkül ez lenne az eredmény." },
+        { "text": "Egy üres listaelem, alatta: Nincs találat.", "correct": false, "why": "A `@for` ága elemenként egyszer jelenik meg. Nulla elemnél egyszer sem, tehát üres sor sincs." },
+        { "text": "Semmi, mert az üres tömb hibát okoz.", "correct": false, "why": "Az üres tömb bejárása nem hiba, egyszerűen nincs ismétlés." }
+      ],
+      "explanation": "Listánál mindig gondolj az üres esetre is, különben a látogató nem tudja, hogy nincs találat, vagy elromlott valami.",
+      "learnMore": { "note": "angular", "chapter": "3.1" },
+      "checkedAt": "lefuttatva: Angular 22, Vitest"
+    },
+    {
+      "id": "js-frameworks-026",
+      "type": "single",
+      "level": 2,
+      "question": "Angular-kódot látsz: a `signal` állapotot tárol, a `computed` más állapotból számol értéket. Mit ír ki a program?",
+      "code": {"language": "ts", "lines": ["const net = signal(1000);", "const gross = computed(() => net() * 2);", "", "net.set(3000);", "console.log(gross());"]},
+      "options": [
+        { "text": "`6000`", "correct": true, "why": "A `computed` a `net` változása után újra kiszámolja az értékét." },
+        { "text": "`2000`", "correct": false, "why": "Ez az első érték. A `computed` nem őrzi meg, ha közben megváltozott, amiből számolt." },
+        { "text": "`3000`", "correct": false, "why": "Ez a `net` új értéke, a `gross` ennek a kétszerese." },
+        { "text": "`1000`", "correct": false, "why": "Ez a `net` kezdőértéke, a `set` azóta felülírta." }
+      ],
+      "explanation": "A kiszámolt (származtatott) érték magától követi azt, amiből számoljuk. A Vue-ban is `computed` a neve, a Reactban elég kirajzoláskor kiszámolni.",
+      "learnMore": { "note": "angular", "chapter": "3.5" },
+      "checkedAt": "lefuttatva: Angular 22, Vitest"
+    },
+    {
+      "id": "js-frameworks-027",
+      "type": "single",
+      "level": 3,
+      "question": "Ebben a React-komponensben a gombra kattintasz, de a **körte** nem jelenik meg. Miért?",
+      "code": {"language": "jsx", "lines": ["function Fruits() {", "  const [items, setItems] = useState(['alma']);", "  const add = () => {", "    items.push('körte');", "    setItems(items);", "  };", "", "  return <button onClick={add}>{items.join(', ')}</button>;", "}"]},
+      "options": [
+        { "text": "A `setItems` ugyanazt a tömböt kapta, így a React nem lát változást.", "correct": true, "why": "A React azt nézi, másik tömböt kapott-e. Helyesen: `setItems([...items, 'körte'])`." },
+        { "text": "A `push` új tömböt ad vissza, amelyet a kód nem ment el változóba.", "correct": false, "why": "A `push` az eredeti tömböt bővíti, és az új hosszát adja vissza." },
+        { "text": "Az `items` konstans, ezért a `push` nem tud új elemet hozzáadni.", "correct": false, "why": "A `const` csak az újabb értékadást tiltja, a tömb tartalma bővíthető." },
+        { "text": "A `setItems` csak az oldal következő betöltésekor írja át az állapotot.", "correct": false, "why": "Az állapot beállítása után a React rögtön újrarajzol, ha az érték tényleg új." }
+      ],
+      "explanation": "A Reactban az állapotot nem módosítjuk helyben, hanem új tömböt vagy objektumot adunk helyette.",
+      "learnMore": { "url": "https://react.dev/learn/updating-arrays-in-state", "title": "React: Updating Arrays in State" },
+      "checkedAt": "lefuttatva: React 19, Chromium; a gomb szövege „alma” maradt"
+    },
+    {
+      "id": "js-frameworks-028",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy keresőoldalt készítesz, amely a betöltött termékeket név szerint szűri. Melyik adatot érdemes állapotként (state) tárolni? Jelöld be az összeset!",
+      "options": [
+        { "text": "a keresőmezőbe írt szöveget", "correct": true, "why": "A felhasználó változtatja, és más adatból nem lehet kiszámolni." },
+        { "text": "a szervertől kapott terméklistát", "correct": true, "why": "Később érkezik meg, és a megérkezésekor a felületnek frissülnie kell." },
+        { "text": "a szűrésnek megfelelő termékek listáját", "correct": false, "why": "A terméklistából és a keresett szövegből bármikor kiszámítható. Külön tárolva el is térhetne tőlük." },
+        { "text": "a találatok számát", "correct": false, "why": "A szűrt lista hossza, nem kell külön tárolni." },
+        { "text": "az oldal állandó címsorát", "correct": false, "why": "Soha nem változik, elég beírni a sablonba." }
+      ],
+      "explanation": "Állapot az legyen, ami változik, és más adatból nem számolható ki. Minél kevesebb az állapot, annál kevesebb dolog csúszhat szét.",
+      "learnMore": { "url": "https://react.dev/learn/choosing-the-state-structure", "title": "React: Choosing the State Structure" },
+      "checkedAt": "https://react.dev/learn/choosing-the-state-structure"
+    },
+    {
+      "id": "js-frameworks-029",
+      "type": "single",
+      "level": 2,
+      "question": "Ebben a React-komponensben a termék már az oldal megnyitásakor törlődik, a gombra kattintva viszont nem történik semmi. Mi a hiba?",
+      "code": {"language": "jsx", "lines": ["function ProductRow({ remove }) {", "  return <button onClick={remove(5)}>Törlés</button>;", "}"]},
+      "options": [
+        { "text": "A `remove(5)` kirajzoláskor lefut, a gomb csak az eredményét kapja meg.", "correct": true, "why": "Függvényt kell átadni, amely majd kattintáskor hívja meg: `onClick={() => remove(5)}`." },
+        { "text": "Az eseménykezelő neve hibás, a Reactban is `onclick` a helyes írásmód.", "correct": false, "why": "A Reactban `onClick` a neve, nagy C-vel. A kisbetűs alak a HTML-ben helyes." },
+        { "text": "Az eseménykezelőnek nem adható át paraméter, csak az esemény objektuma.", "correct": false, "why": "Átadható, ha egy másik függvénybe csomagolod a hívást." },
+        { "text": "A gombnak hiányzik a `type=\"button\"` attribútuma, ezért magától elküldi az űrlapot.", "correct": false, "why": "A gomb nincs űrlapban, és betöltéskor senki nem kattintott rá." }
+      ],
+      "explanation": "A `remove(5)` függvényhívás, az `() => remove(5)` egy függvény, amely később hívható meg.",
+      "learnMore": { "url": "https://react.dev/learn/responding-to-events", "title": "React: Responding to Events" },
+      "checkedAt": "lefuttatva: React 19, Chromium; a remove kattintás nélkül lefutott, kattintásra nem"
+    },
+    {
+      "id": "js-frameworks-030",
+      "type": "single",
+      "level": 2,
+      "question": "Egy SPA menüjében a router saját hivatkozása helyett sima `<a href=\"/about\">` áll. A szerver minden címre az `index.html`-t adja vissza. Mi történik kattintáskor?",
+      "options": [
+        { "text": "Megnyílik a jó oldal, de közben az egész alkalmazás újraindul.", "correct": true, "why": "A sima hivatkozás új kérés a szerverhez. Minden újra letöltődik, a memóriában tárolt állapot elvész." },
+        { "text": "Megnyílik a jó oldal, és semmi különbség nincs a két megoldás között.", "correct": false, "why": "A végeredmény hasonlít, de a sima hivatkozás elölről tölti be az alkalmazást." },
+        { "text": "A címsor átíródik, de a tartalom nem változik, mert a router nem tud róla.", "correct": false, "why": "Az újrainduló alkalmazásban a router megnézi a címet, és a hozzá tartozó oldalt mutatja." },
+        { "text": "404-es hibaoldal jelenik meg, mert `about` nevű fájl nincs a szerveren.", "correct": false, "why": "Ez akkor lenne így, ha a szerver nem az `index.html`-t adná minden címre." }
+      ],
+      "explanation": "A router hivatkozása (`RouterLink`, `Link`, `routerLink`) elkapja a kattintást, és csak a nézetet cseréli ki.",
+      "learnMore": { "note": "angular", "chapter": "6.5" },
+      "checkedAt": "https://router.vuejs.org/guide/, https://angular.dev/api/router/RouterLink"
+    },
+    {
+      "id": "js-frameworks-031",
+      "type": "single",
+      "level": 2,
+      "question": "Ez a Vue Router beállítása. A látogató a `/products/12` címet nyitja meg. Mit kap a `ProductPage` az `id` nevű paraméterben?",
+      "code": {"language": "js", "lines": ["const routes = [", "  { path: '/products', component: ProductList },", "  { path: '/products/:id', component: ProductPage },", "];"]},
+      "options": [
+        { "text": "a `'12'` szöveget", "correct": true, "why": "A cím szöveg, ezért minden része szövegként érkezik. Számoláshoz át kell alakítani." },
+        { "text": "a `12` számot", "correct": false, "why": "A router nem találja ki a típust, számmá neked kell alakítanod." },
+        { "text": "a 12-es termék adatait", "correct": false, "why": "A router csak a címet dolgozza fel, a termék adatait a komponens kéri le." },
+        { "text": "az `':id'` szöveget", "correct": false, "why": "A kettőspont a mintában jelöli a paraméter helyét, a tényleges érték a címből jön." }
+      ],
+      "explanation": "Az útvonal-paraméter a cím változó része. A típusa szöveg, a hozzá tartozó adatot a komponens kéri le.",
+      "learnMore": { "url": "https://router.vuejs.org/guide/essentials/dynamic-matching.html", "title": "Vue Router: Dynamic Route Matching with Params" },
+      "checkedAt": "lefuttatva: Vue Router; typeof route.params.id értéke string"
+    },
+    {
+      "id": "js-frameworks-032",
+      "type": "single",
+      "level": 3,
+      "question": "Egy Vue-alkalmazásban a `/products/1` címen az 1-es termék látszik. Egy hivatkozással a `/products/2` címre lépsz: a címsor átíródik, de az oldalon az 1-es termék marad. Mi az oka?",
+      "code": {"language": "vue", "lines": ["<script setup>", "const route = useRoute();", "const product = ref(null);", "", "onMounted(async () => {", "  product.value = await loadProduct(route.params.id);", "});", "</script>"]},
+      "options": [
+        { "text": "A komponens megmaradt, ezért az `onMounted` nem futott le újra.", "correct": true, "why": "A két címhez ugyanaz a komponens tartozik, a router nem építi újra. A paraméter változását figyelni kell, például `watch`-csal." },
+        { "text": "A router csak az első címváltást veszi észre, a továbbiakat nem.", "correct": false, "why": "A címsor és az `id` paraméter is megváltozott, csak a lekérés nem indult el újra." },
+        { "text": "A `loadProduct` aszinkron, ezért a válasza csak frissítés után látszik.", "correct": false, "why": "Az aszinkron válasz is magától megjelenik, az első terméknél is így volt." },
+        { "text": "A böngésző a gyorsítótárból vette elő az 1-es termék oldalát.", "correct": false, "why": "Nem történt új oldalkérés, és a 2-es termék adatait senki nem kérte le." }
+      ],
+      "explanation": "Ha ugyanaz a komponens marad, csak a paramétere változik, a megjelenéshez kötött kód nem fut le még egyszer. A Reactban és az Angularban is erre kell figyelni.",
+      "learnMore": { "url": "https://router.vuejs.org/guide/essentials/dynamic-matching.html", "title": "Vue Router: Dynamic Route Matching with Params" },
+      "checkedAt": "lefuttatva: Vue Router; a /products/2 címen az 1-es termék maradt"
+    },
+    {
+      "id": "js-frameworks-033",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik oldalhoz melyik útvonalminta illik egy webshopban?",
+      "pairs": [
+        { "left": "az összes termék listája", "right": "`/products`" },
+        { "left": "egy kiválasztott termék adatlapja", "right": "`/products/:id`" },
+        { "left": "egy kiválasztott termék szerkesztése", "right": "`/products/:id/edit`" },
+        { "left": "a „Nincs ilyen oldal” üzenet", "right": "minden más címre illő minta (például `*`)" }
+      ],
+      "extra": ["`/products?id=:edit`"],
+      "explanation": "A kettősponttal kezdődő rész paraméter, a helyére bármilyen érték kerülhet. A mindenre illő minta az elgépelt címeket kapja el.",
+      "learnMore": { "note": "angular", "chapter": "6.6" },
+      "checkedAt": "https://router.vuejs.org/guide/essentials/dynamic-matching.html, https://reactrouter.com, https://angular.dev/guide/routing"
+    },
+    {
+      "id": "js-frameworks-034",
+      "type": "single",
+      "level": 1,
+      "question": "Egy SPA-ban a `/profile` oldalra csak belépve lehet eljutni, különben a router a belépő oldalra irányít át. Hogy hívják azt a kódot, amely a váltás előtt ezt eldönti?",
+      "options": [
+        { "text": "útvonalőr (route guard)", "correct": true, "why": "A nézetváltás előtt fut le, és engedi, tiltja vagy átirányítja." },
+        { "text": "útvonal-paraméter (route parameter)", "correct": false, "why": "A cím változó részét jelenti, például a termék azonosítóját." },
+        { "text": "beágyazott útvonal (nested route)", "correct": false, "why": "Egy oldalon belüli további nézetet jelent, például füleket." },
+        { "text": "lusta betöltés (lazy loading)", "correct": false, "why": "Azt jelenti, hogy egy oldal kódja csak a megnyitásakor töltődik le." }
+      ],
+      "explanation": "Az útvonalőr a felhasználót vezeti a jó helyre. Az adatokat ettől még a szervernek kell megvédenie.",
+      "learnMore": { "note": "angular", "chapter": "12.6" },
+      "checkedAt": "https://router.vuejs.org/guide/advanced/navigation-guards.html, https://angular.dev/guide/routing/route-guards"
+    },
+    {
+      "id": "js-frameworks-035",
+      "type": "single",
+      "level": 2,
+      "question": "Egy React-alkalmazás ritkán használt `Admin` oldalát sima `import` helyett így töltöd be. Mi változik?",
+      "code": {"language": "jsx", "lines": ["const Admin = lazy(() => import('./Admin'));"]},
+      "options": [
+        { "text": "Az `Admin` kódja külön fájlba kerül, és csak a megnyitásakor töltődik le.", "correct": true, "why": "A többi látogató így kevesebbet tölt le az induláskor." },
+        { "text": "Az `Admin` kódja kimarad a kiadott változatból, csak fejlesztéskor érhető el.", "correct": false, "why": "A build elkészíti a kódját, csak külön fájlba teszi." },
+        { "text": "Az `Admin` oldalt ezután csak belépett adminisztrátor tudja megnyitni.", "correct": false, "why": "A betöltés módja nem ellenőriz jogosultságot, a külön fájlt is bárki letöltheti." },
+        { "text": "Az `Admin` oldal adatait a böngésző előre, a háttérben kéri le.", "correct": false, "why": "Éppen fordítva: megnyitásig semmi nem töltődik le, és ez a kódról szól, nem az adatokról." }
+      ],
+      "explanation": "Ez a lusta betöltés (lazy loading). Kisebb lesz az induláskor letöltött program, cserébe az oldal első megnyitása kicsit tovább tart.",
+      "learnMore": { "url": "https://react.dev/reference/react/lazy", "title": "React: lazy" },
+      "checkedAt": "lefuttatva: React 19, Chromium; a buildben külön Admin fájl készült, és csak megnyitáskor töltődött le"
+    },
+    {
+      "id": "js-frameworks-036",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy regisztrációs űrlapot a frontend is ellenőriz (kötelező mezők, e-mail-cím formája). Mi igaz erre az ellenőrzésre? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A felhasználó azonnal látja a hibát, kérést sem kell küldeni.", "correct": true, "why": "Ez a frontend ellenőrzés haszna: gyors visszajelzés, kevesebb felesleges kérés." },
+        { "text": "A szervernek ugyanezeket a szabályokat is ellenőriznie kell.", "correct": true, "why": "A kérés az űrlap megkerülésével is elküldhető, ezért a szerver nem bízhat a kapott adatban." },
+        { "text": "Ha az űrlap szerint minden jó, a szerver már nem utasíthatja el.", "correct": false, "why": "Lehet olyan szabály, amelyet csak a szerver tud, például hogy foglalt-e az e-mail-cím." },
+        { "text": "A `required` attribútum miatt az API-hoz nem érkezhet üres név.", "correct": false, "why": "A `required` csak a böngésző űrlapjára vonatkozik, az API-t más program is hívhatja." }
+      ],
+      "explanation": "A frontend ellenőrzése a felhasználónak segít, a szerveré az adatokat védi. Mindkettő kell.",
+      "learnMore": { "note": "angular", "chapter": "9.3" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+    },
+    {
+      "id": "js-frameworks-037",
+      "type": "single",
+      "level": 1,
+      "question": "Ugyanolyan kinézetű termékkártya kell a főoldalra, a keresőbe és a kedvencek közé, mindenhol más termékkel. Hogyan érdemes megoldani?",
+      "options": [
+        { "text": "Egy komponenssel, amely bemenetként (prop) kapja meg a terméket.", "correct": true, "why": "A kártyát egyszer írod meg, és ahány terméked van, annyiszor használod, mindig más adattal." },
+        { "text": "Három komponenssel, hogy az oldalak ne függjenek egymástól.", "correct": false, "why": "Ugyanazt a kódot három helyen kellene javítani, és előbb-utóbb eltérnének egymástól." },
+        { "text": "Egy komponenssel, amely egy globális változóból olvassa ki a terméket.", "correct": false, "why": "Akkor az oldal összes kártyája ugyanazt a terméket mutatná." },
+        { "text": "A kártya HTML-kódjának átmásolásával, mert a komponens csak egyszer használható.", "correct": false, "why": "A komponens akárhányszor felhasználható, éppen ez az egyik legnagyobb előnye." }
+      ],
+      "explanation": "A komponens a közös részt tartalmazza, ami pedig esetenként más, azt kívülről kapja meg.",
+      "learnMore": { "note": "angular", "chapter": "4.2" },
+      "checkedAt": "https://react.dev/learn/passing-props-to-a-component"
+    },
+    {
+      "id": "js-frameworks-038",
+      "type": "single",
+      "level": 1,
+      "question": "Egy Angular-sablonban ez a sor áll, a `done()` értéke hamis. Mi igaz a megjelenő listaelemre?",
+      "code": {"language": "html", "lines": ["<li class=\"task\" [class.done]=\"done()\">Mosogatás</li>"]},
+      "options": [
+        { "text": "Az osztálya `task`, a `done` osztályt nem kapja meg.", "correct": true, "why": "A `done` osztály csak akkor kerül rá, ha a feltétel igaz." },
+        { "text": "Az osztálya `task done`, mert mindkettő szerepel a sorban.", "correct": false, "why": "A `[class.done]` feltételhez kötött, most hamis." },
+        { "text": "Nem jelenik meg, mert a `done()` értéke hamis.", "correct": false, "why": "A sor csak az osztályt köti a feltételhez, az elem mindig látszik." },
+        { "text": "Az osztálya `task false`, mert az érték is belekerül.", "correct": false, "why": "Az érték csak azt dönti el, rajta legyen-e az osztály. A szövege nem kerül bele." }
+      ],
+      "explanation": "A megjelenést is az állapothoz kötjük: ha az adat változik, az osztály magától felkerül vagy lekerül.",
+      "learnMore": { "note": "angular", "chapter": "3.3" },
+      "checkedAt": "lefuttatva: Angular 22, Vitest"
+    },
+    {
+      "id": "js-frameworks-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit mutasson egy jól használható űrlap az egyes helyzetekben?",
+      "pairs": [
+        { "left": "a felhasználó most nyitotta meg", "right": "üres mezők, hibaüzenet nélkül" },
+        { "left": "hibás e-mail-címet írt be, és továbblépett", "right": "hibaüzenet az e-mail mezője mellett" },
+        { "left": "a szerver elutasította a küldést", "right": "hibaüzenet, a beírt adatok megmaradnak" },
+        { "left": "a szerver elmentette az adatokat", "right": "visszajelzés a sikeres mentésről" }
+      ],
+      "extra": ["üres mezők, mindegyik mellett hibaüzenet"],
+      "explanation": "A hibát akkor jelezd, amikor a felhasználó már tehet róla, és ott, ahol javítani tudja. Amit beírt, azt hiba esetén se veszítsd el.",
+      "learnMore": { "note": "angular", "chapter": "9.4" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+    },
+    {
+      "id": "js-frameworks-040",
+      "type": "matching",
+      "level": 2,
+      "question": "A frontend egy űrlapot küld el az API-nak. Melyik válasz után mit tegyen?",
+      "pairs": [
+        { "left": "`400`", "right": "a hibás mezők mellé kiírja, mi a baj velük" },
+        { "left": "`401`", "right": "a belépő oldalra irányít" },
+        { "left": "`403`", "right": "közli, hogy ehhez nincs jogosultság" },
+        { "left": "`500`", "right": "azt kéri, hogy a felhasználó próbálja meg később" }
+      ],
+      "extra": ["sikeres mentést jelez"],
+      "explanation": "A `4xx` kódoknál a kéréssel van baj, a `500`-nál a szerverrel. A felhasználó akkor tud továbblépni, ha az üzenet megmondja, mit tehet.",
+      "learnMore": { "note": "angular", "chapter": "8.3" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-15"
+    },
+    {
+      "id": "js-frameworks-041",
+      "type": "single",
+      "level": 2,
+      "question": "A frontend a `http://localhost:5173`, az API a `http://localhost:5000` címen fut. Postmanből az API válaszol, a böngésző konzolján viszont ez áll: `blocked by CORS policy`. Mi a megoldás?",
+      "options": [
+        { "text": "Az API-ban engedélyezni kell a frontend címéről érkező kéréseket.", "correct": true, "why": "A böngésző az API válaszának fejlécéből tudja meg, hogy a másik címről futó oldal elolvashatja-e." },
+        { "text": "A frontend kérésébe bele kell tenni az `Access-Control-Allow-Origin` fejlécet.", "correct": false, "why": "Ez válaszfejléc, a szervernek kell küldenie. A kérésben nincs hatása." },
+        { "text": "A tűzfalban meg kell nyitni az 5000-es portot a böngésző számára.", "correct": false, "why": "A Postman ugyanezen a gépen eléri az API-t, tehát a port nyitva van." },
+        { "text": "A frontendben a `GET` kérést `POST` kérésre kell cserélni.", "correct": false, "why": "A szabály a kérés metódusától függetlenül érvényes, ha a két cím eltér." }
+      ],
+      "explanation": "A böngésző alapból nem engedi, hogy egy oldal más címről származó választ olvasson. A CORS-szal a szerver ad erre engedélyt, a Postmanre a szabály nem vonatkozik.",
+      "learnMore": { "note": "angular", "chapter": "13.6" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    },
+    {
+      "id": "js-frameworks-042",
+      "type": "single",
+      "level": 2,
+      "question": "Egy űrlap új terméket küld az API-nak, a válasz `201 Created`. A mellette lévő terméklistában az új elem csak az oldal frissítése után jelenik meg. Mi hiányzik?",
+      "options": [
+        { "text": "A kliens saját listájának frissítése a sikeres válasz után.", "correct": true, "why": "A böngészőben lévő lista egy korábbi másolat. Újra le kell kérni, vagy hozzá kell adni az új elemet." },
+        { "text": "A mentés az adatbázisba, mert azt csak a frissítés indítja el.", "correct": false, "why": "A `201` azt jelenti, hogy az elem már létrejött a szerveren." },
+        { "text": "Egy második `POST` kérés, amely a mentést véglegesíti.", "correct": false, "why": "Egy kérés elég volt, a másodiktól két egyforma termék lenne." },
+        { "text": "Várakozás, mert a `201` szerint a feldolgozás még tart.", "correct": false, "why": "Azt a `202 Accepted` jelezné, a `201` kész elemet jelent." }
+      ],
+      "explanation": "A letöltött adat másolat: ha a szerveren változik, a kliensnek külön kell gondoskodnia a frissítésről.",
+      "learnMore": { "note": "angular", "chapter": "8.2" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-15.3.2"
+    },
+    {
+      "id": "js-frameworks-043",
+      "type": "single",
+      "level": 3,
+      "question": "Egy kereső minden leütésre kérést küld. A mezőben már **kave** áll, a lista mégis a **ka** találatait mutatja, és úgy is marad. A szerver minden kérésre helyesen válaszol. Mi történt?",
+      "options": [
+        { "text": "A korábbi kérés válasza később ért vissza, és felülírta az újabbat.", "correct": true, "why": "A válaszok nem feltétlenül a küldés sorrendjében érkeznek meg. A régi kérést meg kell szakítani, vagy a válaszát el kell dobni." },
+        { "text": "A böngésző nem küldte el az új kérést, amíg az előző válaszára várt.", "correct": false, "why": "A böngésző egyszerre több kérést is el tud küldeni, nem várja meg az előzőt." },
+        { "text": "A keretrendszer a lista első megjelenése után már nem rajzolja újra.", "correct": false, "why": "Az állapot minden változásakor újrarajzolja, ezért látszik a később érkezett, régi válasz." },
+        { "text": "A szerver összevonta a kéréseket, és csak az elsőre küldött választ.", "correct": false, "why": "A szerver minden kérésre külön válaszol, ez a feladatban is szerepel." }
+      ],
+      "explanation": "Ha több kérés van úton, csak a legutolsó válasza számít. Az is segít, ha a kereső megvárja a gépelés végét (debounce), de magában nem elég.",
+      "learnMore": { "url": "https://react.dev/learn/you-might-not-need-an-effect", "title": "React: You Might Not Need an Effect" },
+      "checkedAt": "https://react.dev/learn/you-might-not-need-an-effect (race condition)"
+    },
+    {
+      "id": "js-frameworks-044",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy látogató ezt írta be hozzászólásnak: `<img src=\"x\" onerror=\"alert('Hoppá')\">`. Egy Vue-komponens a `text` értékében kapja meg. Mi igaz a két megjelenítésre? Jelöld be az összes igaz állítást!",
+      "code": {"language": "html", "lines": ["<!-- 1. változat -->", "<p>{{ text }}</p>", "", "<!-- 2. változat -->", "<p v-html=\"text\"></p>"]},
+      "options": [
+        { "text": "Az első változat betűről betűre kiírja a beírt szöveget.", "correct": true, "why": "A `{{ }}` mindent szövegként kezel, ezért a címkéből nem lesz elem." },
+        { "text": "A második változatnál lefut a látogató kódja.", "correct": true, "why": "A `v-html` HTML-ként illeszti be, a kép hibája pedig elindítja az `onerror` kódját." },
+        { "text": "Az első változat törli a szövegből a HTML-címkéket.", "correct": false, "why": "Nem töröl semmit, a címkék olvasható szövegként jelennek meg." },
+        { "text": "A második változat csak a formázást engedi át, a kódot kiszűri.", "correct": false, "why": "A Vue a `v-html` tartalmát nem szűri meg, erre a dokumentáció is figyelmeztet." }
+      ],
+      "explanation": "Felhasználótól származó szöveget soha ne illessz be HTML-ként, mert idegen kód futhat le a többi látogatónál (XSS).",
+      "learnMore": { "url": "https://vuejs.org/guide/best-practices/security.html", "title": "Vue: Security" },
+      "checkedAt": "lefuttatva: Vue 3, Chromium; a {{ }} kiírta, a v-html lefuttatta az onerror kódját"
+    },
+    {
+      "id": "js-frameworks-045",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy SPA fejlesztés közben jól működik, a kiadott változat viszont nem éri el az API-t. Mi okozhatja? Jelöld be az összeset!",
+      "options": [
+        { "text": "A kód a `http://localhost:5000` címet hívja.", "correct": true, "why": "A látogató böngészőjében a `localhost` a látogató saját gépe, ott nincs API." },
+        { "text": "Az API-t a fejlesztői szerver proxyja tette elérhetővé.", "correct": true, "why": "A proxy a fejlesztői szerver része, a kiadott fájlokkal nem kerül fel. Az éles szerveren külön kell megoldani." },
+        { "text": "A build a kódból kihagyta a `fetch` hívásokat.", "correct": false, "why": "A build tömöríti a kódot, de a működését nem változtatja meg." },
+        { "text": "Kiadott SPA-ból csak `GET` kérés küldhető.", "correct": false, "why": "Bármilyen HTTP-metódus használható, ez nem függ a kiadástól." },
+        { "text": "A `node_modules` mappa nem került fel a szerverre.", "correct": false, "why": "A szükséges csomagok kódja benne van a kész fájlokban." }
+      ],
+      "explanation": "Ami a fejlesztői szerver beállítása (proxy, helyi címek), az a kiadott változatban nem él tovább. Az API címét ezért környezetenként kell megadni.",
+      "learnMore": { "note": "angular", "chapter": "7.2" },
+      "checkedAt": "https://vite.dev/config/server-options, https://angular.dev/tools/cli/serve"
+    },
+    {
+      "id": "js-frameworks-046",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy keretrendszerrel készült alkalmazásban melyik feladat hová tartozik?",
+      "pairs": [
+        { "left": "a termék nevének és árának megjelenítése", "right": "a komponens sablonja" },
+        { "left": "több komponens által használt adatlekérés", "right": "közös szolgáltatás (service) vagy tároló" },
+        { "left": "melyik címen melyik oldal jelenjen meg", "right": "a router beállítása" },
+        { "left": "mely csomagokra van szükség", "right": "`package.json`" }
+      ],
+      "extra": ["`index.html`"],
+      "explanation": "A szétválasztás célja, hogy a megjelenítés és az adatkezelés külön is módosítható legyen, és ugyanazt a kódot több komponens is használhassa.",
+      "learnMore": { "note": "angular", "chapter": "5.6" },
+      "checkedAt": "https://angular.dev/style-guide, https://vuejs.org/guide/scaling-up/state-management.html"
+    },
+    {
+      "id": "js-frameworks-047",
+      "type": "single",
+      "level": 2,
+      "question": "Egy Angular-alkalmazásban a `Header` és a `ProductPage` komponens is az `inject(CartStore)` hívással kéri el ezt a szolgáltatást. A `ProductPage` eggyel növeli a `count` értékét. Mi látszik a fejlécben, ha a `Header` kiírja a `count`-ot?",
+      "code": {"language": "ts", "lines": ["@Injectable({ providedIn: 'root' })", "export class CartStore {", "  readonly count = signal(0);", "}"]},
+      "options": [
+        { "text": "Az új érték, mert mindketten ugyanazt a példányt kapják.", "correct": true, "why": "A `providedIn: 'root'` miatt az alkalmazásban egyetlen példány van belőle." },
+        { "text": "A régi érték, mert minden komponens saját példányt kap.", "correct": false, "why": "Akkor lenne így, ha a szolgáltatást komponensenként külön adnánk meg." },
+        { "text": "A régi érték, amíg a felhasználó nem frissíti az oldalt.", "correct": false, "why": "A `count` állapot, a változását a felület magától követi. Frissítéskor viszont nulláról indulna." },
+        { "text": "Hibaüzenet, mert egy szolgáltatást csak egy komponens kérhet el.", "correct": false, "why": "Éppen arra való, hogy több komponens közösen használja." }
+      ],
+      "explanation": "A közös tároló olyan komponenseket is összeköt, amelyek nem szülő és gyerek. A Vue-ban erre a Pinia, a Reactban a Context vagy a Redux való.",
+      "learnMore": { "note": "angular", "chapter": "5.3" },
+      "checkedAt": "lefuttatva: Angular 22, Vitest"
+    },
+    {
+      "id": "js-frameworks-048",
+      "type": "single",
+      "level": 1,
+      "question": "Egy webshop kosarát belépés és szerver nélkül szeretnéd megőrizni úgy, hogy az oldal frissítése (F5) után is meglegyen. Hová mented?",
+      "options": [
+        { "text": "a böngésző `localStorage` tárolójába", "correct": true, "why": "A böngésző a lemezen őrzi, frissítés és újraindítás után is megmarad." },
+        { "text": "a kosár komponensének állapotába", "correct": false, "why": "Az állapot a memóriában van, frissítéskor elvész." },
+        { "text": "az alkalmazás közös tárolójába (store)", "correct": false, "why": "Nézetváltáskor megmarad, de ez is a memóriában van, frissítéskor elvész." },
+        { "text": "egy konstansba a program elején", "correct": false, "why": "A program frissítéskor elölről indul, a konstans is az eredeti értékét kapja." }
+      ],
+      "explanation": "Frissítéskor a program elölről indul, ezért csak az marad meg, amit a memórián kívül tároltál. Bizalmas adat ne kerüljön a `localStorage`-ba.",
+      "learnMore": { "note": "angular", "chapter": "5.5" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+    },
+    {
+      "id": "js-frameworks-049",
+      "type": "multiple",
+      "level": 2,
+      "question": "Hagyományos, többoldalas webhely helyett egyoldalas alkalmazást (SPA) készítesz, szerveroldali renderelés nélkül. Mire számíthatsz? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Az első megnyitás lassabb lehet, mert a programot is le kell tölteni.", "correct": true, "why": "Cserébe utána gyorsak a váltások. A letöltendő méret lusta betöltéssel csökkenthető." },
+        { "text": "Kikapcsolt JavaScript mellett az oldal lényegében üres marad.", "correct": true, "why": "A HTML-ben csak egy üres elem van, a tartalmat a JavaScript állítja elő." },
+        { "text": "Az API-t később egy mobilalkalmazás is használhatja.", "correct": true, "why": "A szerver csak adatot ad, a megjelenítés a kliens dolga." },
+        { "text": "Webszerverre nincs szükség, mert minden a böngészőben fut.", "correct": false, "why": "A fájlokat valahonnan le kell tölteni, és a közös adatokhoz is kell szerver." },
+        { "text": "Az űrlapok adatait nem kell elküldeni, mert a kliens tárolja őket.", "correct": false, "why": "Amit másnak is látnia kell, azt a szerverre kell küldeni." }
+      ],
+      "explanation": "Az SPA gyors és alkalmazásszerű, de az első betöltése nehezebb. Hírportálnál, blognál ezért gyakran a szerver állítja elő a kész HTML-t (SSR).",
+      "learnMore": { "note": "angular", "chapter": "0.5" },
+      "checkedAt": "https://vuejs.org/guide/extras/ways-of-using-vue.html"
+    },
+    {
+      "id": "js-frameworks-050",
+      "type": "single",
+      "level": 3,
+      "question": "Ez a Vue-komponens nem jelenik meg, a konzolon ez áll: `Cannot read properties of null (reading 'name')`. Az API jó adatot ad vissza. Mi a hiba oka?",
+      "code": {"language": "vue", "lines": ["<script setup>", "const product = ref(null);", "", "onMounted(async () => {", "  const response = await fetch('/api/products/5');", "  product.value = await response.json();", "});", "</script>", "", "<template><h1>{{ product.name }}</h1></template>"]},
+      "options": [
+        { "text": "Az első kirajzoláskor a `product` még `null`, a válasz később érkezik.", "correct": true, "why": "A sablont fel kell készíteni a várakozásra, például `v-if=\"product\"` feltétellel." },
+        { "text": "A `response.json()` szöveget ad, amelynek nincs `name` tulajdonsága.", "correct": false, "why": "A `response.json()` objektumot ad. Szövegnél az eredmény `undefined` lenne, nem hiba." },
+        { "text": "A sablonban is `product.value.name` kellene, mert a `product` egy `ref`.", "correct": false, "why": "A Vue a sablonban magától kiolvassa a `ref` értékét, a `.value` csak a kódban kell." },
+        { "text": "Az `onMounted` nem lehet `async`, ezért a lekérés el sem indul.", "correct": false, "why": "Lehet `async`. A lekérés elindul, de a komponens nem várja meg." }
+      ],
+      "explanation": "A komponens előbb jelenik meg, mint ahogy az adat megérkezik. A várakozás idejére is kell felület.",
+      "learnMore": { "url": "https://vuejs.org/guide/essentials/conditional.html", "title": "Vue: Conditional Rendering" },
+      "checkedAt": "lefuttatva: Vue 3, Chromium; a cím nem jelent meg, a hibaüzenet ugyanez"
     }
   ]
 }

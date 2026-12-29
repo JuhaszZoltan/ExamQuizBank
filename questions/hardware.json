@@ -127,9 +127,9 @@
         { "text": "Az adatok továbbra is elérhetők.", "correct": true, "why": "A RAID 5 egy lemez kiesését viseli el: a hiányzó adatot a paritásból számolja ki." },
         { "text": "A tömb hasznos kapacitása 8 TB.", "correct": true, "why": "Egy lemeznyi hely a paritásé: (3 − 1) · 4 TB = 8 TB." },
         { "text": "Még egy lemez kiesését is elviseli adatvesztés nélkül.", "correct": false, "why": "Amíg a hibás lemezt ki nem cserélik és a tömb újra nem épül, a következő hiba adatvesztést okoz." },
-        { "text": "A RAID miatt nincs szükség külön biztonsági mentésre.", "correct": false, "why": "A RAID a lemezhibától véd, a törléstől, a zsarolóvírustól vagy a tűztől nem." }
+        { "text": "A hibás lemez helyére egy 2 TB-os lemez is megfelel.", "correct": false, "why": "A pótlemeznek legalább akkorának kell lennie, mint a tömb többi lemezének, különben a tömb nem építhető újra." }
       ],
-      "explanation": "A RAID 5 egy lemeznyi helyet áldoz a paritásra, és egy lemez kiesését viseli el. A mentést nem helyettesíti.",
+      "explanation": "A RAID 5 egy lemeznyi helyet áldoz a paritásra, és egy lemez kiesését viseli el. A hibás lemezt minél előbb pótolni kell.",
       "learnMore": { "url": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html", "title": "Synology: Choose a RAID Type" },
       "checkedAt": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html"
     },
@@ -147,6 +147,592 @@
       "explanation": "A NAS (network attached storage) a hálózatra kötött, önállóan működő tároló.",
       "learnMore": { "url": "https://www.synology.com/en-global/dsm/solution/what-is-nas/for-home", "title": "Synology: What is NAS?" },
       "checkedAt": "https://www.synology.com/en-global/dsm/solution/what-is-nas/for-home"
+    },
+    {
+      "id": "hardware-011",
+      "type": "single",
+      "level": 2,
+      "question": "Új processzort vennél a meglévő alaplapodba. Mit kell **először** ellenőrizned?",
+      "options": [
+        { "text": "Az alaplap processzorfoglalatát", "correct": true, "why": "Csak olyan processzor szerelhető be, amelyik a foglalatba való, és amelyet az alaplap támogat." },
+        { "text": "A merevlemez szabad tárhelyét", "correct": false, "why": "A tárhely nem befolyásolja, hogy a processzor beszerelhető-e." },
+        { "text": "A monitor képfrissítési gyakoriságát", "correct": false, "why": "A monitor a processzor cseréjétől független." },
+        { "text": "Az operációs rendszer nyelvét", "correct": false, "why": "A rendszer nyelvének nincs köze a hardverhez." }
+      ],
+      "explanation": "A processzor foglalata (socket) generációnként is változhat, ezért csere előtt az alaplap támogatási listáját kell megnézni.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-a-motherboard.html", "title": "Intel: How to Choose a Motherboard" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-a-motherboard.html"
+    },
+    {
+      "id": "hardware-012",
+      "type": "single",
+      "level": 2,
+      "question": "Egy alaplapban DDR4-es memóriafoglalatok vannak. Akciósan DDR5-ös modult vennél bele. Mi történik?",
+      "options": [
+        { "text": "Nem illik bele, mert máshol van rajta a bevágás", "correct": true, "why": "A két szabvány modulja mechanikailag és elektromosan sem csereszabatos." },
+        { "text": "Beleillik, és a DDR4 sebességén működik", "correct": false, "why": "Az USB-vel ellentétben a memóriaszabványok egymással nem kompatibilisek." },
+        { "text": "Beleillik, de az UEFI-ben külön be kell kapcsolni", "correct": false, "why": "Nincs olyan beállítás, amely a DDR5-öt DDR4-es foglalatban működővé tenné." },
+        { "text": "Beleillik, de csak a kapacitása fele látszik", "correct": false, "why": "A modul be sem helyezhető, ezért kapacitása sem látszik." }
+      ],
+      "explanation": "Memóriavásárlás előtt mindig nézd meg, melyik DDR-szabványt támogatja az alaplap.",
+      "learnMore": { "url": "https://kingston.com/en/memory/ddr5-overview", "title": "Kingston: DDR5 overview" },
+      "checkedAt": "https://kingston.com/en/memory/ddr5-overview"
+    },
+    {
+      "id": "hardware-013",
+      "type": "single",
+      "level": 2,
+      "question": "Egy videóvágó program a munkát sok szálra tudja bontani. Két hasonló órajelű és korú processzor közül melyik lesz gyorsabb vele?",
+      "options": [
+        { "text": "Amelyikben több mag van", "correct": true, "why": "A több mag egyszerre több szálat dolgoz fel." },
+        { "text": "Amelyiknek nagyobb a foglalata", "correct": false, "why": "A foglalat mérete a beépíthetőséget dönti el, a sebességet nem." },
+        { "text": "Amelyik kevesebb áramot fogyaszt", "correct": false, "why": "A kisebb fogyasztás előny lehet, de önmagában nem gyorsabb tőle a program." },
+        { "text": "Amelyikben integrált hangvezérlő van", "correct": false, "why": "A hangvezérlő az alaplapon van, és a vágás sebességére nem hat." }
+      ],
+      "explanation": "A több mag akkor gyorsít, ha a program párhuzamosan több szálon dolgozik. Egyszálas programnál az órajel számít többet.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html", "title": "Intel: What Is Hyper-Threading?" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html"
+    },
+    {
+      "id": "hardware-014",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik felhasználónak elég a processzorba épített (integrált) grafikus vezérlő?",
+      "options": [
+        { "text": "Aki irodai programokat és böngészőt használ", "correct": true, "why": "Ezek kis grafikus teljesítményt igényelnek." },
+        { "text": "Aki új, látványos 3D-s játékokkal játszik", "correct": false, "why": "Ehhez külön videokártya kell, saját gyors memóriával." },
+        { "text": "Aki 3D-s animációs filmeket készít", "correct": false, "why": "A 3D-s képszámítás nagyon igénybe veszi a videokártyát." },
+        { "text": "Aki gépi tanulási modelleket tanít otthon", "correct": false, "why": "A tanítást jellemzően erős videokártya gyorsítja." }
+      ],
+      "explanation": "Külön videokártyára játékhoz, 3D-s munkához és nagy számításigényű feladathoz van szükség.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html", "title": "Intel: How to Build a Gaming PC" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html ; általános ismeret"
+    },
+    {
+      "id": "hardware-015",
+      "type": "single",
+      "level": 2,
+      "question": "Egy cég minden adata egyetlen hálózati tárolón van, RAID 1 (tükrözött) lemezeken. Miért kell mellé külön biztonsági mentés is?",
+      "options": [
+        { "text": "Mert a véletlen törlés mindkét lemezen megtörténik", "correct": true, "why": "A tükrözés minden változást azonnal átír a másik lemezre, a hibásat is." },
+        { "text": "Mert a tükrözött lemezek lassabban olvashatók", "correct": false, "why": "A sebességnek nincs köze a mentés szükségességéhez." },
+        { "text": "Mert a RAID 1 a második lemezt csak éjjel frissíti", "correct": false, "why": "A tükrözés folyamatos, éppen ezért nem őriz meg régi változatot." },
+        { "text": "Mert egy lemez hibája esetén minden adat elvész", "correct": false, "why": "Ettől a RAID 1 éppen megvéd: a másik lemezen megvan az adat." }
+      ],
+      "explanation": "A RAID a lemezhiba ellen véd. Törlés, zsarolóvírus, tűz vagy lopás ellen csak a külön tárolt mentés segít.",
+      "learnMore": { "url": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html", "title": "Synology: Choose a RAID Type" },
+      "checkedAt": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html"
+    },
+    {
+      "id": "hardware-016",
+      "type": "single",
+      "level": 2,
+      "question": "Miért kötelező a laptopot hálózati töltőn tartani az UEFI (BIOS) frissítése közben?",
+      "options": [
+        { "text": "Mert megszakadt frissítés után a gép talán el sem indul", "correct": true, "why": "Ha írás közben leáll a gép, az alaplap programja sérült marad." },
+        { "text": "Mert töltő nélkül nincs internetkapcsolat", "correct": false, "why": "A laptop akkumulátorról is tud internetezni." },
+        { "text": "Mert a frissítés az akkumulátor kapacitását növeli", "correct": false, "why": "A frissítés az alaplap programját cseréli, az akkumulátort nem érinti." },
+        { "text": "Mert akkumulátorról a gép nem tud fájlokat olvasni", "correct": false, "why": "Akkumulátorról minden ugyanúgy működik, csak lemerülhet." }
+      ],
+      "explanation": "A firmware frissítését nem szabad megszakítani, ezért biztos áramellátás kell hozzá.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124211/dell-bios-updates", "title": "Dell: BIOS and UEFI Update" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000124211/dell-bios-updates"
+    },
+    {
+      "id": "hardware-017",
+      "type": "single",
+      "level": 2,
+      "question": "Otthon egyetlen kábellel kötnéd a laptopodra a monitort, a billentyűzetet, a vezetékes hálózatot és a töltést. Melyik eszköz való erre?",
+      "options": [
+        { "text": "USB-C dokkoló", "correct": true, "why": "Egy kábelen kapcsolja a laptophoz a rákötött eszközöket, és tölteni is tudja." },
+        { "text": "KVM-kapcsoló", "correct": false, "why": "Ez egy monitort és billentyűzetet oszt meg több számítógép között." },
+        { "text": "HDMI-elosztó", "correct": false, "why": "Ez egy képjelet küld több kijelzőre, mást nem csatlakoztat." },
+        { "text": "hálózati kapcsoló (switch)", "correct": false, "why": "Ez hálózati eszközöket köt össze, monitort és billentyűzetet nem." }
+      ],
+      "explanation": "A dokkoló asztali munkahellyé teszi a laptopot: a perifériák a dokkolón maradnak, a gép egy mozdulattal leválasztható.",
+      "learnMore": { "url": "https://cdw.com/content/cdw/en/articles/hardware/docking-stations-and-port-replicators.html", "title": "CDW: Docking Station vs. Port Replicator" },
+      "checkedAt": "https://cdw.com/content/cdw/en/articles/hardware/docking-stations-and-port-replicators.html"
+    },
+    {
+      "id": "hardware-018",
+      "type": "single",
+      "level": 2,
+      "question": "A laptopodat két napra, töltő nélkül teszed el. A megnyitott programjaidat szeretnéd ugyanúgy folytatni. Melyik állapotot választod?",
+      "options": [
+        { "text": "Hibernálás", "correct": true, "why": "A memória tartalmát a háttértárra menti, ezért nem fogyaszt számottevő áramot." },
+        { "text": "Alvó állapot", "correct": false, "why": "A munka itt is folytatható, de a memóriát táplálni kell, ezért lassan merül." },
+        { "text": "Leállítás", "correct": false, "why": "Nem fogyaszt, de a programok bezáródnak." },
+        { "text": "Képernyőzár", "correct": false, "why": "A gép közben teljes fogyasztással működik tovább." }
+      ],
+      "explanation": "Az alvó állapot gyorsabban ébred, a hibernálás kevesebbet fogyaszt.",
+      "learnMore": { "url": "https://www.asus.com/hu/support/faq/1044624/", "title": "ASUS: Leállítás, alvás és hibernálás" },
+      "checkedAt": "https://www.asus.com/hu/support/faq/1044624/ ; https://learn.microsoft.com/en-us/windows/win32/Power/system-power-states"
+    },
+    {
+      "id": "hardware-019",
+      "type": "single",
+      "level": 1,
+      "question": "Mit jelent, hogy egy okostelefonban egylapkás rendszer (SoC) van?",
+      "options": [
+        { "text": "A processzor, a grafikus egység és a memóriavezérlő közös lapkán van", "correct": true, "why": "Így kisebb helyet foglal, és kevesebbet fogyaszt." },
+        { "text": "A telefon csak egyetlen alkalmazást tud egyszerre futtatni", "correct": false, "why": "A lapkák száma ezt nem korlátozza." },
+        { "text": "A telefonban a kijelző és az akkumulátor egybe van építve", "correct": false, "why": "Az SoC a feldolgozó egységeket egyesíti, nem ezeket." },
+        { "text": "A telefon memóriája kivehető, és nagyobbra cserélhető", "correct": false, "why": "A telefonok memóriája jellemzően nem cserélhető, és az SoC nem ezt jelenti." }
+      ],
+      "explanation": "Az SoC (system on a chip) egy tokba építi a rendszer fő részeit. Telefonokban, táblagépekben ez az általános.",
+      "learnMore": { "url": "https://www.androidauthority.com/what-is-an-soc-smartphone-chipsets-explained-1051600/", "title": "Android Authority: What is an SoC?" },
+      "checkedAt": "https://www.androidauthority.com/what-is-an-soc-smartphone-chipsets-explained-1051600/"
+    },
+    {
+      "id": "hardware-020",
+      "type": "single",
+      "level": 1,
+      "question": "Hogyan készíti el a tárgyat egy FDM rendszerű 3D nyomtató?",
+      "options": [
+        { "text": "Megolvasztott műanyag szálból, rétegenként építi fel", "correct": true, "why": "A fúvóka egymásra rakja a vékony rétegeket." },
+        { "text": "Egy műanyag tömbből marja ki a fölösleges részeket", "correct": false, "why": "Ez a CNC-marás: anyagot vesz el, nem hozzáad." },
+        { "text": "Folyékony műanyagot fecskendez egy előre elkészített formába", "correct": false, "why": "Ez a fröccsöntés, ahhoz szerszám kell." },
+        { "text": "Papírlapokra festéket éget, majd összeragasztja őket", "correct": false, "why": "A festék beégetése a lézernyomtató működése." }
+      ],
+      "explanation": "A 3D nyomtatás hozzáadó eljárás: a tárgy rétegről rétegre épül fel. Az FDM műanyag szálat olvaszt.",
+      "learnMore": { "url": "https://www.hp.com/us-en/tech-takes/3d-printing/explainer/how-does-a-3d-printer-work.html", "title": "HP: How does a 3D printer work?" },
+      "checkedAt": "https://www.hp.com/us-en/tech-takes/3d-printing/explainer/how-does-a-3d-printer-work.html"
+    },
+    {
+      "id": "hardware-021",
+      "type": "single",
+      "level": 1,
+      "question": "Egy weboldalról PDF-fájlt szeretnél, ezért a „Microsoft Print to PDF” nyomtatót választod. Mi történik?",
+      "options": [
+        { "text": "A nyomtatás papír helyett egy fájlba készül", "correct": true, "why": "Ez virtuális nyomtató: nem tartozik hozzá valódi készülék." },
+        { "text": "Az oldal az alapértelmezett papírnyomtatón jelenik meg", "correct": false, "why": "A virtuális nyomtató nem továbbítja a feladatot másik készülékre." },
+        { "text": "A Windows megkeresi a hálózat legközelebbi nyomtatóját", "correct": false, "why": "Hálózati nyomtatóra nincs szükség, a fájl a gépeden készül el." },
+        { "text": "A böngésző könyvjelzőként menti el az oldalt", "correct": false, "why": "A könyvjelző csak az oldal címét tárolja." }
+      ],
+      "explanation": "A virtuális nyomtató nyomtatóként látszik a programokban, de fájlt készít.",
+      "learnMore": { "url": "https://www.papercut.com/blog/print_basics/how-to-print-to-pdf/", "title": "PaperCut: How to print to PDF" },
+      "checkedAt": "https://www.papercut.com/blog/print_basics/how-to-print-to-pdf/"
+    },
+    {
+      "id": "hardware-022",
+      "type": "single",
+      "level": 2,
+      "question": "Egy USB-s nyomtató Anna gépére van kötve, és Anna megosztotta a hálózaton. Este Anna kikapcsolja a gépét. Tudsz-e még nyomtatni a saját gépedről?",
+      "options": [
+        { "text": "Nem, mert Anna gépe továbbítja a feladatot", "correct": true, "why": "A nyomtató nem közvetlenül van a hálózaton, hanem Anna gépén keresztül." },
+        { "text": "Igen, mert a nyomtató be van kapcsolva", "correct": false, "why": "A nyomtatónak nincs saját hálózati kapcsolata, a gép nélkül nem érhető el." },
+        { "text": "Igen, de csak fekete-fehérben", "correct": false, "why": "A színnek nincs köze a megosztáshoz." },
+        { "text": "Nem, mert este a Windows letiltja a megosztást", "correct": false, "why": "Ilyen időzítés nincs; a nyomtatás Anna gépének kikapcsolása miatt nem megy." }
+      ],
+      "explanation": "Megosztott nyomtatónál a megosztó gépnek bekapcsolva kell lennie. Hálózati nyomtatónál vagy nyomtatószervernél ez nem gond.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Hardware/printer/share-a-printer-as-a-network-printer", "title": "Microsoft: Nyomtató megosztása hálózati nyomtatóként" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/Hardware/printer/share-a-printer-as-a-network-printer"
+    },
+    {
+      "id": "hardware-023",
+      "type": "single",
+      "level": 2,
+      "question": "Miért ad az OLED-kijelző mélyebb feketét, mint a hagyományos LCD?",
+      "options": [
+        { "text": "Mert a fekete képpontjai egyszerűen nem világítanak", "correct": true, "why": "Minden képpont maga állítja elő a fényét, ezért külön ki is kapcsolható." },
+        { "text": "Mert erősebb háttérvilágítás van a panel mögött", "correct": false, "why": "Az OLED-ben nincs háttérvilágítás; az LCD-ben éppen az szűrődik át a feketén." },
+        { "text": "Mert a felületét matt fekete fóliával vonják be", "correct": false, "why": "A bevonat a tükröződést csökkenti, nem ez adja a feketét." },
+        { "text": "Mert kisebb felbontással, nagyobb képpontokkal dolgozik", "correct": false, "why": "A felbontás a részletességet adja, nem a fekete mélységét." }
+      ],
+      "explanation": "Az LCD-nek háttérvilágítás kell, az OLED képpontjai maguk világítanak. Az OLED hátránya a beégés kockázata.",
+      "learnMore": { "url": "https://www.asus.com/blog/oled-vs-mini-led-vs-lcd/", "title": "ASUS: OLED vs. Mini LED vs. LCD" },
+      "checkedAt": "https://www.asus.com/blog/oled-vs-mini-led-vs-lcd/"
+    },
+    {
+      "id": "hardware-024",
+      "type": "single",
+      "level": 1,
+      "question": "Egy szerelő szemüvegén a valódi gép képe fölött megjelenik, melyik csavart kell meglazítania. Melyik technológia ez?",
+      "options": [
+        { "text": "kiterjesztett valóság (AR)", "correct": true, "why": "A valódi környezetre vetít kiegészítő információt." },
+        { "text": "virtuális valóság (VR)", "correct": false, "why": "Az teljesen kizárja a valódi környezetet, és mesterségesre cseréli." },
+        { "text": "3D nyomtatás", "correct": false, "why": "Az valódi tárgyat készít, nem képet vetít." },
+        { "text": "arcfelismerés", "correct": false, "why": "Az embereket azonosít a képükről, itt utasítások jelennek meg." }
+      ],
+      "explanation": "Az AR a valóságot egészíti ki, a VR a valóságot helyettesíti.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/tech-tips-and-tricks/virtual-reality-vs-augmented-reality.html", "title": "Intel: Virtual Reality vs. Augmented Reality" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/tech-tips-and-tricks/virtual-reality-vs-augmented-reality.html"
+    },
+    {
+      "id": "hardware-025",
+      "type": "single",
+      "level": 3,
+      "question": "Egy új, 1 TB-osként árult SSD-t a Windows kb. 931 GB-osnak mutat. Mi az oka?",
+      "options": [
+        { "text": "A gyártó 1000-es, a Windows 1024-es váltószámmal számol", "correct": true, "why": "10¹² bájt / 1024³ ≈ 931. A bájtok száma ugyanannyi, csak az egység más." },
+        { "text": "Az SSD egy része hibás, ezért a meghajtót vissza kell vinni", "correct": false, "why": "Az eltérés minden meghajtónál megvan, nem hiba." },
+        { "text": "A hiányzó 69 GB-on a Windows rendszerfájljai vannak", "correct": false, "why": "Az új, üres meghajtónál is ennyi látszik; a fájlok a szabad helyet csökkentenék, nem a teljes méretet." },
+        { "text": "A Windows az SSD-n mindig 7 százaléknyi rejtett tartalékot foglal", "correct": false, "why": "Tartalékot az SSD vezérlője tarthat fenn, de az nem látszik a megadott kapacitásban." }
+      ],
+      "explanation": "A gyártók a TB-ot 10¹² bájtnak veszik, a Windows a GB-ot 1024³ bájtnak.",
+      "learnMore": { "url": "https://www.seagate.com/support/kb/storage-capacity-measurement-standards-194563en/", "title": "Seagate: Storage Capacity Measurement Standards" },
+      "checkedAt": "lefuttatva: 10**12 / 2**30 = 931,32 ; a linkelt lap szövege gépi eszközzel nem volt olvasható"
+    },
+    {
+      "id": "hardware-026",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gyors külső SSD-t (500 MB/s) az egyik gép USB-portjára kötve csak kb. 40 MB/s sebességgel tudsz másolni. A másik gépen ugyanazzal a kábellel 450 MB/s. Mi a legvalószínűbb ok?",
+      "options": [
+        { "text": "Az első gép portja csak USB 2.0-s", "correct": true, "why": "Az USB 2.0 legfeljebb 480 Mb/s, vagyis 60 MB/s, a gyakorlatban ennél is kevesebb." },
+        { "text": "Az SSD fájlrendszere megsérült", "correct": false, "why": "Akkor a másik gépen is gond lenne vele." },
+        { "text": "Az első gépben kevés a memória", "correct": false, "why": "A másolás sebességét itt a leglassabb kapcsolat szabja meg, nem a memória mérete." },
+        { "text": "A kábel csak a töltést támogatja", "correct": false, "why": "Akkor semmilyen adat nem menne át, a másik gépen pedig jól működik." }
+      ],
+      "explanation": "Az USB visszafelé kompatibilis: a gyors eszköz a lassú porton is működik, de a lassabbik sebességével.",
+      "learnMore": { "url": "https://www.tomshardware.com/news/usb-3-2-explained", "title": "Tom's Hardware: USB 3.2 Explained" },
+      "checkedAt": "https://www.tomshardware.com/news/usb-3-2-explained ; számítás: 480 / 8 = 60 MB/s"
+    },
+    {
+      "id": "hardware-027",
+      "type": "single",
+      "level": 3,
+      "question": "Összeszereltél egy gépet külön videokártyával és olyan processzorral, amelyben nincs grafikus vezérlő. A ventilátorok forognak, a gép elindul, de a monitor az alaplap HDMI-aljzatára kötve sötét. Mit teszel először?",
+      "options": [
+        { "text": "A monitort a videokártyára kötöd", "correct": true, "why": "Az alaplap képkimenete a processzor grafikus vezérlőjét használja, ebben a gépben ilyen nincs." },
+        { "text": "Kicseréled a tápegységet egy erősebbre", "correct": false, "why": "A gép elindul, tehát kap áramot; előbb a kábelezést nézd meg." },
+        { "text": "Újratelepíted az operációs rendszert", "correct": false, "why": "Képnek már az operációs rendszer betöltése előtt is lennie kellene." },
+        { "text": "Kiveszed az egyik memóriamodult", "correct": false, "why": "Memóriahibánál ez jó próba lenne, de itt van egy egyszerűbb, nyilvánvaló ok." }
+      ],
+      "explanation": "Külön videokártya esetén a monitort mindig a videokártyára kell kötni.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html", "title": "Intel: How to Build a Gaming PC" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+    },
+    {
+      "id": "hardware-028",
+      "type": "single",
+      "level": 1,
+      "question": "Naponta több száz, különálló lapból álló iratot kell beolvasni. Melyik lapolvasó való erre?",
+      "options": [
+        { "text": "lapadagolós (sheetfed)", "correct": true, "why": "Magától behúzza az egymás utáni lapokat." },
+        { "text": "síkágyas (flatbed)", "correct": false, "why": "Könyvhöz, fényképhez jó, de minden lapot kézzel kell cserélni." },
+        { "text": "kézi vonalkódolvasó", "correct": false, "why": "Ez csak kódokat olvas, teljes oldalt nem." },
+        { "text": "filmszkenner", "correct": false, "why": "Ez negatívok és diák beolvasására való." }
+      ],
+      "explanation": "Sok laphoz lapadagoló, könyvhöz és sérülékeny eredetihez síkágyas lapolvasó kell.",
+      "learnMore": { "url": "https://www.epson.eu/en_EU/buying-guides/scanner-buying-guide", "title": "Epson: Scanner buying guide" },
+      "checkedAt": "https://www.epson.eu/en_EU/buying-guides/scanner-buying-guide"
+    },
+    {
+      "id": "hardware-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gépbe 16 GB memória kell, két azonos foglalat van benne. Miért jobb két 8 GB-os modul, mint egy 16 GB-os?",
+      "options": [
+        { "text": "Mert két csatornán, nagyobb sávszélességgel működnek", "correct": true, "why": "A párban beszerelt modulokat a processzor egyszerre éri el (dual channel)." },
+        { "text": "Mert a két modul összesen több adatot tud tárolni", "correct": false, "why": "A kapacitás mindkét esetben 16 GB." },
+        { "text": "Mert az egyik modul a másik tartalmának másolata", "correct": false, "why": "A memória nem tükröz, mindkét modul más adatot tárol." },
+        { "text": "Mert később még két modul hozzáadható lesz", "correct": false, "why": "Éppen fordítva: két modullal mindkét foglalat betelik, így nehezebb bővíteni." }
+      ],
+      "explanation": "Két egyforma modul kétcsatornás módban nagyjából megduplázza a memória sávszélességét. Hátránya, hogy nem marad szabad foglalat.",
+      "learnMore": { "url": "https://www.kingston.com/en/blog/gaming/the-ultimate-ram-guide-for-gamers", "title": "Kingston: The ultimate RAM guide" },
+      "checkedAt": "https://www.kingston.com/en/blog/gaming/the-ultimate-ram-guide-for-gamers"
+    },
+    {
+      "id": "hardware-030",
+      "type": "single",
+      "level": 2,
+      "question": "Egy 1920 × 1080 képpontos LCD-monitoron a Windowst 1280 × 720-as felbontásra állítják. Miért lesz elmosódott a kép?",
+      "options": [
+        { "text": "Mert a kép nem illeszkedik a panel képpontjaihoz", "correct": true, "why": "A monitornak át kell méreteznie a képet, ezért a betűk széle elmosódik." },
+        { "text": "Mert a kisebb felbontáshoz gyorsabb videokártya kell", "correct": false, "why": "A kisebb felbontás kevesebb munkát ad a videokártyának." },
+        { "text": "Mert a monitor ilyenkor kikapcsolja a háttérvilágítást", "correct": false, "why": "A háttérvilágítás működik, különben sötét lenne a kép." },
+        { "text": "Mert 720 képpontos kép csak fekete-fehérben jeleníthető meg", "correct": false, "why": "A felbontásnak és a színeknek nincs ilyen kapcsolata." }
+      ],
+      "explanation": "Az LCD a saját (natív) felbontásán a legélesebb. A Windows ezt „Ajánlott” felirattal jelöli.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows", "title": "Microsoft: A képernyőfelbontás és -elrendezés módosítása" },
+      "checkedAt": "https://support.microsoft.com/hu-hu/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows"
+    },
+    {
+      "id": "hardware-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik **kimeneti** eszköz? Jelöld be az összeset!",
+      "options": [
+        { "text": "projektor", "correct": true, "why": "A számítógép képét jeleníti meg." },
+        { "text": "fejhallgató", "correct": true, "why": "A számítógép hangját szólaltatja meg." },
+        { "text": "lapolvasó", "correct": false, "why": "Adatot visz a gépbe, tehát bemeneti eszköz." },
+        { "text": "webkamera", "correct": false, "why": "Képet ad a gépnek, tehát bemeneti eszköz." }
+      ],
+      "explanation": "A bemeneti eszköz adatot visz a gépbe, a kimeneti eszköz a gép adatát adja át az embernek.",
+      "learnMore": { "url": "https://en.wikiversity.org/wiki/Information_Systems/Peripherals", "title": "Wikiversity: Peripherals" },
+      "checkedAt": "https://en.wikiversity.org/wiki/Information_Systems/Peripherals"
+    },
+    {
+      "id": "hardware-032",
+      "type": "multiple",
+      "level": 2,
+      "question": "Memóriát bővítesz egy laptopban. Mit kell megnézned vásárlás előtt? Jelöld be az összeset!",
+      "options": [
+        { "text": "Van-e benne cserélhető modul vagy szabad foglalat", "correct": true, "why": "Sok laptopban a memória az alaplapra van forrasztva, és nem bővíthető." },
+        { "text": "Mennyi memóriát kezel legfeljebb", "correct": true, "why": "A megengedettnél nagyobb modul nem biztos, hogy működik." },
+        { "text": "Melyik DDR-szabványt használja", "correct": true, "why": "A DDR4 és a DDR5 nem csereszabatos." },
+        { "text": "Milyen felbontású a kijelzője", "correct": false, "why": "A memória cseréjéhez a kijelzőnek nincs köze." }
+      ],
+      "explanation": "A laptop leírásában a foglalatok számát, a legnagyobb kapacitást és a memória típusát kell keresni.",
+      "learnMore": { "url": "https://windowsreport.com/can-you-upgrade-soldered-laptop-ram/", "title": "Windows Report: Can You Upgrade Soldered RAM?" },
+      "checkedAt": "https://windowsreport.com/can-you-upgrade-soldered-laptop-ram/"
+    },
+    {
+      "id": "hardware-033",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy irodában havonta több ezer oldal fekete-fehér szöveget nyomtatnak. Miért jobb erre a lézernyomtató, mint a tintasugaras? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Gyorsabban nyomtat.", "correct": true, "why": "A lézernyomtató percenként jellemzően több lapot ad ki." },
+        { "text": "Olcsóbb egy oldal kinyomtatása.", "correct": true, "why": "A toner egy oldalra vetítve kevesebbe kerül, mint a tinta." },
+        { "text": "Szebb fényképeket nyomtat fotópapírra.", "correct": false, "why": "Fényképhez éppen a tintasugaras nyomtató a jobb." },
+        { "text": "Olcsóbb maga a készülék.", "correct": false, "why": "A tintasugaras nyomtató ára általában alacsonyabb." }
+      ],
+      "explanation": "Sok szöveghez lézernyomtató, kevés nyomtatáshoz és fényképhez tintasugaras nyomtató való.",
+      "learnMore": { "url": "https://hp.com/us-en/shop/tech-takes/laser-printer-vs-inkjet", "title": "HP: Laser Printer vs Inkjet" },
+      "checkedAt": "https://hp.com/us-en/shop/tech-takes/laser-printer-vs-inkjet"
+    },
+    {
+      "id": "hardware-034",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik érzékelőt használja egy okosóra a mozgás vagy a helyzet követésére? Jelöld be az összeset!",
+      "options": [
+        { "text": "gyorsulásmérő", "correct": true, "why": "Ebből számolja például a lépéseket." },
+        { "text": "GPS-vevő", "correct": true, "why": "Futáskor ezzel méri a megtett utat." },
+        { "text": "hangszóró", "correct": false, "why": "Hangot ad ki, nem érzékel." },
+        { "text": "vezeték nélküli töltőtekercs", "correct": false, "why": "Az akkumulátor töltésére való." }
+      ],
+      "explanation": "A viselhető eszközök több érzékelő adatából számolják a lépést, a távolságot és az aktivitást.",
+      "learnMore": { "url": "https://gizmodo.com/all-the-sensors-in-your-smartphone-and-how-they-work-1797121002", "title": "Gizmodo: All the Sensors in Your Smartphone" },
+      "checkedAt": "https://gizmodo.com/all-the-sensors-in-your-smartphone-and-how-they-work-1797121002"
+    },
+    {
+      "id": "hardware-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Processzort és memóriát szerelsz be egy új alaplapba. Jelöld be az összes helyes állítást!",
+      "options": [
+        { "text": "A processzort a jelölése szerint kell a foglalatba helyezni, erőltetés nélkül.", "correct": true, "why": "Csak egyféleképpen illik bele; ha nem megy, rossz irányban áll." },
+        { "text": "A memóriamodult a bevágásához igazítva kell benyomni a foglalatba.", "correct": true, "why": "A bevágás megakadályozza a fordított behelyezést." },
+        { "text": "A szerelést bekapcsolt gépen kell végezni, hogy lásd, működik-e.", "correct": false, "why": "Szerelni csak áramtalanított gépen szabad." },
+        { "text": "Ha a processzor nem illik a helyére, a karral kell lenyomni.", "correct": false, "why": "Erővel a foglalat vagy a processzor érintkezői elgörbülnek." }
+      ],
+      "explanation": "Az alkatrészeken lévő jelölések és bevágások megmutatják a helyes irányt. Erőltetni semmit nem kell.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html", "title": "Intel: How to Build a Gaming PC" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+    },
+    {
+      "id": "hardware-036",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy laptop leírásában ez áll: „1 × M.2-foglalat, csak SATA-módú SSD-hez”. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Az M.2 az SSD méretét és csatlakozóját jelenti, nem a sebességét.", "correct": true, "why": "Ugyanabban a formában SATA- és NVMe-módú SSD is létezik." },
+        { "text": "A beszerelt SSD sebességét itt a SATA korlátozza.", "correct": true, "why": "A SATA legfeljebb 6 Gb/s, az NVMe ennél jóval gyorsabb." },
+        { "text": "Minden M.2-es SSD egyformán gyors benne.", "correct": false, "why": "A sebesség a csatolófelülettől függ, nem csak a formától." },
+        { "text": "Ebbe a foglalatba memóriamodul is tehető.", "correct": false, "why": "A memóriának külön, SO-DIMM foglalata van." }
+      ],
+      "explanation": "Az M.2 forma, a SATA és az NVMe pedig az, ahogyan az SSD kommunikál. Vásárláskor mindkettőt nézd meg.",
+      "learnMore": { "url": "https://kingston.com/blog/pc-performance/two-types-m2-vs-ssd", "title": "Kingston: Two types of M.2 SSDs" },
+      "checkedAt": "https://kingston.com/blog/pc-performance/two-types-m2-vs-ssd"
+    },
+    {
+      "id": "hardware-037",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz arra a nyomtatóra, amely saját hálózati (Wi-Fi vagy Ethernet) csatlakozással működik? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Több gépről is használható.", "correct": true, "why": "A hálózat bármelyik, arra jogosult gépe küldhet rá feladatot." },
+        { "text": "Saját IP-címe van.", "correct": true, "why": "A hálózaton önálló eszközként érhető el." },
+        { "text": "Csak akkor nyomtat, ha egy kijelölt számítógép be van kapcsolva.", "correct": false, "why": "Ez a számítógépen keresztül megosztott, USB-s nyomtatóra igaz." },
+        { "text": "Papír nélkül is tud nyomtatni.", "correct": false, "why": "Csak a virtuális nyomtatóhoz nem kell papír." }
+      ],
+      "explanation": "A hálózati nyomtató önálló eszköz a hálózaton, nem kell hozzá megosztó számítógép.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Hardware/printer/share-a-printer-as-a-network-printer", "title": "Microsoft: Nyomtató megosztása hálózati nyomtatóként" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/Hardware/printer/share-a-printer-as-a-network-printer"
+    },
+    {
+      "id": "hardware-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Két laptop közül választasz. Az A gép: 4 mag, 8 GB memória, 1 TB HDD. A B gép: 4 ugyanolyan mag, 16 GB memória, 512 GB SSD. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A B gépen gyorsabban indul a rendszer.", "correct": true, "why": "Az SSD sokkal gyorsabb a merevlemeznél, és ez indításkor nagyon érződik." },
+        { "text": "A B gép jobban bír sok megnyitott programot.", "correct": true, "why": "A kétszer akkora memóriába több program fér." },
+        { "text": "Az A gépen több fájl fér el.", "correct": true, "why": "1 TB nagyjából kétszer annyi, mint 512 GB." },
+        { "text": "Az A gép processzora kétszer olyan gyors.", "correct": false, "why": "A magok száma és típusa megegyezik." }
+      ],
+      "explanation": "Gépválasztáskor a szűk keresztmetszetet nézd: a mindennapi munkában az SSD és az elég memória számít a legtöbbet.",
+      "learnMore": { "url": "https://openstax.org/books/introduction-computer-science/pages/5-5-memory-hierarchy", "title": "OpenStax: Memory Hierarchy" },
+      "checkedAt": "https://openstax.org/books/introduction-computer-science/pages/5-5-memory-hierarchy"
+    },
+    {
+      "id": "hardware-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik alaplapi csatlakozóba mi kerül?",
+      "pairs": [
+        { "left": "PCIe x16", "right": "videokártya" },
+        { "left": "DIMM-foglalat", "right": "memóriamodul" },
+        { "left": "SATA", "right": "SSD vagy merevlemez adatkábele" },
+        { "left": "processzorfoglalat (socket)", "right": "CPU" }
+      ],
+      "extra": ["USB-s egér"],
+      "explanation": "A leghosszabb bővítőhely (PCIe x16) a videokártyáé. A SATA-meghajtónak az adatkábelen kívül tápkábel is kell.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-a-motherboard.html", "title": "Intel: How to Choose a Motherboard" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-a-motherboard.html"
+    },
+    {
+      "id": "hardware-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik csatlakozóba mit dugsz?",
+      "pairs": [
+        { "left": "RJ45", "right": "hálózati (Ethernet) kábel" },
+        { "left": "HDMI", "right": "monitor vagy tévé" },
+        { "left": "3,5 mm-es jack", "right": "fejhallgató" },
+        { "left": "USB-A", "right": "pendrive, egér, billentyűzet" }
+      ],
+      "extra": ["processzor"],
+      "explanation": "A HDMI képet és hangot is továbbít, a 3,5 mm-es jack csak hangot.",
+      "learnMore": { "url": "https://en.wikiversity.org/wiki/Information_Systems/Peripherals", "title": "Wikiversity: Peripherals" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "hardware-041",
+      "type": "matching",
+      "level": 2,
+      "question": "Mennyi adat fér egy egyrétegű, egyoldalas lemezre?",
+      "pairs": [
+        { "left": "CD", "right": "kb. 700 MB" },
+        { "left": "DVD", "right": "4,7 GB" },
+        { "left": "Blu-ray", "right": "25 GB" }
+      ],
+      "extra": ["2 TB"],
+      "explanation": "Minél rövidebb hullámhosszú a lézer, annál sűrűbben írható a lemez. A DVD vörös, a Blu-ray kék lézert használ.",
+      "learnMore": { "url": "https://www.ifixit.com/Wiki/Optical_Disc_Types", "title": "iFixit: Optical Disc Types" },
+      "checkedAt": "https://www.ifixit.com/Wiki/Optical_Disc_Types ; https://www.samsung.com/in/support/tv-audio-video/what-is-the-difference-between-blu-ray-disc-dvd-and-cd/"
+    },
+    {
+      "id": "hardware-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik RAID-szint hogyan tárolja az adatokat?",
+      "pairs": [
+        { "left": "RAID 0", "right": "szétosztja a lemezek között, védelem nélkül" },
+        { "left": "RAID 1", "right": "minden adatot két lemezre ír, tükrözve" },
+        { "left": "RAID 5", "right": "szétosztja, és a lemezeken elosztott paritást is tárol" },
+        { "left": "RAID 10", "right": "tükrözött párok között osztja szét" }
+      ],
+      "extra": ["minden adatot szalagra ment"],
+      "explanation": "A RAID 0 csak gyorsít; a többi szint legalább egy lemez kiesését elviseli.",
+      "learnMore": { "url": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html", "title": "Synology: Choose a RAID Type" },
+      "checkedAt": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html"
+    },
+    {
+      "id": "hardware-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik géphez melyik felszereltség illik a leginkább?",
+      "pairs": [
+        { "left": "virtualizációs munkaállomás", "right": "sok mag és nagyon sok memória" },
+        { "left": "játékra szánt számítógép", "right": "erős videokártya és gyors képfrissítésű monitor" },
+        { "left": "nappaliba szánt médialejátszó (HTPC)", "right": "halk, kis méretű ház és HDMI-kimenet" },
+        { "left": "fájlkiszolgáló", "right": "több nagy lemez RAID-ben" }
+      ],
+      "extra": ["érintőceruza és lapadagolós lapolvasó"],
+      "explanation": "Először a feladatot kell ismerni, abból következik, melyik alkatrészre érdemes többet költeni.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html", "title": "Intel: How to Build a Gaming PC" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html ; PTT 3.3.1.6.2 (speciális célú számítógépek)"
+    },
+    {
+      "id": "hardware-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik telefonos érzékelő vagy egység mire való?",
+      "pairs": [
+        { "left": "közelségérzékelő", "right": "hívás közben a fülednél kikapcsolja a kijelzőt" },
+        { "left": "fényérzékelő", "right": "a környezethez igazítja a kijelző fényerejét" },
+        { "left": "magnetométer", "right": "iránytűként megmutatja az északi irányt" },
+        { "left": "giroszkóp", "right": "érzékeli a telefon elfordítását" },
+        { "left": "NFC", "right": "érintésközelből fizet" }
+      ],
+      "explanation": "Az okostelefon érzékelői a környezetet és a készülék mozgását mérik.",
+      "learnMore": { "url": "https://gizmodo.com/all-the-sensors-in-your-smartphone-and-how-they-work-1797121002", "title": "Gizmodo: All the Sensors in Your Smartphone" },
+      "checkedAt": "https://gizmodo.com/all-the-sensors-in-your-smartphone-and-how-they-work-1797121002 ; NFC: általános ismeret"
+    },
+    {
+      "id": "hardware-045",
+      "type": "matching",
+      "level": 2,
+      "question": "A monitor melyik adata mit ad meg?",
+      "pairs": [
+        { "left": "felbontás", "right": "hány képpontból áll a kép" },
+        { "left": "képfrissítés (Hz)", "right": "másodpercenként hányszor rajzolódik újra a kép" },
+        { "left": "képátló", "right": "mekkora a képernyő, saroktól a szemközti sarokig" },
+        { "left": "kontrasztarány", "right": "mennyivel világosabb a fehér a feketénél" }
+      ],
+      "extra": ["mennyi memória van a számítógépben"],
+      "explanation": "Játékhoz a képfrissítés, képszerkesztéshez a színhűség, sok szöveghez a méret és a felbontás a fontosabb.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows", "title": "Microsoft: A monitor frissítési gyakoriságának módosítása" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows ; https://support.microsoft.com/hu-hu/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows ; általános ismeret"
+    },
+    {
+      "id": "hardware-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Állítsd sorba a tárolókat sebesség szerint!",
+      "pairs": [
+        { "left": "1. (a leggyorsabb)", "right": "a processzor gyorsítótára (cache)" },
+        { "left": "2.", "right": "memória (RAM)" },
+        { "left": "3.", "right": "NVMe SSD" },
+        { "left": "4. (a leglassabb)", "right": "merevlemez (HDD)" }
+      ],
+      "explanation": "Minél gyorsabb egy tároló, annál drágább és kisebb. Ezért használ a gép egyszerre többfélét.",
+      "learnMore": { "url": "https://openstax.org/books/introduction-computer-science/pages/5-5-memory-hierarchy", "title": "OpenStax: Memory Hierarchy" },
+      "checkedAt": "https://openstax.org/books/introduction-computer-science/pages/5-5-memory-hierarchy"
+    },
+    {
+      "id": "hardware-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Az 5.1-es hangrendszer összesen ____ hangszóróból áll, a mélynyomót is beleszámítva.",
+      "answers": ["6", "hat"],
+      "explanation": "Az 5 a körben elhelyezett hangszórók, az 1 a mélynyomó (subwoofer) száma.",
+      "learnMore": { "url": "https://www.sonos.com/en-us/blog/how-to-get-5-1-vs-7-1-surround-sound", "title": "Sonos: 5.1 vs 7.1 Surround Sound" },
+      "checkedAt": "https://www.sonos.com/en-us/blog/how-to-get-5-1-vs-7-1-surround-sound"
+    },
+    {
+      "id": "hardware-048",
+      "type": "fill",
+      "level": 1,
+      "question": "A monitorok képátlóját ____ mértékegységben szokás megadni. Egy ilyen egység 2,54 cm.",
+      "answers": ["hüvelyk", "huvelyk", "coll", "inch", "col"],
+      "explanation": "Egy 24 hüvelykes monitor képátlója 24 · 2,54 ≈ 61 cm.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows", "title": "Microsoft: A képernyőfelbontás és -elrendezés módosítása" },
+      "checkedAt": "definíció: 1 hüvelyk = 2,54 cm"
+    },
+    {
+      "id": "hardware-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy nyomtató percenként 20 oldalt nyomtat. Egy 30 oldalas anyagot 4 példányban nagyjából ____ perc alatt készít el.",
+      "answers": ["6", "hat"],
+      "explanation": "30 · 4 = 120 oldal, 120 / 20 = 6 perc. A nyomtatók sebességét oldal/percben (ppm) adják meg.",
+      "learnMore": { "url": "https://hp.com/us-en/shop/tech-takes/laser-printer-vs-inkjet", "title": "HP: Laser Printer vs Inkjet" },
+      "checkedAt": "számítás: 30 · 4 / 20 = 6"
+    },
+    {
+      "id": "hardware-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy gépben a processzor legfeljebb 125 W-ot, a videokártya 285 W-ot, a többi alkatrész együtt 90 W-ot fogyaszt. 30% tartalékkal számolva legalább ____ W-os tápegység kell.",
+      "answers": ["650", "650W"],
+      "explanation": "125 + 285 + 90 = 500 W, ennek 1,3-szerese 650 W. A tartalék a terhelési csúcsokra és a későbbi bővítésre kell.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html", "title": "Intel: How to Build a Gaming PC" },
+      "checkedAt": "számítás: (125 + 285 + 90) · 1,3 = 650"
     }
   ]
 }

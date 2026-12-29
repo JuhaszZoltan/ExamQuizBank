@@ -149,6 +149,600 @@
       "explanation": "Az alkalmazás csak annyi jogot kapjon, amennyi a feladatához kell. Az engedély később is megadható és visszavonható.",
       "learnMore": { "url": "https://support.google.com/android/answer/9431959?hl=hu", "title": "Android Súgó: Alkalmazásengedélyek módosítása" },
       "checkedAt": "https://support.google.com/android/answer/9431959"
+    },
+    {
+      "id": "operating-systems-011",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a kernel (rendszermag) feladata az operációs rendszerben?",
+      "options": [
+        { "text": "Elosztja a processzoridőt és a memóriát a programok között", "correct": true, "why": "A kernel dönti el, melyik folyamat mikor és mennyi erőforrást kap." },
+        { "text": "Megjeleníti az asztalt, az ablakokat és az ikonokat", "correct": false, "why": "Ez a grafikus felület dolga; kiszolgálón a kernel grafikus felület nélkül is fut." },
+        { "text": "Megkeresi és eltávolítja a gépre került kártevőket", "correct": false, "why": "Ez a víruskereső feladata." },
+        { "text": "Bekapcsoláskor ellenőrzi a hardvert, majd elindítja a rendszerbetöltőt", "correct": false, "why": "Ez az UEFI (vagy a BIOS) feladata; a kernel csak később töltődik be." }
+      ],
+      "explanation": "A kernel a hardver és a programok közti réteg: kezeli a memóriát, a folyamatokat és az eszközöket.",
+      "learnMore": { "url": "https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel", "title": "Red Hat: What is the Linux kernel?" },
+      "checkedAt": "https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel"
+    },
+    {
+      "id": "operating-systems-012",
+      "type": "single",
+      "level": 2,
+      "question": "Egy számítógépben egyetlen processzormag van, mégis egyszerre szól a zene, és írsz a szövegszerkesztőben. Hogyan lehetséges ez?",
+      "options": [
+        { "text": "A rendszer gyorsan váltogatja a futó folyamatokat", "correct": true, "why": "Mindegyik nagyon rövid időszeletet kap, ezért úgy látszik, mintha egyszerre futnának." },
+        { "text": "A rendszer a magot több kisebb magra osztja fel", "correct": false, "why": "Egy mag egyszerre egy folyamat utasításait hajtja végre; a rendszer az időt osztja fel, nem a magot." },
+        { "text": "A háttérben futó program számításait a memória végzi el", "correct": false, "why": "A memória csak tárol, az utasításokat a processzor hajtja végre." },
+        { "text": "A második program megvárja, amíg az első teljesen befejeződik", "correct": false, "why": "Akkor a zene elhallgatna, amíg a szövegszerkesztőt be nem zárod." }
+      ],
+      "explanation": "A többfeladatos (multitask) rendszer kernelje osztja be, melyik folyamat mikor kapja meg a processzort.",
+      "learnMore": { "url": "https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel", "title": "Red Hat: What is the Linux kernel?" },
+      "checkedAt": "https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel"
+    },
+    {
+      "id": "operating-systems-013",
+      "type": "single",
+      "level": 2,
+      "question": "Egy gépen 32 bites Windows fut, de a processzora 64 bites. Hogyan térhetsz át 64 bites Windowsra?",
+      "options": [
+        { "text": "Mentés után tiszta telepítéssel", "correct": true, "why": "A két változat között nincs frissítési út: a meghajtót formázni kell, és mindent újra kell telepíteni." },
+        { "text": "Frissítéssel, a telepített programok megtartásával", "correct": false, "why": "32 bitesről 64 bitesre nem lehet frissíteni, a programokat újra kell telepíteni." },
+        { "text": "A Windows Update egyik választható csomagjával", "correct": false, "why": "A Windows Update a meglévő változatot frissíti, a 32 bitest nem alakítja át." },
+        { "text": "Sehogy, mert ehhez új processzort kell venni", "correct": false, "why": "A processzor már most is 64 bites, tehát a 64 bites rendszer is fut rajta." }
+      ],
+      "explanation": "32 bitesről 64 bites Windowsra csak tiszta telepítéssel lehet áttérni, ezért előtte menteni kell.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/Compatibility/32-bit-and-64-bit-windows-frequently-asked-questions", "title": "Microsoft: A Windows 32 és 64 bites változata" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/Experience/Compatibility/32-bit-and-64-bit-windows-frequently-asked-questions"
+    },
+    {
+      "id": "operating-systems-014",
+      "type": "single",
+      "level": 2,
+      "question": "A telepítő pendrive a gépben van, de újraindítás után mindig a lemezen lévő régi Windows töltődik be. Mit állítasz át?",
+      "options": [
+        { "text": "Az UEFI-ben a rendszerindítási sorrendet", "correct": true, "why": "A gép az első indítható eszközről indul, ezért a pendrive-nak kell elöl állnia." },
+        { "text": "A Lemezkezelésben a pendrive betűjelét", "correct": false, "why": "A betűjelet a már futó Windows használja, a rendszerindításra nincs hatása." },
+        { "text": "A Feladatkezelőben az automatikus indítást", "correct": false, "why": "Ott a bejelentkezés után induló programokat lehet letiltani." },
+        { "text": "Az Eszközkezelőben az USB-vezérlőt", "correct": false, "why": "Ez a futó Windows illesztőprogramjait kezeli, a bekapcsoláskor még nem számít." }
+      ],
+      "explanation": "Azt, hogy a gép melyik eszközről indul, az UEFI (BIOS) rendszerindítási sorrendje dönti el.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/help/4000735", "title": "Microsoft: A Windows újratelepítése a telepítési adathordozóval" },
+      "checkedAt": "https://support.microsoft.com/hu-hu/help/4000735"
+    },
+    {
+      "id": "operating-systems-015",
+      "type": "single",
+      "level": 2,
+      "question": "Egy új, 4 TB-os lemezt egyetlen kötetként szeretnél használni Windowsban. Melyik **partíciós sémát** választod?",
+      "options": [
+        { "text": "GPT", "correct": true, "why": "2 TB-nál nagyobb lemezt is teljesen kezel." },
+        { "text": "MBR", "correct": false, "why": "Csak 2 TB-ig használható, a lemez fele kimaradna." },
+        { "text": "NTFS", "correct": false, "why": "Ez fájlrendszer: egy partíción belül tárolja a fájlokat. A partíciós séma a lemez felosztását írja le." },
+        { "text": "exFAT", "correct": false, "why": "Ez is fájlrendszer, nem partíciós séma." }
+      ],
+      "explanation": "Az MBR legfeljebb 2 TB-os lemezhez és négy elsődleges partícióhoz való; nagyobb lemezhez GPT kell.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/change-disk-partition-scheme", "title": "Microsoft Learn: Lemez konvertálása GPT- vagy MBR-partíciós sémává" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/change-disk-partition-scheme"
+    },
+    {
+      "id": "operating-systems-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való a biztonságos rendszerindítás (Secure Boot)?",
+      "options": [
+        { "text": "Indításkor csak megbízható aláírású szoftvert enged futni", "correct": true, "why": "Így a rendszer elé befurakodó kártevő nem tud elindulni." },
+        { "text": "Jelszót kér, mielőtt a gép elindítaná a rendszert", "correct": false, "why": "Ez az UEFI (BIOS) indítási jelszava, külön beállítás." },
+        { "text": "Titkosítja a rendszermeghajtón tárolt összes adatot", "correct": false, "why": "Ez a lemeztitkosítás, például a BitLocker feladata." },
+        { "text": "Minden indításkor visszaállítja a rendszer eredeti állapotát", "correct": false, "why": "A Secure Boot nem állít vissza semmit, csak az aláírást ellenőrzi." }
+      ],
+      "explanation": "A Secure Boot az UEFI védelme: a rendszerindítás során csak megbízható, digitálisan aláírt szoftver futhat.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/secure-boot-overview-a8ff1202-c0d9-42f5-940f-843abef64fad", "title": "Microsoft: Windows 11 and Secure Boot" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/secure-boot-overview-a8ff1202-c0d9-42f5-940f-843abef64fad"
+    },
+    {
+      "id": "operating-systems-017",
+      "type": "single",
+      "level": 2,
+      "question": "Egy gépterem 25 egyforma gépére ugyanaz a Windows és ugyanazok a programok kellenek. Egy mintagépet már beállítottál. Mi a legjobb folytatás?",
+      "options": [
+        { "text": "Lemezképet készítesz róla, és azt írod a többi gépre", "correct": true, "why": "A lemezkép a rendszert, a programokat és a beállításokat is tartalmazza." },
+        { "text": "Átmásolod a mintagép `Windows` mappáját a többi gépre", "correct": false, "why": "Az átmásolt mappától a gép nem lesz indítható, és a programok beállításai is hiányoznak." },
+        { "text": "Visszaállítási pontot készítesz, és azt töltöd be a többi gépen", "correct": false, "why": "A visszaállítási pont csak azon a gépen használható, amelyiken készült." },
+        { "text": "Megosztod a mintagép asztalát a hálózaton a többi géppel", "correct": false, "why": "Ettől a többi gépen nem lesz sem Windows, sem program." }
+      ],
+      "explanation": "Sok egyforma gépet lemezképpel telepítünk. Windowsnál előtte a gépre jellemző azonosítókat el kell távolítani a mintából (Sysprep).",
+      "learnMore": { "url": "https://learn.microsoft.com/windows-hardware/manufacture/desktop/sysprep--system-preparation--overview", "title": "Microsoft Learn: Sysprep overview" },
+      "checkedAt": "https://learn.microsoft.com/windows-hardware/manufacture/desktop/sysprep--system-preparation--overview"
+    },
+    {
+      "id": "operating-systems-018",
+      "type": "single",
+      "level": 2,
+      "question": "Windowson lefuttatod „A számítógép alaphelyzetbe állítása” műveletet, és a „Fájlok megtartása” lehetőséget választod. Mit kell utána pótolnod?",
+      "options": [
+        { "text": "Újra kell telepíteni a programokat", "correct": true, "why": "Az alaphelyzetbe állítás a telepített alkalmazásokat és a beállításokat eltávolítja." },
+        { "text": "Vissza kell másolni a dokumentumokat", "correct": false, "why": "Ezt a lehetőséget éppen azért választottad, hogy a személyes fájlok megmaradjanak." },
+        { "text": "Telepítő pendrive-ról kell új Windowst feltenni", "correct": false, "why": "A művelet a gépről magát a Windowst is újratelepíti." },
+        { "text": "Újra kell particionálni és formázni a lemezt", "correct": false, "why": "A meglévő partíciókat a művelet használja, neked nem kell létrehozni őket." }
+      ],
+      "explanation": "Az alaphelyzetbe állítás újratelepíti a Windowst. A személyes fájlok megtarthatók, a programok nem.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/recovery-options-in-windows", "title": "Microsoft: A Windows helyreállítási lehetőségei" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/recovery-options-in-windows"
+    },
+    {
+      "id": "operating-systems-019",
+      "type": "single",
+      "level": 3,
+      "question": "Egy Windows bejelentkezés után percekkel mindig lefagy. Csökkentett módban indítva órákig hibátlanul fut. Mi a legvalószínűbb ok?",
+      "options": [
+        { "text": "Egy külön telepített illesztőprogram vagy program", "correct": true, "why": "Csökkentett módban ezek nem töltődnek be, és a hiba is eltűnt." },
+        { "text": "Az egyik memóriamodul meghibásodása", "correct": false, "why": "Egy hibás memória csökkentett módban is fagyást okozna." },
+        { "text": "A processzor hűtésének teljes leállása", "correct": false, "why": "A túlmelegedés csökkentett módban is leállítaná a gépet." },
+        { "text": "A Windows alapvető rendszerfájljainak sérülése", "correct": false, "why": "Az alapvető fájlokat a csökkentett mód is betölti, akkor ott is lefagyna." }
+      ],
+      "explanation": "A csökkentett mód csak a legszükségesebb fájlokat és illesztőprogramokat tölti be. Ha ott nincs hiba, az okot a többi között kell keresni.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/startup-boot/windows-startup-settings", "title": "Microsoft: A Windows indítási beállításai" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/Experience/startup-boot/windows-startup-settings"
+    },
+    {
+      "id": "operating-systems-020",
+      "type": "single",
+      "level": 1,
+      "question": "Miért jobb a mindennapi munkához általános jogú (nem rendszergazdai) fiókot használni?",
+      "options": [
+        { "text": "Egy elindított kártevő kevesebb kárt tud okozni", "correct": true, "why": "A program annak a felhasználónak a jogaival fut, aki elindította." },
+        { "text": "A programok gyorsabban futnak benne", "correct": false, "why": "A fiók típusa a sebességre nincs hatással." },
+        { "text": "A fájljaidról automatikusan biztonsági mentés készül", "correct": false, "why": "A mentést mindkét fióktípusnál külön kell beállítani." },
+        { "text": "A rendszergazdai fiókból nem lehet internetezni", "correct": false, "why": "Lehet, csak éppen veszélyesebb." }
+      ],
+      "explanation": "A legkisebb jogosultság elve: mindig csak annyi joggal dolgozz, amennyi a feladathoz kell. Rendszergazdai jog csak telepítéshez, beállításhoz kell.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts", "title": "Microsoft Learn: Local accounts" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts"
+    },
+    {
+      "id": "operating-systems-021",
+      "type": "single",
+      "level": 3,
+      "question": "Egy Windows-mappán a `Tanulok` csoportnak olvasási engedélye van, a `Kitiltott` csoportnál viszont ugyanerre a mappára az olvasás **megtagadva** (Deny) beállítás szerepel. Anna mindkét csoportnak tagja. Meg tudja nyitni a mappában lévő fájlokat?",
+      "options": [
+        { "text": "Nem, mert a megtagadás erősebb az engedélynél", "correct": true, "why": "Ugyanarra a mappára közvetlenül megadott tiltás és engedély közül a tiltás érvényesül." },
+        { "text": "Igen, mert a csoportok engedélyei összeadódnak", "correct": false, "why": "Az engedélyek valóban összeadódnak, de egy ugyanott megadott tiltás felülírja őket." },
+        { "text": "Igen, mert az a csoport számít, amelybe előbb került be", "correct": false, "why": "A csoporttagság sorrendjének nincs szerepe." },
+        { "text": "Nem, mert két csoport tagja egyik jogát sem kapja meg", "correct": false, "why": "Két csoport tagja mindkét csoport jogait megkapja; itt a tiltás miatt nem fér hozzá." }
+      ],
+      "explanation": "NTFS-jogosultságoknál a felhasználó a csoportjai jogait együtt kapja meg, de az ugyanazon a mappán megadott megtagadás felülírja az engedélyt.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/previous-versions/technet-magazine/cc161041(v=msdn.10)", "title": "Microsoft TechNet Magazine: How IT Works: NTFS Permissions" },
+      "checkedAt": "https://learn.microsoft.com/en-us/previous-versions/technet-magazine/cc161041(v=msdn.10)"
+    },
+    {
+      "id": "operating-systems-022",
+      "type": "single",
+      "level": 1,
+      "question": "Egy leírás alapján a Beállításszerkesztővel (Regedit) módosítanod kell egy értéket. Mit teszel előtte?",
+      "options": [
+        { "text": "Exportálod az érintett kulcsot egy fájlba", "correct": true, "why": "Ha a módosítás hibát okoz, a mentett kulcs visszatölthető." },
+        { "text": "Kikapcsolod a Windows frissítéseit", "correct": false, "why": "A frissítésnek nincs köze ehhez, a hibás értéket nem lehetne vele visszavonni." },
+        { "text": "Átnevezed a `Windows` mappát", "correct": false, "why": "Ettől a rendszer használhatatlan lenne, védelmet nem adna." },
+        { "text": "Törlöd a kulcs többi, ismeretlen értékét", "correct": false, "why": "Azokat más programok használhatják, a törlésük hibát okozhat." }
+      ],
+      "explanation": "A beállításjegyzék hibás módosítása miatt a Windows akár el sem indul, ezért előtte mindig menteni kell.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/system-configuration-tools-in-windows", "title": "Microsoft: Rendszerkonfigurációs eszközök a Windowsban" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/Experience/system-configuration-tools-in-windows"
+    },
+    {
+      "id": "operating-systems-023",
+      "type": "single",
+      "level": 1,
+      "question": "Egy gépen Windows és Ubuntu is van, bekapcsolás után menüből választod ki, melyik induljon. Melyik program jeleníti meg ezt a menüt?",
+      "options": [
+        { "text": "A GRUB rendszerbetöltő", "correct": true, "why": "Az Ubuntu telepíti, és a Windowst is felveszi a listájára." },
+        { "text": "A Windows Feladatkezelője", "correct": false, "why": "Ez csak a már futó Windowsban érhető el." },
+        { "text": "Az `apt` csomagkezelő", "correct": false, "why": "Ez programokat telepít az Ubuntun, a rendszerindításban nincs szerepe." },
+        { "text": "A Linux-kernel", "correct": false, "why": "A kernelt éppen a rendszerbetöltő indítja el, amikor az Ubuntut választod." }
+      ],
+      "explanation": "A rendszerbetöltő indítja el a kiválasztott operációs rendszert. Ubuntun ez alapesetben a GRUB.",
+      "learnMore": { "url": "https://help.ubuntu.com/community/WindowsDualBoot", "title": "Ubuntu: Windows Dual Boot" },
+      "checkedAt": "https://help.ubuntu.com/community/WindowsDualBoot"
+    },
+    {
+      "id": "operating-systems-024",
+      "type": "single",
+      "level": 1,
+      "question": "Linuxon létrehoztad a `.env` fájlt, de az `ls` parancs nem mutatja. Mi az oka?",
+      "options": [
+        { "text": "A ponttal kezdődő nevű fájlok rejtettek", "correct": true, "why": "Az `ls -a` ezeket is kiírja." },
+        { "text": "Az `ls` csak a könyvtárakat listázza", "correct": false, "why": "Az `ls` a fájlokat is listázza, csak a rejtetteket hagyja ki." },
+        { "text": "A fájl üres, ezért nem jelenik meg", "correct": false, "why": "Az üres fájl is megjelenik; a mérete nem számít." },
+        { "text": "Nincs olvasási jogod a saját fájlodhoz", "correct": false, "why": "A listázáshoz a könyvtár olvasási joga kell, a fájlé nem." }
+      ],
+      "explanation": "Linuxon a ponttal kezdődő név rejtett fájlt jelent. Az `ls -a` mutatja meg.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "lefuttatva: touch .env; ls; ls -a (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-025",
+      "type": "single",
+      "level": 2,
+      "question": "A `lista.txt` fájlban három sor van. Mi lesz a tartalma ez után a parancs után?",
+      "code": { "language": "bash", "lines": ["echo alma > lista.txt"] },
+      "options": [
+        { "text": "Csak az `alma` sor", "correct": true, "why": "Az egy `>` felülírja a fájl korábbi tartalmát." },
+        { "text": "A három régi sor, a végén az `alma`", "correct": false, "why": "A hozzáfűzéshez két jel kell: `>>`." },
+        { "text": "Az `alma`, utána a három régi sor", "correct": false, "why": "Az átirányítás soha nem szúr be a fájl elejére." },
+        { "text": "A három régi sor, változatlanul", "correct": false, "why": "A `>` nem kérdez rá, a meglévő fájlt is felülírja." }
+      ],
+      "explanation": "A `>` felülírja a célfájlt, a `>>` a végéhez fűz.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "lefuttatva: printf + echo > lista.txt (Ubuntu, bash)"
+    },
+    {
+      "id": "operating-systems-026",
+      "type": "single",
+      "level": 3,
+      "question": "Egy Ubuntu-gépen rendszergazdai joggal futtatod az `apt upgrade` parancsot. Szerinte nincs mit frissíteni, pedig tudod, hogy tegnap megjelent egy javítás. A gép hetek óta csak a saját csomaglistáját használta. Mit futtatsz előbb, szintén rendszergazdai joggal?",
+      "options": [
+        { "text": "`apt update`", "correct": true, "why": "Ez tölti le a tárolókból a friss csomaglistát; az `upgrade` ebből dolgozik." },
+        { "text": "`apt remove`", "correct": false, "why": "Ez eltávolít egy csomagot." },
+        { "text": "`reboot`", "correct": false, "why": "Az újraindítás a csomaglistát nem frissíti." },
+        { "text": "`apt install`", "correct": false, "why": "Csomagnév nélkül nem telepít semmit, és a listát sem frissíti." }
+      ],
+      "explanation": "Az `apt update` a csomaglistát frissíti, az `apt upgrade` telepíti az újabb változatokat. Ezért ebben a sorrendben futtatjuk őket.",
+      "learnMore": { "url": "https://ubuntu.com/server/docs/how-to/software/package-management/", "title": "Ubuntu: Install and manage packages" },
+      "checkedAt": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+      "id": "operating-systems-027",
+      "type": "single",
+      "level": 2,
+      "question": "Linuxon írtál egy scriptet, de a `./mentes.sh` parancsra „Permission denied” a válasz. A fájl a tiéd, a tartalmát látod. Mi a megoldás?",
+      "options": [
+        { "text": "`chmod +x mentes.sh`", "correct": true, "why": "Futtatási jogot ad a fájlra." },
+        { "text": "`chmod +r mentes.sh`", "correct": false, "why": "Ez olvasási jogot ad, az viszont már megvan, hiszen látod a tartalmát." },
+        { "text": "`mv mentes.sh mentes.exe`", "correct": false, "why": "Linuxon a futtathatóságot a jogosultság adja, nem a kiterjesztés." },
+        { "text": "`cat mentes.sh`", "correct": false, "why": "Ez csak kiírja a fájl tartalmát." }
+      ],
+      "explanation": "Linuxon egy fájl akkor futtatható, ha megvan rá az `x` (execute) jog. A frissen írt scriptnek ezt külön meg kell adni.",
+      "learnMore": { "url": "https://help.ubuntu.com/community/FilePermissions", "title": "Ubuntu: File Permissions" },
+      "checkedAt": "lefuttatva: ./s.sh → Permission denied; chmod +r után is; chmod +x után fut (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-028",
+      "type": "single",
+      "level": 3,
+      "question": "A `naplo.txt` tartalma a kódban látható. Mely sorokat írja ki a `grep '^2026' naplo.txt` parancs?",
+      "code": { "language": "text", "lines": ["2026-01-05 mentve", "mentve: 2026-01-06", "2027-01-07 mentve", "2026-02-01 hiba"] },
+      "options": [
+        { "text": "Az elsőt és a negyediket", "correct": true, "why": "A `^` a sor elejét jelenti: csak ezek kezdődnek 2026-tal." },
+        { "text": "Az elsőt, a másodikat és a negyediket", "correct": false, "why": "A `^` nélküli `grep 2026` adná ezt; a második sor nem 2026-tal kezdődik." },
+        { "text": "Csak a harmadikat", "correct": false, "why": "A `^` csak szögletes zárójelen belül jelent tagadást, itt a sor elejét jelöli." },
+        { "text": "Csak az elsőt", "correct": false, "why": "A `grep` nem áll meg az első találatnál." }
+      ],
+      "explanation": "Reguláris kifejezésben a `^` a sor elejére, a `$` a sor végére illeszkedik.",
+      "learnMore": { "url": "https://ubuntu.com/server/docs/reference/cli-cheatsheet/", "title": "Ubuntu: Command-line cheat sheet" },
+      "checkedAt": "lefuttatva: grep '^2026' (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-029",
+      "type": "single",
+      "level": 1,
+      "question": "Egy fizetős androidos játék „ingyenes” telepítőfájlját (APK) egy ismeretlen weboldal kínálja. Mi a legnagyobb kockázat, ha telepíted?",
+      "options": [
+        { "text": "Kártevő lehet benne, amely az adataidhoz fér hozzá", "correct": true, "why": "Az ismeretlen forrásból származó fájlt senki nem ellenőrizte." },
+        { "text": "A telefon többé nem tud csatlakozni a Play Áruházhoz", "correct": false, "why": "Egy külső forrásból telepített alkalmazás az áruházat nem tiltja le." },
+        { "text": "A játék csak angol nyelven fog elindulni", "correct": false, "why": "A nyelv az alkalmazástól függ, és nem ez a veszély." },
+        { "text": "A telefon elveszíti a gyártói rendszerfrissítéseket", "correct": false, "why": "A rendszerfrissítések ettől függetlenül érkeznek." }
+      ],
+      "explanation": "Ismeretlen forrásból ne telepíts alkalmazást: kárt tehet az eszközben, és ellophatja a személyes adatokat.",
+      "learnMore": { "url": "https://support.google.com/android/answer/9457058?hl=hu", "title": "Android Súgó: Alkalmazások letöltése androidos eszközre" },
+      "checkedAt": "https://support.google.com/android/answer/9457058?hl=hu"
+    },
+    {
+      "id": "operating-systems-030",
+      "type": "single",
+      "level": 3,
+      "question": "Telepítettél egy parancssori programot Windowsra. A saját mappádban állva a `C:\\Tools\\kepvago.exe` beírására elindul, a `kepvago` beírására viszont „nem ismerhető fel” hibaüzenet jön. Mi hiányzik?",
+      "options": [
+        { "text": "A `C:\\Tools` mappa a `PATH` változóból", "correct": true, "why": "A parancssor az aktuális mappában és a `PATH` mappáiban keresi a programot." },
+        { "text": "A program ikonja az asztalról", "correct": false, "why": "Az ikon csak a grafikus indítást segíti, a parancssor nem használja." },
+        { "text": "A rendszergazdai jog a futtatáshoz", "correct": false, "why": "Teljes útvonallal elindult, tehát a jogosultság megvan." },
+        { "text": "A 64 bites Windows a gépről", "correct": false, "why": "Akkor a teljes útvonallal sem indulna el." }
+      ],
+      "explanation": "A `PATH` környezeti változó sorolja fel azokat a mappákat, amelyekben a rendszer a név alapján indított programokat keresi.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/path", "title": "Microsoft Learn: path" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/path"
+    },
+    {
+      "id": "operating-systems-031",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy program GPL licencű szabad szoftver. Mit tehetsz vele? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Módosíthatod a forráskódját.", "correct": true, "why": "A szabad szoftver egyik alapvető joga a program tanulmányozása és módosítása." },
+        { "text": "Másolatot adhatsz belőle másoknak.", "correct": true, "why": "A továbbadás joga is hozzá tartozik." },
+        { "text": "Cégnél, pénzkereső munkához nem használhatod.", "correct": false, "why": "Bármilyen célra használható, kereskedelmi célra is." },
+        { "text": "A módosított változatát forráskód nélkül terjesztheted.", "correct": false, "why": "A GPL szerint aki továbbadja a programot, annak a forráskódot is elérhetővé kell tennie." }
+      ],
+      "explanation": "A „szabad” itt szabadságot jelent, nem ingyenességet: a program futtatható, tanulmányozható, módosítható és továbbadható.",
+      "learnMore": { "url": "https://www.gnu.org/p/free-sw", "title": "GNU: What is Free Software?" },
+      "checkedAt": "https://www.gnu.org/p/free-sw ; https://www.debian.org/releases/stable/arm64/apf.hu.html"
+    },
+    {
+      "id": "operating-systems-032",
+      "type": "multiple",
+      "level": 3,
+      "question": "Az `ls -l` ezt a sort írja ki. Jelöld be az összes igaz állítást!",
+      "code": { "language": "text", "lines": ["drwxr-xr-x 2 anna tanar 4096 jan  5 10:12 kepek"] },
+      "options": [
+        { "text": "A `kepek` egy könyvtár.", "correct": true, "why": "A sor első betűje `d` (directory)." },
+        { "text": "A tulajdonosa anna.", "correct": true, "why": "A harmadik oszlop a tulajdonos, a negyedik a csoport." },
+        { "text": "A `tanar` csoport tagjai új fájlt hozhatnak létre benne.", "correct": false, "why": "A csoport joga `r-x`: nincs benne `w`, ezért nem írhatnak a könyvtárba." },
+        { "text": "A benne lévő fájlok összesen 4096 bájtosak.", "correct": false, "why": "Ez magának a könyvtárbejegyzésnek a mérete, nem a tartalmáé." }
+      ],
+      "explanation": "A sor sorrendje: típus és jogok, hivatkozások száma, tulajdonos, csoport, méret, dátum, név.",
+      "learnMore": { "url": "https://help.ubuntu.com/community/FilePermissions", "title": "Ubuntu: File Permissions" },
+      "checkedAt": "lefuttatva: ls -ld egy 755-ös könyvtáron (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-033",
+      "type": "multiple",
+      "level": 1,
+      "question": "Eladod a régi androidos telefonodat. Mit tegyél előtte? Jelöld be az összes szükséges lépést!",
+      "options": [
+        { "text": "Mentsd el a megtartandó adataidat.", "correct": true, "why": "A telefon törlése után ezek már csak a mentésből állíthatók vissza." },
+        { "text": "Állítsd vissza a gyári beállításokat.", "correct": true, "why": "Ez törli a telefonról az összes adatot és alkalmazást." },
+        { "text": "Elég, ha a képernyőzárat kikapcsolod.", "correct": false, "why": "Így az új tulajdonos minden adatodhoz hozzáférne." },
+        { "text": "Elég, ha a fényképeket kézzel törlöd.", "correct": false, "why": "Az üzenetek, a fiókok és az alkalmazások adatai a telefonon maradnának." }
+      ],
+      "explanation": "Eladás előtt mentés, majd gyári visszaállítás: ez a telefon összes adatát törli.",
+      "learnMore": { "url": "https://support.google.com/android/answer/6088915?hl=hu", "title": "Android Súgó: Visszaállítás gyári beállításokra" },
+      "checkedAt": "https://support.google.com/android/answer/6088915?hl=hu"
+    },
+    {
+      "id": "operating-systems-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz az iPhone biztonsági mentéseire? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Készíthető mentés az iCloudba és számítógépre is.", "correct": true, "why": "A két módszer egymás mellett is használható." },
+        { "text": "Az iCloudba készülő mentés mindig titkosított.", "correct": true, "why": "Ezt nem kell külön bekapcsolni." },
+        { "text": "A számítógépre készülő mentés alapból titkosított.", "correct": false, "why": "Számítógépen a titkosítást külön kell bekapcsolni." },
+        { "text": "Az iCloud-mentéshez kábellel kell számítógéphez csatlakozni.", "correct": false, "why": "Az iCloud-mentés számítógép nélkül, Wi-Fin készül." }
+      ],
+      "explanation": "Az iPhone az iCloudba vagy számítógépre menthető; az utóbbinál a titkosítást be kell kapcsolni.",
+      "learnMore": { "url": "https://support.apple.com/hu-hu/108771", "title": "Apple: Biztonsági mentési módszerek iPhone-hoz és iPadhez" },
+      "checkedAt": "https://support.apple.com/hu-hu/108771"
+    },
+    {
+      "id": "operating-systems-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz az Androidra? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A Linux-kernelre épül.", "correct": true, "why": "Erre épül a folyamatok és a memória kezelése is." },
+        { "text": "Több gyártó telefonján is fut.", "correct": true, "why": "Nyílt forráskódú alapja miatt sok gyártó használja." },
+        { "text": "Csak a gyártó engedélyével telepíthető rá alkalmazás.", "correct": false, "why": "A felhasználó maga telepíthet, az áruházon kívülről is, bár az kockázatosabb." },
+        { "text": "Az iPhone-okra is hivatalosan telepíthető.", "correct": false, "why": "Az iPhone-ok az Apple saját rendszerét, az iOS-t futtatják." }
+      ],
+      "explanation": "Az Android nyílt forráskódú, Linux-kernelre épülő rendszer, sok gyártó eszközein.",
+      "learnMore": { "url": "https://developer.android.com/guide/platform", "title": "Android Developers: Platform architecture" },
+      "checkedAt": "https://developer.android.com/guide/platform"
+    },
+    {
+      "id": "operating-systems-036",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mit telepíthet a gépedre a Windows Update? Jelöld be az összeset!",
+      "options": [
+        { "text": "a Windows biztonsági javításait", "correct": true, "why": "Ezek a gyakori, minőségi frissítések fontos részei." },
+        { "text": "hardvereszközök illesztőprogramjait", "correct": true, "why": "Az ajánlott illesztőprogramokat is letölti." },
+        { "text": "a Windows újabb verzióját", "correct": true, "why": "Ezek a funkciófrissítések." },
+        { "text": "bármely gyártó programjának legújabb változatát", "correct": false, "why": "A más gyártóktól telepített programokat többnyire a saját frissítőjük vagy az áruház frissíti." }
+      ],
+      "explanation": "A Windows Update magát a Windowst és az ajánlott illesztőprogramokat frissíti, a gépre telepített összes programot nem.",
+      "learnMore": { "url": "https://support.microsoft.com/windows/windows-update-faq-8a903416-6f45-0718-f5c7-375e92dddeb2", "title": "Microsoft: Windows Update FAQ" },
+      "checkedAt": "https://support.microsoft.com/windows/windows-update-faq-8a903416-6f45-0718-f5c7-375e92dddeb2 ; https://support.microsoft.com/en-us/help/15046"
+    },
+    {
+      "id": "operating-systems-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mit tud az NTFS, amit a FAT32 nem? Jelöld be az összeset!",
+      "options": [
+        { "text": "Felhasználónként eltérő jogosultság egy fájlra", "correct": true, "why": "Az NTFS hozzáférési listát (ACL) tárol a fájlokhoz, a FAT32 nem." },
+        { "text": "Fájlok titkosítása a fájlrendszer szintjén", "correct": true, "why": "Ez csak NTFS-en érhető el." },
+        { "text": "Mappák létrehozása mappákon belül", "correct": false, "why": "Ezt mindkét fájlrendszer tudja." },
+        { "text": "Használat pendrive-on", "correct": false, "why": "A FAT32 is használható, sőt több eszköz ismeri." }
+      ],
+      "explanation": "Az NTFS jogosultságokat, titkosítást és naplózást is ad, ezért ezt használja a Windows a rendszerlemezen.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows/win32/fileio/filesystem-functionality-comparison", "title": "Microsoft Learn: Fájlrendszer funkcióinak összehasonlítása" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows/win32/fileio/filesystem-functionality-comparison"
+    },
+    {
+      "id": "operating-systems-038",
+      "type": "multiple",
+      "level": 2,
+      "question": "Általános jogú fiókkal vagy belépve Windowsra, a rendszergazda jelszavát nem tudod. Mit tehetsz meg? Jelöld be az összeset!",
+      "options": [
+        { "text": "Megváltoztatod a saját jelszavadat.", "correct": true, "why": "A saját fiókját bárki módosíthatja." },
+        { "text": "Lecseréled az asztalod háttérképét.", "correct": true, "why": "Ez csak a saját profilodat érinti." },
+        { "text": "Telepítesz egy új illesztőprogramot egy letöltött csomagból.", "correct": false, "why": "Ez az egész rendszert érinti, rendszergazdai jog kell hozzá." },
+        { "text": "Létrehozol egy új felhasználói fiókot a gépen.", "correct": false, "why": "Fiókot csak rendszergazda hozhat létre." }
+      ],
+      "explanation": "Az általános jogú felhasználó a saját beállításait módosíthatja; ami az egész gépet érinti, ahhoz rendszergazda kell.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts", "title": "Microsoft Learn: Local accounts" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts"
+    },
+    {
+      "id": "operating-systems-039",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik helyreállítási lehetőség mit csinál a Windowsban?",
+      "pairs": [
+        { "left": "csökkentett mód", "right": "csak a legszükségesebb illesztőprogramokkal indít" },
+        { "left": "rendszer-visszaállítás", "right": "egy korábbi időpont rendszerbeállításait hozza vissza" },
+        { "left": "frissítés eltávolítása", "right": "egyetlen hibás javítócsomagot von vissza" },
+        { "left": "alaphelyzetbe állítás", "right": "a gépen újratelepíti magát a Windowst" }
+      ],
+      "extra": ["minden fájlt egy másik gépre költöztet"],
+      "explanation": "Hibakereséskor a legkisebb beavatkozással kezdd: előbb csökkentett mód, a végén az alaphelyzetbe állítás.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/recovery-options-in-windows", "title": "Microsoft: A Windows helyreállítási lehetőségei" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/recovery-options-in-windows ; https://support.microsoft.com/hu-HU/Windows/Experience/startup-boot/windows-startup-settings"
+    },
+    {
+      "id": "operating-systems-040",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik Windows-parancsot mire használod?",
+      "pairs": [
+        { "left": "`sfc /scannow`", "right": "sérült rendszerfájlok javítása" },
+        { "left": "`chkdsk /f`", "right": "a fájlrendszer hibáinak javítása egy köteten" },
+        { "left": "`tasklist`", "right": "a futó folyamatok kilistázása" },
+        { "left": "`taskkill`", "right": "egy folyamat leállítása" },
+        { "left": "`shutdown /r`", "right": "a gép újraindítása" }
+      ],
+      "extra": ["a hálózati kártya beállításainak kiírása"],
+      "explanation": "Az `sfc` a rendszerfájlokat, a `chkdsk` a kötet fájlrendszerét ellenőrzi; a `tasklist` listáz, a `taskkill` leállít.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/windows-commands", "title": "Microsoft Learn: Windows-parancsok" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/sfc ; https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/chkdsk ; https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/taskkill ; https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/windows-commands"
+    },
+    {
+      "id": "operating-systems-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Windows-parancsnak melyik Linux-parancs felel meg?",
+      "pairs": [
+        { "left": "`dir`", "right": "`ls`" },
+        { "left": "`copy`", "right": "`cp`" },
+        { "left": "`move`", "right": "`mv`" },
+        { "left": "`del`", "right": "`rm`" },
+        { "left": "`type`", "right": "`cat`" }
+      ],
+      "extra": ["`pwd`"],
+      "explanation": "Listázás: `dir` és `ls`; másolás: `copy` és `cp`; áthelyezés: `move` és `mv`; törlés: `del` és `rm`; fájl kiírása: `type` és `cat`.",
+      "learnMore": { "url": "https://ubuntu.com/server/docs/reference/cli-cheatsheet/", "title": "Ubuntu: Command-line cheat sheet" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/windows-commands ; https://ubuntu.com/server/docs/reference/cli-cheatsheet/"
+    },
+    {
+      "id": "operating-systems-042",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit találsz ezekben a Linux-könyvtárakban?",
+      "pairs": [
+        { "left": "`/home`", "right": "a felhasználók saját fájljait" },
+        { "left": "`/etc`", "right": "a rendszer és a programok beállításfájljait" },
+        { "left": "`/var/log`", "right": "naplófájlokat" },
+        { "left": "`/tmp`", "right": "ideiglenes fájlokat" },
+        { "left": "`/dev`", "right": "az eszközöket jelképező fájlokat" }
+      ],
+      "explanation": "A Linux-könyvtárak szerepét szabvány írja le (FHS), ezért a legtöbb disztribúcióban ugyanott vannak.",
+      "learnMore": { "url": "https://debian.org/doc/packaging-manuals/fhs/fhs-3.0.html", "title": "Filesystem Hierarchy Standard" },
+      "checkedAt": "https://debian.org/doc/packaging-manuals/fhs/fhs-3.0.html"
+    },
+    {
+      "id": "operating-systems-043",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Linux-parancsot írod be az adott feladathoz?",
+      "pairs": [
+        { "left": "`ps`", "right": "a futó folyamatok listázása" },
+        { "left": "`df -h`", "right": "a szabad lemezterület megnézése" },
+        { "left": "`man`", "right": "egy parancs leírásának elolvasása" },
+        { "left": "`kill`", "right": "egy folyamat leállítása" },
+        { "left": "`chown`", "right": "egy fájl tulajdonosának módosítása" }
+      ],
+      "explanation": "A `man` bármelyik parancs leírását megmutatja, például: `man ps`.",
+      "learnMore": { "url": "https://ubuntu.com/server/docs/reference/cli-cheatsheet/", "title": "Ubuntu: Command-line cheat sheet" },
+      "checkedAt": "lefuttatva: ps, df -h, man, kill, chown (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Mi felel meg a Windows ezen részeinek a macOS-ben?",
+      "pairs": [
+        { "left": "Fájlkezelő", "right": "Finder" },
+        { "left": "Vezérlőpult, Gépház", "right": "Rendszerbeállítások" },
+        { "left": "keresés a Start menüben", "right": "Spotlight" },
+        { "left": "Lomtár", "right": "Kuka a Dockban" }
+      ],
+      "extra": ["Time Machine"],
+      "explanation": "A Finder kezeli a fájlokat, a Spotlight keres. A Time Machine a macOS biztonsági mentője.",
+      "learnMore": { "url": "https://support.apple.com/en-gb/HT204216", "title": "Apple: Mac tips for Windows switchers" },
+      "checkedAt": "https://support.apple.com/en-gb/HT204216 ; https://support.apple.com/hu-hu/guide/macbook-air/apdc6980d3be/2020/mac/17"
+    },
+    {
+      "id": "operating-systems-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik fogalomhoz melyik leírás tartozik?",
+      "pairs": [
+        { "left": "partíció", "right": "a lemez egy önállóan kezelt, elkülönített része" },
+        { "left": "fájlrendszer", "right": "a fájlok tárolásának módja és szabályai egy köteten" },
+        { "left": "rendszerbetöltő", "right": "elindítja az operációs rendszer kernelét" },
+        { "left": "lemezkép", "right": "egy lemez vagy kötet teljes tartalma egyetlen fájlban" }
+      ],
+      "extra": ["a processzor beépített gyorsítótára"],
+      "explanation": "Előbb partíciót hozunk létre, azon formázással fájlrendszert; a rendszerbetöltő innen indítja a rendszert.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/overview-of-disk-management", "title": "Microsoft Learn: A Lemezkezelés áttekintése" },
+      "checkedAt": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/overview-of-disk-management ; https://help.ubuntu.com/community/WindowsDualBoot ; https://learn.microsoft.com/windows-hardware/manufacture/desktop/sysprep--system-preparation--overview"
+    },
+    {
+      "id": "operating-systems-046",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik Windows-eszközzel oldod meg a feladatot?",
+      "pairs": [
+        { "left": "Feladatütemező", "right": "minden éjjel 2-kor elindul egy mentőprogram" },
+        { "left": "Szolgáltatások", "right": "egy háttérben futó adatbázis-kiszolgáló ne induljon el a géppel" },
+        { "left": "Erőforrás-figyelő", "right": "kiderül, melyik folyamat írja folyamatosan a lemezt" },
+        { "left": "Rendszerkonfiguráció", "right": "hibakereséshez csak az alapvető szolgáltatások induljanak el" }
+      ],
+      "extra": ["egy partíció formázása"],
+      "explanation": "Az ütemezett feladat időpontra vagy eseményre indul, a szolgáltatás a háttérben, bejelentkezés nélkül is futhat.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/system-configuration-tools-in-windows", "title": "Microsoft: Rendszerkonfigurációs eszközök a Windowsban" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows/desktop/taskschd/about-the-task-scheduler ; https://support.microsoft.com/hu-HU/Windows/Experience/system-configuration-tools-in-windows"
+    },
+    {
+      "id": "operating-systems-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Linuxon azt, hogy éppen melyik könyvtárban állsz, a ____ parancs írja ki.",
+      "answers": ["pwd", "`pwd`"],
+      "explanation": "A `pwd` (print working directory) az aktuális könyvtár teljes útvonalát írja ki.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "lefuttatva: pwd (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-048",
+      "type": "fill",
+      "level": 1,
+      "question": "Ubuntun egy parancs akkor fut rendszergazdai (root) jogosultsággal, ha elé írod: ____.",
+      "answers": ["sudo", "`sudo`"],
+      "explanation": "A `sudo` egyetlen parancsot futtat rendszergazdai joggal, ezért biztonságosabb, mint végig root felhasználóként dolgozni.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+    },
+    {
+      "id": "operating-systems-049",
+      "type": "fill",
+      "level": 2,
+      "question": "A `/home/anna/kepek` könyvtárban állsz. A `cd ../zene` parancs után az aktuális könyvtár teljes útvonala: ____",
+      "answers": ["/home/anna/zene", "/home/anna/zene/"],
+      "explanation": "A `..` a szülőkönyvtárat jelenti: a `kepek` szülője `/home/anna`, innen nyílik a `zene`.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "lefuttatva: cd ../zene; pwd (Ubuntu)"
+    },
+    {
+      "id": "operating-systems-050",
+      "type": "fill",
+      "level": 3,
+      "question": "A `naplo.txt` tartalma a kódban látható. A `grep hiba naplo.txt | wc -l` parancs ezt a számot írja ki: ____.",
+      "code": { "language": "text", "lines": ["Hiba: nincs hely", "hiba: lemez", "rendben", "hiba: hálózat", "HIBA vége"] },
+      "answers": ["2", "kettő", "ketto"],
+      "explanation": "A `grep` megkülönbözteti a kis- és nagybetűt, ezért csak két sorra illik; a `|` ezeket adja át a `wc -l` parancsnak, amely a sorokat számolja. A `grep -i` mind a négyet megtalálná.",
+      "learnMore": { "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "title": "Ubuntu: The Linux command line for beginners" },
+      "checkedAt": "lefuttatva: grep hiba | wc -l → 2; grep -i → 4 (Ubuntu)"
     }
   ]
 }

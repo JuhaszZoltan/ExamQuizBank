@@ -418,6 +418,1550 @@
         "chapter": "12.2"
       },
       "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-011",
+      "type": "single",
+      "level": 1,
+      "question": "Mi történik, ha egy oldal elejéről lemarad a `<!DOCTYPE html>` sor?",
+      "options": [
+        {
+          "text": "A böngésző régi oldalnak nézi, és a méretezés eltérhet.",
+          "correct": true,
+          "why": "Ez a kompatibilitási (quirks) mód: a böngésző a régi, hibás működést utánozza."
+        },
+        {
+          "text": "A böngésző az oldal helyett a HTML-forráskódot írja ki.",
+          "correct": false,
+          "why": "A HTML-t a fájl típusa alapján ismeri fel, nem ebből a sorból."
+        },
+        {
+          "text": "A böngésző hibaüzenetet ad, és az oldal be sem töltődik.",
+          "correct": false,
+          "why": "A böngésző a hibás HTML-t is megpróbálja megjeleníteni."
+        },
+        {
+          "text": "Az ékezetes betűk helyén kérdőjelek vagy más jelek állnak.",
+          "correct": false,
+          "why": "A karakterkódolást a `<meta charset>` adja meg, nem ez a sor."
+        }
+      ],
+      "explanation": "A `<!DOCTYPE html>` nem elem és nem verziószám: azt kéri a böngészőtől, hogy a mai szabvány szerint jelenítse meg az oldalt.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "1.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode"
+    },
+    {
+      "id": "html-css-012",
+      "type": "single",
+      "level": 1,
+      "question": "Mit nyersz azzal, hogy a jelölőnégyzet felirata `<label for=\"news\">`, a négyzet pedig `id=\"news\"`?",
+      "options": [
+        {
+          "text": "A feliratra kattintva is bejelölhető a négyzet.",
+          "correct": true,
+          "why": "A felirat és a mező összetartozik, ezért a kattintás a mezőre is érvényes."
+        },
+        {
+          "text": "A felirat mindig a négyzet jobb oldalán jelenik meg.",
+          "correct": false,
+          "why": "A helyüket a HTML-beli sorrend és a CSS adja meg."
+        },
+        {
+          "text": "A felirat szövege lesz a szervernek elküldött érték.",
+          "correct": false,
+          "why": "A `name` és a `value` attribútumot küldi el a böngésző."
+        },
+        {
+          "text": "Az űrlap csak bejelölt négyzettel küldhető el.",
+          "correct": false,
+          "why": "Ehhez a `required` attribútum kell."
+        }
+      ],
+      "explanation": "A `for` értéke a mező `id`-ja. Az összekapcsolt feliratot a képernyőolvasó is felolvassa, amikor a mezőre ér.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-013",
+      "type": "single",
+      "level": 2,
+      "question": "A táblázat háromoszlopos, minden sora teljes. Hány `<td>` elem hiányzik a második sorból?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<table>",
+          "  <tr>",
+          "    <td rowspan=\"2\">Hétfő</td>",
+          "    <td>8:00</td>",
+          "    <td>Matek</td>",
+          "  </tr>",
+          "  <tr>",
+          "    <!-- ide jönnek a cellák -->",
+          "  </tr>",
+          "</table>"
+        ]
+      },
+      "options": [
+        {
+          "text": "kettő",
+          "correct": true,
+          "why": "Az első oszlop helyét a megnyújtott „Hétfő” cella foglalja el."
+        },
+        {
+          "text": "három",
+          "correct": false,
+          "why": "Így a második sornak négy oszlopa lenne, és kilógna a táblázatból."
+        },
+        {
+          "text": "egy",
+          "correct": false,
+          "why": "Ez akkor lenne jó, ha az első sor két cellája is le lenne nyújtva."
+        },
+        {
+          "text": "egy sem",
+          "correct": false,
+          "why": "A „Hétfő” cella csak az első oszlopot tölti ki, a másik kettő üres marad."
+        }
+      ],
+      "explanation": "A `rowspan` a cellát lefelé, a `colspan` jobbra nyújtja meg. Az elfoglalt helyre a következő sorban már nem kell cella.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "3.4"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-014",
+      "type": "single",
+      "level": 1,
+      "question": "A `pages/contact.html` fájlból az `images/logo.png` képet szeretnéd megjeleníteni. A `pages` és az `images` mappa egymás mellett van. Mi legyen az `src` értéke?",
+      "options": [
+        {
+          "text": "`../images/logo.png`",
+          "correct": true,
+          "why": "A `pages` mappából kilépsz, majd belépsz az `images` mappába."
+        },
+        {
+          "text": "`images/logo.png`",
+          "correct": false,
+          "why": "Ez a `pages` mappán belül keresne egy `images` mappát."
+        },
+        {
+          "text": "`./images/logo.png`",
+          "correct": false,
+          "why": "A `./` az aktuális mappa, vagyis ez is a `pages` mappán belül keres."
+        },
+        {
+          "text": "`pages/images/logo.png`",
+          "correct": false,
+          "why": "Ez a `pages` mappán belül egy újabb `pages` mappát keresne."
+        }
+      ],
+      "explanation": "A relatív út a HTML-fájl mappájából indul: a `..` egy szinttel feljebb visz.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "2.3"
+      },
+      "checkedAt": "lefuttatva: Chromium, helyi szerverrel"
+    },
+    {
+      "id": "html-css-015",
+      "type": "single",
+      "level": 2,
+      "question": "Az űrlapon a „készpénz” és a „bankkártya” választógomb (`type=\"radio\"`) egyszerre is bejelölhető. Mi a hiba?",
+      "options": [
+        {
+          "text": "A két gombnak különböző a `name` attribútuma.",
+          "correct": true,
+          "why": "Így két külön csoport, mindkettőből választható egy."
+        },
+        {
+          "text": "A két gombnak különböző a `value` attribútuma.",
+          "correct": false,
+          "why": "Ez így helyes: ebből derül ki, melyiket választották."
+        },
+        {
+          "text": "A két gombnak különböző az `id` attribútuma.",
+          "correct": false,
+          "why": "Ez is helyes: egy `id` csak egyszer szerepelhet az oldalon."
+        },
+        {
+          "text": "A két gomb nincs közös `<fieldset>` elemben.",
+          "correct": false,
+          "why": "A `<fieldset>` csak láthatóan csoportosít, a választást nem korlátozza."
+        }
+      ],
+      "explanation": "A választógombokat a közös `name` fogja egy csoportba, és egy csoportból csak egy lehet bejelölve. A `value` különbözteti meg őket.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-016",
+      "type": "single",
+      "level": 1,
+      "question": "Az oldal főcíme `<h1>`. Az alcímekhez a társad `<h4>` elemet használ, mert annak tetszik a mérete. Mi a jó megoldás?",
+      "options": [
+        {
+          "text": "`<h2>`, a méretét pedig CSS-ben állítjátok be",
+          "correct": true,
+          "why": "Az alcím a második szint, a betűméret ettől függetlenül állítható."
+        },
+        {
+          "text": "maradhat a `<h4>`, mert csak a kinézete számít",
+          "correct": false,
+          "why": "A kihagyott szintek a képernyőolvasóval böngészőt félrevezetik."
+        },
+        {
+          "text": "`<p>` elem, benne a szöveg `<strong>` elemben",
+          "correct": false,
+          "why": "Ez kiemelt szöveg, nem címsor: a tartalomjegyzékből kimarad."
+        },
+        {
+          "text": "ismét `<h1>`, mert minden cím egyformán fontos",
+          "correct": false,
+          "why": "Így nem látszik, melyik cím melyik alá tartozik."
+        }
+      ],
+      "explanation": "A címsor szintje a tartalom szerkezetét mutatja: a képernyőolvasót használók a címsorok között ugrálva tájékozódnak. A kinézet a CSS dolga.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "1.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+    },
+    {
+      "id": "html-css-017",
+      "type": "single",
+      "level": 2,
+      "question": "A CSS a képeket `max-width: 100%; height: auto;` szabállyal méretezi. Miért érdemes mégis megadni az `<img>` elem `width` és `height` attribútumát?",
+      "options": [
+        {
+          "text": "Betöltés közben nem ugrál a szöveg a kép alatt.",
+          "correct": true,
+          "why": "A kép helye az arányból előre ismert, akkor is, ha a CSS átméretezi."
+        },
+        {
+          "text": "Így a böngésző kisebb képfájlt tölt le a szerverről.",
+          "correct": false,
+          "why": "A letöltött fájl ugyanaz; kisebb változatot a `srcset` kínálhat."
+        },
+        {
+          "text": "Nélkülük a kép egyáltalán nem jelenik meg az oldalon.",
+          "correct": false,
+          "why": "Megjelenik a saját méretében, csak a helye nem ismert előre."
+        },
+        {
+          "text": "Az attribútum erősebb a CSS-nél, ezért pontosabb a méret.",
+          "correct": false,
+          "why": "Éppen fordítva: a CSS-szabály felülírja az attribútumot."
+        }
+      ],
+      "explanation": "A böngésző a két számból kiszámolja a kép arányát, és már a letöltés előtt lefoglalja a helyét.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "2.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#height"
+    },
+    {
+      "id": "html-css-018",
+      "type": "single",
+      "level": 2,
+      "question": "Milyen színű lesz a bekezdés szövege?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  #intro { color: red; }",
+          "  .note { color: blue !important; }",
+          "</style>",
+          "<p id=\"intro\" class=\"note\" style=\"color: green\">Üdvözlünk!</p>"
+        ]
+      },
+      "options": [
+        {
+          "text": "kék",
+          "correct": true,
+          "why": "Az `!important` miatt ez a szabály győz, pedig a szelektora nem a legerősebb."
+        },
+        {
+          "text": "zöld",
+          "correct": false,
+          "why": "A `style` attribútum csak a közönséges szabályoknál erősebb."
+        },
+        {
+          "text": "piros",
+          "correct": false,
+          "why": "Az azonosító erősebb az osztálynál, de az `!important` mindkettőt megelőzi."
+        },
+        {
+          "text": "fekete",
+          "correct": false,
+          "why": "A böngésző alapszíne csak akkor maradna, ha egyik szabály sem illene rá."
+        }
+      ],
+      "explanation": "Az `!important` a szokásos fajsúlyt megelőzi, még a `style` attribútumot is. Ezért használd ritkán: csak egy másik `!important` írhatja felül.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.4"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-019",
+      "type": "single",
+      "level": 3,
+      "question": "Milyen színű lesz az „Akció” szó?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  #offer { color: red; }",
+          "  .card { color: green; }",
+          "  p { color: blue; }",
+          "</style>",
+          "<div id=\"offer\" class=\"card\">",
+          "  <p>Akció</p>",
+          "</div>"
+        ]
+      },
+      "options": [
+        {
+          "text": "kék",
+          "correct": true,
+          "why": "A `p` szabály az egyetlen, amely magát a bekezdést választja ki."
+        },
+        {
+          "text": "piros",
+          "correct": false,
+          "why": "Az azonosítós szabály a `div`-re vonatkozik, a bekezdés csak örökölné tőle a színt."
+        },
+        {
+          "text": "zöld",
+          "correct": false,
+          "why": "Ez is a `div` szabálya, ráadásul ott az azonosító megelőzi."
+        },
+        {
+          "text": "fekete",
+          "correct": false,
+          "why": "A bekezdésre illik egy szabály, ezért nem marad az alapszínnél."
+        }
+      ],
+      "explanation": "Az öröklött érték a leggyengébb: bármilyen szabály felülírja, amely magára az elemre illik, akkor is, ha a szelektora csak egy elemnév.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.4"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-020",
+      "type": "single",
+      "level": 3,
+      "question": "Hány képpont a bekezdés belső margója (`padding`), ha a böngésző alap betűmérete 16 képpont?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".card { font-size: 20px; }",
+          ".card p {",
+          "  font-size: 0.8em;",
+          "  padding: 2em;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "32",
+          "correct": true,
+          "why": "A bekezdés betűmérete 20 × 0,8 = 16, ennek a kétszerese 32."
+        },
+        {
+          "text": "40",
+          "correct": false,
+          "why": "Ez a kártya betűméretének kétszerese, de a `padding` a bekezdés saját méretével számol."
+        },
+        {
+          "text": "25,6",
+          "correct": false,
+          "why": "Ez a 0,8 × 2 × 16: a bekezdés betűmérete nem az alap 16-ból, hanem a kártya 20-ából indul."
+        },
+        {
+          "text": "2",
+          "correct": false,
+          "why": "A `2em` nem két képpont, hanem a betűméret kétszerese."
+        }
+      ],
+      "explanation": "A `font-size`-nál az `em` a szülő betűméretéhez, minden más tulajdonságnál az elem saját betűméretéhez viszonyít.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-021",
+      "type": "single",
+      "level": 3,
+      "question": "Melyik elem lesz piros?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  p:nth-child(2) { color: red; }",
+          "</style>",
+          "<section>",
+          "  <h2>Nyitvatartás</h2>",
+          "  <p>Hétköznap 8–18</p>",
+          "  <p>Szombaton 9–13</p>",
+          "  <p>Vasárnap zárva</p>",
+          "</section>"
+        ]
+      },
+      "options": [
+        {
+          "text": "„Hétköznap 8–18”",
+          "correct": true,
+          "why": "A címsor az első gyerek, ez a bekezdés a második."
+        },
+        {
+          "text": "„Szombaton 9–13”",
+          "correct": false,
+          "why": "Ez a második **bekezdés**, de a szülőjének a harmadik gyereke."
+        },
+        {
+          "text": "„Vasárnap zárva”",
+          "correct": false,
+          "why": "Ez a szülő negyedik gyereke. A számozás 1-től indul, nem nullától."
+        },
+        {
+          "text": "egyik elem sem",
+          "correct": false,
+          "why": "A második gyerek `p` elem, ezért a szelektor pontosan egy elemre illik."
+        }
+      ],
+      "explanation": "Az `:nth-child` a szülő **összes** gyerekét számolja, és csak utána nézi meg, hogy az adott sorszámú elem `p`-e. A típusonként számoló változat a `:nth-of-type`.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child",
+        "title": "MDN: :nth-child()"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-022",
+      "type": "single",
+      "level": 2,
+      "question": "A csillagnak a cím előtt kellene állnia, de nem látszik semmi. Mi hiányzik?",
+      "code": {
+        "language": "css",
+        "lines": [
+          "h2::before {",
+          "  color: gold;",
+          "  margin-right: 0.5rem;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "a `content: \"★\";` sor",
+          "correct": true,
+          "why": "Ez adja meg, mi kerüljön a cím elé; nélküle az álelem létre sem jön."
+        },
+        {
+          "text": "a `display: block;` sor",
+          "correct": false,
+          "why": "Ez csak az elrendezésén változtatna, ha már létezne az álelem."
+        },
+        {
+          "text": "a `position: absolute;` sor",
+          "correct": false,
+          "why": "Pozíció nélkül is megjelenik, egyszerűen a szöveg elé kerül."
+        },
+        {
+          "text": "egy üres `<span>` a `<h2>` elején",
+          "correct": false,
+          "why": "Az álelem éppen arra jó, hogy a HTML-be ne kelljen külön elem."
+        }
+      ],
+      "explanation": "A `::before` és az `::after` csak akkor jön létre, ha van `content` értéke. Ha csak alakzatnak kell, az üres szöveg (`\"\"`) is elég.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.3"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-023",
+      "type": "single",
+      "level": 1,
+      "question": "A táblázat celláinak dupla vonala van: minden cellának külön kerete látszik. Melyik sor tünteti el a duplázást?",
+      "options": [
+        {
+          "text": "`table { border-collapse: collapse; }`",
+          "correct": true,
+          "why": "A táblázatra kell tenni, és a szomszédos szegélyek egybeesnek."
+        },
+        {
+          "text": "`table { border-spacing: 0; }`",
+          "correct": false,
+          "why": "A rés eltűnik, de a két vonal egymás mellett marad, dupla vastagon."
+        },
+        {
+          "text": "`td { border: none; }`",
+          "correct": false,
+          "why": "Így az összes belső vonal eltűnik, nem csak a duplázás."
+        },
+        {
+          "text": "`td { margin: 0; }`",
+          "correct": false,
+          "why": "A táblázat celláira a külső margó nem hat."
+        }
+      ],
+      "explanation": "A `border-collapse: collapse` a szomszédos cellák szegélyét egyetlen vonallá vonja össze.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "10.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-024",
+      "type": "single",
+      "level": 2,
+      "question": "A kép fölé félig átlátszó fekete doboz kerül, fehér szöveggel. A szöveg is halványabb lett. Mi okozza?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".caption {",
+          "  background-color: black;",
+          "  color: white;",
+          "  opacity: 0.5;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Az `opacity` a doboz szövegére is hat.",
+          "correct": true,
+          "why": "Az elem és minden, ami benne van, együtt lesz félig átlátszó."
+        },
+        {
+          "text": "A fekete háttér keveredik a fehér betűszínnel.",
+          "correct": false,
+          "why": "A szöveg a háttér előtt van, a két szín magától nem keveredik."
+        },
+        {
+          "text": "A `color` értékét a kép színei írják felül.",
+          "correct": false,
+          "why": "A CSS-szín nem függ attól, mi van az elem mögött."
+        },
+        {
+          "text": "Az `opacity` sornak a `color` elé kellene kerülnie.",
+          "correct": false,
+          "why": "Különböző tulajdonságok sorrendje egy szabályon belül közömbös."
+        }
+      ],
+      "explanation": "Az `opacity` az egész elemre hat, a tartalmával együtt. Ha csak a háttér legyen áttetsző, a háttérszínnek adj átlátszóságot: `rgb(0 0 0 / 50%)`.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.5"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-025",
+      "type": "single",
+      "level": 3,
+      "question": "Egy sorban álló gombok közül az egér alatti 3 képpontos keretet kap, de közben a többi gomb arrébb ugrik. Melyik szabály ad keretet ugrás nélkül?",
+      "options": [
+        {
+          "text": "`button:hover { outline: 3px solid red; }`",
+          "correct": true,
+          "why": "A körvonal nem számít bele a doboz méretébe."
+        },
+        {
+          "text": "`button:hover { border: 3px solid red; }`",
+          "correct": false,
+          "why": "Ha a gombnak eddig vékonyabb szegélye volt, a doboz megnő, és eltolja a többit."
+        },
+        {
+          "text": "`button:hover { padding: 3px; background: red; }`",
+          "correct": false,
+          "why": "A megváltozott belső margó átméretezi a gombot, keret pedig nem lesz."
+        },
+        {
+          "text": "`button:hover { margin: 3px; border-color: red; }`",
+          "correct": false,
+          "why": "A megváltozott külső margó éppen a szomszédokat mozdítja el."
+        }
+      ],
+      "explanation": "A szegély, a belső és a külső margó mind helyet foglal, ezért hatással van a szomszédokra. A körvonal (`outline`) a doboz köré rajzolódik, helyet nem kér.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "13.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-026",
+      "type": "single",
+      "level": 2,
+      "question": "Hogyan viselkedik a gomb, amikor fölé viszed az egeret, majd elviszed róla?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".button { background-color: gold; }",
+          ".button:hover {",
+          "  background-color: tomato;",
+          "  transition: background-color 1s;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Lassan lesz piros, de azonnal visszavált sárgára.",
+          "correct": true,
+          "why": "Amikor az egér elmegy, a `:hover` szabály a `transition` sorral együtt megszűnik."
+        },
+        {
+          "text": "Lassan lesz piros, és lassan vált vissza sárgára.",
+          "correct": false,
+          "why": "Ehhez a `transition` sornak a `.button` szabályban kellene állnia."
+        },
+        {
+          "text": "Azonnal piros lesz, de lassan vált vissza sárgára.",
+          "correct": false,
+          "why": "Éppen fordítva: az átmenet csak addig érvényes, amíg az egér a gombon van."
+        },
+        {
+          "text": "Azonnal vált mindkét irányban, átmenet nélkül.",
+          "correct": false,
+          "why": "Befelé érvényes az átmenet, mert a `:hover` szabályban benne van."
+        }
+      ],
+      "explanation": "Az átmenetet mindig az az állapot szabja meg, **amelyikbe** az elem kerül. Ezért a `transition` helye az alapszabályban van: így mindkét irányban érvényes.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "13.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-027",
+      "type": "single",
+      "level": 2,
+      "question": "A rács 900 képpont széles, nincs rés az oszlopok között. Milyen széles a **középső** oszlop?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".page {",
+          "  display: grid;",
+          "  width: 900px;",
+          "  grid-template-columns: 300px 1fr 2fr;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "200 képpont",
+          "correct": true,
+          "why": "A maradék 600 képpont három részre oszlik, a középső oszlop egy részt kap."
+        },
+        {
+          "text": "300 képpont",
+          "correct": false,
+          "why": "Az `1fr` nem az egész szélesség harmada: előbb lejön belőle a rögzített 300."
+        },
+        {
+          "text": "225 képpont",
+          "correct": false,
+          "why": "A rögzített oszlop nem számít negyedik résznek, előbb a helyét kell levonni."
+        },
+        {
+          "text": "400 képpont",
+          "correct": false,
+          "why": "Ez a `2fr` széles, utolsó oszlop mérete."
+        }
+      ],
+      "explanation": "Az `fr` a rögzített oszlopok után **megmaradt** helyet osztja el, az arányok szerint.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "13.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-028",
+      "type": "single",
+      "level": 3,
+      "question": "A `.cards` elem 650 képpont széles, és hat kártya van benne. Hány oszlop lesz?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".cards {",
+          "  display: grid;",
+          "  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "három",
+          "correct": true,
+          "why": "Három 200 képpontos oszlop elfér, a maradék 50 képponton osztoznak."
+        },
+        {
+          "text": "egy",
+          "correct": false,
+          "why": "A legkisebb szélesség csak 200 képpont, abból több is elfér egymás mellett."
+        },
+        {
+          "text": "négy",
+          "correct": false,
+          "why": "Négy oszlophoz legalább 800 képpont kellene."
+        },
+        {
+          "text": "hat",
+          "correct": false,
+          "why": "Az oszlopok száma a helytől függ, nem a kártyák számától."
+        }
+      ],
+      "explanation": "Az `auto-fit` annyi oszlopot készít, amennyi a megadott legkisebb szélességgel elfér, az `1fr` pedig szétosztja a maradékot. Így médialekérdezés nélkül is alkalmazkodik a rács.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat",
+        "title": "MDN: repeat()"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-029",
+      "type": "single",
+      "level": 3,
+      "question": "Két bekezdés követi egymást egy közönséges `<div>`-ben. Mekkora a távolság a két szövegdoboz között?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".first { margin-bottom: 30px; }",
+          ".second { margin-top: 20px; }"
+        ]
+      },
+      "options": [
+        {
+          "text": "30 képpont",
+          "correct": true,
+          "why": "A két margó közül a nagyobb érvényesül."
+        },
+        {
+          "text": "50 képpont",
+          "correct": false,
+          "why": "A két érték csak flexben vagy rácsban adódna össze."
+        },
+        {
+          "text": "20 képpont",
+          "correct": false,
+          "why": "Nem a később álló szabály győz: a két tulajdonság két különböző elemé."
+        },
+        {
+          "text": "25 képpont",
+          "correct": false,
+          "why": "A böngésző nem átlagol, hanem a nagyobbat választja."
+        }
+      ],
+      "explanation": "Az egymás alatti blokkok függőleges margója **összevonódik**: a nagyobbik marad meg. Flexben és rácsban viszont összeadódnának.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing",
+        "title": "MDN: Mastering margin collapsing"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-030",
+      "type": "single",
+      "level": 1,
+      "question": "A fejléc a helyén kezd, és görgetéskor az ablak tetején kell megtapadnia, amíg a szülője látszik. Melyik érték kell a `top: 0;` mellé?",
+      "options": [
+        {
+          "text": "`position: sticky;`",
+          "correct": true,
+          "why": "Megtartja a helyét a sorban, és csak görgetéskor tapad meg."
+        },
+        {
+          "text": "`position: fixed;`",
+          "correct": false,
+          "why": "Ez kezdettől az ablakhoz rögzít, és a helye is eltűnik a tartalom közül."
+        },
+        {
+          "text": "`position: relative;`",
+          "correct": false,
+          "why": "Ez csak eltolja az elemet, görgetéskor együtt mozog az oldallal."
+        },
+        {
+          "text": "`position: absolute;`",
+          "correct": false,
+          "why": "Ez egy őshöz igazít, és görgetéskor kiúszik a képből."
+        }
+      ],
+      "explanation": "A `sticky` elem a szokásos helyén marad, amíg el nem éri a megadott távolságot, onnantól megtapad.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "12.3"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+    },
+    {
+      "id": "html-css-031",
+      "type": "single",
+      "level": 3,
+      "question": "A három gomb különböző hosszú feliratú. Hogyan helyezkednek el?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".buttons {",
+          "  display: flex;",
+          "  flex-direction: column;",
+          "  justify-content: center;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "egymás alatt, mind a doboz teljes szélességében",
+          "correct": true,
+          "why": "Az `align-items` alapértéke `stretch`: a kereszttengelyen, itt vízszintesen kinyúlnak."
+        },
+        {
+          "text": "egymás alatt, vízszintesen középre igazítva, eltérő szélességben",
+          "correct": false,
+          "why": "Ehhez `align-items: center` kellene; a `justify-content` itt függőlegesen igazít."
+        },
+        {
+          "text": "egymás alatt, a doboz bal szélénél, eltérő szélességben",
+          "correct": false,
+          "why": "Ehhez `align-items: flex-start` kellene, az alapérték kinyújtja őket."
+        },
+        {
+          "text": "egymás mellett, egy sorban, a doboz közepére igazítva",
+          "correct": false,
+          "why": "Ez a `flex-direction: row`, vagyis az alapérték eredménye."
+        }
+      ],
+      "explanation": "A `flex-direction: column` elforgatja a tengelyeket: a `justify-content` ilyenkor függőlegesen, az `align-items` vízszintesen igazít.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "13.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-032",
+      "type": "single",
+      "level": 1,
+      "question": "A nagy képek telefonon kilógnak az oldalból. A kisebb képeket viszont nem szabad felnagyítani. Melyik szabály jó?",
+      "options": [
+        {
+          "text": "`img { max-width: 100%; height: auto; }`",
+          "correct": true,
+          "why": "A kép legfeljebb olyan széles, mint a helye, de sosem nő az eredeti mérete fölé."
+        },
+        {
+          "text": "`img { width: 100%; height: auto; }`",
+          "correct": false,
+          "why": "Ez a kis képeket is a teljes szélességre nagyítja, és elmosódottak lesznek."
+        },
+        {
+          "text": "`img { max-width: 100vw; height: 300px; }`",
+          "correct": false,
+          "why": "A rögzített magasság miatt a kép eltorzul, ha a szélessége lecsökken."
+        },
+        {
+          "text": "`img { min-width: 100%; height: auto; }`",
+          "correct": false,
+          "why": "Ez alsó határ: a kis képeket nagyítja, a nagyokat pedig nem kicsinyíti."
+        }
+      ],
+      "explanation": "A `max-width` csak felső határ: a nagy képet a helyéhez igazítja, a kicsit békén hagyja. A `height: auto` megtartja az arányt.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "14.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-033",
+      "type": "single",
+      "level": 2,
+      "question": "Egy Bootstrap `row` elemben hat kártya van, mindegyik a `col-12 col-md-6 col-lg-4` osztályokkal. Hány sorban jelennek meg egy 800 képpont széles ablakban?",
+      "options": [
+        {
+          "text": "három",
+          "correct": true,
+          "why": "800 képpontnál a `col-md-6` érvényes: soronként két kártya."
+        },
+        {
+          "text": "kettő",
+          "correct": false,
+          "why": "Ez a `col-lg-4` eredménye lenne, de az csak 992 képponttól él."
+        },
+        {
+          "text": "hat",
+          "correct": false,
+          "why": "Ez a `col-12` eredménye, 768 képponttól viszont a `col-md-6` felülírja."
+        },
+        {
+          "text": "egy",
+          "correct": false,
+          "why": "Egy sorba csak 12 egység fér, a hat kártya 36 egység."
+        }
+      ],
+      "explanation": "A Bootstrap rácsa 12 egységes. Az osztály a töréspontjától **fölfelé** érvényes (`md`: 768, `lg`: 992 képpont), amíg egy nagyobb felül nem írja.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "15.3"
+      },
+      "checkedAt": "lefuttatva: Chromium, Bootstrap 5.3"
+    },
+    {
+      "id": "html-css-034",
+      "type": "single",
+      "level": 2,
+      "question": "Milyen színű a „Mentés” gomb háttere?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  :root { --main: green; }",
+          "  .admin { --main: purple; }",
+          "  button { background-color: var(--main); }",
+          "</style>",
+          "<section class=\"admin\">",
+          "  <button>Mentés</button>",
+          "</section>"
+        ]
+      },
+      "options": [
+        {
+          "text": "lila",
+          "correct": true,
+          "why": "A gomb a legközelebbi ősétől, az `.admin` szakasztól örökli a változót."
+        },
+        {
+          "text": "zöld",
+          "correct": false,
+          "why": "A `:root` értéke csak ott marad érvényben, ahol nincs közelebbi felülírás."
+        },
+        {
+          "text": "szürke",
+          "correct": false,
+          "why": "A `var(--main)` érvényes értéket kap, ezért a böngésző alapszíne nem marad meg."
+        },
+        {
+          "text": "átlátszó",
+          "correct": false,
+          "why": "Ez akkor történne, ha a változónak sehol nem lenne értéke."
+        }
+      ],
+      "explanation": "A CSS-változó is öröklődik, és bármelyik elemen új értéket kaphat. Ez az új érték csak az adott elemben és a leszármazottaiban érvényes.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a táblázat elemeire? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `<caption>` a táblázat címe, és a `<table>` első gyereke.",
+          "correct": true,
+          "why": "Bármelyik oldalra kerülhet CSS-sel, a HTML-ben viszont elöl áll."
+        },
+        {
+          "text": "A `<th>` sorok elején, nem csak oszlopok tetején is állhat.",
+          "correct": true,
+          "why": "Ilyenkor a `scope=\"row\"` jelzi, hogy a sor fejléce."
+        },
+        {
+          "text": "A `<thead>` és a `<tbody>` sorokat, vagyis `<tr>` elemeket fog össze.",
+          "correct": true,
+          "why": "A cellák mindig egy soron belül vannak."
+        },
+        {
+          "text": "A `<th>` csak vastag betűs `<td>`, a jelentésük egyforma.",
+          "correct": false,
+          "why": "A `<th>` fejléc, a képernyőolvasó az adatokhoz hozzáolvassa."
+        },
+        {
+          "text": "Az oldal hasábjait is táblázattal érdemes elrendezni.",
+          "correct": false,
+          "why": "A táblázat adatoké; az elrendezés a Flexbox és a Grid dolga."
+        },
+        {
+          "text": "A `colspan` a cellát több oszlopra nyújtja ki.",
+          "correct": true,
+          "why": "Lefelé, több sorra a `rowspan` nyújtja."
+        }
+      ],
+      "explanation": "A `<th>`, a `<caption>` és a `<thead>` jelentést ad a táblázatnak: a képernyőolvasó ezek alapján mondja meg, melyik adat melyik fejléchez tartozik.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "3.4"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+    },
+    {
+      "id": "html-css-036",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz a `<video>` elemre? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `controls` attribútumtól jelennek meg a lejátszó gombjai.",
+          "correct": true,
+          "why": "Nélküle csak egy álló kép látszik."
+        },
+        {
+          "text": "A `poster` a lejátszás előtt látható képet adja meg.",
+          "correct": true,
+          "why": "Addig látszik, amíg a látogató el nem indítja a videót."
+        },
+        {
+          "text": "Több `<source>` elemmel többféle formátum is felkínálható.",
+          "correct": true,
+          "why": "A böngésző az első olyat játssza le, amelyet ismer."
+        },
+        {
+          "text": "Az `alt` attribútuma a videó szöveges leírása.",
+          "correct": false,
+          "why": "`alt` az `<img>` elemnek van; a videóhoz feliratot a `<track>` ad."
+        },
+        {
+          "text": "Csak YouTube-ra feltöltött videót tud lejátszani.",
+          "correct": false,
+          "why": "A saját fájlodat játssza le; a YouTube-videó `<iframe>` elembe kerül."
+        }
+      ],
+      "explanation": "A `controls` nélkül a látogató nem tudja elindítani a videót. A hangos automatikus lejátszást a böngészők rendszerint letiltják.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "13.3"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+    },
+    {
+      "id": "html-css-037",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi segíti azt, aki gyengén lát, vagy egér nélkül, esetleg képernyőolvasóval használja az oldalt? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "A kattintható elem `<button>`, nem pedig `<div>`.",
+          "correct": true,
+          "why": "A gombra a Tab billentyűvel is rá lehet lépni, és az Enter is működteti."
+        },
+        {
+          "text": "A link szövege megmondja, hová vezet.",
+          "correct": true,
+          "why": "A képernyőolvasó a linkeket listában is felolvassa, a környezetük nélkül."
+        },
+        {
+          "text": "Látszik, hogy éppen melyik elem van fókuszban.",
+          "correct": true,
+          "why": "Egér nélkül ebből derül ki, hol tart a felhasználó."
+        },
+        {
+          "text": "A mezők neve a `placeholder` szövegében van, `<label>` nélkül.",
+          "correct": false,
+          "why": "A `placeholder` gépeléskor eltűnik, és nem helyettesíti a feliratot."
+        },
+        {
+          "text": "A szöveg színe erősen elüt a hátterétől.",
+          "correct": true,
+          "why": "A jó kontraszt a gyengén látóknak és napsütésben mindenkinek segít."
+        }
+      ],
+      "explanation": "Az akadálymentesség nagy része a helyes HTML-ből adódik: valódi gomb, felirat a mezőkhöz, beszédes link, látható fókusz.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+        "title": "MDN: HTML: A good basis for accessibility"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+    },
+    {
+      "id": "html-css-038",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik tulajdonság értékét örökli meg egy bekezdés a szülőjétől, ha rá nem adsz meg semmit? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`color`",
+          "correct": true,
+          "why": "A szövegszín öröklődik, ezért elég a `body`-n megadni."
+        },
+        {
+          "text": "`font-family`",
+          "correct": true,
+          "why": "A betűtípus is öröklődik."
+        },
+        {
+          "text": "`line-height`",
+          "correct": true,
+          "why": "A sorköz is a szöveghez tartozik, ezért öröklődik."
+        },
+        {
+          "text": "`border`",
+          "correct": false,
+          "why": "A szegély a doboz része, nem öröklődik."
+        },
+        {
+          "text": "`background-color`",
+          "correct": false,
+          "why": "A szülő háttere átlátszik a bekezdés mögött, de nem öröklődik: a bekezdésé átlátszó."
+        },
+        {
+          "text": "`text-align`",
+          "correct": true,
+          "why": "Az igazítás is a szövegé, ezért elég a szülőn megadni."
+        }
+      ],
+      "explanation": "Általában a szövegre vonatkozó tulajdonságok öröklődnek, a dobozra vonatkozók nem. Különben a szülő kerete minden gyerekén megjelenne.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.4"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-039",
+      "type": "multiple",
+      "level": 2,
+      "question": "Miben különbözik az animáció (`animation`) az átmenettől (`transition`)? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Az animáció az oldal betöltésekor magától is elindulhat.",
+          "correct": true,
+          "why": "Az átmenethez változás kell, például `:hover` vagy egy új osztály."
+        },
+        {
+          "text": "Az animációnak kettőnél több állomása is lehet.",
+          "correct": true,
+          "why": "A `@keyframes` százalékokkal bármennyit megad."
+        },
+        {
+          "text": "Csak az animációnak adható meg az időtartama.",
+          "correct": false,
+          "why": "Az átmenetnek is van ideje, például `transition: color 1s`."
+        },
+        {
+          "text": "Az átmenet JavaScript nélkül nem működik.",
+          "correct": false,
+          "why": "Mindkettő tiszta CSS, elég hozzá például a `:hover`."
+        },
+        {
+          "text": "Színt csak az átmenet tud változtatni.",
+          "correct": false,
+          "why": "A `@keyframes` lépéseiben is állhat szín."
+        }
+      ],
+      "explanation": "Az átmenet két állapot közötti váltást simít el, és kell hozzá kiváltó ok. Az animáció lépéseit a `@keyframes` írja le, és magától is elindul.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "13.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+    },
+    {
+      "id": "html-css-040",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz a Bootstrapre? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A kinézetet főleg a HTML-elemek osztálynevei adják.",
+          "correct": true,
+          "why": "Például `btn btn-primary` vagy `card`."
+        },
+        {
+          "text": "A rácsa a képernyő szélességéhez igazodik.",
+          "correct": true,
+          "why": "A töréspontokat az osztálynevek tartalmazzák, például `col-md-6`."
+        },
+        {
+          "text": "A szabályait a saját stíluslapod nem írhatja felül.",
+          "correct": false,
+          "why": "Felülírhatja, ha a saját CSS-t a Bootstrap után töltöd be."
+        },
+        {
+          "text": "Csak akkor működik, ha a gépedre is telepíted.",
+          "correct": false,
+          "why": "Egy `<link>` is elég hozzá, amely a CDN-ről tölti be."
+        },
+        {
+          "text": "A HTML helyett saját jelölőnyelven írod az oldalt.",
+          "correct": false,
+          "why": "Közönséges HTML-t írsz, csak kész osztályokat használsz."
+        }
+      ],
+      "explanation": "A Bootstrap kész CSS-osztályok és kisebb JavaScript-összetevők gyűjteménye. A HTML-t te írod, a kinézetet jórészt az osztálynevek adják.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "15.1"
+      },
+      "checkedAt": "https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+    },
+    {
+      "id": "html-css-041",
+      "type": "multiple",
+      "level": 1,
+      "question": "Miért jobb külön `.css` fájlba írni a stílusokat, mint `style` attribútumokba? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Egyetlen módosítás az összes oldalon érvényes lesz.",
+          "correct": true,
+          "why": "Minden oldal ugyanarra a fájlra hivatkozik."
+        },
+        {
+          "text": "A böngészőnek elég egyszer letöltenie.",
+          "correct": true,
+          "why": "A gyorsítótárból a következő oldalnál is felhasználja."
+        },
+        {
+          "text": "Médialekérdezést és `:hover` szabályt is írhatsz bele.",
+          "correct": true,
+          "why": "A `style` attribútumban egyik sem adható meg."
+        },
+        {
+          "text": "A szabályai erősebbek, mint a `style` attribútum.",
+          "correct": false,
+          "why": "Éppen fordítva: a `style` attribútum az erősebb."
+        },
+        {
+          "text": "A böngésző csak a külön fájlban lévő CSS-t érti.",
+          "correct": false,
+          "why": "A `<style>` elemben és a `style` attribútumban is érvényes."
+        }
+      ],
+      "explanation": "A külső stíluslap egy helyen tartja a kinézetet: könnyebb módosítani, és minden oldal ugyanazt használja.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started"
+    },
+    {
+      "id": "html-css-042",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy oldalt „mobile first” szemlélettel készítesz. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A médialekérdezésen kívüli szabályok a telefonra valók.",
+          "correct": true,
+          "why": "Ez a kiindulás, ehhez jön hozzá a többi."
+        },
+        {
+          "text": "A médialekérdezések `min-width` feltételt használnak.",
+          "correct": true,
+          "why": "Ez jelenti azt, hogy „ettől a szélességtől fölfelé”."
+        },
+        {
+          "text": "A töréspontok növekvő sorrendben állnak a stíluslapban.",
+          "correct": true,
+          "why": "A nagyobb képernyő szabálya csak így írja felül a kisebbét."
+        },
+        {
+          "text": "Telefonra külön HTML-fájlt kell készíteni.",
+          "correct": false,
+          "why": "A HTML közös, csak a szabályok egy része függ a szélességtől."
+        },
+        {
+          "text": "A `viewport` beállítása ilyenkor elhagyható.",
+          "correct": false,
+          "why": "Nélküle a telefon széles oldalt képzel el, és a keskeny nézet szabályai nem érvényesülnek jól."
+        }
+      ],
+      "explanation": "Az alapszabályok a keskeny képernyőre szólnak, a nagyobb képernyő `min-width` feltétellel kap kiegészítést. A növekvő sorrend azért kell, mert egyforma szelektornál a később álló szabály győz.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "14.3"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using"
+    },
+    {
+      "id": "html-css-043",
+      "type": "matching",
+      "level": 1,
+      "question": "Mire való a `<head>` következő sora?",
+      "pairs": [
+        {
+          "left": "`<title>…</title>`",
+          "right": "a böngészőlap felirata és a keresőtalálat címe"
+        },
+        {
+          "left": "`<meta charset=\"utf-8\">`",
+          "right": "az ékezetes betűk helyes megjelenítése"
+        },
+        {
+          "left": "`<meta name=\"description\" …>`",
+          "right": "rövid leírás, amelyet a kereső a találat alatt mutathat"
+        },
+        {
+          "left": "`<link rel=\"stylesheet\" …>`",
+          "right": "külső stíluslap betöltése"
+        }
+      ],
+      "extra": [
+        "az oldal látható főcíme"
+      ],
+      "explanation": "A `<head>` tartalma nem az oldalon jelenik meg: a böngészőnek, a keresőnek és a közösségi oldalaknak szól.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "13.4"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+    },
+    {
+      "id": "html-css-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik adathoz melyik `<input>` típus illik a legjobban?",
+      "pairs": [
+        {
+          "left": "születésnap",
+          "right": "`type=\"date\"`"
+        },
+        {
+          "left": "elfogadod-e a feltételeket",
+          "right": "`type=\"checkbox\"`"
+        },
+        {
+          "left": "egyetlen szállítási mód a háromból",
+          "right": "`type=\"radio\"`"
+        },
+        {
+          "left": "hangerő csúszkával",
+          "right": "`type=\"range\"`"
+        },
+        {
+          "left": "belépési kód, amely nem látszik gépeléskor",
+          "right": "`type=\"password\"`"
+        }
+      ],
+      "extra": [
+        "`type=\"hidden\"`"
+      ],
+      "explanation": "A jó típus segít a kitöltésben: telefonon megfelelő billentyűzet, dátumnál naptár jelenik meg, és a böngésző ellenőrizni is tud.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+    },
+    {
+      "id": "html-css-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Mihez viszonyít a mértékegység?",
+      "pairs": [
+        {
+          "left": "`width: 20rem`",
+          "right": "a `<html>` elem betűméretéhez"
+        },
+        {
+          "left": "`width: 20em`",
+          "right": "az elem saját betűméretéhez"
+        },
+        {
+          "left": "`width: 20%`",
+          "right": "a szülő szélességéhez"
+        },
+        {
+          "left": "`width: 20vw`",
+          "right": "az ablak szélességéhez"
+        }
+      ],
+      "extra": [
+        "a képernyő fizikai méretéhez, centiméterben"
+      ],
+      "explanation": "Betűmérethez a `rem` a kiszámíthatóbb: az `em` egymásba ágyazott elemeknél szorzódik.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "8.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+    },
+    {
+      "id": "html-css-046",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik szelektor melyik linkeket választja ki?",
+      "pairs": [
+        {
+          "left": "`a[href^=\"https\"]`",
+          "right": "a `https`-sel kezdődő című linkek"
+        },
+        {
+          "left": "`a[href$=\".pdf\"]`",
+          "right": "a PDF-fájlra mutató linkek"
+        },
+        {
+          "left": "`a[href*=\"blog\"]`",
+          "right": "amelyek címében bárhol szerepel a „blog”"
+        },
+        {
+          "left": "`a[target]`",
+          "right": "amelyeknek van `target` attribútuma, bármi az értéke"
+        }
+      ],
+      "extra": [
+        "amelyek látható szövege „blog”"
+      ],
+      "explanation": "Az attribútumszelektorban a `^=` az elejét, a `$=` a végét, a `*=` bármelyik részét vizsgálja. Egyenlőségjel nélkül csak az számít, hogy van-e ilyen attribútum.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-047",
+      "type": "matching",
+      "level": 1,
+      "question": "Mikor vagy mire érvényes a szabály?",
+      "pairs": [
+        {
+          "left": "`a:hover`",
+          "right": "amíg az egér a linken van"
+        },
+        {
+          "left": "`input:focus`",
+          "right": "amíg a kurzor a mezőben van"
+        },
+        {
+          "left": "`li:first-child`",
+          "right": "a szülője első gyerekére"
+        },
+        {
+          "left": "`p::first-letter`",
+          "right": "a bekezdés első betűjére"
+        },
+        {
+          "left": "`input:checked`",
+          "right": "amíg a jelölőnégyzet be van jelölve"
+        }
+      ],
+      "explanation": "Az álosztály (`:`) az elem állapotát vagy helyét nézi, az álelem (`::`) az elem egy darabját formázza.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.3"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+    },
+    {
+      "id": "html-css-048",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelentenek az árnyék részei? `box-shadow: 4px 8px 10px gray;`",
+      "pairs": [
+        {
+          "left": "`4px`",
+          "right": "ennyivel tolódik jobbra az árnyék"
+        },
+        {
+          "left": "`8px`",
+          "right": "ennyivel tolódik lefelé az árnyék"
+        },
+        {
+          "left": "`10px`",
+          "right": "ennyire elmosódott a széle"
+        },
+        {
+          "left": "`gray`",
+          "right": "ilyen színű az árnyék"
+        }
+      ],
+      "extra": [
+        "ennyire kerekített a doboz sarka"
+      ],
+      "explanation": "A sorrend kötött: vízszintes eltolás, függőleges eltolás, elmosás, szín. A `text-shadow` ugyanígy épül fel.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "10.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow"
+    },
+    {
+      "id": "html-css-049",
+      "type": "matching",
+      "level": 2,
+      "question": "Mi történik a dobozzal?",
+      "pairs": [
+        {
+          "left": "`display: none`",
+          "right": "eltűnik, és a helye is megszűnik"
+        },
+        {
+          "left": "`visibility: hidden`",
+          "right": "nem látszik, nem is kattintható, de a helye megmarad"
+        },
+        {
+          "left": "`opacity: 0`",
+          "right": "nem látszik, de a helye megmarad, és kattintható is"
+        },
+        {
+          "left": "`overflow: hidden`",
+          "right": "látszik, csak a belőle kilógó tartalom nem"
+        }
+      ],
+      "explanation": "Eltüntetni többféleképpen lehet: a különbség az, hogy megmarad-e a helye, és elérhető-e még az elem.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "11.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-050",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Bootstrap-osztály mit csinál?",
+      "pairs": [
+        {
+          "left": "`mt-3`",
+          "right": "külső térközt ad az elem fölé"
+        },
+        {
+          "left": "`p-3`",
+          "right": "belső térközt ad mind a négy oldalon"
+        },
+        {
+          "left": "`text-center`",
+          "right": "középre igazítja a szöveget"
+        },
+        {
+          "left": "`d-none`",
+          "right": "elrejti az elemet"
+        }
+      ],
+      "extra": [
+        "három oszlop szélesre állítja az elemet"
+      ],
+      "explanation": "A segédosztályok neve a tulajdonság rövidítése: `m` margin, `p` padding, `t` top, `d` display. A szám a méret fokozata, nem képpont.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "15.4"
+      },
+      "checkedAt": "https://getbootstrap.com/docs/5.3/utilities/spacing/"
     }
   ]
 }

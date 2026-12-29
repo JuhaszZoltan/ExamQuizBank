@@ -338,6 +338,1328 @@
         "title": "Asana: Critical path method (angol)"
       },
       "checkedAt": "3 + max(5, 2) + 1 = 9"
+    },
+    {
+      "id": "project-management-011",
+      "type": "single",
+      "level": 1,
+      "question": "Mit határoz meg a projekt **terjedelme** (scope)?",
+      "options": [
+        {
+          "text": "Azt, hogy mi tartozik bele a projektbe, és mi nem.",
+          "correct": true,
+          "why": "Ehhez mérhető később minden új kérés."
+        },
+        {
+          "text": "Azt, hogy hány ember dolgozik egyszerre a projekten.",
+          "correct": false,
+          "why": "Ez a létszám, vagyis az erőforrások része."
+        },
+        {
+          "text": "Azt, hogy hány hétig tart a projekt az elejétől a végéig.",
+          "correct": false,
+          "why": "Ez az időtartam, az ütemterv adja meg."
+        },
+        {
+          "text": "Azt, hogy a projekt mekkora összegből valósítható meg.",
+          "correct": false,
+          "why": "Ez a költségkeret."
+        }
+      ],
+      "explanation": "A terjedelem a projekt határa: milyen eredményt kell átadni, és mi az, ami már nem a projekt dolga.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-terms",
+        "title": "Asana: Project management terms (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-terms"
+    },
+    {
+      "id": "project-management-012",
+      "type": "single",
+      "level": 1,
+      "question": "Kit nevezünk a projekt **érintettjének** (stakeholder)?",
+      "options": [
+        {
+          "text": "Akire a projekt hatással van, vagy aki hatással lehet rá.",
+          "correct": true,
+          "why": "Ilyen a megrendelő, a felhasználó, a csapattag, de egy hatóság is lehet."
+        },
+        {
+          "text": "Aki a projekt költségeinek legalább a felét ő maga fizeti ki.",
+          "correct": false,
+          "why": "A finanszírozó is érintett, de nem csak ő."
+        },
+        {
+          "text": "Aki a projektben a legtöbb feladatot végzi el.",
+          "correct": false,
+          "why": "A csapattagok is érintettek, de rajtuk kívül is vannak ilyenek."
+        },
+        {
+          "text": "Aki a projekt közben hibát vagy késést okozott.",
+          "correct": false,
+          "why": "Az érintettség nem felelősségre vonást jelent."
+        }
+      ],
+      "explanation": "Az érintetteket a projekt elején érdemes összeírni: mindegyiküknek más kell, és mást kell tudniuk.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-stakeholder",
+        "title": "Asana: Project stakeholders (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-stakeholder"
+    },
+    {
+      "id": "project-management-013",
+      "type": "single",
+      "level": 1,
+      "question": "Mi az ötletroham (brainstorming) első szakaszának alapszabálya?",
+      "options": [
+        {
+          "text": "Minden ötletet felírunk, értékelni csak később kezdünk.",
+          "correct": true,
+          "why": "Ha rögtön jön a kritika, sokan inkább hallgatnak."
+        },
+        {
+          "text": "Csak olyan ötlet hangozhat el, amely biztosan megvalósítható.",
+          "correct": false,
+          "why": "A megvalósíthatóságot a második szakaszban vizsgáljuk."
+        },
+        {
+          "text": "Minden ötletről azonnal szavazunk, mielőtt jön a következő.",
+          "correct": false,
+          "why": "A szavazás megakasztaná az ötletek áramlását."
+        },
+        {
+          "text": "Először a vezető mondja el az ötletét, a többiek azt bővítik.",
+          "correct": false,
+          "why": "Így a csapat könnyen ráállna egyetlen irányra."
+        }
+      ],
+      "explanation": "Első szakasz: sok ötlet, kritika nélkül. Második szakasz: csoportosítás, értékelés, választás.",
+      "learnMore": {
+        "url": "https://digitrans.foi.hr/repo/files/Brainstorming/Brainstorming-rules_hu.pdf",
+        "title": "A brainstorming szabályai (PDF)"
+      },
+      "checkedAt": "https://digitrans.foi.hr/repo/files/Brainstorming/Brainstorming-rules_hu.pdf"
+    },
+    {
+      "id": "project-management-014",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik a **megrendelő** feladata egy szoftverprojektben?",
+      "options": [
+        {
+          "text": "Megmondja, mire van szüksége, és átveszi az eredményt.",
+          "correct": true,
+          "why": "Ő tudja, mire kell a program, és ő dönt az elfogadásáról."
+        },
+        {
+          "text": "Kiosztja a napi feladatokat a fejlesztők között.",
+          "correct": false,
+          "why": "Ez a projektvezető vagy maga a csapat dolga."
+        },
+        {
+          "text": "Kiválasztja a programban használt osztályokat és metódusokat.",
+          "correct": false,
+          "why": "Ez szakmai döntés, a fejlesztőké."
+        },
+        {
+          "text": "Megírja a program tesztjeit, és kijavítja a hibákat.",
+          "correct": false,
+          "why": "Ez a fejlesztők és a tesztelők munkája."
+        }
+      ],
+      "explanation": "A megrendelő azt mondja meg, **mit** vár; azt, hogy **hogyan** készül el, a csapat dönti el.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-015",
+      "type": "single",
+      "level": 1,
+      "question": "Miért bontjuk a projektet kisebb feladatokra?",
+      "options": [
+        {
+          "text": "Mert a kis feladat megbecsülhető, kiosztható és követhető.",
+          "correct": true,
+          "why": "Egy „weboldal elkészítése” feladatról nehéz megmondani, meddig tart, és hol tart."
+        },
+        {
+          "text": "Mert így a projekt összes munkaideje a felére csökken.",
+          "correct": false,
+          "why": "A bontástól a munka mennyisége nem lesz kevesebb."
+        },
+        {
+          "text": "Mert így elég a projekt végén, egyszer ellenőrizni az eredményt.",
+          "correct": false,
+          "why": "Éppen ellenkezőleg: a részeredmények menet közben ellenőrizhetők."
+        },
+        {
+          "text": "Mert így minden feladat egyszerre kezdhető el.",
+          "correct": false,
+          "why": "A feladatok egy része továbbra is egymásra épül."
+        }
+      ],
+      "explanation": "A feladatlebontás (WBS) az ütemterv, a költségbecslés és a munkamegosztás alapja.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-terms",
+        "title": "Asana: Project management terms (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-terms"
+    },
+    {
+      "id": "project-management-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a projektindító megbeszélés (kick-off) célja?",
+      "options": [
+        {
+          "text": "Hogy mindenki ugyanazt értse a célon, a szerepeken és a határidőkön.",
+          "correct": true,
+          "why": "A közös kiindulópont sok későbbi félreértést megelőz."
+        },
+        {
+          "text": "Hogy a csapat átadja a megrendelőnek az elkészült terméket és a leírását.",
+          "correct": false,
+          "why": "Ez a projekt végén, az átadáskor történik."
+        },
+        {
+          "text": "Hogy a résztvevők összegezzék, mi sikerült a projektben, és mi nem.",
+          "correct": false,
+          "why": "Ez a záró értékelés."
+        },
+        {
+          "text": "Hogy a csapat eldöntse, kinek mennyi prémium jár a munkáért.",
+          "correct": false,
+          "why": "A bérezés nem ennek a megbeszélésnek a témája."
+        }
+      ],
+      "explanation": "A munka megkezdése előtt a csapat és a főbb érintettek egyszer végigbeszélik a projektet.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-phases",
+        "title": "Asana: Project management phases (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-phases; https://asana.com/resources/project-management-terms"
+    },
+    {
+      "id": "project-management-017",
+      "type": "single",
+      "level": 1,
+      "question": "Az ütemtervben az „adatbázis elkészítése” a „lekérdezések megírása” **előfeltétele**. Mit jelent ez?",
+      "options": [
+        {
+          "text": "A lekérdezések írása csak a kész adatbázis után kezdhető el.",
+          "correct": true,
+          "why": "Az előfeltételnek be kell fejeződnie, mielőtt a ráépülő feladat indul."
+        },
+        {
+          "text": "A két feladatot ugyanannak az embernek kell elvégeznie.",
+          "correct": false,
+          "why": "Az előfeltétel a sorrendről szól, nem arról, ki dolgozik rajta."
+        },
+        {
+          "text": "Az adatbázis elkészítése a fontosabb, a másik el is maradhat.",
+          "correct": false,
+          "why": "A függőség nem fontossági sorrend; mindkettőre szükség van."
+        },
+        {
+          "text": "A két feladatot ugyanazon a napon kell befejezni.",
+          "correct": false,
+          "why": "Egymás után jönnek, tehát éppen nem egyszerre érnek véget."
+        }
+      ],
+      "explanation": "Az egymásra épülő feladatok sorrendje kötött; ami nem épül egymásra, az egy időben is végezhető.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/critical-path-method"
+    },
+    {
+      "id": "project-management-018",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a haszna annak, ha a csapat a projekt lezárásakor leírja a tapasztalatait?",
+      "options": [
+        {
+          "text": "A következő projektben elkerülhetők az ismert hibák.",
+          "correct": true,
+          "why": "A leírt tapasztalat akkor is megmarad, ha a csapat tagjai cserélődnek."
+        },
+        {
+          "text": "Kiderül, melyik csapattag felelős a késésért.",
+          "correct": false,
+          "why": "A cél a tanulás; ha bűnbakot keresnek, senki sem beszél őszintén."
+        },
+        {
+          "text": "A megrendelő emiatt később fizeti ki a munkát.",
+          "correct": false,
+          "why": "A tapasztalatok összegzése a csapat belső munkája."
+        },
+        {
+          "text": "A projekt határideje utólag is meghosszabbítható lesz.",
+          "correct": false,
+          "why": "A projekt ekkor már véget ért."
+        }
+      ],
+      "explanation": "Mi ment jól, mi nem, mit csinálnánk másképp: ez a záró értékelés három kérdése.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-phases",
+        "title": "Asana: Project management phases (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-phases"
+    },
+    {
+      "id": "project-management-019",
+      "type": "single",
+      "level": 1,
+      "question": "Mit nevezünk a projektben **kockázatnak**?",
+      "options": [
+        {
+          "text": "Bizonytalan eseményt, amely hatással lehet a projekt céljaira.",
+          "correct": true,
+          "why": "Lehet, hogy bekövetkezik, lehet, hogy nem; ezért kell rá előre készülni."
+        },
+        {
+          "text": "Olyan hibát, amelyet a csapat már megtalált az elkészült programban.",
+          "correct": false,
+          "why": "Ami már megtörtént, az probléma, nem kockázat."
+        },
+        {
+          "text": "Olyan feladatot, amelyhez a csapatnak nincs kedve.",
+          "correct": false,
+          "why": "A kedv hiánya nehézség lehet, de nem ez a fogalom jelentése."
+        },
+        {
+          "text": "Olyan költséget, amely a tervben eleve szerepel.",
+          "correct": false,
+          "why": "A tervezett költség ismert, nem bizonytalan."
+        }
+      ],
+      "explanation": "Kockázat: megtörténhet. Probléma: már megtörtént. A kockázatra előre, nyugodtan lehet tervet készíteni.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/work-management/project-management/project-risk-management",
+        "title": "Atlassian: What is project risk management? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/work-management/project-management/project-risk-management"
+    },
+    {
+      "id": "project-management-020",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik a legjobban megfogalmazott projektcél?",
+      "options": [
+        {
+          "text": "„Május 31-ig 20 tanár tudjon a rendszerben termet foglalni.”",
+          "correct": true,
+          "why": "Van benne határidő, mérhető eredmény, és kiderül, kinek mire kell."
+        },
+        {
+          "text": "„A lehető leghamarabb legyen egy nagyon jó teremfoglaló rendszerünk.”",
+          "correct": false,
+          "why": "A „hamar” és a „nagyon jó” nem mérhető, így nem dönthető el, teljesült-e."
+        },
+        {
+          "text": "„A teremfoglaló rendszer C# nyelven, ASP.NET Core-ban készüljön.”",
+          "correct": false,
+          "why": "Ez megvalósítási mód; nem derül ki, mit kell elérni."
+        },
+        {
+          "text": "„A csapat minden héten dolgozzon a teremfoglaló rendszeren.”",
+          "correct": false,
+          "why": "Ez tevékenység, nem elérendő eredmény."
+        }
+      ],
+      "explanation": "A jó cél konkrét, mérhető, elérhető, fontos, és határideje van (angol rövidítéssel: SMART).",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-terms",
+        "title": "Asana: Project management terms (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-terms; a példa saját"
+    },
+    {
+      "id": "project-management-021",
+      "type": "single",
+      "level": 2,
+      "question": "A vártnál lassabban haladtok, és biztos, hogy nem készül el minden funkció. Melyik készüljön el először?",
+      "options": [
+        {
+          "text": "Az, amely nélkül a program nem használható.",
+          "correct": true,
+          "why": "Ha csak ez készül el, a megrendelő már akkor is kap valamit, ami működik."
+        },
+        {
+          "text": "Az, amelyik a legkevesebb munkával elkészül.",
+          "correct": false,
+          "why": "A gyors siker jólesik, de lehet, hogy a program lényege marad ki."
+        },
+        {
+          "text": "Az, amelyik a legérdekesebb a fejlesztőknek.",
+          "correct": false,
+          "why": "A sorrendet a megrendelő haszna dönti el, nem a csapat kedve."
+        },
+        {
+          "text": "Az, amelyiket a megrendelő utoljára említette.",
+          "correct": false,
+          "why": "Az említés sorrendje semmit sem mond a fontosságról."
+        }
+      ],
+      "explanation": "Priorizálás: előbb a nélkülözhetetlen, aztán a fontos, és ha marad idő, a „jó, ha van”.",
+      "learnMore": {
+        "url": "https://thedigitalprojectmanager.com/hu/uncategorized-hu/eisenhower-matrix-hogyan-rangsorold-okosan-a-feladataidat/",
+        "title": "Eisenhower-mátrix: hogyan rangsorold okosan a feladataidat?"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-022",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik a **proaktív** (megelőző) hozzáállás?",
+      "options": [
+        {
+          "text": "Az átadás elé két tartaléknapot terveznek, hátha közbejön valami.",
+          "correct": true,
+          "why": "Előre számolnak a nehézséggel, mielőtt bekövetkezne."
+        },
+        {
+          "text": "A szerver leállása után egy órán belül visszaállítják a tegnapi mentést.",
+          "correct": false,
+          "why": "Gyors és hasznos, de a már bekövetkezett bajra válaszol: reaktív."
+        },
+        {
+          "text": "A megrendelő panasza után kijavítják a lassú keresést, és bocsánatot kérnek.",
+          "correct": false,
+          "why": "A javítás a panasz következménye, tehát reaktív."
+        },
+        {
+          "text": "A késés miatt a hétvégén is dolgoznak, hogy behozzák a lemaradást.",
+          "correct": false,
+          "why": "A már kialakult késést kezelik, nem megelőzik."
+        }
+      ],
+      "explanation": "Reaktív: a megtörtént problémára válaszol. Proaktív: megelőzi, vagy előre felkészül rá.",
+      "learnMore": {
+        "url": "https://nulab.com/learn/project-management/reactive-vs-proactive-how-to-be-the-best-manager-in-all-situations/",
+        "title": "Nulab: Reactive vs. proactive (angol)"
+      },
+      "checkedAt": "https://nulab.com/learn/project-management/reactive-vs-proactive-how-to-be-the-best-manager-in-all-situations/"
+    },
+    {
+      "id": "project-management-023",
+      "type": "single",
+      "level": 2,
+      "question": "A kritikus úton lévő egyik feladat két nappal tovább tart a tervezettnél. Semmi más nem változik. Mi lesz a projekt befejezésével?",
+      "options": [
+        {
+          "text": "Két nappal később fejeződik be.",
+          "correct": true,
+          "why": "A kritikus úton nincs tartalékidő, minden késés továbbgördül."
+        },
+        {
+          "text": "Nem változik, mert a többi feladat halad.",
+          "correct": false,
+          "why": "A projekt akkor van kész, ha a leghosszabb lánc is lefutott."
+        },
+        {
+          "text": "Egy nappal később fejeződik be, mert a késés megoszlik.",
+          "correct": false,
+          "why": "A késés nem oszlik meg, a láncban minden utána jövő feladat tolódik."
+        },
+        {
+          "text": "Csak akkor csúszik, ha ez az utolsó feladat.",
+          "correct": false,
+          "why": "A lánc bármelyik tagjának késése a végét tolja el."
+        }
+      ],
+      "explanation": "Kritikus út: a leghosszabb, egymásra épülő feladatokból álló lánc. Ezeket a feladatokat kell a legjobban figyelni.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/critical-path-method"
+    },
+    {
+      "id": "project-management-024",
+      "type": "single",
+      "level": 2,
+      "question": "Két fejlesztő napok óta vitatkozik azon, melyik adatbázis-kezelőt használják. A munka emiatt áll. Mit tegyen a projektvezető?",
+      "options": [
+        {
+          "text": "Közösen összevetik a két megoldást a projekt igényei szerint, és döntenek.",
+          "correct": true,
+          "why": "A vita személyesből szakmaivá válik, és határidőn belül lezárul."
+        },
+        {
+          "text": "Megvárja, amíg a két fejlesztő magától megegyezik egymással.",
+          "correct": false,
+          "why": "A munka addig is áll, a feszültség pedig nő."
+        },
+        {
+          "text": "Mindkét megoldást elkészítteti, és a végén kiválasztja a jobbat.",
+          "correct": false,
+          "why": "Kétszer annyi munka, holott a szempontok alapján előre is lehet dönteni."
+        },
+        {
+          "text": "Az egyik fejlesztőt átteszi egy másik projektre, hogy végleg megszűnjön a vita.",
+          "correct": false,
+          "why": "A vita szakmai kérdésről szól; egy ember elvesztése ennél nagyobb kár."
+        }
+      ],
+      "explanation": "A szakmai vita hasznos, ha közös szempontok szerint zajlik, és döntéssel ér véget.",
+      "learnMore": {
+        "url": "https://resources.transitionnetwork.org/hu/?p=398",
+        "title": "Konfliktusstílusok"
+      },
+      "checkedAt": "https://resources.transitionnetwork.org/hu/?p=398; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-025",
+      "type": "single",
+      "level": 2,
+      "question": "A táblázat négy kockázatot mutat. Melyikkel foglalkozzon először a csapat?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "Kockázat                              Esély    Hatás",
+          "A külső fizetési szolgáltatás késik   nagy     nagy",
+          "A csapat szervere leég                kicsi    nagy",
+          "Elfogy a nyomtatópapír                nagy     kicsi",
+          "Megváltozik az iroda nyitvatartása    kicsi    kicsi"
+        ]
+      },
+      "options": [
+        {
+          "text": "A külső fizetési szolgáltatás késik",
+          "correct": true,
+          "why": "Valószínű is, és nagy kárt is okozna."
+        },
+        {
+          "text": "A csapat szervere leég",
+          "correct": false,
+          "why": "Nagy kár lenne, de alig valószínű; mentés kell rá, de nem ez a legsürgetőbb."
+        },
+        {
+          "text": "Elfogy a nyomtatópapír",
+          "correct": false,
+          "why": "Valószínű, de alig okoz gondot."
+        },
+        {
+          "text": "Megváltozik az iroda nyitvatartása",
+          "correct": false,
+          "why": "Nem is valószínű, és nem is okoz nagy gondot."
+        }
+      ],
+      "explanation": "A kockázatokat két szempont szerint rangsoroljuk: mekkora az esélye, és mekkora a hatása.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/work-management/project-management/risk-matrix",
+        "title": "Atlassian: What is a risk matrix? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/work-management/project-management/risk-matrix"
+    },
+    {
+      "id": "project-management-026",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik heti beszámolóból tudja meg a megrendelő a legtöbbet a projekt állásáról?",
+      "options": [
+        {
+          "text": "„A belépés kész. A keresés két napot késik, mert hiányzik a terméklista. Kérjük szerdáig.”",
+          "correct": true,
+          "why": "Kiderül, mi van kész, mi késik, miért, és kinek mi a teendője."
+        },
+        {
+          "text": "„Minden rendben halad, a csapat nagyon lelkes, a jövő héten ugyanilyen lendülettel folytatjuk.”",
+          "correct": false,
+          "why": "Kedves, de nem derül ki belőle, mi készült el."
+        },
+        {
+          "text": "„A héten összesen 74 órát dolgoztunk, és 3120 sor kódot írtunk hat különböző fájlba.”",
+          "correct": false,
+          "why": "A ráfordított idő és a sorok száma nem mutatja, mennyi van kész."
+        },
+        {
+          "text": "„A `SearchService` átkerült DI-be, a DTO-k mappelése kész, a CI zöld.”",
+          "correct": false,
+          "why": "A megrendelő ezt nem érti; a beszámoló nyelvét az olvasóhoz kell igazítani."
+        }
+      ],
+      "explanation": "A jó beszámoló három dolgot mond el: mi van kész, mi akadt el, és kinek mit kell tennie.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "PTT 3.6 témaköre (beszámolás); a példák sajátok"
+    },
+    {
+      "id": "project-management-027",
+      "type": "single",
+      "level": 3,
+      "question": "Mindegyik feladatra van szabad ember. Hány napot késhet a **C** feladat úgy, hogy a projekt befejezése ne csússzon?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "A: 3 nap, azonnal kezdhető",
+          "B: 6 nap, az A után",
+          "C: 2 nap, az A után",
+          "D: 1 nap, a B és a C után"
+        ]
+      },
+      "options": [
+        {
+          "text": "4",
+          "correct": true,
+          "why": "A B 6 napig tart, a C 2 napig, és a D mindkettőre vár: 6 − 2 = 4 nap a tartalék."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "why": "Nulla tartaléka a kritikus úton lévő feladatoknak van: itt az A, a B és a D."
+        },
+        {
+          "text": "2",
+          "correct": false,
+          "why": "Ennyi a C feladat hossza, nem a tartalékideje."
+        },
+        {
+          "text": "6",
+          "correct": false,
+          "why": "Ennyi a B hossza; ha a C hatot késne, az A után csak a 8. napra lenne kész, a B viszont már a 6. napra."
+        }
+      ],
+      "explanation": "Tartalékidő (float): ennyit késhet egy feladat a projekt csúszása nélkül. A párhuzamos ágak hosszának különbségéből adódik.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "6 − 2 = 4; https://asana.com/resources/critical-path-method"
+    },
+    {
+      "id": "project-management-028",
+      "type": "single",
+      "level": 3,
+      "question": "Az ikonok (4 nap) és a képernyőtervek (5 nap) nem épülnek egymásra, de mindkettőt csak a csapat egyetlen grafikusa tudja elkészíteni, és egyszerre egy feladaton dolgozik. Legkevesebb hány nap alatt készül el a kettő?",
+      "options": [
+        {
+          "text": "9 nap",
+          "correct": true,
+          "why": "Ugyanaz az ember végzi őket, ezért csak egymás után mehetnek: 4 + 5."
+        },
+        {
+          "text": "5 nap",
+          "correct": false,
+          "why": "Két grafikussal lenne ennyi, mert akkor egy időben haladhatnának."
+        },
+        {
+          "text": "4 nap",
+          "correct": false,
+          "why": "Ennyi idő alatt még a képernyőtervek sem készülnek el."
+        },
+        {
+          "text": "4,5 nap",
+          "correct": false,
+          "why": "Az átlagnak itt nincs jelentése: a teljes munka 9 nap."
+        }
+      ],
+      "explanation": "Hiába párhuzamosítható két feladat a tervben, ha ugyanaz az erőforrás kell hozzájuk. Itt a grafikus a szűk keresztmetszet.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "4 + 5 = 9"
+    },
+    {
+      "id": "project-management-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy késésben lévő szoftverprojekthez a határidő előtt két héttel négy új fejlesztőt vesznek fel. Miért nem gyorsul fel tőlük a munka, sőt lassulhat is?",
+      "options": [
+        {
+          "text": "Mert a régi tagok ideje az új emberek betanítására és az egyeztetésre megy el.",
+          "correct": true,
+          "why": "Az újak eleinte nem termelnek, a kapcsolattartás viszont mindenkinek több lesz."
+        },
+        {
+          "text": "Mert az új fejlesztők bére miatt elfogy a projekt eszközökre és licencekre szánt kerete.",
+          "correct": false,
+          "why": "Ez költségprobléma; a lassulást nem ez magyarázza."
+        },
+        {
+          "text": "Mert egy programot egyszerre csak egy ember módosíthat a verziókezelőben.",
+          "correct": false,
+          "why": "A verziókezelő éppen azt teszi lehetővé, hogy többen dolgozzanak egyszerre."
+        },
+        {
+          "text": "Mert a határidő a létszám növelésekor automatikusan előrébb kerül.",
+          "correct": false,
+          "why": "A határidő a létszámtól nem változik."
+        }
+      ],
+      "explanation": "Brooks törvénye: a késésben lévő szoftverprojekt új emberektől még jobban késik. Kevesebb feladattal több esély van tartani a határidőt.",
+      "learnMore": {
+        "url": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month",
+        "title": "Wikipedia: The Mythical Man-Month (angol)"
+      },
+      "checkedAt": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month"
+    },
+    {
+      "id": "project-management-030",
+      "type": "single",
+      "level": 3,
+      "question": "A projektnek hamarabb kell elkészülnie. Egyetlen feladatra kaptok egy plusz embert, akivel az a feladat két nappal rövidebb lesz. Melyikre tegyétek?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "Terv:       2 nap, azonnal kezdhető",
+          "Program:    8 nap, a terv után",
+          "Szövegek:   4 nap, a terv után",
+          "Fotók:      3 nap, a terv után",
+          "Átadás:     1 nap, a program, a szövegek és a fotók után"
+        ]
+      },
+      "options": [
+        {
+          "text": "A „Program” feladatra",
+          "correct": true,
+          "why": "Ez a leghosszabb láncon van: 2 + 8 + 1 = 11 nap helyett 9 nap lesz a projekt."
+        },
+        {
+          "text": "A „Szövegek” feladatra",
+          "correct": false,
+          "why": "Ez úgyis hamarabb elkészül, mint a program, a rövidítése semmit sem változtat."
+        },
+        {
+          "text": "A „Fotók” feladatra",
+          "correct": false,
+          "why": "Ez is a program elkészülte előtt végez, a projekt vége nem kerül előrébb."
+        },
+        {
+          "text": "Mindegy, melyikre, a projekt két nappal rövidül",
+          "correct": false,
+          "why": "A projekt csak akkor rövidül, ha a leghosszabb lánc rövidül."
+        }
+      ],
+      "explanation": "Gyorsítani a kritikus úton érdemes; máshol a plusz ember csak a tartalékidőt növeli.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "2 + 8 + 1 = 11; 2 + 6 + 1 = 9; más feladat rövidítésekor 11 marad"
+    },
+    {
+      "id": "project-management-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Jelöld be mindazt, ami **minden** projektre jellemző!",
+      "options": [
+        {
+          "text": "Van kezdete és vége.",
+          "correct": true,
+          "why": "A projekt időben határolt."
+        },
+        {
+          "text": "Meghatározott cél elérésére indul.",
+          "correct": true,
+          "why": "A cél teljesülése alapján dönthető el, sikeres volt-e."
+        },
+        {
+          "text": "Rendszeresen, ugyanúgy ismétlődik.",
+          "correct": false,
+          "why": "Ez a folyamatos működésre (napi feladatokra) igaz; a projekt egyszeri."
+        },
+        {
+          "text": "Szoftver készül benne.",
+          "correct": false,
+          "why": "Egy épület, egy rendezvény vagy egy kutatás is lehet projekt."
+        }
+      ],
+      "explanation": "Projekt: egyszeri, időben határolt munka egy meghatározott eredményért.",
+      "learnMore": {
+        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
+        "title": "Wikipédia: Projektmenedzsment"
+      },
+      "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
+    },
+    {
+      "id": "project-management-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy webáruház elkészítésének költségvetését írjátok. Jelöld be az összes **költséget**!",
+      "options": [
+        {
+          "text": "A fejlesztők munkabére",
+          "correct": true,
+          "why": "Szoftverprojektnél általában ez a legnagyobb tétel."
+        },
+        {
+          "text": "A fizetős képszerkesztő előfizetése",
+          "correct": true,
+          "why": "A projekthez vásárolt szoftver költség."
+        },
+        {
+          "text": "A webtárhely díja",
+          "correct": true,
+          "why": "A működéshez fizetni kell érte."
+        },
+        {
+          "text": "Az áruházban eladott termékek ára",
+          "correct": false,
+          "why": "Ez az áruház bevétele, nem a projekt kiadása."
+        }
+      ],
+      "explanation": "Költség minden, amiért a projekt fizet: munka, eszköz, licenc, szolgáltatás.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-033",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be mindazt, ami várhatóan **növeli** egy csapat motivációját!",
+      "options": [
+        {
+          "text": "Beleszólhatnak abba, hogyan oldják meg a feladatukat.",
+          "correct": true,
+          "why": "Amiről maga dönt az ember, azt jobban a sajátjának érzi."
+        },
+        {
+          "text": "Rendszeresen látják, mire használják a munkájukat.",
+          "correct": true,
+          "why": "A látható haszon értelmet ad a feladatnak."
+        },
+        {
+          "text": "A jó megoldást a vezető a csapat előtt is elismeri.",
+          "correct": true,
+          "why": "Az elismerés visszajelzés arról, hogy a munka számít."
+        },
+        {
+          "text": "A vezető a hibákat mindig az egész csapat előtt kéri számon.",
+          "correct": false,
+          "why": "A megszégyenítéstől az emberek inkább eltitkolják a hibát."
+        }
+      ],
+      "explanation": "Önállóság, értelmes cél, elismerés: a fizetés mellett ezek is ösztönöznek.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/blog/leadership/motivation-theory",
+        "title": "Atlassian: Motivation theories (angol)"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be mindazt, amitől egy projektmegbeszélés eredményesebb lesz!",
+      "options": [
+        {
+          "text": "A résztvevők előre megkapják a témákat.",
+          "correct": true,
+          "why": "Így felkészülten érkeznek."
+        },
+        {
+          "text": "A döntéseket felelőssel és határidővel leírják.",
+          "correct": true,
+          "why": "Enélkül egy hét múlva mindenki másra emlékszik."
+        },
+        {
+          "text": "Csak az vesz részt, akit a téma érint.",
+          "correct": true,
+          "why": "Aki nem érintett, annak elég a leírt eredmény."
+        },
+        {
+          "text": "Addig tart, amíg minden felmerülő téma sorra kerül.",
+          "correct": false,
+          "why": "Az új témáknak külön időpont kell, különben a megbeszélés parttalan lesz."
+        }
+      ],
+      "explanation": "Előre kiadott témák, kötött idő, leírt döntések.",
+      "learnMore": {
+        "url": "https://asana.com/resources/run-effective-meetings-agenda-tips",
+        "title": "Asana: How to run effective meetings (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/run-effective-meetings-agenda-tips"
+    },
+    {
+      "id": "project-management-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Csapatot állítasz össze egy mobilalkalmazás elkészítéséhez. Jelöld be az összes jó szempontot!",
+      "options": [
+        {
+          "text": "Együtt legyen meg bennük minden szükséges tudás.",
+          "correct": true,
+          "why": "Nem egy embernek kell mindent tudnia, hanem a csapatnak."
+        },
+        {
+          "text": "Legyen elég idejük a projektre a megadott hetekben.",
+          "correct": true,
+          "why": "A legjobb szakember sem segít, ha közben máshol dolgozik."
+        },
+        {
+          "text": "Tudjanak másokkal egyeztetni és együtt dolgozni.",
+          "correct": true,
+          "why": "A csapatban egymás munkájára épül az eredmény."
+        },
+        {
+          "text": "Lehetőleg mindenki ugyanahhoz értsen, és ugyanúgy gondolkodjon.",
+          "correct": false,
+          "why": "Így több területhez senki sem értene, és kevesebbféle megoldás kerülne elő."
+        }
+      ],
+      "explanation": "Tudás, idő, együttműködés: a csapat akkor jó, ha a tagok kiegészítik egymást.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be mindazt, ami egy szokásos Gantt-diagramról **leolvasható**!",
+      "options": [
+        {
+          "text": "Mikor kezdődik egy feladat",
+          "correct": true,
+          "why": "A sáv bal széle mutatja."
+        },
+        {
+          "text": "Mely feladatok zajlanak egy időben",
+          "correct": true,
+          "why": "Ezek sávjai az időtengelyen átfedik egymást."
+        },
+        {
+          "text": "Milyen hosszúra tervezték a feladatot",
+          "correct": true,
+          "why": "A sáv hossza mutatja."
+        },
+        {
+          "text": "Milyen minőségű lett az elkészült munka",
+          "correct": false,
+          "why": "A diagram az időről szól, a minőséget más módon kell ellenőrizni."
+        }
+      ],
+      "explanation": "A Gantt-diagram vízszintes tengelye az idő, minden feladat egy sáv.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "https://www.mek.oszk.hu/14000/14009/14009.pdf"
+    },
+    {
+      "id": "project-management-037",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy projekt állása a 4. hét végén. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "text",
+        "lines": [
+          "Feladat       Terv        Tény",
+          "Látványterv   1. hét      1. hét, kész",
+          "Adatbázis     1–2. hét    1–3. hét, kész",
+          "Program       3–5. hét    még nem kezdődött el",
+          "",
+          "A program csak a kész adatbázisra épül."
+        ]
+      },
+      "options": [
+        {
+          "text": "Az adatbázis a tervezettnél hosszabb idő alatt készült el.",
+          "correct": true,
+          "why": "Két hét helyett három hétig tartott."
+        },
+        {
+          "text": "A program a terv szerint már elkezdődött volna.",
+          "correct": true,
+          "why": "A terv a 3. hétre tette a kezdést."
+        },
+        {
+          "text": "A látványterv késése okozta az adatbázis késését.",
+          "correct": false,
+          "why": "A látványterv időben elkészült, és a két feladat nem is épül egymásra."
+        },
+        {
+          "text": "A program a terv szerinti időben, az 5. hét végén elkészülhet.",
+          "correct": false,
+          "why": "Három hétre tervezték, és a 4. hét végéig el sem kezdődött."
+        }
+      ],
+      "explanation": "Terv és tény összevetése: nemcsak azt kell nézni, mi késik, hanem azt is, mit tol maga előtt.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "a táblázatból levezetve"
+    },
+    {
+      "id": "project-management-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "A megrendelő hetente kér egy-egy „apróságot”. A csapat szó nélkül megcsinálja mindet, a tervet nem módosítják. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A sok kis kérés együtt a határidőt is veszélyezteti.",
+          "correct": true,
+          "why": "Egyenként jelentéktelenek, összeadva heteket vihetnek el."
+        },
+        {
+          "text": "Minden kérésnél meg kellene becsülni az idejét és a költségét.",
+          "correct": true,
+          "why": "A megrendelő csak így tud dönteni, megéri-e neki."
+        },
+        {
+          "text": "Amíg egy kérés egy napnál rövidebb, a projektre nincs hatása.",
+          "correct": false,
+          "why": "Tíz ilyen kérés már két munkahét."
+        },
+        {
+          "text": "Az új kéréseket a projekt indulása után el kell utasítani.",
+          "correct": false,
+          "why": "Változtatni lehet, de tudatosan: a terv, a határidő vagy a költség módosításával."
+        }
+      ],
+      "explanation": "A terjedelem észrevétlen növekedése (scope creep) ellen az segít, ha minden változást leírnak, megbecsülnek és jóváhagynak.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-terms",
+        "title": "Asana: Project management terms (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-terms"
+    },
+    {
+      "id": "project-management-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy szoftverprojektben melyik szereplő mit csinál?",
+      "pairs": [
+        {
+          "left": "fejlesztő",
+          "right": "megírja a program kódját"
+        },
+        {
+          "left": "tesztelő",
+          "right": "hibákat keres az elkészült változatban"
+        },
+        {
+          "left": "felülettervező (UI/UX)",
+          "right": "megtervezi a képernyőket és a használatuk menetét"
+        },
+        {
+          "left": "rendszergazda",
+          "right": "beállítja a szervert, amelyen a program futni fog"
+        }
+      ],
+      "extra": [
+        "jóváhagyja a cég éves adóbevallását"
+      ],
+      "explanation": "Kis csapatban egy ember több szerepet is betölthet, de a szerepeket akkor is érdemes megnevezni.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "PTT 3.5 témaköre; a helyzet saját példa"
+    },
+    {
+      "id": "project-management-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik irat a projekt melyik lépésében készül el először?",
+      "pairs": [
+        {
+          "left": "kezdeményezés",
+          "right": "a cél és az indok rövid leírása, amelyet a döntéshozó jóváhagy"
+        },
+        {
+          "left": "tervezés",
+          "right": "ütemterv a feladatokkal és a határidőkkel"
+        },
+        {
+          "left": "végrehajtás",
+          "right": "heti beszámoló az elkészült feladatokról"
+        },
+        {
+          "left": "zárás",
+          "right": "átadás-átvételi jegyzőkönyv"
+        }
+      ],
+      "extra": [
+        "a tárhelyszolgáltató általános szerződési feltételei"
+      ],
+      "explanation": "A dokumentálás végigkíséri a projektet: minden lépésnek megvan a maga irata.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-management-phases",
+        "title": "Asana: Project management phases (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-management-phases; KKK 6. fejezet, 14. sor (dokumentálás)"
+    },
+    {
+      "id": "project-management-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy csapatban ki melyik szerepet tölti be a viselkedése alapján?",
+      "pairs": [
+        {
+          "left": "ötletgazda",
+          "right": "szokatlan megoldásokat vet fel"
+        },
+        {
+          "left": "koordinátor",
+          "right": "a célra figyel, és mindenkit szóhoz juttat"
+        },
+        {
+          "left": "megvalósító",
+          "right": "a tervből kivitelezhető lépéseket csinál"
+        },
+        {
+          "left": "befejező",
+          "right": "a végén megkeresi és kijavítja az apró hibákat"
+        }
+      ],
+      "extra": [
+        "a csapaton kívülről ellenőrzi a könyvelést"
+      ],
+      "explanation": "Belbin csapatszerepei szerint a jó csapatban többféle viselkedés egészíti ki egymást; ez nem azonos a munkakörrel.",
+      "learnMore": {
+        "url": "https://www.belbin.com/about/belbin-team-roles",
+        "title": "Belbin: Team roles (angol)"
+      },
+      "checkedAt": "https://www.belbin.com/about/belbin-team-roles"
+    },
+    {
+      "id": "project-management-042",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy iskolai menzarendelő program készül. Ki milyen érintett ebben a projektben?",
+      "pairs": [
+        {
+          "left": "az iskola igazgatója, aki a programot kérte és kifizeti",
+          "right": "megrendelő"
+        },
+        {
+          "left": "a diák, aki ebédet rendel",
+          "right": "felhasználó"
+        },
+        {
+          "left": "a cég, amelytől a szervert bérlik",
+          "right": "beszállító"
+        },
+        {
+          "left": "a programozó, aki a rendelőoldalt írja",
+          "right": "csapattag"
+        }
+      ],
+      "extra": [
+        "versenytárs"
+      ],
+      "explanation": "A megrendelő és a felhasználó gyakran nem ugyanaz az ember, ezért mindkettőt meg kell kérdezni.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-stakeholder",
+        "title": "Asana: Project stakeholders (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-stakeholder; a példa saját"
+    },
+    {
+      "id": "project-management-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Mit érdemes tenni az egyes feladatokkal a sürgős–fontos (Eisenhower-) mátrix szerint?",
+      "pairs": [
+        {
+          "left": "sürgős és fontos",
+          "right": "azonnal elvégezni"
+        },
+        {
+          "left": "fontos, de nem sürgős",
+          "right": "időpontot kijelölni rá"
+        },
+        {
+          "left": "sürgős, de nem fontos",
+          "right": "másnak átadni, ha lehet"
+        },
+        {
+          "left": "nem sürgős, nem fontos",
+          "right": "elhagyni"
+        }
+      ],
+      "extra": [
+        "minden nap elölről kezdeni"
+      ],
+      "explanation": "A fontos, de nem sürgős feladat szorul ki a legkönnyebben, pedig ha marad rá idő, kevesebb lesz a sürgős.",
+      "learnMore": {
+        "url": "https://thedigitalprojectmanager.com/hu/uncategorized-hu/eisenhower-matrix-hogyan-rangsorold-okosan-a-feladataidat/",
+        "title": "Eisenhower-mátrix: hogyan rangsorold okosan a feladataidat?"
+      },
+      "checkedAt": "https://thedigitalprojectmanager.com/hu/uncategorized-hu/eisenhower-matrix-hogyan-rangsorold-okosan-a-feladataidat/"
+    },
+    {
+      "id": "project-management-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Az érintetteket két szempont szerint rendezitek: mekkora a befolyásuk, és mennyire érdekli őket a projekt. Hogyan tartsátok velük a kapcsolatot?",
+      "pairs": [
+        {
+          "left": "nagy befolyás, nagy érdeklődés",
+          "right": "rendszeresen egyeztetni velük, bevonni őket a döntésekbe"
+        },
+        {
+          "left": "nagy befolyás, kis érdeklődés",
+          "right": "röviden, a lényeges eredményekről tájékoztatni őket"
+        },
+        {
+          "left": "kis befolyás, nagy érdeklődés",
+          "right": "részletesen tájékoztatni őket, jóváhagyást nem kérve"
+        },
+        {
+          "left": "kis befolyás, kis érdeklődés",
+          "right": "elég néha, külön ráfordítás nélkül tájékoztatni őket"
+        }
+      ],
+      "extra": [
+        "eltitkolni előlük a projekt létezését"
+      ],
+      "explanation": "Az érintett-térkép (stakeholder map) segít eldönteni, kire mennyi idő jusson.",
+      "learnMore": {
+        "url": "https://asana.com/resources/project-stakeholder",
+        "title": "Asana: Project stakeholders (angol)"
+      },
+      "checkedAt": "https://asana.com/resources/project-stakeholder"
+    },
+    {
+      "id": "project-management-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Két csapattag nem ért egyet. Melyik mondat melyik konfliktuskezelési módra jellemző?",
+      "pairs": [
+        {
+          "left": "„Keressünk olyan megoldást, amely mindkettőnknek jó!”",
+          "right": "együttműködés"
+        },
+        {
+          "left": "„Engedek a felében, ha te is engedsz a másik felében.”",
+          "right": "kompromisszum"
+        },
+        {
+          "left": "„Legyen úgy, ahogy te szeretnéd, nekem nem fontos.”",
+          "right": "alkalmazkodás"
+        },
+        {
+          "left": "„Hagyjuk ezt most, beszéljünk másról!”",
+          "right": "elkerülés"
+        }
+      ],
+      "extra": [
+        "versengés"
+      ],
+      "explanation": "Egyik mód sem mindig jó: fontos ügyben az együttműködés éri meg, apróságnál az engedés is elég.",
+      "learnMore": {
+        "url": "https://resources.transitionnetwork.org/hu/?p=398",
+        "title": "Konfliktusstílusok"
+      },
+      "checkedAt": "https://resources.transitionnetwork.org/hu/?p=398"
+    },
+    {
+      "id": "project-management-046",
+      "type": "matching",
+      "level": 3,
+      "question": "A csapat attól tart, hogy a rendezvény napján elromlik a bérelt szerver. Melyik válasz melyik kockázatkezelési mód?",
+      "pairs": [
+        {
+          "left": "Olyan megoldást választanak, amelyhez nem is kell szerver.",
+          "right": "a kockázat elkerülése"
+        },
+        {
+          "left": "Beállítanak egy tartalék szervert is.",
+          "right": "a kockázat csökkentése"
+        },
+        {
+          "left": "Olyan szerződést kötnek, amely szerint a kárt a biztosító fizeti.",
+          "right": "a kockázat áthárítása"
+        },
+        {
+          "left": "Megbeszélik, hogy a kis esély miatt nem tesznek semmit.",
+          "right": "a kockázat elfogadása"
+        }
+      ],
+      "extra": [
+        "a kockázat eltitkolása"
+      ],
+      "explanation": "Az elfogadás is tudatos döntés: akkor jó, ha a védekezés többe kerülne, mint maga a kár.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/work-management/project-management/risk-mitigation",
+        "title": "Atlassian: What is risk mitigation? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/work-management/project-management/risk-mitigation"
+    },
+    {
+      "id": "project-management-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Három feladatot ugyanaz az ember végez, egymás után: 2 nap, 4 nap, 5 nap. A három feladat összesen ____ napig tart.",
+      "answers": [
+        "11",
+        "tizenegy"
+      ],
+      "explanation": "Az egymás után végzett feladatok ideje összeadódik: 2 + 4 + 5 = 11 nap.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "2 + 4 + 5 = 11"
+    },
+    {
+      "id": "project-management-048",
+      "type": "fill",
+      "level": 2,
+      "question": "Két fejlesztő 5 napig dolgozik a projekten, naponta 6-6 órát. A tervbe összesen ____ munkaórát kell beírni.",
+      "answers": [
+        "60",
+        "hatvan"
+      ],
+      "explanation": "Munkaóra: létszám × napok × napi óra, vagyis 2 × 5 × 6 = 60. A naptárban ez csak 5 nap: az időtartam és a munkamennyiség két külön adat.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "2 × 5 × 6 = 60"
+    },
+    {
+      "id": "project-management-049",
+      "type": "fill",
+      "level": 2,
+      "question": "A feladatok becsült költsége összesen 800 ezer forint, és erre 10% tartalékot terveztek a váratlan kiadásokra. A teljes költségkeret ____ ezer forint.",
+      "answers": [
+        "880",
+        "nyolcszáznyolcvan",
+        "nyolcszaznyolcvan"
+      ],
+      "explanation": "A tartalék 80 ezer forint, vele együtt a keret 880 ezer forint. Tartalék nélkül az első váratlan kiadás felborítaná a tervet.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "800 × 1,1 = 880"
+    },
+    {
+      "id": "project-management-050",
+      "type": "fill",
+      "level": 3,
+      "question": "A projekt 40 egyforma méretű feladatból áll. Az első 4 hétben 16 készült el. Ha a tempó nem változik, a projekt az indulásától számítva összesen ____ hétig tart.",
+      "answers": [
+        "10",
+        "tíz",
+        "tiz"
+      ],
+      "explanation": "Hetente 16 : 4 = 4 feladat készül el, a 40 feladathoz 40 : 4 = 10 hét kell. A követés így ad előrejelzést, nem csak visszatekintést.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "16/4 = 4; 40/4 = 10"
     }
   ]
 }

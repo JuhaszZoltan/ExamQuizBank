@@ -179,7 +179,7 @@
         "url": "https://developer.wordpress.org/plugins/hooks/filters/",
         "title": "WordPress Plugin Handbook: Filters"
       },
-      "checkedAt": "https://developer.wordpress.org/reference/hooks/the_content/; az apply_filters hívási lánca saját PHP-utánzattal lefuttatva (nem élő WordPressen)"
+      "checkedAt": "https://developer.wordpress.org/reference/hooks/the_content/; lefuttatva: WordPress 6.5 (próbatelepítés)"
     },
     {
       "id": "cms-006",
@@ -359,6 +359,1437 @@
         "title": "WordPress: Roles and Capabilities"
       },
       "checkedAt": "https://wordpress.org/documentation/article/roles-and-capabilities/"
+    },
+    {
+      "id": "cms-011",
+      "type": "single",
+      "level": 1,
+      "question": "Egy sportegyesületnek öt önkéntes írja a híreit, egyikük sem programozó. Naponta többször frissítenek, otthonról is. Melyik megoldás illik hozzájuk?",
+      "options": [
+        {
+          "text": "tartalomkezelő rendszer, mindenkinek saját belépéssel",
+          "correct": true,
+          "why": "A böngészőből szerkeszthetnek, és mindenki csak a saját jogaival él."
+        },
+        {
+          "text": "kézzel írt HTML-oldalak, amelyeket FTP-vel töltenek fel a szerverre",
+          "correct": false,
+          "why": "Minden hírhez HTML-t kellene írniuk, és könnyen felülírnák egymás munkáját."
+        },
+        {
+          "text": "JavaScript-keretrendszer, a hírek szövege a forráskódban",
+          "correct": false,
+          "why": "Minden új hírhez módosítani és újra közzétenni kellene a programot."
+        },
+        {
+          "text": "egyetlen szövegszerkesztős fájl, naponta PDF-ként feltöltve",
+          "correct": false,
+          "why": "A PDF telefonon nehezen olvasható, és nem lesz belőle kereshető hírfolyam."
+        }
+      ],
+      "explanation": "A tartalomkezelő rendszer ott hasznos, ahol gyakran változik a tartalom, és azok szerkesztik, akik nem írnak kódot.",
+      "learnMore": {
+        "url": "https://www.joomla.org/about-joomla.html",
+        "title": "Joomla!: What is a CMS?"
+      },
+      "checkedAt": "https://www.joomla.org/about-joomla.html"
+    },
+    {
+      "id": "cms-012",
+      "type": "single",
+      "level": 2,
+      "question": "Ugyanazokat a cikkeket a webhely, a mobilalkalmazás és a kirakatban álló kijelző is mutatja, mindegyik saját kinézettel. Melyik megoldás való erre?",
+      "options": [
+        {
+          "text": "fej nélküli (headless) CMS, amely API-n át adja a tartalmat",
+          "correct": true,
+          "why": "Egyszer kell megírni a cikket, és mindhárom felület lekérheti."
+        },
+        {
+          "text": "hagyományos CMS, három különböző témával",
+          "correct": false,
+          "why": "Egy webhelyen egyszerre egy téma aktív, és a mobilalkalmazásnak nem HTML-oldal kell."
+        },
+        {
+          "text": "három külön CMS, mindegyikbe bemásolva a cikkek",
+          "correct": false,
+          "why": "Minden javítást háromszor kellene elvégezni, és előbb-utóbb eltérnének."
+        },
+        {
+          "text": "statikus weboldal, a cikkek szövege a HTML-ben",
+          "correct": false,
+          "why": "A tartalom és a kinézet összekeveredik, a másik két felület nehezen használja."
+        }
+      ],
+      "explanation": "A fej nélküli (headless) CMS csak tárolja és kezeli a tartalmat, és API-n át adja ki. A megjelenítés, vagyis a „fej”, külön program.",
+      "learnMore": {
+        "url": "https://www.techtarget.com/searchcontentmanagement/definition/headless-CMS-headless-content-management-system",
+        "title": "TechTarget: Headless CMS"
+      },
+      "checkedAt": "https://www.techtarget.com/searchcontentmanagement/definition/headless-CMS-headless-content-management-system"
+    },
+    {
+      "id": "cms-013",
+      "type": "single",
+      "level": 1,
+      "question": "Mit kapsz, amikor tárhelyet (hosting) bérelsz egy WordPress-webhelyhez?",
+      "options": [
+        {
+          "text": "helyet egy szerveren a fájloknak és az adatbázisnak",
+          "correct": true,
+          "why": "A látogatók böngészője ettől a kiszolgálótól kéri az oldalakat."
+        },
+        {
+          "text": "egy nevet, amelyet a látogatók a címsorba írnak",
+          "correct": false,
+          "why": "Ez a domain, amelyet külön kell bejegyeztetni."
+        },
+        {
+          "text": "egy kész kinézetet, amelyet csak ki kell tölteni",
+          "correct": false,
+          "why": "Ez a téma, a tárhelytől független."
+        },
+        {
+          "text": "egy programot, amellyel a saját gépeden szerkeszted az oldalt",
+          "correct": false,
+          "why": "A szerkesztőfelület a WordPress része, és a böngészőben fut."
+        }
+      ],
+      "explanation": "A tárhely az a kiszolgáló, ahol a webhely lakik; a domain csak a neve, amely odavezet. A kettő külön szolgáltatás, bár sokszor együtt árulják.",
+      "learnMore": {
+        "url": "https://learn.wordpress.org/lesson/wordpress-essentials-domains-and-hosting/",
+        "title": "Learn WordPress: Domains and hosting"
+      },
+      "checkedAt": "https://learn.wordpress.org/lesson/wordpress-essentials-domains-and-hosting/"
+    },
+    {
+      "id": "cms-014",
+      "type": "single",
+      "level": 2,
+      "question": "Egy forgalmas webáruház WordPress-beépülőjének nagy frissítése jelent meg. Hogyan csökkented a legjobban a leállás kockázatát?",
+      "options": [
+        {
+          "text": "Előbb a webhely másolatán próbálod ki, és mentés is készül.",
+          "correct": true,
+          "why": "Ha a másolaton gond van, az éles webhelyen semmi nem történt."
+        },
+        {
+          "text": "Azonnal frissítesz, és közben figyeled a látogatók panaszait.",
+          "correct": false,
+          "why": "Így a vásárlók találják meg a hibát, és a rendelések is elveszhetnek."
+        },
+        {
+          "text": "A frissítést kihagyod, mert a mostani változat jól működik.",
+          "correct": false,
+          "why": "A frissítés biztonsági javítást is tartalmazhat, a régi változat sebezhető marad."
+        },
+        {
+          "text": "Éjjel frissítesz, amikor kevés a látogató, mentés nélkül.",
+          "correct": false,
+          "why": "Kevesebben látják a hibát, de mentés nélkül nincs hová visszaállni."
+        }
+      ],
+      "explanation": "A tesztkörnyezet (staging) az éles webhely másolata: ott derüljön ki a hiba, ne a vásárlók előtt.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/reference/functions/wp_get_environment_type/",
+        "title": "WordPress: wp_get_environment_type()"
+      },
+      "checkedAt": "https://developer.wordpress.org/reference/functions/wp_get_environment_type/, https://developer.wordpress.org/advanced-administration/security/backup/"
+    },
+    {
+      "id": "cms-015",
+      "type": "single",
+      "level": 2,
+      "question": "Kijavítottad az árat egy WordPress-oldalon. Bejelentkezve az új árat látod, a vásárlók viszont még a régit. A webhelyen gyorsítótár-beépülő működik. Mi a legvalószínűbb ok?",
+      "options": [
+        {
+          "text": "A látogatók egy korábban elmentett oldalt kapnak.",
+          "correct": true,
+          "why": "A bejelentkezett szerkesztőnek ezt általában kihagyja a beépülő, ezért látod te az újat."
+        },
+        {
+          "text": "Az oldal módosítása csak piszkozatként mentődött el.",
+          "correct": false,
+          "why": "Akkor az oldalt megnyitva te is a régi árat látnád."
+        },
+        {
+          "text": "A vásárlók szerepköre nem engedi az új ár megtekintését.",
+          "correct": false,
+          "why": "A közzétett oldal mindenkinek látszik, belépés nélkül is."
+        },
+        {
+          "text": "Az adatbázis csak éjszaka veszi át a módosításokat.",
+          "correct": false,
+          "why": "A mentés azonnal az adatbázisba kerül."
+        }
+      ],
+      "explanation": "A gyorsítótár (cache) az elkészült oldalt elmenti, és a látogatóknak azt adja. Gyorsabb, de módosítás után frissíteni vagy üríteni kell.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/performance/cache/",
+        "title": "WordPress: Cache"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/performance/cache/"
+    },
+    {
+      "id": "cms-016",
+      "type": "single",
+      "level": 1,
+      "question": "Egy WordPress-webhelyen négy beépülőt már nem használtok. Mi a legjobb megoldás?",
+      "options": [
+        {
+          "text": "Kikapcsoljátok, és törlitek is őket.",
+          "correct": true,
+          "why": "A fájljaik is eltűnnek, így nem jelentenek kockázatot."
+        },
+        {
+          "text": "Kikapcsoljátok, de a helyükön maradnak.",
+          "correct": false,
+          "why": "A fájlok a szerveren maradnak, és egy ismert hibájuk kihasználható."
+        },
+        {
+          "text": "Bekapcsolva maradnak, ha frissítitek őket.",
+          "correct": false,
+          "why": "Fölöslegesen lassítanak, és minden beépülő újabb hibalehetőség."
+        },
+        {
+          "text": "A nevüket átírjátok, hogy ne legyenek felismerhetők.",
+          "correct": false,
+          "why": "Az elrejtés nem védelem, a hibás kód ugyanúgy ott marad."
+        }
+      ],
+      "explanation": "A szerveren maradt kód akkor is támadható, ha a beépülő ki van kapcsolva. Amire nincs szükség, azt távolítsd el.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+        "title": "WordPress: Hardening WordPress"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+    },
+    {
+      "id": "cms-017",
+      "type": "single",
+      "level": 2,
+      "question": "Az átépítés alatt álló WordPress-webhelyen bejelölöd, hogy a keresők ne vegyék fel a találataik közé. Mi lesz a hatása?",
+      "options": [
+        {
+          "text": "A keresők kérést kapnak, a látogatók továbbra is elérik.",
+          "correct": true,
+          "why": "Aki ismeri a címet, az ugyanúgy megnyithatja az oldalt."
+        },
+        {
+          "text": "Az oldalakat csak bejelentkezett felhasználók nyithatják meg.",
+          "correct": false,
+          "why": "Ehhez jelszó vagy külön beállítás kellene, ez a jelzés nem zár ki senkit."
+        },
+        {
+          "text": "A webhely minden címe hibaüzenetet ad a látogatóknak.",
+          "correct": false,
+          "why": "Az oldalak változatlanul megjelennek, csak egy sor kerül a fejlécükbe."
+        },
+        {
+          "text": "A korábbi találatok azonnal eltűnnek minden keresőből.",
+          "correct": false,
+          "why": "A kereső csak a következő látogatásakor olvassa a jelzést, és ő dönt róla."
+        }
+      ],
+      "explanation": "A beállítás egy `noindex` jelzést tesz az oldalak fejlécébe. Ez kérés a keresőknek, nem védelem: a tartalmat belépéshez kell kötni, ha titkos.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/settings-reading-screen/",
+        "title": "WordPress: Settings Reading screen"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/settings-reading-screen/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-018",
+      "type": "single",
+      "level": 1,
+      "question": "Egy WordPress-cikk címe most `pelda.hu/?p=123`. Olvashatóbbat szeretnél, például `pelda.hu/teli-tabor`. Mit kell átállítani?",
+      "options": [
+        {
+          "text": "az állandó hivatkozások (permalink) szerkezetét",
+          "correct": true,
+          "why": "Ez szabja meg, miből álljon össze a cím, például a bejegyzés nevéből."
+        },
+        {
+          "text": "a webhely domainjét egy hosszabb névre",
+          "correct": false,
+          "why": "A domain a cím eleje, a cikkek címének végén nem változtat."
+        },
+        {
+          "text": "a cikk szerzőjének megjelenő nevét",
+          "correct": false,
+          "why": "A szerző neve a cikk mellett látszik, ennek a címnek nem része."
+        },
+        {
+          "text": "a cikk kategóriáját és a címkéit",
+          "correct": false,
+          "why": "Ezek csoportosítanak, a `?p=123` alakot nem váltják le."
+        }
+      ],
+      "explanation": "Az állandó hivatkozás (permalink) a tartalom végleges címe. A beszédes cím a látogatónak és a keresőnek is elárulja, miről szól az oldal.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/settings-permalinks-screen/",
+        "title": "WordPress: Settings Permalinks screen"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/settings-permalinks-screen/"
+    },
+    {
+      "id": "cms-019",
+      "type": "single",
+      "level": 1,
+      "question": "Egy WordPress-webhely nyitólapján a legújabb bejegyzések látszanak. Az ügyfél egy állandó bemutatkozó oldalt szeretne a helyükre. Mi a megoldás?",
+      "options": [
+        {
+          "text": "Készítesz egy oldalt, és a beállításokban azt jelölöd ki.",
+          "correct": true,
+          "why": "A bejegyzések listája közben egy másik oldalra kerülhet."
+        },
+        {
+          "text": "Törlöd az összes bejegyzést, és egyetlen újat írsz a helyükre.",
+          "correct": false,
+          "why": "A hírek elvesznek, és a következő bejegyzés megint a nyitólapra kerül."
+        },
+        {
+          "text": "A WordPress gyökerében lévő `index.php` fájlt írod át HTML-re.",
+          "correct": false,
+          "why": "Ez a rendszer fájlja: a webhely többi része is leállna."
+        },
+        {
+          "text": "Az oldalt `index` néven mented el, és magától az lesz a nyitólap.",
+          "correct": false,
+          "why": "A név nem számít, a nyitólapot a beállítás jelöli ki."
+        }
+      ],
+      "explanation": "A WordPress nyitólapja lehet a bejegyzések listája vagy egy kiválasztott oldal. Ez beállítás kérdése, kódolni nem kell hozzá.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/settings-reading-screen/",
+        "title": "WordPress: Settings Reading screen"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/settings-reading-screen/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-020",
+      "type": "single",
+      "level": 1,
+      "question": "A munkatársad véletlenül felülírta egy WordPress-oldal szövegének felét, és el is mentette. Mi a leggyorsabb javítás?",
+      "options": [
+        {
+          "text": "visszaállítani az oldal egy korábbi változatát",
+          "correct": true,
+          "why": "A korábbi mentések megmaradnak az oldal változatai között."
+        },
+        {
+          "text": "visszaállítani az egész webhelyet a heti mentésből",
+          "correct": false,
+          "why": "Működne, de a mentés óta történt összes többi változás elveszne."
+        },
+        {
+          "text": "a témát újratelepíteni, mert abban van a szöveg",
+          "correct": false,
+          "why": "A szöveg az adatbázisban van, a téma csak a kinézetét adja."
+        },
+        {
+          "text": "törölni az oldalt, mert a kukából a régi szöveg jön vissza",
+          "correct": false,
+          "why": "A kukából ugyanaz az elrontott szöveg állna vissza."
+        }
+      ],
+      "explanation": "A WordPress minden mentéskor eltesz egy változatot (revision). Ezek összehasonlíthatók, és bármelyik visszaállítható.",
+      "learnMore": {
+        "url": "https://make.wordpress.org/support/user-manual/posts/post-revisions/",
+        "title": "WordPress: Post Revisions"
+      },
+      "checkedAt": "https://make.wordpress.org/support/user-manual/posts/post-revisions/"
+    },
+    {
+      "id": "cms-021",
+      "type": "single",
+      "level": 2,
+      "question": "A telefonszámotok húsz WordPress-oldal alján szerepel, ugyanabban a dobozban. Azt szeretnéd, hogy változáskor egy helyen kelljen javítani. Mit használsz?",
+      "options": [
+        {
+          "text": "szinkronizált mintát (synced pattern)",
+          "correct": true,
+          "why": "Az oldalak ugyanarra a mintára hivatkoznak, ezért együtt változnak."
+        },
+        {
+          "text": "közönséges, nem szinkronizált mintát",
+          "correct": false,
+          "why": "Beszúráskor másolat készül belőle, amelyet külön kellene javítani."
+        },
+        {
+          "text": "húsz külön blokkot, azonos szöveggel",
+          "correct": false,
+          "why": "Ez a mostani helyzet: minden oldalt egyenként kellene átírni."
+        },
+        {
+          "text": "egy képet, amelyen a telefonszám látszik",
+          "correct": false,
+          "why": "A kép szövegét nem lehet kijelölni vagy felolvastatni, és telefonon sem hívható."
+        }
+      ],
+      "explanation": "A szinkronizált minta (synced pattern) egyetlen közös tartalom: bárhol módosítod, mindenhol megváltozik. A közönséges mintából minden beszúrás önálló másolat lesz.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/comparing-patterns-template-parts-and-reusable-blocks/",
+        "title": "WordPress: Comparing Patterns, Template Parts, and Synced Patterns"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/comparing-patterns-template-parts-and-reusable-blocks/"
+    },
+    {
+      "id": "cms-022",
+      "type": "single",
+      "level": 3,
+      "question": "Egy klasszikus WordPress-témában csak ezek a sablonok vannak: `index.php`, `page.php`, `archive.php`. Melyik jeleníti meg egyetlen **bejegyzés** oldalát?",
+      "options": [
+        {
+          "text": "`index.php`",
+          "correct": true,
+          "why": "Nincs `single.php` és `singular.php`, ezért a végső tartalék következik."
+        },
+        {
+          "text": "`page.php`",
+          "correct": false,
+          "why": "Ez az oldalaké (page), a bejegyzés (post) másik ágon keres sablont."
+        },
+        {
+          "text": "`archive.php`",
+          "correct": false,
+          "why": "Ez a listáké, például egy kategória bejegyzéseié, nem egyetlen bejegyzésé."
+        },
+        {
+          "text": "egyik sem, 404-es hiba lesz",
+          "correct": false,
+          "why": "Az `index.php` minden kérésre jó végső tartalék."
+        }
+      ],
+      "explanation": "A WordPress a legpontosabb sablonfájltól halad az általános felé. Bejegyzésnél a sor `single.php`, `singular.php`, végül `index.php`.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/basics/template-hierarchy/",
+        "title": "WordPress Theme Handbook: Template Hierarchy"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/basics/template-hierarchy/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-023",
+      "type": "single",
+      "level": 2,
+      "question": "Mit jelenít meg ez a sablonrészlet egy kategória oldalán?",
+      "code": {
+        "language": "php",
+        "lines": [
+          "<?php while (have_posts()) : the_post(); ?>",
+          "  <h2><?php the_title(); ?></h2>",
+          "<?php endwhile; ?>"
+        ]
+      },
+      "options": [
+        {
+          "text": "a kategória bejegyzéseinek a címét, egymás alatt",
+          "correct": true,
+          "why": "A ciklus minden lekérdezett bejegyzésnél egyszer lefut."
+        },
+        {
+          "text": "csak a legújabb bejegyzés címét, egyetlen sorban",
+          "correct": false,
+          "why": "Ehhez a lekérdezést kellene egy elemre szűkíteni, a ciklus az összesen végigmegy."
+        },
+        {
+          "text": "a webhely összes bejegyzésének és oldalának a címét",
+          "correct": false,
+          "why": "A lekérdezés az éppen megnyitott oldalhoz igazodik, itt a kategóriához."
+        },
+        {
+          "text": "a kategória nevét, annyiszor, ahány bejegyzés van benne",
+          "correct": false,
+          "why": "A `the_title()` az aktuális bejegyzés címét írja ki, nem a kategóriáét."
+        }
+      ],
+      "explanation": "Ez „a ciklus” (The Loop): a WordPress az oldal címe alapján már lekérdezte a megfelelő bejegyzéseket, a sablon ezeken megy végig. A `the_post()` lép a következőre.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/the-loop/",
+        "title": "WordPress Theme Handbook: The Loop"
+      },
+      "checkedAt": "lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-024",
+      "type": "single",
+      "level": 2,
+      "question": "Saját WordPress-témádhoz külön stíluslapot töltenél be. Mi az ajánlott módja?",
+      "options": [
+        {
+          "text": "`wp_enqueue_style()` egy `wp_enqueue_scripts` horogra kötött függvényben",
+          "correct": true,
+          "why": "Így a rendszer egyszer, a megfelelő helyen és sorrendben tölti be."
+        },
+        {
+          "text": "kézzel írt `<link rel=\"stylesheet\">` sor a téma `header.php` fájljában",
+          "correct": false,
+          "why": "Megjelenne, de a rendszer nem tud róla, így ütközhet vagy duplán töltődhet be."
+        },
+        {
+          "text": "a stílusok bemásolása minden bejegyzés szövegének az elejére",
+          "correct": false,
+          "why": "A tartalom és a kinézet összekeveredne, és minden módosítás sok munka lenne."
+        },
+        {
+          "text": "`echo` paranccsal kiírt `<style>` elem a téma `functions.php` fájljában",
+          "correct": false,
+          "why": "Ez az oldal kezdete előtt írna ki szöveget, és hibás HTML-t adna."
+        }
+      ],
+      "explanation": "Ha a témák és a beépülők mind a rendszeren keresztül kérik a fájljaikat, a WordPress tudja, mi van már betöltve, és jó sorrendbe teszi őket.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/core-concepts/including-assets/",
+        "title": "WordPress Theme Handbook: Including Assets"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/core-concepts/including-assets/"
+    },
+    {
+      "id": "cms-025",
+      "type": "single",
+      "level": 3,
+      "question": "A `twentytwentyfour` mappában lévő, „Twenty Twenty-Four” nevű témához készítettél gyermektémát. A `style.css` eleje látható. A WordPress hibásnak jelzi a témát. Mi a hiba?",
+      "code": {
+        "language": "css",
+        "lines": [
+          "/*",
+          "Theme Name: Pelda gyermektema",
+          "Template: Twenty Twenty-Four",
+          "*/"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `Template` sorban a szülő mappanevének kell állnia.",
+          "correct": true,
+          "why": "Itt `twentytwentyfour` lenne a jó érték."
+        },
+        {
+          "text": "A `Theme Name` sorban a szülő nevének kell állnia.",
+          "correct": false,
+          "why": "Ez a saját témád neve, bármi lehet."
+        },
+        {
+          "text": "Hiányzik a szülőtéma `style.css` fájljának a másolata.",
+          "correct": false,
+          "why": "A gyermektéma lényege, hogy a szülő fájljait nem kell átmásolni."
+        },
+        {
+          "text": "A megjegyzést a `functions.php` fájlba kell tenni.",
+          "correct": false,
+          "why": "A téma adatait a WordPress a `style.css` elejéről olvassa."
+        }
+      ],
+      "explanation": "A `Template` sor köti a gyermektémát a szülőhöz, és a szülő **mappájának** a nevét várja, nem a megjelenő nevét.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/core-concepts/main-stylesheet/",
+        "title": "WordPress Theme Handbook: Main Stylesheet"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/core-concepts/main-stylesheet/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-026",
+      "type": "single",
+      "level": 2,
+      "question": "A beépülőd minden új bejegyzés közzétételekor e-mailt küld a feliratkozóknak. A bejegyzésen nem változtat. Mire építed?",
+      "options": [
+        {
+          "text": "egy action horogra, `add_action()` hívással",
+          "correct": true,
+          "why": "A közzététel esemény, és a te függvényed ilyenkor lefut."
+        },
+        {
+          "text": "egy filter horogra, `add_filter()` hívással",
+          "correct": false,
+          "why": "A szűrő egy értéket alakít át és ad vissza, itt nincs mit módosítani."
+        },
+        {
+          "text": "egy rövidkódra, `add_shortcode()` hívással",
+          "correct": false,
+          "why": "A rövidkód akkor fut, amikor egy oldal megjelenik, nem közzétételkor."
+        },
+        {
+          "text": "a WordPress közzétevő függvényének átírására",
+          "correct": false,
+          "why": "A rendszer fájljait a következő frissítés felülírja."
+        }
+      ],
+      "explanation": "Az action azt jelenti: „ez most történt, tegyél valamit”. A filter azt: „itt egy érték, add vissza módosítva”.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/hooks/",
+        "title": "WordPress Plugin Handbook: Hooks"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/hooks/filters/, https://developer.wordpress.org/apis/hooks/action-reference/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-027",
+      "type": "single",
+      "level": 3,
+      "question": "Egy oldal szövege: „Nyitva: [ora] óráig.” Hol jelenik meg a `18`?",
+      "code": {
+        "language": "php",
+        "lines": [
+          "add_shortcode(\"ora\", \"show_hour\");",
+          "",
+          "function show_hour() {",
+          "    echo \"18\";",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "a bekezdés előtt, a szövegen kívül",
+          "correct": true,
+          "why": "Az `echo` a szöveg feldolgozása közben ír ki, a rövidkód helyére pedig semmi nem kerül."
+        },
+        {
+          "text": "a rövidkód helyén: „Nyitva: 18 óráig.”",
+          "correct": false,
+          "why": "Ehhez `return \"18\";` kellene."
+        },
+        {
+          "text": "sehol, csak a „Nyitva:  óráig.” szöveg látszik",
+          "correct": false,
+          "why": "Az `echo` kiírja a számot, csak rossz helyre."
+        },
+        {
+          "text": "sehol, a szövegben a „[ora]” jelsor marad",
+          "correct": false,
+          "why": "A rövidkód létezik és lefut, ezért a jelsor eltűnik a szövegből."
+        }
+      ],
+      "explanation": "A rövidkód (shortcode) függvényének **vissza kell adnia** a szöveget, a WordPress azt teszi a rövidkód helyére. Az `echo` azonnal kiír, még mielőtt az oldal szövege megjelenne.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/reference/functions/add_shortcode/",
+        "title": "WordPress: add_shortcode()"
+      },
+      "checkedAt": "https://developer.wordpress.org/reference/functions/add_shortcode/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-028",
+      "type": "single",
+      "level": 2,
+      "question": "Egy könyvtár WordPress-webhelyén a könyveket a hírektől külön, saját menüpont alatt kell kezelni, külön listával. Melyik eszköz való erre?",
+      "options": [
+        {
+          "text": "saját tartalomtípus (custom post type)",
+          "correct": true,
+          "why": "A `register_post_type()` új típust vesz fel, külön kezelőfelülettel."
+        },
+        {
+          "text": "„Könyvek” kategória a bejegyzéseknél",
+          "correct": false,
+          "why": "A könyvek a hírek közé keverednének, és a kezelőfelületük is közös lenne."
+        },
+        {
+          "text": "„Könyvek” nevű szerepkör",
+          "correct": false,
+          "why": "A szerepkör a felhasználók jogait adja meg, nem a tartalom fajtáját."
+        },
+        {
+          "text": "minden könyvhöz egy új widget",
+          "correct": false,
+          "why": "A widget az oldal kiegészítő eleme, nem kereshető tartalom."
+        }
+      ],
+      "explanation": "A saját tartalomtípus (custom post type) ugyanúgy szerkeszthető, mint a bejegyzés, de külön listája, címe és sablonja lehet.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/post-types/",
+        "title": "WordPress Plugin Handbook: Custom Post Types"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/post-types/, https://developer.wordpress.org/reference/functions/register_post_type/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-029",
+      "type": "single",
+      "level": 3,
+      "question": "A beépülőd űrlapja törli a kijelölt adatot. Kizárólag azt ellenőrzi, hogy adminisztrátor küldte-e. Milyen támadás marad lehetséges?",
+      "options": [
+        {
+          "text": "Egy idegen oldal az adminisztrátor nevében küld kérést.",
+          "correct": true,
+          "why": "A böngésző a sütiket is elküldi, ezért a jogosultság rendben lévőnek látszik."
+        },
+        {
+          "text": "Egy belépés nélküli látogató közvetlenül meghívja a törlést.",
+          "correct": false,
+          "why": "Őt az adminisztrátori jog ellenőrzése kiszűri."
+        },
+        {
+          "text": "Egy szerkesztő jogú felhasználó más adatait törli ki.",
+          "correct": false,
+          "why": "Ő sem adminisztrátor, ezért az ellenőrzés megállítja."
+        },
+        {
+          "text": "Egy támadó a hálózaton elolvassa az elküldött űrlapot.",
+          "correct": false,
+          "why": "Ez ellen a HTTPS véd, a kérés eredetének ellenőrzése nem."
+        }
+      ],
+      "explanation": "A CSRF a belépett felhasználó böngészőjével küldet el egy kérést. A WordPressben a nonce bizonyítja, hogy a kérés a saját űrlapodról jött; a jogosultságot mellette is ellenőrizni kell.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/news/2023/08/understand-and-use-wordpress-nonces-properly/",
+        "title": "WordPress: Understand and use WordPress nonces properly"
+      },
+      "checkedAt": "https://developer.wordpress.org/apis/security/common-vulnerabilities/, https://developer.wordpress.org/news/2023/08/understand-and-use-wordpress-nonces-properly/"
+    },
+    {
+      "id": "cms-030",
+      "type": "single",
+      "level": 2,
+      "question": "A beépülőd a látogató által beírt várost keresi az adatbázisban. Melyik sor **biztonságos**?",
+      "options": [
+        {
+          "text": "`$wpdb->prepare(\"SELECT * FROM shops WHERE city = %s\", $city)`",
+          "correct": true,
+          "why": "A `$city` csak adatként kerül a lekérdezésbe, bármit írnak bele."
+        },
+        {
+          "text": "`\"SELECT * FROM shops WHERE city = '\" . $city . \"'\"`",
+          "correct": false,
+          "why": "Egy aposztróffal a látogató kiléphet a szövegből, és átírhatja a lekérdezést."
+        },
+        {
+          "text": "`\"SELECT * FROM shops WHERE city = '$city'\"`",
+          "correct": false,
+          "why": "Ez ugyanaz az összefűzés, csak rövidebben írva."
+        },
+        {
+          "text": "`\"SELECT * FROM shops WHERE city = '\" . trim($city) . \"'\"`",
+          "correct": false,
+          "why": "A `trim` csak a szóközöket vágja le a két végéről, a támadást nem akadályozza meg."
+        }
+      ],
+      "explanation": "A `prepare()` az értéket a `%s` vagy `%d` helyére teszi, és közben ártalmatlanítja. A kívülről jött szöveget soha ne fűzd közvetlenül az SQL-be.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/apis/security/common-vulnerabilities/",
+        "title": "WordPress: Common Vulnerabilities"
+      },
+      "checkedAt": "https://developer.wordpress.org/apis/security/common-vulnerabilities/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-031",
+      "type": "single",
+      "level": 2,
+      "question": "A beépülődnek saját adatbázistábla kell. Mikor hozod létre?",
+      "options": [
+        {
+          "text": "a beépülő bekapcsolásakor, `register_activation_hook()` segítségével",
+          "correct": true,
+          "why": "Ez egyszer fut le, mielőtt a beépülő dolgozni kezd."
+        },
+        {
+          "text": "minden oldalbetöltéskor, a beépülő fő fájljának az elején",
+          "correct": false,
+          "why": "Minden látogatónál fölöslegesen lefutna, és lassítaná a webhelyet."
+        },
+        {
+          "text": "a beépülő kikapcsolásakor, `register_deactivation_hook()` segítségével",
+          "correct": false,
+          "why": "Akkor már késő: addig tábla nélkül kellett volna működnie."
+        },
+        {
+          "text": "kézzel, minden webhelyen, a telepítési útmutató alapján",
+          "correct": false,
+          "why": "A felhasználó sokszor nem fér hozzá az adatbázishoz, és könnyen hibázik."
+        }
+      ],
+      "explanation": "Az aktiválási horog a beépülő bekapcsolásakor fut le: ez a helye az egyszeri előkészületeknek, például egy tábla vagy az alapbeállítások létrehozásának.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/plugin-basics/activation-deactivation-hooks/",
+        "title": "WordPress Plugin Handbook: Activation / Deactivation Hooks"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/plugin-basics/activation-deactivation-hooks/"
+    },
+    {
+      "id": "cms-032",
+      "type": "single",
+      "level": 3,
+      "question": "Egy felhasználó hibakeresés miatt kikapcsolta, majd újra bekapcsolta a beépülődet, és minden beállítása elveszett. Mit rontottál el?",
+      "options": [
+        {
+          "text": "A beállításokat már kikapcsoláskor törlöd.",
+          "correct": true,
+          "why": "A takarítás helye az `uninstall.php` vagy az eltávolítási horog."
+        },
+        {
+          "text": "A beállításokat az adatbázisban tárolod, nem fájlban.",
+          "correct": false,
+          "why": "Az adatbázis a jó hely, a kikapcsolás magától nem töröl belőle."
+        },
+        {
+          "text": "A beépülő fő fájljában nem adtál meg verziószámot.",
+          "correct": false,
+          "why": "A verziószám a frissítésekhez kell, az adatokat nem érinti."
+        },
+        {
+          "text": "Az adatokat nem mentetted el a témaváltás előtt.",
+          "correct": false,
+          "why": "Témaváltás nem történt, és az a beépülő adatait nem is érintené."
+        }
+      ],
+      "explanation": "A kikapcsolás átmeneti is lehet, ezért az adatoknak meg kell maradniuk. A beállítások és a táblák törlése az eltávolítás (uninstall) dolga.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/",
+        "title": "WordPress Plugin Handbook: Uninstall Methods"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/"
+    },
+    {
+      "id": "cms-033",
+      "type": "single",
+      "level": 3,
+      "question": "Egy beépülő bekapcsolása után az egész WordPress-webhely hibát ad, az adminisztrációs felület is. FTP-vel eléred a fájlokat. Mi a leggyorsabb megoldás, amely más adatot nem érint?",
+      "options": [
+        {
+          "text": "átnevezed a beépülő mappáját",
+          "correct": true,
+          "why": "A WordPress nem találja a fájljait, ezért nélküle indul el."
+        },
+        {
+          "text": "átnevezed a `wp-config.php` fájlt",
+          "correct": false,
+          "why": "Ebben vannak az adatbázis adatai: nélküle a webhely telepítésre várna."
+        },
+        {
+          "text": "újratelepíted a WordPresst üres adatbázissal",
+          "correct": false,
+          "why": "A bejegyzések, a felhasználók és a beállítások is elvesznének."
+        },
+        {
+          "text": "átnevezed az éppen használt téma mappáját",
+          "correct": false,
+          "why": "A hiba a beépülőben van, a téma nélkül ugyanúgy jelentkezne."
+        }
+      ],
+      "explanation": "A WordPress csak a helyén talált beépülőt tölti be. Ha a mappája más nevet kap, a beépülő kikapcsol, és újra be tudsz lépni.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/faq-troubleshooting/",
+        "title": "WordPress: FAQ Troubleshooting"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/faq-troubleshooting/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-034",
+      "type": "single",
+      "level": 3,
+      "question": "Egy ritkán látogatott WordPress-webhelyen a reggel 8-ra ütemezett bejegyzés csak délben jelent meg. A szerver órája jó. Mi a magyarázat?",
+      "options": [
+        {
+          "text": "Az ütemezett feladatok oldalbetöltéskor futnak le, és délig nem jött látogató.",
+          "correct": true,
+          "why": "Az első látogatás indította el a közzétételt."
+        },
+        {
+          "text": "Az ütemezett bejegyzést egy szerkesztőnek délben még kézzel jóvá kellett hagynia.",
+          "correct": false,
+          "why": "Az ütemezett bejegyzés jóváhagyás nélkül, magától megjelenik."
+        },
+        {
+          "text": "A bejegyzés 8-kor megjelent, de a keresők csak délben vették észre.",
+          "correct": false,
+          "why": "A webhelyen való megjelenés nem függ a keresőktől."
+        },
+        {
+          "text": "A WordPress naponta egyszer, délben dolgozza fel az összes ütemezett feladatot.",
+          "correct": false,
+          "why": "Nincs ilyen rögzített időpont, a feladatok a látogatásokhoz kötődnek."
+        }
+      ],
+      "explanation": "A WordPress saját ütemezője (WP-Cron) oldalbetöltéskor nézi meg, van-e esedékes feladat. Pontos időzítéshez a szerver valódi ütemezőjével kell meghívni.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/cron/",
+        "title": "WordPress Plugin Handbook: Cron"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/cron/"
+    },
+    {
+      "id": "cms-035",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi segíti, hogy a kereső jól értse és megtalálja egy CMS-sel készült webhely oldalait? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "Minden oldalnak saját, a tartalmát leíró címe van.",
+          "correct": true,
+          "why": "A cím jelenik meg a találati listán."
+        },
+        {
+          "text": "Az oldalak webcíme értelmes szavakból áll.",
+          "correct": true,
+          "why": "A `/teli-tabor` többet mond, mint a `/?p=123`."
+        },
+        {
+          "text": "A képeknek van alternatív szövegük.",
+          "correct": true,
+          "why": "A kereső ebből tudja, mit ábrázol a kép."
+        },
+        {
+          "text": "A fontos kulcsszó minden mondatban szerepel.",
+          "correct": false,
+          "why": "Ez kulcsszóhalmozás: a látogatót zavarja, a kereső pedig bünteti."
+        },
+        {
+          "text": "Ugyanaz a szöveg több oldalon is olvasható.",
+          "correct": false,
+          "why": "Az ismétlődő tartalom nem ad többet, a kereső csak az egyiket választja ki."
+        }
+      ],
+      "explanation": "A keresőoptimalizálás (SEO) alapja az, ami a látogatónak is jó: beszédes cím, érthető szerkezet, leírt képek.",
+      "learnMore": {
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "title": "Google: SEO Starter Guide"
+      },
+      "checkedAt": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "id": "cms-036",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi növeli egy WordPress-webhely biztonságát? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "a rendszer, a témák és a beépülők rendszeres frissítése",
+          "correct": true,
+          "why": "A frissítések az ismert biztonsági hibákat is javítják."
+        },
+        {
+          "text": "kétlépcsős belépés az adminisztrátoroknak",
+          "correct": true,
+          "why": "Az ellopott jelszó önmagában nem elég a belépéshez."
+        },
+        {
+          "text": "minden felhasználónak csak a munkájához kellő szerepkör",
+          "correct": true,
+          "why": "Egy ellopott fiókkal így kisebb kárt lehet okozni."
+        },
+        {
+          "text": "a nem használt témák és beépülők törlése",
+          "correct": true,
+          "why": "Ami nincs a szerveren, azt nem lehet megtámadni."
+        },
+        {
+          "text": "fizetős beépülők ingyenes, „feltört” változata egy fórumról",
+          "correct": false,
+          "why": "Ezekbe gyakran rejtenek kártékony kódot, és frissítést sem kapnak."
+        }
+      ],
+      "explanation": "Az elavult beépülő és a gyenge jelszó két gyakori támadási pont. A frissítés és a szűk jogosultság mindkettő kárát csökkenti.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+        "title": "WordPress: Hardening WordPress"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+    },
+    {
+      "id": "cms-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz egy WordPress-webhely jó biztonsági mentésére? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A fájlok és az adatbázis is benne van.",
+          "correct": true,
+          "why": "A képek a fájlok között, a szövegek az adatbázisban vannak."
+        },
+        {
+          "text": "Egy példánya a webhely szerverétől külön helyen van.",
+          "correct": true,
+          "why": "Ha a szerver tönkremegy vagy feltörik, a rajta lévő mentés is odaveszhet."
+        },
+        {
+          "text": "Frissítés előtt is készül, nem csak naptár szerint.",
+          "correct": true,
+          "why": "Ha a frissítés hibát okoz, a legutóbbi állapot visszaállítható."
+        },
+        {
+          "text": "Elég a legutolsó példányt megtartani belőle.",
+          "correct": false,
+          "why": "Ha a hiba vagy a feltörés napokig rejtve maradt, az utolsó mentés is hibás."
+        },
+        {
+          "text": "A változatok (revision) miatt a szövegeket nem kell menteni.",
+          "correct": false,
+          "why": "A változatok is az adatbázisban vannak, azzal együtt vesznek el."
+        }
+      ],
+      "explanation": "A teljes mentés fájlokból és adatbázisból áll, és legalább egy példánya nem a webhely szerverén van.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/",
+        "title": "WordPress: Backups"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/security/backup/"
+    },
+    {
+      "id": "cms-038",
+      "type": "multiple",
+      "level": 1,
+      "question": "Két hasonló, ingyenes WordPress-beépülő közül választasz. Mit érdemes megnézned? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "mikor frissítették utoljára",
+          "correct": true,
+          "why": "A régóta nem frissített beépülőben javítatlan hibák lehetnek."
+        },
+        {
+          "text": "kipróbálták-e a te WordPress-változatoddal",
+          "correct": true,
+          "why": "A nem egyező változat hibát okozhat."
+        },
+        {
+          "text": "melyiknek nagyobb a letölthető fájlja",
+          "correct": false,
+          "why": "A méret nem mond semmit a minőségről."
+        },
+        {
+          "text": "melyiknek a neve van előrébb az ábécében",
+          "correct": false,
+          "why": "A névből nem derül ki, jól működik-e."
+        }
+      ],
+      "explanation": "Az elhagyott beépülő kockázat: ha senki nem frissíti, a hibáit sem javítják ki.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/manage-plugins/",
+        "title": "WordPress: Manage Plugins"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/manage-plugins/"
+    },
+    {
+      "id": "cms-039",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy iskola tizenkét szakkörének kell külön webhely, közös üzemeltetéssel. A WordPress többhelyes (multisite) módját választjátok. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A WordPresst csak egyszer kell telepíteni és frissíteni.",
+          "correct": true,
+          "why": "A webhelyek közös programfájlokat használnak."
+        },
+        {
+          "text": "Minden szakkörnek saját bejegyzései és oldalai vannak.",
+          "correct": true,
+          "why": "A tartalmak külön táblákban vannak, nem keverednek."
+        },
+        {
+          "text": "Mind a tizenkét webhelynek ugyanúgy kell kinéznie.",
+          "correct": false,
+          "why": "Webhelyenként más téma is választható a telepítettek közül."
+        },
+        {
+          "text": "Minden webhelyhez külön szerver szükséges.",
+          "correct": false,
+          "why": "Egy telepítés egy szerveren mindet kiszolgálja."
+        },
+        {
+          "text": "Egy hibás beépülő legfeljebb egy webhelyet állíthat le.",
+          "correct": false,
+          "why": "A közös fájlok miatt a hiba az összesre kihathat."
+        }
+      ],
+      "explanation": "A multisite egyetlen telepítésből szolgál ki több webhelyet: egyszer kell frissíteni, de egy közös hiba mindet érinti.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/multisite/",
+        "title": "WordPress: Multisite / Network"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/multisite/, https://developer.wordpress.org/advanced-administration/multisite/create-network/"
+    },
+    {
+      "id": "cms-040",
+      "type": "multiple",
+      "level": 2,
+      "question": "A WordPress REST API-járól van szó. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A bejegyzéseket JSON-formában adja vissza.",
+          "correct": true,
+          "why": "A választ bármelyik nyelv fel tudja dolgozni."
+        },
+        {
+          "text": "Mobilalkalmazás is lekérheti vele a cikkeket.",
+          "correct": true,
+          "why": "Elég hozzá egy HTTP-kérés."
+        },
+        {
+          "text": "A közzétett bejegyzések olvasásához nem kell belépni.",
+          "correct": true,
+          "why": "Ami a webhelyen nyilvános, az itt is az."
+        },
+        {
+          "text": "Új bejegyzést bárki létrehozhat rajta, belépés nélkül.",
+          "correct": false,
+          "why": "A módosításhoz azonosítás és megfelelő jogosultság kell."
+        },
+        {
+          "text": "Csak külön megvásárolt beépülővel működik.",
+          "correct": false,
+          "why": "A rendszer része, alapból elérhető."
+        }
+      ],
+      "explanation": "A REST API-n át más programok is elérik a tartalmat. Így a WordPress fej nélküli CMS-ként is használható.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/rest-api/",
+        "title": "WordPress: REST API Handbook"
+      },
+      "checkedAt": "https://developer.wordpress.org/rest-api/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-041",
+      "type": "multiple",
+      "level": 2,
+      "question": "Klasszikus (nem blokkalapú) WordPress-témát készítesz. Melyik fájlok nélkül **nem** működik? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`style.css`",
+          "correct": true,
+          "why": "Ebben áll a téma neve (`Theme Name`)."
+        },
+        {
+          "text": "`index.php`",
+          "correct": true,
+          "why": "Ez a tartalék, ha nincs pontosabb sablon."
+        },
+        {
+          "text": "`functions.php`",
+          "correct": false,
+          "why": "Hasznos, de csak akkor kell, ha a téma saját PHP-kódot futtat."
+        },
+        {
+          "text": "`header.php`",
+          "correct": false,
+          "why": "A közös fejléc kényelmes külön fájlban, de nem kötelező."
+        },
+        {
+          "text": "`single.php`",
+          "correct": false,
+          "why": "Enélkül a bejegyzést az `index.php` jeleníti meg."
+        }
+      ],
+      "explanation": "A `style.css` elején álló megjegyzésből ismeri fel a WordPress a témát, az `index.php` pedig a végső sablon, amely minden kérést ki tud szolgálni.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/releasing-your-theme/required-theme-files/",
+        "title": "WordPress Theme Handbook: Required Theme Files"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/core-concepts/main-stylesheet/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-042",
+      "type": "multiple",
+      "level": 3,
+      "question": "Ez a rövidkód a címben kapott azonosító alapján írja ki egy bolt nevét. Mi a hiba benne? Jelöld be az összeset!",
+      "code": {
+        "language": "php",
+        "lines": [
+          "add_shortcode(\"bolt\", \"show_shop\");",
+          "",
+          "function show_shop() {",
+          "    global $wpdb;",
+          "    $id = $_GET[\"id\"];",
+          "    $name = $wpdb->get_var(\"SELECT name FROM shops WHERE id = $id\");",
+          "    echo \"<p>\" . $name . \"</p>\";",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `$id` ellenőrzés nélkül kerül az SQL-be.",
+          "correct": true,
+          "why": "A látogató a webcímen át módosíthatja a lekérdezést (SQL injection)."
+        },
+        {
+          "text": "A `$name` ártalmatlanítás nélkül kerül az oldalba.",
+          "correct": true,
+          "why": "Ha a névben HTML vagy szkript van, az lefut a látogatónál (XSS)."
+        },
+        {
+          "text": "A függvény kiírja a szöveget, nem pedig visszaadja.",
+          "correct": true,
+          "why": "Így nem a rövidkód helyén jelenik meg."
+        },
+        {
+          "text": "A `global $wpdb;` sor fölösleges.",
+          "correct": false,
+          "why": "Enélkül a függvényen belül a `$wpdb` nem lenne elérhető."
+        },
+        {
+          "text": "A rövidkódot `add_filter()`-rel kellene felvenni.",
+          "correct": false,
+          "why": "Rövidkódhoz az `add_shortcode()` való."
+        }
+      ],
+      "explanation": "Három külön szabály: a bejövő adatot `prepare()`-rel tedd az SQL-be, a kimenetet `esc_html()`-lel írd ki, a rövidkód pedig adja vissza a szöveget.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/apis/security/",
+        "title": "WordPress: Security"
+      },
+      "checkedAt": "https://developer.wordpress.org/apis/security/common-vulnerabilities/, https://developer.wordpress.org/reference/functions/add_shortcode/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-043",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelent a WordPress-bejegyzés állapota?",
+      "pairs": [
+        {
+          "left": "piszkozat (draft)",
+          "right": "még készül, a látogatók nem látják"
+        },
+        {
+          "left": "jóváhagyásra vár (pending)",
+          "right": "elkészült, egy szerkesztőnek át kell néznie"
+        },
+        {
+          "left": "időzített (scheduled)",
+          "right": "egy megadott időpontban magától megjelenik"
+        },
+        {
+          "left": "privát (private)",
+          "right": "megjelent, de csak a szerkesztők és az adminisztrátorok látják"
+        },
+        {
+          "left": "közzétett (published)",
+          "right": "mindenki látja"
+        }
+      ],
+      "explanation": "Az állapotok a munkafolyamatot követik: a szerző megírja, a szerkesztő átnézi, aztán megjelenik, azonnal vagy egy beállított időpontban.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/page-post-settings-sidebar/",
+        "title": "WordPress: Page/Post Settings sidebar"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/page-post-settings-sidebar/"
+    },
+    {
+      "id": "cms-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Mire való egy webhely működésében?",
+      "pairs": [
+        {
+          "left": "domain",
+          "right": "a név, amelyen a látogatók megtalálják"
+        },
+        {
+          "left": "tárhely",
+          "right": "a kiszolgáló, ahol a fájlok és az adatbázis vannak"
+        },
+        {
+          "left": "HTTPS-tanúsítvány",
+          "right": "titkosított kapcsolat a böngésző és a szerver között"
+        },
+        {
+          "left": "gyorsítótár (cache)",
+          "right": "az elkészült oldalak gyorsabb kiszolgálása"
+        }
+      ],
+      "extra": [
+        "a szövegek és a képek szerkesztése"
+      ],
+      "explanation": "A domain a cím, a tárhely a ház: a DNS mondja meg, melyik névhez melyik szerver tartozik.",
+      "learnMore": {
+        "url": "https://learn.wordpress.org/lesson/wordpress-essentials-domains-and-hosting/",
+        "title": "Learn WordPress: Domains and hosting"
+      },
+      "checkedAt": "https://learn.wordpress.org/lesson/wordpress-essentials-domains-and-hosting/, https://developer.mozilla.org/en-US/docs/Glossary/domain_name"
+    },
+    {
+      "id": "cms-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik WordPress-függvény mire való egy beépülőben?",
+      "pairs": [
+        {
+          "left": "`add_action()`",
+          "right": "egy esemény bekövetkeztekor lefuttat valamit"
+        },
+        {
+          "left": "`add_filter()`",
+          "right": "megkap egy értéket, és módosítva adja vissza"
+        },
+        {
+          "left": "`add_shortcode()`",
+          "right": "a szövegbe írt `[jel]` helyére tesz tartalmat"
+        },
+        {
+          "left": "`register_post_type()`",
+          "right": "új tartalomtípust vesz fel, például könyveket"
+        },
+        {
+          "left": "`register_activation_hook()`",
+          "right": "a beépülő bekapcsolásakor fut le egyszer"
+        }
+      ],
+      "explanation": "A beépülő ezekkel a hívásokkal jelentkezik be a rendszerbe; a WordPress a megfelelő pillanatban meghívja a megadott függvényt.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/hooks/",
+        "title": "WordPress Plugin Handbook: Hooks"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/hooks/filters/, https://developer.wordpress.org/reference/functions/add_shortcode/, https://developer.wordpress.org/reference/functions/register_post_type/, https://developer.wordpress.org/plugins/plugin-basics/activation-deactivation-hooks/"
+    },
+    {
+      "id": "cms-046",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik sablonfájl mit jelenít meg egy klasszikus WordPress-témában?",
+      "pairs": [
+        {
+          "left": "`single.php`",
+          "right": "egyetlen bejegyzést"
+        },
+        {
+          "left": "`page.php`",
+          "right": "egy állandó oldalt"
+        },
+        {
+          "left": "`archive.php`",
+          "right": "egy kategória vagy egy hónap bejegyzéseinek a listáját"
+        },
+        {
+          "left": "`404.php`",
+          "right": "azt, hogy a keresett tartalom nem található"
+        },
+        {
+          "left": "`header.php`",
+          "right": "az oldalak közös felső részét"
+        }
+      ],
+      "explanation": "A fájl neve dönti el, mikor kerül sorra. Ha a pontos sablon hiányzik, végül az `index.php` jön.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/template-files/",
+        "title": "WordPress Theme Handbook: Template Files"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/classic-themes/basics/template-files/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-047",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit találsz egy WordPress-telepítés következő helyén?",
+      "pairs": [
+        {
+          "left": "`wp-config.php`",
+          "right": "az adatbázis elérésének adatait"
+        },
+        {
+          "left": "`wp-content/plugins`",
+          "right": "a beépülőket"
+        },
+        {
+          "left": "`wp-content/themes`",
+          "right": "a témákat"
+        },
+        {
+          "left": "`wp-content/uploads`",
+          "right": "a feltöltött képeket és fájlokat"
+        },
+        {
+          "left": "`wp-admin`",
+          "right": "az adminisztrációs felület programját"
+        }
+      ],
+      "extra": [
+        "a bejegyzések szövegét"
+      ],
+      "explanation": "Ami a te webhelyedé, az a `wp-content` mappában és a `wp-config.php` fájlban van. A többi a rendszer része, amelyet a frissítés lecserél.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/apis/wp-config-php/",
+        "title": "WordPress: wp-config.php"
+      },
+      "checkedAt": "https://developer.wordpress.org/apis/wp-config-php/, https://wordpress.org/documentation/article/updating-wordpress/, https://wordpress.org/documentation/article/manage-plugins/; lefuttatva: WordPress 6.5 (próbatelepítés)"
+    },
+    {
+      "id": "cms-048",
+      "type": "matching",
+      "level": 3,
+      "question": "Melyik eszköz melyik veszély ellen való egy WordPress-beépülőben?",
+      "pairs": [
+        {
+          "left": "`$wpdb->prepare()`",
+          "right": "a beírt szöveg módosítja az SQL-lekérdezést"
+        },
+        {
+          "left": "`esc_html()`",
+          "right": "a kiírt szövegben lévő szkript lefut a böngészőben"
+        },
+        {
+          "left": "nonce",
+          "right": "egy másik oldal küldet kérést a belépett felhasználóval"
+        },
+        {
+          "left": "`current_user_can()`",
+          "right": "olyan végzi el a műveletet, akinek nincs joga hozzá"
+        }
+      ],
+      "extra": [
+        "a jelszót próbálgatással kitalálják"
+      ],
+      "explanation": "Egyik sem helyettesíti a másikat: más a feladata a bejövő adat, a kimenet, a jogosultság és a kérés eredete ellenőrzésének.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/apis/security/",
+        "title": "WordPress: Security"
+      },
+      "checkedAt": "https://developer.wordpress.org/apis/security/common-vulnerabilities/, https://developer.wordpress.org/apis/security/escaping-data/, https://developer.wordpress.org/news/2023/08/understand-and-use-wordpress-nonces-properly/"
+    },
+    {
+      "id": "cms-049",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik gondra mi a megoldás egy tartalomkezelő rendszerben?",
+      "pairs": [
+        {
+          "left": "A módosítás után a látogatók a régi oldalt látják.",
+          "right": "a gyorsítótár ürítése"
+        },
+        {
+          "left": "Reklámok lepik el a hozzászólásokat.",
+          "right": "moderálás bekapcsolása"
+        },
+        {
+          "left": "Két beépülő összeakad, de nem tudod, melyik kettő.",
+          "right": "a beépülők kikapcsolása egyenként"
+        },
+        {
+          "left": "A szervert feltörték, több fájl megváltozott.",
+          "right": "visszaállítás a biztonsági mentésből"
+        }
+      ],
+      "extra": [
+        "a webhely nevének megváltoztatása"
+      ],
+      "explanation": "Üzemeltetéskor a legtöbb hiba néhány ismert okra vezethető vissza. Előbb a legkisebb beavatkozást próbáld, a teljes visszaállítás legyen az utolsó.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/faq-troubleshooting/",
+        "title": "WordPress: FAQ Troubleshooting"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/performance/cache/, https://wordpress.org/documentation/article/comment-moderation/, https://developer.wordpress.org/advanced-administration/security/backup/, https://wordpress.org/documentation/article/manage-plugins/"
+    },
+    {
+      "id": "cms-050",
+      "type": "matching",
+      "level": 1,
+      "question": "Mire használjátok a webhely egyes környezeteit?",
+      "pairs": [
+        {
+          "left": "helyi (local)",
+          "right": "egy fejlesztő kísérletezik a saját gépén"
+        },
+        {
+          "left": "fejlesztői (development)",
+          "right": "a csapat közös szerveren összerakja a munkáját"
+        },
+        {
+          "left": "teszt (staging)",
+          "right": "az éles webhely másolatán az utolsó próba"
+        },
+        {
+          "left": "éles (production)",
+          "right": "a látogatók használják"
+        }
+      ],
+      "explanation": "A változtatás mindig ugyanabban az irányban halad: saját gép, közös fejlesztés, tesztkörnyezet, éles webhely.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/reference/functions/wp_get_environment_type/",
+        "title": "WordPress: wp_get_environment_type()"
+      },
+      "checkedAt": "https://developer.wordpress.org/reference/functions/wp_get_environment_type/"
     }
   ]
 }

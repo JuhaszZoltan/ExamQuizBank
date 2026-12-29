@@ -393,6 +393,1582 @@
         "chapter": "3.3"
       },
       "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-011",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const text = \"12 db\";",
+          "console.log(Number(text), parseInt(text));"
+        ]
+      },
+      "options": [
+        {
+          "text": "`NaN 12`",
+          "correct": true,
+          "why": "A „db” miatt a `Number` nem sikerül, a `parseInt` viszont a 12-ig eljut."
+        },
+        {
+          "text": "`12 12`",
+          "correct": false,
+          "why": "A `Number` nem hagyja figyelmen kívül a szám utáni betűket."
+        },
+        {
+          "text": "`NaN NaN`",
+          "correct": false,
+          "why": "A `parseInt` az első nem számjegynél megáll, de az addigi részt visszaadja."
+        },
+        {
+          "text": "`12 NaN`",
+          "correct": false,
+          "why": "Éppen fordítva: a `parseInt` az engedékenyebb."
+        }
+      ],
+      "explanation": "A `Number` az egész szöveget számmá akarja alakítani, és `NaN` értéket ad, ha nem sikerül. A `parseInt` az elejétől olvassa a számjegyeket, amíg tud.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-012",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "if (true) {",
+          "  var first = 1;",
+          "  let second = 2;",
+          "}",
+          "console.log(typeof first, typeof second);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`number undefined`",
+          "correct": true,
+          "why": "A `var` a blokkon kívül is látszik, a `let` nem."
+        },
+        {
+          "text": "`number number`",
+          "correct": false,
+          "why": "A `second` csak az `if` blokkján belül létezik."
+        },
+        {
+          "text": "`undefined undefined`",
+          "correct": false,
+          "why": "A `var` változójára nem hat a blokk határa."
+        },
+        {
+          "text": "`undefined number`",
+          "correct": false,
+          "why": "Fordítva: a `let` él csak a blokkban."
+        }
+      ],
+      "explanation": "A `let` és a `const` a legközelebbi kapcsos zárójelek között él. A régi `var` nem törődik a blokkal, csak a függvény határával, ezért ma nem használjuk.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+        "title": "MDN: let"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-013",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik kifejezés értéke **hamis**?",
+      "options": [
+        {
+          "text": "`5 === \"5\"`",
+          "correct": true,
+          "why": "Az egyik szám, a másik szöveg: a `===` szerint nem egyenlők."
+        },
+        {
+          "text": "`5 == \"5\"`",
+          "correct": false,
+          "why": "A `==` a szöveget számmá alakítja, és úgy már egyenlők."
+        },
+        {
+          "text": "`5 !== \"5\"`",
+          "correct": false,
+          "why": "A típusuk eltér, ezért tényleg nem azonosak: ez igaz."
+        },
+        {
+          "text": "`\"5\" === '5'`",
+          "correct": false,
+          "why": "A kétféle idézőjel ugyanazt a szöveget jelöli."
+        }
+      ],
+      "explanation": "A `===` a típust is összehasonlítja, a `==` előbb közös típusra alakít. Az átalakítás szabályai meglepőek, ezért a `===` a jó alapértelmezés.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-014",
+      "type": "single",
+      "level": 1,
+      "question": "A `name` változó értéke `\"Anna\"`. Melyik sor írja ki, hogy `Szia, Anna!`?",
+      "options": [
+        {
+          "text": "``console.log(`Szia, ${name}!`);``",
+          "correct": true,
+          "why": "Fordított aposztróf és `${…}`: ez a kettő együtt kell."
+        },
+        {
+          "text": "`console.log(\"Szia, ${name}!\");`",
+          "correct": false,
+          "why": "Közönséges idézőjelben a `${name}` betűről betűre kiíródik."
+        },
+        {
+          "text": "``console.log(`Szia, {name}!`);``",
+          "correct": false,
+          "why": "A dollárjel nélkül a kapcsos zárójel is csak szöveg."
+        },
+        {
+          "text": "`console.log(\"Szia, \" + \"name\" + \"!\");`",
+          "correct": false,
+          "why": "Az idézőjelbe tett `\"name\"` szöveg, nem a változó."
+        }
+      ],
+      "explanation": "A sablonszöveg fordított aposztrófok (backtick) között áll, és a `${…}` helyére a kifejezés értéke kerül.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-015",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const size = \"M\";",
+          "switch (size) {",
+          "  case \"S\": console.log(\"kicsi\");",
+          "  case \"M\": console.log(\"közepes\");",
+          "  case \"L\": console.log(\"nagy\"); break;",
+          "  default: console.log(\"ismeretlen\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`közepes`, majd `nagy`",
+          "correct": true,
+          "why": "Az `M` ágában nincs `break`, ezért a következő ág is lefut."
+        },
+        {
+          "text": "csak azt, hogy `közepes`",
+          "correct": false,
+          "why": "Ehhez az `M` ágának végére `break` kellene."
+        },
+        {
+          "text": "`közepes`, `nagy`, majd `ismeretlen`",
+          "correct": false,
+          "why": "Az `L` ágában lévő `break` kilép, a `default` már nem fut le."
+        },
+        {
+          "text": "`kicsi`, `közepes`, majd `nagy`",
+          "correct": false,
+          "why": "A végrehajtás a talált ágnál kezdődik, nem az elsőnél."
+        }
+      ],
+      "explanation": "A `switch` a talált ágtól kezdve mindent végrehajt, amíg `break` nem jön. A hiányzó `break` gyakori, nehezen észrevehető hiba.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const first = [\"alma\", \"körte\"];",
+          "const second = first;",
+          "second.push(\"szilva\");",
+          "console.log(first.length);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`3`",
+          "correct": true,
+          "why": "A két változó ugyanarra a tömbre hivatkozik."
+        },
+        {
+          "text": "`2`",
+          "correct": false,
+          "why": "Ehhez a tömbről másolatot kellett volna készíteni."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "why": "A `push` hozzáad egy elemet, a meglévőket nem cseréli le."
+        },
+        {
+          "text": "hibát jelez, mert a `second` konstans",
+          "correct": false,
+          "why": "A `const` csak az új értékadást tiltja, a tömb tartalma változhat."
+        }
+      ],
+      "explanation": "A tömb és az objektum változója csak hivatkozás. Az értékadás a hivatkozást másolja, nem a tartalmat; valódi másolat például `[...first]`.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "4.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-017",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const points = [10, 9, 1];",
+          "points.sort();",
+          "console.log(points.join(\" \"));"
+        ]
+      },
+      "options": [
+        {
+          "text": "`1 10 9`",
+          "correct": true,
+          "why": "Szövegként a `\"10\"` megelőzi a `\"9\"`-et, mert az első karaktere kisebb."
+        },
+        {
+          "text": "`1 9 10`",
+          "correct": false,
+          "why": "Számok szerint ez lenne a sorrend, de ahhoz összehasonlító függvény kell."
+        },
+        {
+          "text": "`10 9 1`",
+          "correct": false,
+          "why": "A `sort` az eredeti tömböt rendezi át, nem csak másolatot ad vissza."
+        },
+        {
+          "text": "`9 10 1`",
+          "correct": false,
+          "why": "A `\"1\"` és a `\"10\"` is a `\"9\"` elé kerül, mert 1-essel kezdődik."
+        }
+      ],
+      "explanation": "A `sort` alapesetben **szövegként** hasonlít össze. Számokhoz összehasonlító függvény kell: `sort((a, b) => a - b)`.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "3.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-018",
+      "type": "single",
+      "level": 1,
+      "question": "Egy űrlap elküldése után csak a hozzászólások listája frissül, az oldal többi része nem töltődik újra. Mi teszi ezt lehetővé?",
+      "options": [
+        {
+          "text": "A JavaScript a háttérben küld kérést a szervernek.",
+          "correct": true,
+          "why": "A választ megkapja, és ő módosítja a listát."
+        },
+        {
+          "text": "A böngésző a gyorsítótárból tölti be az új hozzászólást.",
+          "correct": false,
+          "why": "Az új hozzászólás a szerveren van, a gyorsítótárban még nincs meg."
+        },
+        {
+          "text": "A CSS átmenete eltakarja az oldal újratöltését.",
+          "correct": false,
+          "why": "A CSS csak a kinézeten változtat, adatot nem kér le."
+        },
+        {
+          "text": "A szerver magától átírja a böngészőben lévő HTML-t.",
+          "correct": false,
+          "why": "A szerver csak választ ad, az oldalt a böngészőben futó kód módosítja."
+        }
+      ],
+      "explanation": "Ez az AJAX lényege: a JavaScript a háttérben kér adatot, és csak az oldal érintett részét írja át. A neve az XML-ből ered, de ma többnyire JSON utazik.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Glossary/AJAX"
+    },
+    {
+      "id": "javascript-019",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "function makeCounter() {",
+          "  let count = 0;",
+          "  return () => ++count;",
+          "}",
+          "const a = makeCounter();",
+          "const b = makeCounter();",
+          "a();",
+          "console.log(a(), b());"
+        ]
+      },
+      "options": [
+        {
+          "text": "`2 1`",
+          "correct": true,
+          "why": "Az `a` már másodszor számol, a `b` a saját változójával most először."
+        },
+        {
+          "text": "`2 3`",
+          "correct": false,
+          "why": "Ez akkor lenne igaz, ha a két számláló közös változót használna."
+        },
+        {
+          "text": "`1 1`",
+          "correct": false,
+          "why": "A `count` a hívások között megmarad, nem indul újra nulláról."
+        },
+        {
+          "text": "`1 0`",
+          "correct": false,
+          "why": "A `++count` előbb növel, és a már megnövelt értéket adja vissza."
+        }
+      ],
+      "explanation": "A belső függvény megőrzi azokat a változókat, amelyek között létrejött: ez a **closure** (lezárás). A `makeCounter` minden hívása új, külön `count` változót hoz létre.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+        "title": "MDN: Closures"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-020",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "for (var i = 0; i < 3; i++) {",
+          "  setTimeout(() => console.log(i), 100);",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`3 3 3`, külön sorokban",
+          "correct": true,
+          "why": "Mindhárom függvény ugyanazt az `i`-t látja, amely a végén 3."
+        },
+        {
+          "text": "`0 1 2`, külön sorokban",
+          "correct": false,
+          "why": "Ezt `let i` esetén írná ki, mert ott minden körnek saját `i`-je van."
+        },
+        {
+          "text": "`2 2 2`, külön sorokban",
+          "correct": false,
+          "why": "A ciklus akkor áll meg, amikor az `i` már nem kisebb 3-nál, tehát 3."
+        },
+        {
+          "text": "csak egyetlen `3`",
+          "correct": false,
+          "why": "Három időzítő indult el, mindegyik ír egy sort."
+        }
+      ],
+      "explanation": "A `var` változóból egyetlen példány van, a `let` minden körben újat hoz létre. Mire az időzítők lefutnak, a ciklus már véget ért.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+        "title": "MDN: Closures"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-021",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const prices = [100, 200];",
+          "const doubled = prices.map((p) => { p * 2; });",
+          "console.log(doubled[0]);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "why": "A függvénytörzsben nincs `return`, ezért minden elem helyére `undefined` kerül."
+        },
+        {
+          "text": "`200`",
+          "correct": false,
+          "why": "Ehhez `(p) => p * 2` vagy `{ return p * 2; }` kellene."
+        },
+        {
+          "text": "`100`",
+          "correct": false,
+          "why": "A `map` új tömböt készít a visszaadott értékekből, nem az eredetit adja."
+        },
+        {
+          "text": "`NaN`",
+          "correct": false,
+          "why": "A szorzás rendben lefut, csak az eredménye vész el."
+        }
+      ],
+      "explanation": "A nyílfüggvény csak kapcsos zárójel **nélkül** adja vissza magától a kifejezés értékét. Kapcsos zárójellel `return` kell.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "2.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-022",
+      "type": "single",
+      "level": 1,
+      "question": "A `save` függvénynek kattintásra kellene lefutnia, de már az oldal betöltésekor lefut, kattintásra pedig nem. Melyik sor okozza ezt?",
+      "options": [
+        {
+          "text": "`button.addEventListener(\"click\", save());`",
+          "correct": true,
+          "why": "A zárójel miatt a függvény azonnal lefut, és a gomb az eredményét kapja meg."
+        },
+        {
+          "text": "`button.addEventListener(\"click\", save);`",
+          "correct": false,
+          "why": "Ez a helyes alak: a függvényt adja át, nem hívja meg."
+        },
+        {
+          "text": "`button.addEventListener(\"click\", () => save());`",
+          "correct": false,
+          "why": "Ez is helyes: a hívás a nyílfüggvényben van, amely csak kattintáskor fut le."
+        },
+        {
+          "text": "`button.onclick = save;`",
+          "correct": false,
+          "why": "Ez is működik, csak így egy eseményhez egyetlen kezelő tartozhat."
+        }
+      ],
+      "explanation": "Az eseménykezelőnek magát a függvényt kell átadni. A zárójel azonnal meghívja, és csak a visszatérési értéke jut el az `addEventListener`-hez.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "6.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-023",
+      "type": "single",
+      "level": 3,
+      "question": "A listához később JavaScript ad újabb elemeket. Melyik megoldásban működik az újak törlés gombja is?",
+      "options": [
+        {
+          "text": "A `<ul>` figyeli a kattintást, és az `event.target` alapján dönt.",
+          "correct": true,
+          "why": "Az új gomb kattintása is feljut a listáig, bármikor került oda."
+        },
+        {
+          "text": "Betöltéskor a `querySelectorAll` minden gombjára figyelő kerül.",
+          "correct": false,
+          "why": "Ez csak az akkor létező gombokra vonatkozik."
+        },
+        {
+          "text": "Betöltéskor a `querySelector(\"li button\")` kap figyelőt.",
+          "correct": false,
+          "why": "Ez egyetlen gombot talál meg, a legelsőt."
+        },
+        {
+          "text": "A figyelő a `DOMContentLoaded` eseményre kerül a gombokra.",
+          "correct": false,
+          "why": "Ez is az oldal betöltésekor fut le, a később felvett gombokat nem látja."
+        }
+      ],
+      "explanation": "Az esemény a gombtól felfelé halad az őseihez. Ezért elég egyetlen figyelő a listán, amely megnézi, honnan jött a kattintás: ez az eseménydelegálás.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "6.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-024",
+      "type": "single",
+      "level": 2,
+      "question": "A `<script src=\"app.js\"></script>` sor a `<head>`-ben van. Az `app.js` első sorában a `document.querySelector(\"#menu\")` `null` értéket ad, pedig a menü ott van az oldalon. Mi a javítás?",
+      "options": [
+        {
+          "text": "A `<script>` elem `defer` attribútumot kap.",
+          "correct": true,
+          "why": "Így a program akkor indul, amikor a menü már létezik."
+        },
+        {
+          "text": "A `querySelector` helyett `getElementById` kell.",
+          "correct": false,
+          "why": "Az sem talál meg olyan elemet, amely még nem jött létre."
+        },
+        {
+          "text": "A `#menu` helyett `menu` szelektor kell.",
+          "correct": false,
+          "why": "Ez `<menu>` nevű elemet keresne; az azonosítóhoz kell a `#`."
+        },
+        {
+          "text": "A `<script>` elem `async` attribútumot kap.",
+          "correct": false,
+          "why": "Az `async` nem várja meg a HTML végét, a hiba időnként megmarad."
+        }
+      ],
+      "explanation": "A böngésző fentről lefelé olvassa a HTML-t, és a `<script>` elemnél megáll. A `defer` a futást a teljes HTML feldolgozása utánra teszi.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "5.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-025",
+      "type": "single",
+      "level": 2,
+      "question": "Egy vendégkönyvben mindenki látja a mások által beírt `message` szöveget. Melyik sor jeleníti meg **biztonságosan**?",
+      "options": [
+        {
+          "text": "`item.textContent = message;`",
+          "correct": true,
+          "why": "A `<` jel is csak egy karakter lesz, semmi nem fut le belőle."
+        },
+        {
+          "text": "`item.innerHTML = message;`",
+          "correct": false,
+          "why": "A beírt HTML-elemek valóban létrejönnek, például egy `onerror` eseménnyel ellátott kép."
+        },
+        {
+          "text": "``item.innerHTML = `<p>${message}</p>`;``",
+          "correct": false,
+          "why": "A körbevevő elem nem véd: a beírt HTML ugyanúgy értelmezésre kerül."
+        },
+        {
+          "text": "`item.insertAdjacentHTML(\"beforeend\", message);`",
+          "correct": false,
+          "why": "Ez is HTML-ként értelmezi a szöveget, csak máshová teszi."
+        }
+      ],
+      "explanation": "Az `innerHTML` a szöveget HTML-ként értelmezi, így egy rosszindulatú bejegyzés programot is futtathat a többi látogatónál (XSS). A `textContent` mindent sima szövegként ír ki.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "5.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-026",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "async function getPrice() {",
+          "  return 500;",
+          "}",
+          "const price = getPrice();",
+          "console.log(price + 100);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`[object Promise]100`",
+          "correct": true,
+          "why": "A `price` nem szám, hanem Promise: a `+` szövegként fűzi össze."
+        },
+        {
+          "text": "`600`",
+          "correct": false,
+          "why": "Ehhez `await getPrice()` kellene."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "why": "A függvény ad vissza értéket, csak Promise-ba csomagolva."
+        },
+        {
+          "text": "`NaN`",
+          "correct": false,
+          "why": "A Promise objektum, és az objektumot a `+` szöveggé alakítja, nem számmá."
+        }
+      ],
+      "explanation": "Az `async` függvény mindig Promise-t ad vissza. Az értékhez `await` kell, vagy a `then` függvénye.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-027",
+      "type": "single",
+      "level": 3,
+      "question": "Mi jelenik meg a konzolon?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "async function save() {",
+          "  throw new Error(\"nincs hálózat\");",
+          "}",
+          "try {",
+          "  save();",
+          "  console.log(\"mentve\");",
+          "} catch {",
+          "  console.log(\"hiba\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`mentve`, majd egy kezeletlen hibáról szóló üzenet",
+          "correct": true,
+          "why": "A `save()` elutasított Promise-t ad, erre a `try` nem vár, és a `catch` nem fut le."
+        },
+        {
+          "text": "csak azt, hogy `hiba`",
+          "correct": false,
+          "why": "Ez `await save();` esetén történne."
+        },
+        {
+          "text": "`mentve`, majd `hiba`",
+          "correct": false,
+          "why": "A `catch` nem fut le később sem: a `try` blokk addigra hiba nélkül véget ért."
+        },
+        {
+          "text": "csak azt, hogy `mentve`, hibaüzenet nélkül",
+          "correct": false,
+          "why": "A kezeletlen elutasítást a böngésző pirossal kiírja a konzolra."
+        }
+      ],
+      "explanation": "A `try`–`catch` az aszinkron függvény hibáját csak akkor kapja el, ha `await` áll előtte. Nélküle a hiba kezeletlen marad.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-028",
+      "type": "single",
+      "level": 2,
+      "question": "A `wait(1000)` olyan Promise-t ad, amely egy másodperc múlva teljesül. Körülbelül mennyi idő telik el a `kész` kiírásáig?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "await Promise.all([wait(1000), wait(1000)]);",
+          "await wait(1000);",
+          "console.log(\"kész\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "2 másodperc",
+          "correct": true,
+          "why": "Az első kettő egyszerre telik el, a harmadik csak utánuk indul."
+        },
+        {
+          "text": "3 másodperc",
+          "correct": false,
+          "why": "Ez akkor lenne, ha mindhárom várakozás külön `await` után indulna."
+        },
+        {
+          "text": "1 másodperc",
+          "correct": false,
+          "why": "A harmadik várakozás nincs a `Promise.all` tömbjében, ezért később indul."
+        },
+        {
+          "text": "szinte semennyi",
+          "correct": false,
+          "why": "Az `await` valóban megvárja a Promise-t, a függvény addig nem megy tovább."
+        }
+      ],
+      "explanation": "A `Promise.all` már elindított műveletekre vár, és akkor teljesül, amikor az **utolsó** is elkészült. Egymástól független kéréseknél ezzel sok időt nyersz.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-029",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "localStorage.setItem(\"score\", 5);",
+          "const score = localStorage.getItem(\"score\");",
+          "console.log(score + 1);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`51`",
+          "correct": true,
+          "why": "A `getItem` szöveget ad vissza, a `+` pedig összefűz."
+        },
+        {
+          "text": "`6`",
+          "correct": false,
+          "why": "Ehhez előbb számmá kell alakítani: `Number(score) + 1`."
+        },
+        {
+          "text": "`NaN`",
+          "correct": false,
+          "why": "A `+` szöveg mellett összefűz, nem próbál számolni."
+        },
+        {
+          "text": "hibát jelez, mert az 5 nem szöveg",
+          "correct": false,
+          "why": "A `setItem` magától szöveggé alakítja az értéket."
+        }
+      ],
+      "explanation": "A `localStorage` csak szöveget tárol. A számot vissza kell alakítani, az objektumot pedig `JSON.stringify` és `JSON.parse` segítségével lehet menteni.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "6.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "javascript-030",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const user = {",
+          "  name: \"Anna\",",
+          "  greet() { return this?.name; },",
+          "};",
+          "const greet = user.greet;",
+          "console.log(user.greet(), greet === user.greet, greet() === \"Anna\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "`Anna true false`",
+          "correct": true,
+          "why": "A függvény ugyanaz, de önállóan meghívva a `this` már nem a `user`."
+        },
+        {
+          "text": "`Anna true true`",
+          "correct": false,
+          "why": "A `this` nem a függvényhez tapad, hanem a híváskor dől el."
+        },
+        {
+          "text": "`Anna false false`",
+          "correct": false,
+          "why": "Az értékadás nem készít másolatot, a két név ugyanaz a függvény."
+        },
+        {
+          "text": "`undefined true false`",
+          "correct": false,
+          "why": "A `user.greet()` hívásnál a `this` a pont előtti objektum."
+        }
+      ],
+      "explanation": "A `this` értékét a **hívás módja** adja meg. Ha a metódust magában adod át, elveszíti az objektumát; a `() => user.greet()` megtartja.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+        "title": "MDN: this"
+      },
+      "checkedAt": "lefuttatva: Node 22 és Chromium"
+    },
+    {
+      "id": "javascript-031",
+      "type": "single",
+      "level": 1,
+      "question": "Egy óra másodpercenként frissül: `const id = setInterval(tick, 1000);`. Hogyan állítod le?",
+      "options": [
+        {
+          "text": "`clearInterval(id);`",
+          "correct": true,
+          "why": "A megadott azonosítójú ismétlést állítja le."
+        },
+        {
+          "text": "`clearInterval(tick);`",
+          "correct": false,
+          "why": "Az azonosító kell neki, nem a függvény, ezért nem történik semmi."
+        },
+        {
+          "text": "`id.stop();`",
+          "correct": false,
+          "why": "Az azonosítónak nincs `stop` metódusa, ez hibát dob."
+        },
+        {
+          "text": "`setInterval(tick, 0);`",
+          "correct": false,
+          "why": "Ez egy második, sokkal sűrűbb ismétlést indítana el."
+        }
+      ],
+      "explanation": "A `setInterval` azonosítót ad vissza, ezzel lehet leállítani. Ezért érdemes változóba tenni.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "6.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-032",
+      "type": "single",
+      "level": 2,
+      "question": "Milyen sorrendben jelennek meg a betűk?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "try {",
+          "  console.log(\"A\");",
+          "  JSON.parse(\"{ hibás\");",
+          "  console.log(\"B\");",
+          "} catch {",
+          "  console.log(\"C\");",
+          "} finally {",
+          "  console.log(\"D\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A, C, D",
+          "correct": true,
+          "why": "A `JSON.parse` hibát dob, ezért a B kimarad."
+        },
+        {
+          "text": "A, B, C, D",
+          "correct": false,
+          "why": "A hiba után a `try` következő sora már nem fut le."
+        },
+        {
+          "text": "A, C",
+          "correct": false,
+          "why": "A `finally` a `catch` után is lefut."
+        },
+        {
+          "text": "A, D",
+          "correct": false,
+          "why": "A hibát a `catch` kapja el, ezért a C is megjelenik."
+        }
+      ],
+      "explanation": "Hiba után a `try` hátralévő része kimarad, a `catch` lefut. A `finally` mindig lefut, akár volt hiba, akár nem.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "9.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-033",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const animal = { legs: 4 };",
+          "const bird = Object.create(animal);",
+          "bird.legs = 2;",
+          "delete bird.legs;",
+          "console.log(bird.legs, animal.legs);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`4 4`",
+          "correct": true,
+          "why": "A saját `legs` törlése után újra a prototípusé látszik."
+        },
+        {
+          "text": "`undefined 4`",
+          "correct": false,
+          "why": "A keresés a saját tulajdonságok után a prototípusban folytatódik."
+        },
+        {
+          "text": "`2 4`",
+          "correct": false,
+          "why": "A `delete` a `bird` saját `legs` tulajdonságát valóban eltávolítja."
+        },
+        {
+          "text": "`2 2`",
+          "correct": false,
+          "why": "A `bird.legs = 2` a `bird`-höz ad új tulajdonságot, az `animal` nem változik."
+        }
+      ],
+      "explanation": "Ha egy objektumnak nincs saját tulajdonsága, a JavaScript a prototípusában keresi. A saját tulajdonság eltakarja a prototípusét, de nem írja felül.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-034",
+      "type": "single",
+      "level": 1,
+      "question": "Egy ciklus rossz összeget számol. Lépésről lépésre végig akarod követni, hogyan változnak a változók, a kód átírása nélkül. Mit használsz?",
+      "options": [
+        {
+          "text": "töréspontot a böngésző fejlesztői eszközeiben",
+          "correct": true,
+          "why": "A futás megáll a sornál, és onnan soronként követhető."
+        },
+        {
+          "text": "a fejlesztői eszközök hálózati (Network) lapját",
+          "correct": false,
+          "why": "Ott a kérések és a válaszok látszanak, a változók nem."
+        },
+        {
+          "text": "az oldal forrásának megtekintését",
+          "correct": false,
+          "why": "Ez csak a letöltött HTML-t mutatja, a futó program állapotát nem."
+        },
+        {
+          "text": "a HTML-ellenőrzőt (validátor)",
+          "correct": false,
+          "why": "Az a jelölés szabályosságát nézi, a JavaScript működését nem."
+        }
+      ],
+      "explanation": "A töréspontnál a program megáll, látszik az összes változó értéke, és soronként továbbléphetsz.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "9.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript"
+    },
+    {
+      "id": "javascript-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a `Map` és a `Set` típusra? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `Set` ugyanazt az értéket csak egyszer tárolja.",
+          "correct": true,
+          "why": "A `new Set([1, 1, 2]).size` értéke 2."
+        },
+        {
+          "text": "A `Map` kulcsa szám vagy objektum is lehet.",
+          "correct": true,
+          "why": "A közönséges objektum kulcsai szövegek vagy szimbólumok."
+        },
+        {
+          "text": "A `Map` értékeit szögletes zárójellel kell beírni: `map[\"a\"] = 1`.",
+          "correct": false,
+          "why": "A `set` és a `get` metódus való erre; a zárójeles alak nem kerül a párok közé."
+        },
+        {
+          "text": "A `Set` elemeit a sorszámukkal lehet elérni: `set[0]`.",
+          "correct": false,
+          "why": "A `Set`-nek nincs sorszáma, a `has` metódus és a `for…of` használható."
+        },
+        {
+          "text": "Mindkettő bejárható `for…of` ciklussal.",
+          "correct": true,
+          "why": "A `Map` ilyenkor `[kulcs, érték]` párokat ad."
+        }
+      ],
+      "explanation": "A `Set` különböző értékek halmaza, a `Map` kulcs–érték párokat tárol, és bármilyen típusú kulcsot elfogad.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "4.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik szöveget fogadja el a `JSON.parse`? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`{\"name\": \"Anna\", \"age\": 17}`",
+          "correct": true,
+          "why": "A kulcsok és a szöveg is kettős idézőjelben vannak."
+        },
+        {
+          "text": "`[1, true, null]`",
+          "correct": true,
+          "why": "A legkülső érték tömb is lehet, és ezek mind megengedett értékek."
+        },
+        {
+          "text": "`{name: \"Anna\"}`",
+          "correct": false,
+          "why": "A kulcs körül is kell az idézőjel."
+        },
+        {
+          "text": "`{'name': 'Anna'}`",
+          "correct": false,
+          "why": "A JSON-ban csak a kettős idézőjel érvényes."
+        },
+        {
+          "text": "`{\"name\": \"Anna\",}`",
+          "correct": false,
+          "why": "Az utolsó elem után nem állhat vessző."
+        }
+      ],
+      "explanation": "A JSON szigorúbb a JavaScriptnél: a kulcs mindig idézőjeles, a szöveg csak kettős idézőjeles lehet, és nem állhat felesleges vessző a végén.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "4.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy új terméket JSON-formában küldesz el `fetch`-csel egy REST API-nak. Mi kell a hívás második paraméterébe? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`method: \"POST\"`",
+          "correct": true,
+          "why": "Enélkül GET kérés indulna."
+        },
+        {
+          "text": "`headers: { \"Content-Type\": \"application/json\" }`",
+          "correct": true,
+          "why": "Ebből tudja a szerver, hogy JSON érkezik."
+        },
+        {
+          "text": "`body: JSON.stringify(product)`",
+          "correct": true,
+          "why": "A törzs szöveg, ezért az objektumot át kell alakítani."
+        },
+        {
+          "text": "`body: product`",
+          "correct": false,
+          "why": "Az objektumból `[object Object]` szöveg lenne, az adatok elvesznének."
+        },
+        {
+          "text": "`body: JSON.parse(product)`",
+          "correct": false,
+          "why": "A `JSON.parse` szövegből készít objektumot, itt fordítva kell."
+        }
+      ],
+      "explanation": "A `fetch` alapesetben GET kérést küld, törzs nélkül. Küldéshez a metódust, a tartalom típusát és a szöveggé alakított adatot is meg kell adni.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "11.3"
+      },
+      "checkedAt": "lefuttatva: Node 22, helyi szerverrel"
+    },
+    {
+      "id": "javascript-038",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik metódus módosítja magát az eredeti tömböt? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`push`",
+          "correct": true,
+          "why": "A tömb végére tesz egy új elemet."
+        },
+        {
+          "text": "`splice`",
+          "correct": true,
+          "why": "Elemeket vesz ki a tömbből, vagy illeszt be a közepébe."
+        },
+        {
+          "text": "`sort`",
+          "correct": true,
+          "why": "Helyben rendez, az eredeti sorrend elvész."
+        },
+        {
+          "text": "`slice`",
+          "correct": false,
+          "why": "A kijelölt részről másolatot ad vissza."
+        },
+        {
+          "text": "`filter`",
+          "correct": false,
+          "why": "Új tömböt ad a megfelelő elemekből."
+        },
+        {
+          "text": "`concat`",
+          "correct": false,
+          "why": "Új tömbben fűzi össze a kettőt."
+        }
+      ],
+      "explanation": "Ami módosít, az meglepetést okozhat, ha a tömböt máshol is használják. A nem módosító metódusok új tömböt adnak vissza.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "3.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-039",
+      "type": "multiple",
+      "level": 3,
+      "question": "Mi igaz a kódra? Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "js",
+        "lines": [
+          "class Item {",
+          "  constructor(name) { this.name = name; }",
+          "  label() { return this.name; }",
+          "  shout() { return this.label().toUpperCase(); }",
+          "}",
+          "class Book extends Item {",
+          "  constructor(name, author) { super(name); this.author = author; }",
+          "  label() { return `${this.author}: ${this.name}`; }",
+          "}",
+          "const book = new Book(\"Tüskevár\", \"Fekete\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `book.shout()` eredményében a szerző neve is benne van.",
+          "correct": true,
+          "why": "A `shout` a `this.label()` hívással a `Book` változatát futtatja le."
+        },
+        {
+          "text": "A `book instanceof Item` értéke `true`.",
+          "correct": true,
+          "why": "A leszármazott példánya egyben az ős példánya is."
+        },
+        {
+          "text": "A `super(name)` sor el is hagyható.",
+          "correct": false,
+          "why": "Leszármazott konstruktorában a `this` csak a `super` hívása után használható, különben hiba."
+        },
+        {
+          "text": "A `new Item(\"Toll\").label()` hibát dob, mert nincs szerzője.",
+          "correct": false,
+          "why": "Az `Item` a saját `label` metódusát használja, amelyhez nem kell szerző."
+        },
+        {
+          "text": "A `book.name` értéke `undefined`.",
+          "correct": false,
+          "why": "A nevet az ős konstruktora beállította."
+        }
+      ],
+      "explanation": "Az `extends` örököl, a `super(…)` az ős konstruktorát hívja. Az azonos nevű metódus felülírja az ősét, a többit a leszármazott változtatás nélkül megkapja.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-040",
+      "type": "multiple",
+      "level": 1,
+      "question": "A `list` egy háromelemű tömb. Melyik kód írja ki **minden** elemét, pontosan egyszer? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`for (const x of list) console.log(x);`",
+          "correct": true,
+          "why": "Sorban megkapja az elemeket, sorszám nélkül."
+        },
+        {
+          "text": "`list.forEach((x) => console.log(x));`",
+          "correct": true,
+          "why": "A megadott függvényt minden elemre egyszer meghívja."
+        },
+        {
+          "text": "`for (let i = 0; i < list.length; i++) console.log(list[i]);`",
+          "correct": true,
+          "why": "A sorszám 0-tól a hossz mínusz egyig megy."
+        },
+        {
+          "text": "`for (let i = 1; i <= list.length; i++) console.log(list[i]);`",
+          "correct": false,
+          "why": "Az első elem kimarad, a végén pedig `undefined` jelenik meg."
+        },
+        {
+          "text": "`for (let i = 0; i <= list.length; i++) console.log(list[i]);`",
+          "correct": false,
+          "why": "Eggyel tovább megy a kelleténél: a végén `undefined` is megjelenik."
+        }
+      ],
+      "explanation": "Ha csak az elemek kellenek, a `for…of` a legegyszerűbb. Számláló akkor kell, ha a sorszámot is használod: 0-tól indul, és a hossz előtt áll meg.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "2.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-041",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz a JavaScript-modulokra? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A másik fájl csak az `export` szóval megjelölt neveket importálhatja.",
+          "correct": true,
+          "why": "A többi név a modulon belül marad."
+        },
+        {
+          "text": "A belépő fájlt `<script type=\"module\" …>` sorral kell betölteni.",
+          "correct": true,
+          "why": "Enélkül az `import` sor szintaktikai hiba."
+        },
+        {
+          "text": "Az `import` a másik fájl összes változóját globálissá teszi.",
+          "correct": false,
+          "why": "Csak a felsorolt nevek érhetők el, és csak az importáló fájlban."
+        },
+        {
+          "text": "Minden importált fájlhoz külön `<script>` sor is kell.",
+          "correct": false,
+          "why": "A böngésző az `import` sorok alapján magától letölti őket."
+        }
+      ],
+      "explanation": "A modul csak azt mutatja meg magából, amit `export` jelöl. A böngészőben a `type=\"module\"` kapcsolja be.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "8.1"
+      },
+      "checkedAt": "lefuttatva: Chromium, helyi szerverrel"
+    },
+    {
+      "id": "javascript-042",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik szövegre ad `true` értéket a `/^\\d{4}$/.test(text)`? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`\"1986\"`",
+          "correct": true,
+          "why": "Pontosan négy számjegy."
+        },
+        {
+          "text": "`\"0000\"`",
+          "correct": true,
+          "why": "A `\\d` a nullára is illik, a szám értéke nem számít."
+        },
+        {
+          "text": "`\"19865\"`",
+          "correct": false,
+          "why": "A `$` miatt a negyedik számjegy után véget kellene érnie."
+        },
+        {
+          "text": "`\"198a\"`",
+          "correct": false,
+          "why": "A `\\d` csak számjegyre illik."
+        },
+        {
+          "text": "`\" 1986\"`",
+          "correct": false,
+          "why": "A szóköz is karakter, és a `^` miatt számjeggyel kellene kezdődnie."
+        }
+      ],
+      "explanation": "A `^` a szöveg elejét, a `$` a végét jelenti. A kettő együtt azt kéri, hogy a **teljes** szöveg illeszkedjen, ne csak egy része.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-043",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit ad vissza a `typeof` az egyes értékekre?",
+      "pairs": [
+        {
+          "left": "`typeof 3.5`",
+          "right": "`\"number\"`"
+        },
+        {
+          "left": "`typeof \"3.5\"`",
+          "right": "`\"string\"`"
+        },
+        {
+          "left": "`typeof (3 > 5)`",
+          "right": "`\"boolean\"`"
+        },
+        {
+          "left": "`typeof null`",
+          "right": "`\"object\"`"
+        },
+        {
+          "left": "`let x; typeof x`",
+          "right": "`\"undefined\"`"
+        }
+      ],
+      "extra": [
+        "`\"null\"`"
+      ],
+      "explanation": "A `null` eredménye a nyelv legrégebbi hibája, amelyet a régi programok miatt már nem javítanak ki. A `null` ellenőrzéséhez `=== null` kell.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Mikor következik be az esemény?",
+      "pairs": [
+        {
+          "left": "`input`",
+          "right": "egy mező értékének minden változásakor, gépelés közben is"
+        },
+        {
+          "left": "`change`",
+          "right": "egy szövegmező módosítása után, amikor kilépsz belőle"
+        },
+        {
+          "left": "`focus`",
+          "right": "amikor egy mező aktívvá válik"
+        },
+        {
+          "left": "`submit`",
+          "right": "amikor az űrlapot elküldik"
+        },
+        {
+          "left": "`keydown`",
+          "right": "amikor lenyomnak egy billentyűt"
+        }
+      ],
+      "explanation": "Szövegmezőnél az `input` minden leütésre reagál, a `change` csak akkor, amikor a felhasználó befejezte.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "6.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event"
+    },
+    {
+      "id": "javascript-045",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelent a jel egy reguláris kifejezésben?",
+      "pairs": [
+        {
+          "left": "`\\d`",
+          "right": "egy számjegy"
+        },
+        {
+          "left": "`+`",
+          "right": "az előző elem egyszer vagy többször"
+        },
+        {
+          "left": "`?`",
+          "right": "az előző elem egyszer vagy egyszer sem"
+        },
+        {
+          "left": "`[abc]`",
+          "right": "az a, a b vagy a c betű közül egy"
+        },
+        {
+          "left": "`^`",
+          "right": "a szöveg eleje"
+        }
+      ],
+      "extra": [
+        "pontosan három tetszőleges karakter"
+      ],
+      "explanation": "A reguláris kifejezés szövegmintát ír le: mi álljon benne, hányszor és hol.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-046",
+      "type": "matching",
+      "level": 1,
+      "question": "Mi a kifejezés értéke?",
+      "pairs": [
+        {
+          "left": "`10 % 4`",
+          "right": "`2`"
+        },
+        {
+          "left": "`2 ** 3`",
+          "right": "`8`"
+        },
+        {
+          "left": "`\"6\" * \"2\"`",
+          "right": "`12`"
+        },
+        {
+          "left": "`Math.floor(4.9)`",
+          "right": "`4`"
+        },
+        {
+          "left": "`!(3 > 5)`",
+          "right": "`true`"
+        }
+      ],
+      "extra": [
+        "`6`"
+      ],
+      "explanation": "A `%` az osztás maradéka, a `**` a hatványozás, a `!` a tagadás. A `*` a szövegként megadott számokat is számmá alakítja.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.2"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-047",
+      "type": "matching",
+      "level": 1,
+      "question": "Mire való a böngésző beépített objektuma?",
+      "pairs": [
+        {
+          "left": "`document`",
+          "right": "az oldal elemeinek elérése"
+        },
+        {
+          "left": "`location`",
+          "right": "az oldal címe, átlépés másik címre"
+        },
+        {
+          "left": "`history`",
+          "right": "vissza- és előrelépés a megnyitott oldalak között"
+        },
+        {
+          "left": "`localStorage`",
+          "right": "adatok, amelyek a böngésző bezárása után is megmaradnak"
+        },
+        {
+          "left": "`navigator`",
+          "right": "adatok a böngészőről, például a nyelve"
+        }
+      ],
+      "explanation": "Ezek a böngésző szolgáltatásai, nem a JavaScript nyelvéi. Mindegyik a `window` objektum része, ezért a `window.` elhagyható.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+        "title": "MDN: Window"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/Window"
+    },
+    {
+      "id": "javascript-048",
+      "type": "matching",
+      "level": 2,
+      "question": "Mi a kifejezés értéke, ha `const s = \"a-b-c\";`?",
+      "pairs": [
+        {
+          "left": "`s.split(\"-\")`",
+          "right": "`[\"a\", \"b\", \"c\"]`"
+        },
+        {
+          "left": "`s.slice(2)`",
+          "right": "`\"b-c\"`"
+        },
+        {
+          "left": "`s.indexOf(\"b\")`",
+          "right": "`2`"
+        },
+        {
+          "left": "`s.includes(\"d\")`",
+          "right": "`false`"
+        },
+        {
+          "left": "`s.replaceAll(\"-\", \"\")`",
+          "right": "`\"abc\"`"
+        }
+      ],
+      "extra": [
+        "`\"a-b\"`"
+      ],
+      "explanation": "A szöveg nem módosítható: ezek a metódusok új értéket adnak vissza, az `s` ugyanaz marad.",
+      "learnMore": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+        "title": "MDN: String"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-049",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik kód melyik hibát dobja?",
+      "pairs": [
+        {
+          "left": "`console.log(totl);`, de a változó neve `total`",
+          "right": "`ReferenceError`"
+        },
+        {
+          "left": "`null.length`",
+          "right": "`TypeError`"
+        },
+        {
+          "left": "`JSON.parse(\"{\")`",
+          "right": "`SyntaxError`"
+        },
+        {
+          "left": "`\"ab\".repeat(-1)`",
+          "right": "`RangeError`"
+        }
+      ],
+      "extra": [
+        "`NetworkError`"
+      ],
+      "explanation": "A hiba neve sokat elárul: nem létező név, rossz típusú érték, hibás írásmód vagy megengedett határon túli szám.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "9.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-050",
+      "type": "matching",
+      "level": 2,
+      "question": "Mire való az aszinkron kód egyes része?",
+      "pairs": [
+        {
+          "left": "`await`",
+          "right": "megvárja egy Promise eredményét"
+        },
+        {
+          "left": "`async`",
+          "right": "olyan függvényt jelöl, amelyben várni lehet"
+        },
+        {
+          "left": "`Promise.all`",
+          "right": "több, egyszerre futó művelet mindegyikére vár"
+        },
+        {
+          "left": "`.catch(…)`",
+          "right": "az elutasított Promise hibáját kezeli"
+        },
+        {
+          "left": "`setTimeout`",
+          "right": "egy függvényt megadott idő múlva hív meg"
+        }
+      ],
+      "explanation": "A Promise egy később elkészülő eredmény. Az `async`–`await` csak kényelmesebb írásmód hozzá.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises"
     }
   ]
 }

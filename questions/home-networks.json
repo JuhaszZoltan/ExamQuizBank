@@ -146,6 +146,594 @@
       "explanation": "Az `ipconfig` a saját beállításokat mutatja, az `ipconfig /all` a DNS-szervert és a MAC-címet is.",
       "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/ipconfig", "title": "Microsoft Learn: ipconfig" },
       "checkedAt": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+    },
+    {
+      "id": "home-networks-011",
+      "type": "single",
+      "level": 1,
+      "question": "Megnyitsz egy weboldalt a böngészőben. Melyik szerepet tölti be ilyenkor a géped?",
+      "options": [
+        { "text": "kliens", "correct": true, "why": "A böngésző kéri az oldalt, a kiszolgáló válaszol." },
+        { "text": "szerver", "correct": false, "why": "A szerver az a gép, amelyik az oldalt kiadja." },
+        { "text": "forgalomirányító", "correct": false, "why": "A router a csomagokat továbbítja a hálózatok között, oldalt nem kér." },
+        { "text": "átjátszó", "correct": false, "why": "Az átjátszó a jelet erősíti, nem kér szolgáltatást." }
+      ],
+      "explanation": "Kliens–szerver felépítésnél a kliens kezdeményez, a szerver kiszolgál.",
+      "learnMore": { "url": "https://blog.udemy.com/peer-to-peer-networking/", "title": "Udemy Blog: Peer-to-Peer Networking" },
+      "checkedAt": "https://blog.udemy.com/peer-to-peer-networking/"
+    },
+    {
+      "id": "home-networks-012",
+      "type": "single",
+      "level": 1,
+      "question": "Ugyanazt a postafiókot a telefonodon és a laptopodon is használod, és mindkettőn ugyanazokat a leveleket szeretnéd látni. Melyik protokollt állítod be a fogadáshoz?",
+      "options": [
+        { "text": "IMAP", "correct": true, "why": "A levelek a kiszolgálón maradnak, minden eszköz ugyanazt az állapotot látja." },
+        { "text": "POP3", "correct": false, "why": "Alapesetben letölti a leveleket az egyik eszközre, és törli őket a kiszolgálóról." },
+        { "text": "SMTP", "correct": false, "why": "Ez a levelek küldésére való, nem a fogadásukra." },
+        { "text": "FTP", "correct": false, "why": "Ez fájlok átvitelére való, nem levelezésre." }
+      ],
+      "explanation": "Több eszköznél az IMAP a megfelelő, mert az olvasottság és a mappák is közösek.",
+      "learnMore": { "url": "https://www.cloudflare.com/learning/email-security/what-is-imap", "title": "Cloudflare: What is IMAP?" },
+      "checkedAt": "https://www.cloudflare.com/learning/email-security/what-is-imap"
+    },
+    {
+      "id": "home-networks-013",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik gépet éred el a `127.0.0.1` címen?",
+      "options": [
+        { "text": "A saját gépedet", "correct": true, "why": "Ez a visszacsatolási (loopback) cím, a csomag ki sem lép a gépből." },
+        { "text": "Az otthoni routert", "correct": false, "why": "A router címe otthon jellemzően 192.168-cal kezdődik." },
+        { "text": "Az internetszolgáltató kiszolgálóját", "correct": false, "why": "A loopback címre küldött csomag nem jut ki a hálózatra." },
+        { "text": "A hálózat összes gépét", "correct": false, "why": "Erre a szórási cím való." }
+      ],
+      "explanation": "Neve is van: localhost. Fejlesztéskor ezen éred el a saját gépeden futó webszervert.",
+      "learnMore": { "url": "https://nordvpn.com/blog/loopback-address/", "title": "NordVPN: Loopback address" },
+      "checkedAt": "https://nordvpn.com/blog/loopback-address/"
+    },
+    {
+      "id": "home-networks-014",
+      "type": "single",
+      "level": 1,
+      "question": "Csillag topológiájú hálózatban minden gép egy közös kapcsolóhoz csatlakozik. Mi történik, ha az egyik gép kábele elszakad?",
+      "options": [
+        { "text": "Csak az a gép esik ki", "correct": true, "why": "A többi gépnek saját kábele van a kapcsolóhoz." },
+        { "text": "Az egész hálózat leáll", "correct": false, "why": "Ez a kapcsoló hibájánál történne, vagy a régi sín topológiánál." },
+        { "text": "A szomszédos két gép esik ki", "correct": false, "why": "A gépek nem egymáson keresztül csatlakoznak." },
+        { "text": "A forgalom a gépek között körbemegy a másik irányba", "correct": false, "why": "Ez a kettős gyűrű tulajdonsága, nem a csillagé." }
+      ],
+      "explanation": "A csillag előnye, hogy a hiba könnyen behatárolható. Gyenge pontja a központi kapcsoló.",
+      "learnMore": { "url": "https://www.baeldung.com/cs/network-topologies-explained", "title": "Baeldung: Network Topologies" },
+      "checkedAt": "https://www.baeldung.com/cs/network-topologies-explained"
+    },
+    {
+      "id": "home-networks-015",
+      "type": "single",
+      "level": 1,
+      "question": "Asztali géppel játszol az interneten, és a lehető legkisebb, legegyenletesebb késleltetést szeretnéd. Hogyan csatlakozol a routerhez?",
+      "options": [
+        { "text": "Ethernet-kábellel", "correct": true, "why": "A vezetékes kapcsolatot nem zavarja más hálózat, és nem osztozol a rádiócsatornán." },
+        { "text": "2,4 GHz-es Wi-Fivel", "correct": false, "why": "Ez a sáv a legzsúfoltabb, ezért ingadozhat a késleltetés." },
+        { "text": "Bluetooth-kapcsolattal", "correct": false, "why": "A Bluetooth kis hatótávú és lassú, routerhez nem ezt használjuk." },
+        { "text": "Jelismétlőn keresztüli Wi-Fivel", "correct": false, "why": "A jelismétlő újabb késleltetést ad hozzá." }
+      ],
+      "explanation": "A Wi-Fi a mozgatható eszközöknek való. Ami egy helyben áll, azt érdemes kábellel bekötni.",
+      "learnMore": { "url": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/", "title": "TP-Link: Wi-Fi Channels Explained" },
+      "checkedAt": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/ ; általános ismeret"
+    },
+    {
+      "id": "home-networks-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mit ellenőrzöl a `ping` paranccsal?",
+      "options": [
+        { "text": "Azt, hogy egy másik gép elérhető-e a hálózaton", "correct": true, "why": "Kérést küld, és méri, mennyi idő alatt jön meg a válasz." },
+        { "text": "Azt, hogy mekkora a letöltési sebességed", "correct": false, "why": "A ping a válaszidőt méri, a letöltési sebességet nem." },
+        { "text": "Azt, hogy van-e vírus a másik gépen", "correct": false, "why": "A ping nem vizsgál fájlokat." },
+        { "text": "Azt, hogy ki használja a másik gépet", "correct": false, "why": "A ping csak azt mutatja, hogy a gép válaszol-e." }
+      ],
+      "explanation": "Ha nem jön válasz, az nem mindig hiba: sok gép tűzfala letiltja a pingre adott választ.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows ; általános ismeret"
+    },
+    {
+      "id": "home-networks-017",
+      "type": "single",
+      "level": 1,
+      "question": "A sebességmérés szerint 500 Mb/s a letöltésed, a videóhívásban mégis fél másodpercet késik a másik fél hangja. Melyik érték nagy?",
+      "options": [
+        { "text": "A késleltetés (ping)", "correct": true, "why": "Ennyi idő alatt ér oda és vissza egy csomag." },
+        { "text": "A sávszélesség", "correct": false, "why": "Az éppen bőven elég, egy videóhívásnak néhány Mb/s is elég." },
+        { "text": "A hálózati maszk", "correct": false, "why": "Az azt adja meg, mely címek vannak egy hálózatban, a sebességhez nincs köze." },
+        { "text": "A képfrissítés", "correct": false, "why": "Ez a monitor tulajdonsága, a hang késését nem okozza." }
+      ],
+      "explanation": "A sávszélesség azt mondja meg, mennyi adat fér át másodpercenként, a késleltetés azt, mennyi idő alatt ér oda.",
+      "learnMore": { "url": "https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/", "title": "Engadget: Megabits vs. megabytes" },
+      "checkedAt": "általános ismeret ; https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/"
+    },
+    {
+      "id": "home-networks-018",
+      "type": "single",
+      "level": 2,
+      "question": "Otthon öt eszköz internetezik egyszerre, a szolgáltatótól mégis csak egyetlen publikus IPv4-címet kapsz. Hogyan lehetséges ez?",
+      "options": [
+        { "text": "A router lecseréli a belső címeket a publikusra (NAT)", "correct": true, "why": "Megjegyzi, melyik kapcsolat melyik géphez tartozik, és a választ annak adja tovább." },
+        { "text": "Az öt eszköz felváltva kapja meg a publikus címet", "correct": false, "why": "Egyszerre használják a kapcsolatot, nem várnak egymásra." },
+        { "text": "A szolgáltató minden eszköznek külön címet küld DNS-ben", "correct": false, "why": "A DNS neveket fordít címre, címet nem oszt." },
+        { "text": "Az eszközök cím nélkül, a MAC-címükkel interneteznek", "correct": false, "why": "A MAC-cím csak a helyi hálózaton használható." }
+      ],
+      "explanation": "A NAT (címfordítás) miatt kívülről egyetlen gépnek látszik az egész otthoni hálózat.",
+      "learnMore": { "url": "https://www.omadanetworks.com/us/blog/2607/what-is-nat-network-address-translation-explained/", "title": "Omada: What Is NAT?" },
+      "checkedAt": "https://www.omadanetworks.com/us/blog/2607/what-is-nat-network-address-translation-explained/"
+    },
+    {
+      "id": "home-networks-019",
+      "type": "single",
+      "level": 2,
+      "question": "A hálózati nyomtató címe időnként megváltozik, ezért a gépek nem találják. Mi a legkényelmesebb tartós megoldás?",
+      "options": [
+        { "text": "DHCP-foglalás a nyomtatónak a routeren", "correct": true, "why": "A router a nyomtató MAC-címéhez mindig ugyanazt a címet adja." },
+        { "text": "A nyomtató naponkénti újraindítása", "correct": false, "why": "Újraindítás után éppen új címet is kaphat." },
+        { "text": "A DHCP kikapcsolása az egész hálózaton", "correct": false, "why": "Így minden eszközön kézzel kellene címet beállítani." },
+        { "text": "A Wi-Fi jelszavának lecserélése", "correct": false, "why": "A jelszónak nincs köze a cím kiosztásához." }
+      ],
+      "explanation": "Ugyanezt éred el a nyomtatón kézzel beállított címmel is, ha az a DHCP címtartományán kívül van.",
+      "learnMore": { "url": "https://www.omadanetworks.com/us/blog/2607/what-is-nat-network-address-translation-explained/", "title": "Omada: What Is NAT?" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "home-networks-020",
+      "type": "single",
+      "level": 2,
+      "question": "Hálózati kábelt készítesz. Az egyik végén T568B színsorrendet használsz. Milyen legyen a másik vége, ha egy számítógépet kötsz vele a kapcsolóhoz?",
+      "options": [
+        { "text": "T568B", "correct": true, "why": "A két azonos vég egyeneskötésű kábelt ad, különböző eszközökhöz ez való." },
+        { "text": "T568A", "correct": false, "why": "A két különböző vég keresztkötésű kábelt ad; azt régen két azonos fajta eszköz közé használták." },
+        { "text": "A T568B fordított sorrendben", "correct": false, "why": "Ez a konzolkábel (rollover) kiosztása." },
+        { "text": "Bármilyen, mert a színek csak díszítenek", "correct": false, "why": "A színek jelölik az érpárokat, rossz sorrenddel a kábel nem működik jól." }
+      ],
+      "explanation": "A mai eszközök többsége felismeri és kezeli a keresztkötést (Auto MDI-X), de a szabványos kábel mindig működik.",
+      "learnMore": { "url": "https://www.hms-networks.com/support/tech-support/kb-articles/27220872183954-Cat5e-Cable-Wiring-Schemes", "title": "HMS Networks: Cat5e Cable Wiring Schemes" },
+      "checkedAt": "https://www.hms-networks.com/support/tech-support/kb-articles/27220872183954-Cat5e-Cable-Wiring-Schemes"
+    },
+    {
+      "id": "home-networks-021",
+      "type": "single",
+      "level": 2,
+      "question": "Kétszintes házban szeretnétek mindenhol jó Wi-Fit, úgy, hogy a telefon szintváltáskor magától a legjobb egységre váltson, egyetlen hálózatnévvel. Melyik megoldás való erre?",
+      "options": [
+        { "text": "Mesh Wi-Fi-rendszer", "correct": true, "why": "Több, összehangolt egység ad egyetlen közös hálózatot." },
+        { "text": "Külön névvel működő jelismétlő", "correct": false, "why": "Külön nevű hálózatot ad, amelyre kézzel kell átváltani." },
+        { "text": "Erősebb jelszó", "correct": false, "why": "A jelszó a lefedettséget nem javítja." },
+        { "text": "Még egy modem", "correct": false, "why": "A modem a szolgáltatóhoz csatlakozik, a ház Wi-Fijét nem bővíti." }
+      ],
+      "explanation": "A legjobb, ha a mesh egységeit kábel köti össze; vezeték nélkül egy részük sávszélességét az egymás közti forgalom viszi el.",
+      "learnMore": { "url": "https://www.netgear.com/home/discover/wifi-extender-vs-mesh-wifi/", "title": "NETGEAR: WiFi Extender vs. Mesh WiFi" },
+      "checkedAt": "https://www.netgear.com/home/discover/wifi-extender-vs-mesh-wifi/"
+    },
+    {
+      "id": "home-networks-022",
+      "type": "single",
+      "level": 2,
+      "question": "A társasházban sok 2,4 GHz-es Wi-Fi látszik, mindegyik az 1-es vagy a 6-os csatornán. Melyik csatornát állítod be 20 MHz-es szélességnél?",
+      "options": [
+        { "text": "11", "correct": true, "why": "Ez az egyetlen, amelyik sem az 1-essel, sem a 6-ossal nem fedi át magát." },
+        { "text": "3", "correct": false, "why": "A 3-as csatorna az 1-essel és a 6-ossal is átfed, mindkettő zavarja." },
+        { "text": "4", "correct": false, "why": "A 4-es is belelóg az 1-es és a 6-os sávjába." },
+        { "text": "6", "correct": false, "why": "Itt a szomszédokkal osztoznál ugyanazon a csatornán." }
+      ],
+      "explanation": "A 2,4 GHz-es sávban csak az 1, 6, 11 hármas nem zavarja egymást. Ha lehet, az 5 GHz-es sávot használd, ott több a szabad csatorna.",
+      "learnMore": { "url": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/", "title": "TP-Link: Wi-Fi Channels Explained" },
+      "checkedAt": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/"
+    },
+    {
+      "id": "home-networks-023",
+      "type": "single",
+      "level": 2,
+      "question": "Két gépen kézzel ugyanazt az IP-címet állították be ugyanabban a hálózatban. Mi történik?",
+      "options": [
+        { "text": "Címütközés, a kapcsolatuk akadozik", "correct": true, "why": "A többi eszköz hol az egyik, hol a másik géphez küldi a csomagokat." },
+        { "text": "Mindkettő kétszer olyan gyors lesz", "correct": false, "why": "A közös cím nem adja össze a sebességüket." },
+        { "text": "A router összevonja őket egy géppé", "correct": false, "why": "Ilyen művelet nincs, a router nem kezeli az ütközést." },
+        { "text": "Semmi, mert a MAC-címük különböző", "correct": false, "why": "A csomag címzettjét az IP-cím alapján keresik, ezért ennek egyedinek kell lennie." }
+      ],
+      "explanation": "A Windows ilyenkor figyelmeztet is. DHCP-vel az ütközés ritka, mert a kiszolgáló nyilvántartja a kiosztott címeket.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "általános ismeret ; https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+    },
+    {
+      "id": "home-networks-024",
+      "type": "single",
+      "level": 2,
+      "question": "Miért UDP-t használ a legtöbb élő hang- és videóhívás, és nem TCP-t?",
+      "options": [
+        { "text": "Mert egy elveszett csomag újraküldése már későn érkezne", "correct": true, "why": "Egy hiányzó hangdarabnál zavaróbb, ha az egész beszélgetés megáll." },
+        { "text": "Mert az UDP titkosítja a hangot", "correct": false, "why": "Az UDP önmagában nem titkosít." },
+        { "text": "Mert az UDP garantálja a csomagok sorrendjét", "correct": false, "why": "A sorrendet és a kézbesítést éppen a TCP garantálja." },
+        { "text": "Mert a TCP csak szöveget és fájlokat tud továbbítani, hangot nem", "correct": false, "why": "A TCP bármilyen adatot továbbít, csak élő hívásnál a várakozás zavaró." }
+      ],
+      "explanation": "A TCP megbízható, de vár az elveszett adatra. Az UDP gyors, de nem ellenőrzi, hogy minden megérkezett-e.",
+      "learnMore": { "url": "https://www.freecodecamp.org/news/tcp-vs-udp", "title": "freeCodeCamp: TCP vs. UDP" },
+      "checkedAt": "https://www.freecodecamp.org/news/tcp-vs-udp"
+    },
+    {
+      "id": "home-networks-025",
+      "type": "single",
+      "level": 2,
+      "question": "Egy hálózatban a gépek maszkja `255.255.255.0`, a router címe `192.168.5.1`. Melyik címet adhatod egy új gépnek?",
+      "options": [
+        { "text": "`192.168.5.200`", "correct": true, "why": "Ugyanabban a hálózatban van, és szabad gépcím." },
+        { "text": "`192.168.5.255`", "correct": false, "why": "Ez a hálózat szórási címe, gép nem kaphatja meg." },
+        { "text": "`192.168.6.20`", "correct": false, "why": "Ez már egy másik hálózat, a gép nem érné el a routert." },
+        { "text": "`192.168.5.1`", "correct": false, "why": "Ez a router címe, ütközést okozna." }
+      ],
+      "explanation": "A 255.255.255.0 maszknál az első három szám azonos, az utolsó 1 és 254 között választható, ha még nem foglalt.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "home-networks-026",
+      "type": "single",
+      "level": 3,
+      "question": "A `ping 192.168.1.1` (router) sikeres, a `ping 8.8.8.8` viszont egyik otthoni gépről sem. Hol keresed a hibát?",
+      "options": [
+        { "text": "A router és a szolgáltató közötti kapcsolatban", "correct": true, "why": "A belső hálózat működik, a csomagok a routeren túl nem jutnak el." },
+        { "text": "A pingelő gép hálózati kártyájában vagy a kábelében", "correct": false, "why": "A kártya jó, hiszen a gép eléri a routert." },
+        { "text": "A DNS-kiszolgáló beállításában", "correct": false, "why": "IP-címet pingelsz, ehhez nem kell névfeloldás." },
+        { "text": "A böngésző gyorsítótárában", "correct": false, "why": "A ping nem használ böngészőt." }
+      ],
+      "explanation": "Belülről kifelé haladj: saját gép, router, külső cím, végül név. Ahol az első hiba jelentkezik, ott a gond.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows ; levezetés"
+    },
+    {
+      "id": "home-networks-027",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gép eléri a helyi nyomtatót, de az internetet nem. A többi gép internete jó. Az `ipconfig` ezt írja ki. Mi a hiba?",
+      "code": { "language": "text", "lines": ["IPv4-cím . . . . . . . . . . : 192.168.1.34", "Alhálózati maszk . . . . . . : 255.255.255.0", "Alapértelmezett átjáró . . . :"] },
+      "options": [
+        { "text": "Hiányzik az alapértelmezett átjáró", "correct": true, "why": "A gép nem tudja, hova küldje a más hálózatokba szánt csomagokat." },
+        { "text": "Hibás az alhálózati maszk", "correct": false, "why": "A maszk megfelelő, a helyi hálózat működik is." },
+        { "text": "A cím nem privát cím", "correct": false, "why": "A 192.168-cal kezdődő cím privát, és itt jó is." },
+        { "text": "A gép nem kapott IP-címet a routertől", "correct": false, "why": "Van címe, ezért éri el a nyomtatót." }
+      ],
+      "explanation": "Kézi beállításnál könnyű kifelejteni az átjárót. Otthon ez a router belső címe.",
+      "learnMore": { "url": "https://www.omadanetworks.com/us/blog/2607/what-is-nat-network-address-translation-explained/", "title": "Omada: What Is NAT?" },
+      "checkedAt": "a kimenet részlete kitalált, az ipconfig szokásos formájában"
+    },
+    {
+      "id": "home-networks-028",
+      "type": "single",
+      "level": 3,
+      "question": "Egy webhelyet új kiszolgálóra költöztettek. A telefonod már az új oldalt mutatja, a windowsos géped fél nap után is a régit, másik böngészőben is. Mit próbálsz ki először?",
+      "options": [
+        { "text": "A DNS-gyorsítótár ürítését: `ipconfig /flushdns`", "correct": true, "why": "A gép valószínűleg még a régi IP-címet tárolja a névhez." },
+        { "text": "A gép hálózati kártyájának kicserélését egy újabbra", "correct": false, "why": "A gép internetezik, a kártya jó." },
+        { "text": "A Wi-Fi jelszavának módosítását", "correct": false, "why": "A jelszó nem befolyásolja, melyik kiszolgálóhoz jut el a kérés." },
+        { "text": "A webhely címének IP-cím nélküli beírását", "correct": false, "why": "Eddig is nevet írtál be, éppen a név feloldása ad régi címet." }
+      ],
+      "explanation": "A névfeloldás eredményét a gép egy ideig megjegyzi. Az érvényességi időt (TTL) a webhely üzemeltetője adja meg.",
+      "learnMore": { "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/4548/Clear-DNS-Cache-on-Your-Computer", "title": "University of Michigan: Clear DNS Cache" },
+      "checkedAt": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/4548/Clear-DNS-Cache-on-Your-Computer"
+    },
+    {
+      "id": "home-networks-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gép kábellel csatlakozik a gigabites routerhez, az internet 500 Mb/s-os. A mérés mindig kb. 94 Mb/s-ot mutat, másik gépen, másik kábellel 480-at. Mi a legvalószínűbb ok?",
+      "options": [
+        { "text": "Sérült kábel miatt csak 100 Mb/s-os a kapcsolat", "correct": true, "why": "A gigabites átvitelhez mind a négy érpár kell; ha egy hibás, a kapcsolat 100 Mb/s-ra áll vissza." },
+        { "text": "A szolgáltató lassú", "correct": false, "why": "A másik gépen ugyanaz az internet gyors." },
+        { "text": "A gép merevlemeze megtelt, ezért lassú a letöltés", "correct": false, "why": "A mérés nem ír számottevő adatot a lemezre." },
+        { "text": "A gép rossz DNS-kiszolgálót használ", "correct": false, "why": "A DNS a név feloldását lassíthatja, a folyamatos letöltést nem." }
+      ],
+      "explanation": "A 94 Mb/s jellegzetes érték: a 100 Mb/s-os kapcsolaton ennyi a hasznos adat. Kábelcserével próbáld ki elsőként.",
+      "learnMore": { "url": "https://www.whatismyip.com/ethernet-stuck-100-mbps/", "title": "WhatIsMyIP: Ethernet stuck at 100 Mbps" },
+      "checkedAt": "https://www.whatismyip.com/ethernet-stuck-100-mbps/"
+    },
+    {
+      "id": "home-networks-030",
+      "type": "single",
+      "level": 3,
+      "question": "A `tracert` így ér célba. Mit jelent a 3. sor?",
+      "code": { "language": "text", "lines": ["1    1 ms    1 ms    1 ms  192.168.1.1", "2    8 ms    7 ms    8 ms  198.51.100.1", "3    *       *       *     Időtúllépés.", "4   12 ms   11 ms   12 ms  198.51.100.77", "5   12 ms   12 ms   13 ms  203.0.113.10"] },
+      "options": [
+        { "text": "Az a router nem válaszol a tracertnek, de továbbítja a csomagokat", "correct": true, "why": "A következő állomások válaszoltak, tehát a forgalom átjutott rajta." },
+        { "text": "Ott szakadt meg a kapcsolat", "correct": false, "why": "Akkor a 4. és 5. állomás sem válaszolna." },
+        { "text": "A 3. router túlterhelt és lassú, a szolgáltatónak ki kell cserélnie", "correct": false, "why": "A csillag nem lassúságot jelent, hanem azt, hogy nem jött válasz." },
+        { "text": "A saját gépem tűzfala tiltja az internetet", "correct": false, "why": "A többi sorra megjött a válasz." }
+      ],
+      "explanation": "Sok router szándékosan nem küld választ. Akkor gyanús, ha egy ponttól kezdve minden sor csillagos.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "a kimenet kitalált, a tracert szokásos formájában ; a címek dokumentációs tartományok (RFC 5737)"
+    },
+    {
+      "id": "home-networks-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik szükséges ahhoz, hogy egy gép elérje az internetet? Jelöld be az összeset!",
+      "options": [
+        { "text": "érvényes IP-cím", "correct": true, "why": "Cím nélkül nem lehet neki választ küldeni." },
+        { "text": "az alapértelmezett átjáró címe", "correct": true, "why": "Ezen keresztül hagyja el a csomag a helyi hálózatot." },
+        { "text": "saját webszerver", "correct": false, "why": "Oldalak megnyitásához elég egy böngésző." },
+        { "text": "regisztrált domainnév", "correct": false, "why": "Domainnév annak kell, aki szolgáltatást nyújt, nem annak, aki használja." }
+      ],
+      "explanation": "Ezeket az adatokat otthon általában a router adja automatikusan.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+    },
+    {
+      "id": "home-networks-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik átvitel használ rádióhullámot? Jelöld be az összeset!",
+      "options": [
+        { "text": "Wi-Fi", "correct": true, "why": "2,4, 5 vagy 6 GHz-es sávban működik." },
+        { "text": "mobilinternet (4G, 5G)", "correct": true, "why": "A telefon és a bázisállomás rádión kommunikál." },
+        { "text": "optikai kábel", "correct": false, "why": "Fényt továbbít üvegszálban." },
+        { "text": "UTP-kábel", "correct": false, "why": "Elektromos jelet továbbít rézvezetéken." }
+      ],
+      "explanation": "A rádiós átvitel kényelmes, de a falak és a többi adó zavarhatja.",
+      "learnMore": { "url": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/", "title": "TP-Link: Wi-Fi Channels Explained" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "home-networks-033",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz a kliens–szerver felépítésű hálózatra? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A jogosultságok egy helyen kezelhetők.", "correct": true, "why": "A kiszolgáló dönti el, ki mihez férhet hozzá." },
+        { "text": "A mentést elég a kiszolgálón elvégezni.", "correct": true, "why": "A közös adatok ott vannak egy helyen." },
+        { "text": "Ha a kiszolgáló leáll, a közös fájlok akkor is elérhetők.", "correct": false, "why": "Ez a gyenge pontja: a szolgáltatás a kiszolgálótól függ." },
+        { "text": "Minden gép egyenrangú benne.", "correct": false, "why": "Ez az egyenrangú (peer-to-peer) hálózatra igaz." }
+      ],
+      "explanation": "Néhány otthoni gépnél az egyenrangú megosztás is elég, nagyobb hálózatban kiszolgálót érdemes használni.",
+      "learnMore": { "url": "https://blog.udemy.com/peer-to-peer-networking/", "title": "Udemy Blog: Peer-to-Peer Networking" },
+      "checkedAt": "https://blog.udemy.com/peer-to-peer-networking/"
+    },
+    {
+      "id": "home-networks-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mit adhat meg egy DHCP-kiszolgáló a hálózatra csatlakozó gépnek? Jelöld be az összeset!",
+      "options": [
+        { "text": "IP-címet", "correct": true, "why": "Ez a fő feladata, meghatározott időre adja (bérlet)." },
+        { "text": "alhálózati maszkot és átjárót", "correct": true, "why": "Ezek nélkül a gép nem tudna kilépni a helyi hálózatból." },
+        { "text": "a DNS-kiszolgáló címét", "correct": true, "why": "Így a gép a neveket is fel tudja oldani." },
+        { "text": "MAC-címet", "correct": false, "why": "A MAC-címet a hálózati kártya gyártója adja." }
+      ],
+      "explanation": "Ezért elég otthon csatlakozni: minden beállítás automatikusan megérkezik.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+    },
+    {
+      "id": "home-networks-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a TCP-re? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Adatküldés előtt kapcsolatot épít fel.", "correct": true, "why": "Ez a háromlépéses kézfogás." },
+        { "text": "Az elveszett adatot újraküldi.", "correct": true, "why": "A fogadó nyugtázza, amit megkapott; nyugta nélkül a küldő ismétel." },
+        { "text": "Minden adatot titkosít.", "correct": false, "why": "Titkosítást a fölötte lévő TLS ad." },
+        { "text": "Egyszerre minden gépnek elküldi az adatot.", "correct": false, "why": "A TCP mindig két végpont között működik." }
+      ],
+      "explanation": "A weboldalak, a levelezés és a fájlátvitel jellemzően TCP-t használ, mert ott minden bájtnak meg kell érkeznie.",
+      "learnMore": { "url": "https://www.freecodecamp.org/news/tcp-vs-udp", "title": "freeCodeCamp: TCP vs. UDP" },
+      "checkedAt": "https://www.freecodecamp.org/news/tcp-vs-udp"
+    },
+    {
+      "id": "home-networks-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi lassíthatja az otthoni Wi-Fit? Jelöld be az összeset!",
+      "options": [
+        { "text": "vastag vasbeton fal a router és a gép között", "correct": true, "why": "A fal gyengíti a jelet, ezért csökken a sebesség." },
+        { "text": "sok szomszédos hálózat ugyanazon a csatornán", "correct": true, "why": "A csatornán osztozni kell, az eszközök egymásra várnak." },
+        { "text": "működő mikrohullámú sütő a 2,4 GHz-es sávban", "correct": true, "why": "Ugyanebben a sávban szór zavaró jelet." },
+        { "text": "hosszú, bonyolult Wi-Fi-jelszó", "correct": false, "why": "A jelszót csak a csatlakozáskor ellenőrzi, a sebességre nem hat." }
+      ],
+      "explanation": "A routert középre, szabad helyre tedd, ne szekrénybe és ne a padlóra.",
+      "learnMore": { "url": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/", "title": "TP-Link: Wi-Fi Channels Explained" },
+      "checkedAt": "https://www.tp-link.com/us/blog/3035/wi-fi-channels-explained-2-4-5-and-6-ghz/"
+    },
+    {
+      "id": "home-networks-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz az egyenrangú (peer-to-peer) hálózatra? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Minden gép adhat és kérhet is szolgáltatást.", "correct": true, "why": "Nincs kijelölt kiszolgáló." },
+        { "text": "Kiépítése olcsó.", "correct": true, "why": "Nem kell külön kiszolgálót venni és üzemeltetni." },
+        { "text": "Sok gépnél nehéz átlátni és biztonságban tartani.", "correct": true, "why": "A felhasználókat és a jogokat gépenként kell kezelni." },
+        { "text": "Egyetlen gép leállása az egész hálózatot megbénítja.", "correct": false, "why": "Csak a kiesett gép megosztásai tűnnek el." }
+      ],
+      "explanation": "Két-három gépnél jó megoldás, egy cégnél már központi kiszolgáló kell.",
+      "learnMore": { "url": "https://blog.udemy.com/peer-to-peer-networking/", "title": "Udemy Blog: Peer-to-Peer Networking" },
+      "checkedAt": "https://blog.udemy.com/peer-to-peer-networking/"
+    },
+    {
+      "id": "home-networks-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Két otthoni gép és a router beállításai az alábbiak. Jelöld be az összes igaz állítást!",
+      "code": { "language": "text", "lines": ["Router: 192.168.8.1/24, működő internet", "A gép:  192.168.8.20/24, átjáró: 192.168.8.1, DNS: 192.168.8.1", "B gép:  192.168.8.30/24, átjáró: 192.168.8.1, DNS: (nincs megadva)"] },
+      "options": [
+        { "text": "Az A gép eléri a B gépet.", "correct": true, "why": "A két cím ugyanabban a /24-es hálózatban van." },
+        { "text": "Az A gép IP-cím alapján eléri az internetet.", "correct": true, "why": "Az átjárója a router címe." },
+        { "text": "A B gép neveket nem tud feloldani.", "correct": true, "why": "Nincs megadva DNS-kiszolgálója." },
+        { "text": "A B gép a routert sem éri el.", "correct": false, "why": "A router ugyanabban a hálózatban van, a hiányzó DNS ezt nem akadályozza." }
+      ],
+      "explanation": "IP-cím, maszk, átjáró, DNS: mind a négynek más a szerepe, és a hiányuk más tünetet okoz.",
+      "learnMore": { "url": "https://www.cloudflare.com/learning/dns/what-is-dns/", "title": "Cloudflare: What is DNS?" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve: a három cím ugyanabban a /24-es hálózatban van"
+    },
+    {
+      "id": "home-networks-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik közeg mivel viszi át az adatot?",
+      "pairs": [
+        { "left": "UTP-kábel", "right": "elektromos jellel, sodrott réz érpárokon" },
+        { "left": "optikai kábel", "right": "fénnyel, üvegszálban" },
+        { "left": "Wi-Fi", "right": "rádióhullámmal" }
+      ],
+      "extra": ["hangrezgéssel, levegőben"],
+      "explanation": "Otthon a rézkábel és a Wi-Fi a szokásos, a szolgáltató hálózata egyre gyakrabban optikai.",
+      "learnMore": { "url": "https://www.hms-networks.com/support/tech-support/kb-articles/27220872183954-Cat5e-Cable-Wiring-Schemes", "title": "HMS Networks: Cat5e Cable Wiring Schemes" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "home-networks-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik mennyiséget milyen mértékegységben adjuk meg?",
+      "pairs": [
+        { "left": "letöltési sebesség", "right": "Mb/s" },
+        { "left": "késleltetés", "right": "ms" },
+        { "left": "a Wi-Fi frekvenciája", "right": "GHz" },
+        { "left": "a letöltött fájl mérete", "right": "GB" }
+      ],
+      "extra": ["kWh"],
+      "explanation": "A sebességet bitben (Mb/s), a fájlméretet bájtban (MB, GB) szokás megadni.",
+      "learnMore": { "url": "https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/", "title": "Engadget: Megabits vs. megabytes" },
+      "checkedAt": "https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/"
+    },
+    {
+      "id": "home-networks-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik hálózattípus mekkora területet fed le?",
+      "pairs": [
+        { "left": "PAN", "right": "egy ember eszközei, néhány méteren" },
+        { "left": "LAN", "right": "egy lakás vagy épület" },
+        { "left": "MAN", "right": "egy város" },
+        { "left": "WAN", "right": "országok, földrészek" }
+      ],
+      "explanation": "A legnagyobb WAN az internet. A Bluetooth-os fejhallgató és a telefon egy PAN része.",
+      "learnMore": { "url": "https://www.baeldung.com/cs/network-topologies-explained", "title": "Baeldung: Network Topologies" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "home-networks-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik windowsos parancs mire való?",
+      "pairs": [
+        { "left": "ping", "right": "megnézi, válaszol-e egy gép" },
+        { "left": "tracert", "right": "kiírja az útvonal állomásait" },
+        { "left": "nslookup", "right": "lekérdezi egy név IP-címét" },
+        { "left": "ipconfig /renew", "right": "új címet kér a DHCP-kiszolgálótól" }
+      ],
+      "extra": ["titkosítja a fájlokat"],
+      "explanation": "Hibakereséskor ezek gyakran egymás után kellenek: saját cím, elérhetőség, útvonal, névfeloldás.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows ; a parancsok szokásos szerepe, gépen nem próbálva"
+    },
+    {
+      "id": "home-networks-043",
+      "type": "matching",
+      "level": 2,
+      "question": "A TCP/IP-modell melyik rétegébe tartozik az adott protokoll?",
+      "pairs": [
+        { "left": "alkalmazási réteg", "right": "HTTP" },
+        { "left": "szállítási réteg", "right": "UDP" },
+        { "left": "internetréteg", "right": "IP" },
+        { "left": "hálózatelérési réteg", "right": "Ethernet" }
+      ],
+      "extra": ["JPEG"],
+      "explanation": "Minden réteg csak a saját feladatával foglalkozik, ezért a HTTP Wi-Fin és kábelen is ugyanúgy működik.",
+      "learnMore": { "url": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/", "title": "bunny.net: OSI model and encapsulation vs. TCP/IP" },
+      "checkedAt": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/"
+    },
+    {
+      "id": "home-networks-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Milyen sorrendben kap címet egy gép a DHCP-kiszolgálótól?",
+      "pairs": [
+        { "left": "1. lépés", "right": "a gép kiszolgálót keres (Discover)" },
+        { "left": "2. lépés", "right": "a kiszolgáló címet ajánl (Offer)" },
+        { "left": "3. lépés", "right": "a gép kéri az ajánlott címet (Request)" },
+        { "left": "4. lépés", "right": "a kiszolgáló jóváhagyja (Acknowledge)" }
+      ],
+      "explanation": "A kezdőbetűkből: DORA. Az első üzenet szórás, mert a gép még nem tudja, hol a kiszolgáló.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+    },
+    {
+      "id": "home-networks-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik szolgáltatás melyik szabványos portot használja?",
+      "pairs": [
+        { "left": "SSH", "right": "22" },
+        { "left": "SMTP (levelek továbbítása)", "right": "25" },
+        { "left": "DNS", "right": "53" },
+        { "left": "HTTP", "right": "80" }
+      ],
+      "extra": ["70000"],
+      "explanation": "A portszám 0 és 65535 közötti érték; az 1024 alattiak a jól ismert szolgáltatásoké.",
+      "learnMore": { "url": "https://www.freecodecamp.org/news/tcp-vs-udp", "title": "freeCodeCamp: TCP vs. UDP" },
+      "checkedAt": "IANA-portszámok, általános ismeret"
+    },
+    {
+      "id": "home-networks-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Melyik tünetnek mi a legvalószínűbb oka?",
+      "pairs": [
+        { "left": "a Wi-Fi látszik, de a csatlakozás minden próbálkozásnál elutasítva", "right": "rossz jelszó" },
+        { "left": "minden eszköz elérhető otthon, internet egyiken sincs", "right": "a szolgáltatói kapcsolat hibája" },
+        { "left": "csak a hálószobában lassú és szakadozó", "right": "gyenge jel" },
+        { "left": "egyetlen kábeles gép nem csatlakozik, a portja nem világít", "right": "hibás vagy ki nem dugott kábel" }
+      ],
+      "extra": ["túl nagy képernyőfelbontás"],
+      "explanation": "Először azt döntsd el, hány eszközt érint a hiba. Ha mindet, a közös pontot (router, szolgáltató) nézd.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "levezetés, általános ismeret"
+    },
+    {
+      "id": "home-networks-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Egy IPv4-cím hossza ____ bit.",
+      "answers": ["32"],
+      "explanation": "Négy darab 8 bites szám, ezért lehet mindegyik 0 és 255 között. Az IPv6-cím 128 bites.",
+      "learnMore": { "url": "https://www.omadanetworks.com/us/blog/2607/what-is-nat-network-address-translation-explained/", "title": "Omada: What Is NAT?" },
+      "checkedAt": "definíció (RFC 791)"
+    },
+    {
+      "id": "home-networks-048",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy 100 Mb/s-os internetkapcsolaton legfeljebb ____ MB tölthető le másodpercenként.",
+      "answers": ["12,5", "12.5"],
+      "explanation": "1 bájt = 8 bit, ezért 100 / 8 = 12,5. A valós érték ennél kicsit kisebb, mert a csomagok fejléce is helyet foglal.",
+      "learnMore": { "url": "https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/", "title": "Engadget: Megabits vs. megabytes" },
+      "checkedAt": "számítás: 100 / 8 = 12,5"
+    },
+    {
+      "id": "home-networks-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy `/24`-es otthoni hálózatban összesen ____ eszköz kaphat címet, a routert is beleszámítva.",
+      "answers": ["254"],
+      "explanation": "2⁸ = 256 cím van, ebből az első a hálózat címe, az utolsó a szórási cím.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-gb/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics", "title": "Microsoft: DHCP Basics" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve: 256 − 2 = 254"
+    },
+    {
+      "id": "home-networks-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy 3 GB-os (3000 MB) játékot 40 Mb/s-os kapcsolaton töltesz le. A letöltés legalább ____ percig tart.",
+      "answers": ["10", "tíz", "tiz"],
+      "explanation": "3000 · 8 = 24 000 Mb, 24 000 / 40 = 600 s = 10 perc.",
+      "learnMore": { "url": "https://engadget.com/2281288/megabits-vs-megabytes-what-speeds-mean/", "title": "Engadget: Megabits vs. megabytes" },
+      "checkedAt": "számítás: 3000 · 8 / 40 / 60 = 10"
     }
   ]
 }

@@ -152,6 +152,613 @@
       "explanation": "A telefon az azonosítóból, az aláírásból és a belső verziószámból dönti el, hogy egy csomag a már telepített app frissítése-e.",
       "learnMore": {"note": "maui", "chapter": "8.5"},
       "checkedAt": "https://developer.android.com/google/play/app-updates; https://developer.android.com/studio/publish/versioning"
+    },
+    {
+      "id": "mobile-011",
+      "type": "single",
+      "level": 1,
+      "question": "Mi az a WebView egy mobilalkalmazásban?",
+      "options": [
+        { "text": "az app felületébe épített, webes tartalmat megjelenítő elem", "correct": true, "why": "Az appon belül jelenít meg weboldalt vagy saját HTML-t." },
+        { "text": "a telefon alapértelmezett böngészője, amelyet az app elindít", "correct": false, "why": "Az külön alkalmazás: a felhasználó ilyenkor kilép az appból." },
+        { "text": "a weboldal mobilra átméretezett, külön címen elérhető változata", "correct": false, "why": "Ez mobilra készült weboldal, nem az app része." },
+        { "text": "az app képernyőinek előnézete a fejlesztői gép böngészőjében", "correct": false, "why": "Az a fejlesztőeszköz szolgáltatása lehet, nem az app eleme." }
+      ],
+      "explanation": "A WebView böngészőmotort épít az app egyik képernyőjébe. A hibrid appok a felületük nagy részét így, webes technológiával jelenítik meg.",
+      "learnMore": {"url": "https://developer.android.com/develop/ui/views/layout/webapps/webview", "title": "Android Developers: Build web apps in WebView"},
+      "checkedAt": "https://developer.android.com/develop/ui/views/layout/webapps/webview"
+    },
+    {
+      "id": "mobile-012",
+      "type": "single",
+      "level": 1,
+      "question": "Egy kis csapat Androidra és iPhone-ra is telepíthető appot készít. A program nagy részét csak egyszer szeretnék megírni, és az appot mindkét áruházban közzéteszik. Melyik megoldás illik ehhez a legjobban?",
+      "options": [
+        { "text": "egy reszponzív weboldal", "correct": false, "why": "Egy kódból készül, de a böngészőben fut, nem az áruházból telepített app." },
+        { "text": "két külön natív alkalmazás", "correct": false, "why": "Mindkét áruházba kerülhet, de a programot kétszer kell megírni és karbantartani." },
+        { "text": "többplatformos keretrendszer", "correct": true, "why": "A közös kódból mindkét rendszerre külön telepíthető csomag készül." },
+        { "text": "egy natív androidos alkalmazás", "correct": false, "why": "Az androidos csomag az iPhone-ra nem telepíthető." }
+      ],
+      "explanation": "Ha több rendszerre kell telepíthető app, és a kód nagy része közös lehet, a többplatformos keretrendszer takarítja meg a legtöbb munkát.",
+      "learnMore": {"url": "https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui", "title": "Microsoft Learn: What is .NET MAUI?"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui"
+    },
+    {
+      "id": "mobile-013",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy appot többplatformos keretrendszerrel készítesz Androidra és iOS-re. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Szükség esetén csak az egyik rendszerre szóló kódot is írhatsz.", "correct": true, "why": "A keretrendszerek lehetővé teszik a platformfüggő kódot, például egy különleges eszközfunkcióhoz." },
+        { "text": "Elég az egyik rendszeren kipróbálni, a másikon ugyanúgy fog futni.", "correct": false, "why": "A két rendszer viselkedése, engedélyei és kinézete eltér, ezért mindkettőn tesztelni kell." },
+        { "text": "Az iOS-változat elkészítéséhez Mac is kell, akár a felhőben.", "correct": true, "why": "Az Apple fordító- és aláíróeszközei csak macOS-en futnak." },
+        { "text": "A felhasználónak előbb külön telepítenie kell a keretrendszert.", "correct": false, "why": "Ami a futáshoz kell, az benne van az app csomagjában." }
+      ],
+      "explanation": "A közös kód nem jelent teljesen egyforma működést: a platformfüggő részekről és a két rendszeren való tesztelésről is gondoskodni kell.",
+      "learnMore": {"url": "https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui", "title": "Microsoft Learn: What is .NET MAUI?"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui"
+    },
+    {
+      "id": "mobile-014",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy progresszív webalkalmazás (PWA) melyik részének mi a feladata?",
+      "pairs": [
+        { "left": "manifest fájl", "right": "megadja a telepített app nevét, ikonját és megjelenését" },
+        { "left": "service worker", "right": "közvetítőként elfogja az oldal hálózati kéréseit" },
+        { "left": "HTTPS", "right": "biztosítja a védett kapcsolatot, amelyet a böngésző megkövetel" }
+      ],
+      "extra": ["előállítja az áruházba feltölthető, aláírt csomagot"],
+      "explanation": "A manifest írja le, hogyan jelenjen meg a telepített app. A service worker a kérések elfogásával tud gyorsítótárból válaszolni, és éles környezetben csak HTTPS-en működik.",
+      "learnMore": {"url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable", "title": "MDN: Making PWAs installable"},
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers; https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app"
+    },
+    {
+      "id": "mobile-015",
+      "type": "single",
+      "level": 2,
+      "question": "Egy androidos app legkisebb támogatott rendszerverziója (`minSdk`) az Android 10. Mi következik ebből?",
+      "options": [
+        { "text": "Csak Android 10-es telefonra telepíthető.", "correct": false, "why": "Ez alsó határ, felfelé nem korlátoz." },
+        { "text": "Android 9-es telefonra nem telepíthető.", "correct": true, "why": "A rendszer nem engedi telepíteni, ha a verziója kisebb a megadottnál." },
+        { "text": "Android 9-es telefonon lassabban fut.", "correct": false, "why": "El sem indul, mert nem is telepíthető." },
+        { "text": "Az Android 11 újdonságait nem használhatja.", "correct": false, "why": "Használhatja, ha futás közben ellenőrzi, hogy a telefon verziója elég új-e." }
+      ],
+      "explanation": "A `minSdk` alsó határ: a nála régebbi rendszerre az app nem telepíthető. Minél kisebb, annál több telefonon fut, de annál több régi verziót kell támogatni.",
+      "learnMore": {"url": "https://developer.android.com/guide/topics/manifest/uses-sdk-element", "title": "Android Developers: uses-sdk"},
+      "checkedAt": "https://developer.android.com/guide/topics/manifest/uses-sdk-element"
+    },
+    {
+      "id": "mobile-016",
+      "type": "single",
+      "level": 1,
+      "question": "Miért kell az appot kiadás előtt valódi telefonon is kipróbálni, ha az emulátoron már hibátlanul működik?",
+      "options": [
+        { "text": "Az emulátor nem tud hálózati kérést küldeni.", "correct": false, "why": "Az emulátornak is van hálózata." },
+        { "text": "Az emulátor csak egyféle képernyőméretet tud mutatni.", "correct": false, "why": "Többféle virtuális készülék is létrehozható, különböző kijelzővel." },
+        { "text": "Az emulátorra csak a fejlesztői változat telepíthető.", "correct": false, "why": "A kiadásra szánt változat is feltelepíthető rá." },
+        { "text": "A sebességről és az akkumulátorhasználatról az emulátor nem ad valós képet.", "correct": true, "why": "Az emulátor a számítógép processzorával és memóriájával dolgozik." }
+      ],
+      "explanation": "Az emulátor fejlesztés közben kényelmes, de a valódi telefon teljesítményét, kameráját és érzékelőit csak utánozza.",
+      "learnMore": {"url": "https://developer.android.com/studio/run/device", "title": "Android Developers: Run apps on a hardware device"},
+      "checkedAt": "https://developer.android.com/studio/run/device"
+    },
+    {
+      "id": "mobile-017",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik fejlesztőeszköz mire való?",
+      "pairs": [
+        { "left": "emulátor", "right": "virtuális telefont futtat a számítógépen" },
+        { "left": "`adb`", "right": "parancssorból telepít és hibát keres a csatlakoztatott készüléken" },
+        { "left": "SDK", "right": "a platformra való fejlesztés könyvtárait és eszközeit tartalmazza" },
+        { "left": "kulcstár (keystore)", "right": "az app aláírásához használt titkos kulcsot őrzi" }
+      ],
+      "extra": ["a forráskód korábbi változatait tárolja"],
+      "explanation": "Az SDK-val készül az app, az emulátoron vagy telefonon fut, az `adb` köti össze a géppel, a kulcstár pedig az aláíráshoz kell.",
+      "learnMore": {"note": "maui", "chapter": "8.3"},
+      "checkedAt": "https://developer.android.com/tools/adb; https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "mobile-018",
+      "type": "single",
+      "level": 1,
+      "question": "Miben más az app kiadásra szánt (release) változata, mint a fejlesztői (debug) változat?",
+      "options": [
+        { "text": "Csak emulátoron futtatható.", "correct": false, "why": "Éppen ez való a felhasználók telefonjára." },
+        { "text": "Aláírás nélkül is telepíthető.", "correct": false, "why": "Az Android csak aláírt appot telepít, a fejlesztői változatot is aláírja a fejlesztőeszköz." },
+        { "text": "Optimalizálva, hibakereső nélkül készül.", "correct": true, "why": "Kikapcsolt hibakereséssel, sebességre és méretre optimalizálva adjuk ki." },
+        { "text": "Részletesebb naplót ír a hibákról.", "correct": false, "why": "A naplózást kiadáskor inkább csökkenteni szokták." }
+      ],
+      "explanation": "A debug változat a fejlesztést és a hibakeresést segíti, a release változat a felhasználóknak készül.",
+      "learnMore": {"note": "maui", "chapter": "8.2"},
+      "checkedAt": "https://developer.android.com/studio/publish/preparing"
+    },
+    {
+      "id": "mobile-019",
+      "type": "single",
+      "level": 1,
+      "question": "Sok mobilfejlesztő eszköz tud *hot reload*-ot. Mire való?",
+      "options": [
+        { "text": "A leállt appot automatikusan újraindítja a telefonon.", "correct": false, "why": "A hot reload fejlesztés közben, futó app mellett működik, nem a leállást kezeli." },
+        { "text": "A módosítást leállítás nélkül megjeleníti a futó appban.", "correct": true, "why": "A felület így futás közben alakítható, nem kell mindig újrafordítani és újraindítani." },
+        { "text": "A kiadott appot minden felhasználónál azonnal lecseréli.", "correct": false, "why": "A hot reload a fejlesztő gépéhez kapcsolódó, futó appra hat, a felhasználókéra nem." },
+        { "text": "Az adatokat minden képernyőváltáskor újra letölti.", "correct": false, "why": "Ezt az app saját kódja intézi, ha kell." }
+      ],
+      "explanation": "A hot reload a fejlesztést gyorsítja: a kód vagy a felület módosítása rögtön látszik a futó appban.",
+      "learnMore": {"note": "maui", "chapter": "1.4"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/maui/xaml/hot-reload"
+    },
+    {
+      "id": "mobile-020",
+      "type": "single",
+      "level": 1,
+      "question": "Egy kis ikongombot a felhasználók gyakran mellényomnak. Az ikon mérete nem változhat. Mi a jó megoldás?",
+      "options": [
+        { "text": "Az érintésre csak dupla koppintás után reagáljon.", "correct": false, "why": "Két pontos koppintás még nehezebb, és senki nem számít rá." },
+        { "text": "Az ikon kapjon feltűnőbb színt.", "correct": false, "why": "Könnyebb észrevenni, de eltalálni nem." },
+        { "text": "Az ikon körüli terület is érzékelje az érintést.", "correct": true, "why": "Az érinthető terület nagyobb lehet a látható képnél." },
+        { "text": "Az érintés rövidebb ideig tartson.", "correct": false, "why": "Nem az érintés hossza a gond, hanem a helye." }
+      ],
+      "explanation": "Az ujj nem olyan pontos, mint az egérmutató. Az érinthető terület legyen elég nagy (az Android legalább 48 × 48 dp-t javasol), akkor is, ha a rajz kisebb.",
+      "learnMore": {"url": "https://developer.android.com/guide/topics/ui/accessibility/apps", "title": "Android Developers: Make apps more accessible"},
+      "checkedAt": "https://developer.android.com/guide/topics/ui/accessibility/apps"
+    },
+    {
+      "id": "mobile-021",
+      "type": "single",
+      "level": 1,
+      "question": "Egy telefonszámot kérő mezőnél azt szeretnéd, hogy rögtön a számbillentyűzet jelenjen meg. Mit állítasz be?",
+      "options": [
+        { "text": "a mező beviteli típusát", "correct": true, "why": "A rendszer ebből tudja, melyik billentyűzetet nyissa meg." },
+        { "text": "a mező legnagyobb hosszát", "correct": false, "why": "Ez a karakterek számát korlátozza, a billentyűzetet nem." },
+        { "text": "a mező helyőrző szövegét", "correct": false, "why": "Ez csak segítség az üres mezőben, a billentyűzetre nem hat." },
+        { "text": "a telefon alapértelmezett nyelvét", "correct": false, "why": "Ez a felhasználó beállítása, és ettől nem lesz számbillentyűzet." }
+      ],
+      "explanation": "A beviteli típus (telefonszám, e-mail-cím, jelszó) határozza meg a felkínált billentyűzetet. A beírt értéket ettől még ellenőrizni kell.",
+      "learnMore": {"url": "https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style", "title": "Android Developers: Specify the input method type"},
+      "checkedAt": "https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style"
+    },
+    {
+      "id": "mobile-022",
+      "type": "single",
+      "level": 2,
+      "question": "Egy regisztrációs űrlap utolsó mezője a képernyő alján van. Amikor a felhasználó rákoppint, a megnyíló billentyűzet eltakarja, és nem látszik, mit ír bele. Mi a jó megoldás?",
+      "options": [
+        { "text": "Az űrlap betűmérete legyen kisebb, hogy több mező férjen ki.", "correct": false, "why": "A mező attól még a képernyő alján marad, a szöveg pedig nehezebben olvasható." },
+        { "text": "Az űrlap legyen görgethető, és igazodjon a billentyűzet fölött maradó helyhez.", "correct": true, "why": "Így az éppen szerkesztett mező a látható részre gördíthető." },
+        { "text": "A billentyűzet csak az utolsó mező kitöltése után nyíljon meg.", "correct": false, "why": "Billentyűzet nélkül a mezőbe nem lehet írni." },
+        { "text": "Az űrlap mezői rögzített koordinátákon, a képernyő közepén álljanak.", "correct": false, "why": "Más méretű kijelzőn vagy elforgatva a rögzített hely már nem lesz jó." }
+      ],
+      "explanation": "A billentyűzet a képernyő jelentős részét elfoglalja. Az elrendezésnek a maradék helyhez kell alkalmazkodnia, a hosszabb űrlapnak pedig görgethetőnek kell lennie.",
+      "learnMore": {"url": "https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/visibility", "title": "Android Developers: Handle input method visibility"},
+      "checkedAt": "https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/visibility"
+    },
+    {
+      "id": "mobile-023",
+      "type": "single",
+      "level": 2,
+      "question": "Egy lista tízezer elemet mutat, mégis gyorsan görgethető, és kevés memóriát foglal. Hogyan éri ezt el a listavezérlő?",
+      "options": [
+        { "text": "Az összes elemet előre kirajzolja, és egyetlen képként görgeti.", "correct": false, "why": "Tízezer elem képe rengeteg memóriát foglalna, és nem lehetne rájuk koppintani." },
+        { "text": "Az elemek közül csak az első néhány százat jeleníti meg.", "correct": false, "why": "A lista a végéig görgethető, egyetlen elem sem marad ki." },
+        { "text": "Görgetés közben kikapcsolja a képek és az ikonok megjelenítését.", "correct": false, "why": "Ez legfeljebb egy app saját trükkje, a sok elem gondját nem oldja meg." },
+        { "text": "Csak a látható elemekhez készít felületet, és azt újra felhasználja.", "correct": true, "why": "A képernyőről kigördülő elem helyét a következő elem adatai töltik ki." }
+      ],
+      "explanation": "Ez a virtualizálás: a memóriában annyi felületi elem van, amennyi a képernyőn elfér, plusz néhány tartalék.",
+      "learnMore": {"url": "https://developer.android.com/develop/ui/views/layout/recyclerview", "title": "Android Developers: Create dynamic lists with RecyclerView"},
+      "checkedAt": "https://developer.android.com/develop/ui/views/layout/recyclerview"
+    },
+    {
+      "id": "mobile-024",
+      "type": "single",
+      "level": 3,
+      "question": "Egy vízszintes tárolóban három gomb áll egymás mellett, térköz nélkül, a bal széltől kezdve. Mindegyik szélessége rögzített: 160 egység. A tároló nem tördel, nem görgethető, és nem méretezi át az elemeit. A képernyő álló helyzetben 360, fekvőben 740 egység széles. Mi látszik?",
+      "options": [
+        { "text": "Állóban a harmadik gombnak csak egy része, fekvőben mindhárom.", "correct": true, "why": "Három gomb 480 egység: álló helyzetben a harmadikból 40 egység fér ki, fekvőben az egész sor elfér." },
+        { "text": "Állóban két gomb egy sorban, a harmadik alattuk, fekvőben mindhárom.", "correct": false, "why": "Ehhez a tárolónak tördelnie kellene." },
+        { "text": "Állóban mindhárom gomb keskenyebben, fekvőben az eredeti méretben.", "correct": false, "why": "A rögzített szélesség nem változik, a tároló nem méretez át." },
+        { "text": "Állóban csak két gomb, a harmadikból semmi, fekvőben mindhárom.", "correct": false, "why": "Két gomb 320 egység, ezért a harmadiknak még 40 egység jut." }
+      ],
+      "explanation": "A rögzített méret nem alkalmazkodik a kijelzőhöz. Arányos szélességgel, tördelő vagy görgethető tárolóval ez elkerülhető.",
+      "learnMore": {"note": "maui", "chapter": "3.3"},
+      "checkedAt": "számolás: 3 · 160 = 480; 360 - 320 = 40; 480 < 740"
+    },
+    {
+      "id": "mobile-025",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy telefonra tervezett appot tableten is jól használhatóvá kell tenni. Jelöld be az összes jó megoldást!",
+      "options": [
+        { "text": "A lista és a kiválasztott elem részletei egymás mellé kerülnek, ha van elég hely.", "correct": true, "why": "A nagy kijelzőn így nem kell képernyőt váltani." },
+        { "text": "Az app álló helyzetbe van zárva, hogy a telefonos elrendezés ne essen szét.", "correct": false, "why": "A tabletet sokan fekve használják, és a hely kihasználatlan maradna." },
+        { "text": "Az elrendezés az ablak tényleges szélességéhez igazodik.", "correct": true, "why": "Így osztott képernyőn és elforgatva is jó lesz, nem csak egy-egy ismert készüléken." },
+        { "text": "A telefonos képernyő minden eleme arányosan szélesebb lesz.", "correct": false, "why": "A túl hosszú sorok nehezen olvashatók, a széthúzott gombok pedig rosszul használhatók." }
+      ],
+      "explanation": "A nagyobb kijelzőre nem elég felnagyítani a felületet: az elrendezésnek a rendelkezésre álló helyhez kell alkalmazkodnia.",
+      "learnMore": {"note": "maui", "chapter": "9.5"},
+      "checkedAt": "https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts"
+    },
+    {
+      "id": "mobile-026",
+      "type": "single",
+      "level": 1,
+      "question": "Egy magyar nyelvű appot angolul is ki kell adni. Hol legyenek a feliratok, hogy később újabb nyelvet is könnyű legyen hozzáadni?",
+      "options": [
+        { "text": "a programkódban, nyelvenként egy-egy elágazással", "correct": false, "why": "Minden új nyelvnél a kód összes feliratához hozzá kellene nyúlni." },
+        { "text": "nyelvenként egy külön erőforrásfájlban", "correct": true, "why": "A rendszer a telefon nyelve alapján választ közülük, a kód nem változik." },
+        { "text": "nyelvenként egy külön projektben", "correct": false, "why": "Minden javítást annyiszor kellene elvégezni, ahány nyelv van." },
+        { "text": "a szövegeket ábrázoló képeken", "correct": false, "why": "A képen lévő szöveg nehezen fordítható, és a képernyőolvasó sem tudja felolvasni." }
+      ],
+      "explanation": "A feliratokat a kódtól elválasztva, erőforrásfájlban tároljuk. Új nyelvhez csak egy új, lefordított fájl kell.",
+      "learnMore": {"url": "https://developer.android.com/guide/topics/resources/localization.html", "title": "Android Developers: Localize your app"},
+      "checkedAt": "https://developer.android.com/guide/topics/resources/localization.html"
+    },
+    {
+      "id": "mobile-027",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi segíti a gyengénlátó és a képernyőolvasót használó felhasználókat? Jelöld be az összes jó megoldást!",
+      "options": [
+        { "text": "A csak ikonból álló gomboknak szöveges leírásuk is van.", "correct": true, "why": "A képernyőolvasó ezt mondja ki; leírás nélkül a gomb céljáról nem tudna semmit." },
+        { "text": "A hibás mezőt csak a piros szegély jelzi.", "correct": false, "why": "A színt nem mindenki látja, ezért szöveg vagy ikon is kell." },
+        { "text": "A szöveg mérete követi a telefonon beállított betűméretet.", "correct": true, "why": "Aki nagyobb betűt állított be, az az appban is nagyobb betűt lát." },
+        { "text": "A szöveg halványszürke, hogy ne vakítson.", "correct": false, "why": "A kis kontrasztú szöveg nehezebben olvasható." }
+      ],
+      "explanation": "Az akadálymentes felület nem egyetlen érzékre épít: van szöveges leírás, elég nagy a kontraszt, és a betűméret állítható.",
+      "learnMore": {"url": "https://developer.android.com/design/ui/mobile/guides/foundations/accessibility", "title": "Android Developers: Accessibility"},
+      "checkedAt": "https://developer.android.com/design/ui/mobile/guides/foundations/accessibility; https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+    },
+    {
+      "id": "mobile-028",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik mozdulattól mit vár a felhasználó egy mobilappban?",
+      "pairs": [
+        { "left": "koppintás egy listaelemre", "right": "az elem kiválasztása vagy megnyitása" },
+        { "left": "hosszú nyomás egy elemen", "right": "további műveletek, helyi menü" },
+        { "left": "a lista tetejének lehúzása", "right": "a tartalom frissítése" },
+        { "left": "két ujj széthúzása egy képen", "right": "nagyítás" }
+      ],
+      "extra": ["az app bezárása"],
+      "explanation": "A megszokott mozdulatoknak a megszokott hatása legyen. Ritka mozdulatra ne bízz fontos műveletet úgy, hogy másképp nem érhető el.",
+      "learnMore": {"url": "https://developer.apple.com/design/human-interface-guidelines/gestures", "title": "Apple: Gestures (Human Interface Guidelines)"},
+      "checkedAt": "https://developer.apple.com/design/human-interface-guidelines/gestures"
+    },
+    {
+      "id": "mobile-029",
+      "type": "single",
+      "level": 2,
+      "question": "Egy beviteli mező egyirányú adatkötéssel kapcsolódik a `userName` tulajdonsághoz: csak a tulajdonság változása kerül át a mezőbe. A `userName` értéke „Anna”. A felhasználó a mezőben „Bence”-re írja át. Mi lesz ezután?",
+      "options": [
+        { "text": "A mezőben „Bence” áll, a `userName` értéke is „Bence”.", "correct": false, "why": "Ehhez kétirányú adatkötés kellene." },
+        { "text": "A mezőben „Anna” áll, a `userName` értéke „Bence”.", "correct": false, "why": "A beírt szöveg a mezőben látszik, a tulajdonságba viszont nem jut el." },
+        { "text": "A mezőben „Bence” áll, a `userName` értéke „Anna”.", "correct": true, "why": "A mező szövege változott, de az egyirányú kötés visszafelé nem viszi át." },
+        { "text": "A mező nem szerkeszthető, mindkét érték „Anna” marad.", "correct": false, "why": "Az adatkötés iránya nem tiltja le a gépelést." }
+      ],
+      "explanation": "Beviteli mezőhöz általában kétirányú adatkötés kell, hogy a beírt érték a programba is eljusson.",
+      "learnMore": {"note": "maui", "chapter": "5.2"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/binding-mode"
+    },
+    {
+      "id": "mobile-030",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy app az MVVM minta szerint készül. Melyik résznek mi a feladata?",
+      "pairs": [
+        { "left": "Model", "right": "az adatok és az üzleti szabályok" },
+        { "left": "View", "right": "a képernyő elrendezése és megjelenése" },
+        { "left": "ViewModel", "right": "a képernyő állapota és műveletei, a vezérlők ismerete nélkül" }
+      ],
+      "extra": ["a képernyők közötti útvonalak listája"],
+      "explanation": "A View a ViewModel tulajdonságaihoz kötődik, a ViewModel pedig nem tud a View-ról. Ezért a logika a felület nélkül is tesztelhető.",
+      "learnMore": {"note": "maui", "chapter": "5.4"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm"
+    },
+    {
+      "id": "mobile-031",
+      "type": "single",
+      "level": 3,
+      "question": "Egy listavezérlő egy közönséges listához van kötve. Egy gomb kódja új elemet ad a listához, a hibakeresőben az új elem látszik is, a képernyőn viszont nem jelenik meg. Mi az ok?",
+      "options": [
+        { "text": "A lista nem értesíti a felületet arról, hogy megváltozott.", "correct": true, "why": "A vezérlő nem tud az új elemről, ezért nincs miért frissülnie." },
+        { "text": "Az új elem egy másik listába került, nem abba, amelyikhez a vezérlő kötődik.", "correct": false, "why": "A hibakereső szerint az elem ott van a listában." },
+        { "text": "A vezérlő legfeljebb annyi elemet tud megjeleníteni, amennyi induláskor volt.", "correct": false, "why": "Nincs ilyen korlát, a vezérlő bármennyi elemet mutathat." },
+        { "text": "Az új elem csak akkor jelenhet meg, ha a lista előbb fájlba kerül.", "correct": false, "why": "A megjelenítés a memóriában lévő adatokból dolgozik, a mentés ettől független." }
+      ],
+      "explanation": "A felület csak olyan változást követ, amelyről értesül. Olyan gyűjtemény kell, amely hozzáadáskor és törléskor jelez (C#-ban például az `ObservableCollection`).",
+      "learnMore": {"note": "maui", "chapter": "4.1"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm"
+    },
+    {
+      "id": "mobile-032",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik navigációs megoldás melyik helyzethez illik?",
+      "pairs": [
+        { "left": "alsó lapfülek", "right": "három-öt egyenrangú fő rész közötti gyors váltás" },
+        { "left": "új képernyő a verem tetején", "right": "egy listaelem részleteinek megnyitása" },
+        { "left": "modális képernyő", "right": "egy feladat, amelyet be kell fejezni vagy meg kell szakítani" },
+        { "left": "oldalról benyíló menü", "right": "sok, ritkábban használt rész elérése" }
+      ],
+      "explanation": "A navigáció formája jelzi, hol jár a felhasználó: a fülek egyenrangú részeket kötnek össze, a verem mélyebbre visz, a modális képernyő pedig egyetlen feladatra figyeltet.",
+      "learnMore": {"note": "maui", "chapter": "6.1"},
+      "checkedAt": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns; https://developer.apple.com/design/human-interface-guidelines/tab-bars; https://developer.apple.com/design/human-interface-guidelines/sheets"
+    },
+    {
+      "id": "mobile-033",
+      "type": "single",
+      "level": 2,
+      "question": "A terméklistában a felhasználó kiválaszt egy terméket, és megnyílik a részletek képernyője. A termékek helyi adatbázisban vannak. Mit érdemes átadni az új képernyőnek?",
+      "options": [
+        { "text": "a teljes terméklistát", "correct": false, "why": "Egyetlen termékhez sok fölösleges adat, és közben el is avulhat." },
+        { "text": "a termék sorszámát a listában", "correct": false, "why": "Szűrés, rendezés vagy törlés után a sorszám már másik terméket jelent." },
+        { "text": "a termék azonosítóját", "correct": true, "why": "Kevés adat, és a képernyő mindig a friss terméket olvassa be vele." },
+        { "text": "a listaelem felületi vezérlőjét", "correct": false, "why": "A vezérlő a lista képernyőjéhez tartozik, és újra felhasználva másik termék adatait is mutathatja." }
+      ],
+      "explanation": "Képernyőváltáskor a lehető legkevesebb adatot adjuk át, általában egy azonosítót. A részleteket a megnyíló képernyő tölti be.",
+      "learnMore": {"note": "maui", "chapter": "6.3"},
+      "checkedAt": "https://developer.android.com/guide/navigation/use-graph/pass-data"
+    },
+    {
+      "id": "mobile-034",
+      "type": "single",
+      "level": 3,
+      "question": "A *Bejelentkezés* képernyőről sikeres belépés után megnyílik a *Főoldal*. A *Vissza* gomb innen a *Bejelentkezés* képernyőre visz, pedig a felhasználó már belépett. Mi a jó javítás?",
+      "options": [
+        { "text": "A *Főoldal* képernyőn le kell tiltani a *Vissza* gombot.", "correct": false, "why": "A felhasználó nem tudna a megszokott módon kilépni az appból." },
+        { "text": "A *Főoldal* megnyitásakor ki kell üríteni a beviteli mezőket.", "correct": false, "why": "A *Vissza* gomb továbbra is a bejelentkezéshez vinne, csak üres mezőkkel." },
+        { "text": "A *Bejelentkezés* képernyőre még egy *Főoldal* gombot kell tenni.", "correct": false, "why": "Ettől a fölösleges képernyő még útban van." },
+        { "text": "A *Bejelentkezés* képernyőt belépéskor le kell venni a veremről.", "correct": true, "why": "Így a *Főoldal* lesz legalul, és onnan a *Vissza* gomb kilép az appból." }
+      ],
+      "explanation": "Az egyszer használatos képernyőt (bejelentkezés, bemutató) továbblépéskor el kell távolítani a veremből, hogy visszafelé ne kerüljön elő.",
+      "learnMore": {"url": "https://developer.android.com/guide/navigation/use-graph/conditional", "title": "Android Developers: Conditional navigation"},
+      "checkedAt": "https://developer.android.com/guide/navigation/use-graph/conditional"
+    },
+    {
+      "id": "mobile-035",
+      "type": "single",
+      "level": 2,
+      "question": "Egy natív androidos appban a számláló értéke a képernyő osztályának (Activity) egyik változója. A felhasználó elforgatja a telefont, és a számláló nullára áll. Miért?",
+      "options": [
+        { "text": "Az elforgatás leállítja, majd újraindítja a teljes appot.", "correct": false, "why": "Az app folyamata tovább fut, csak a képernyő objektuma cserélődik." },
+        { "text": "A rendszer a képernyőt megszünteti, és új példányt hoz létre.", "correct": true, "why": "Az új példány változói a kezdőértékükről indulnak." },
+        { "text": "A fekvő elrendezéshez külön változókészlet tartozik.", "correct": false, "why": "Külön elrendezésfájl lehet, de a változók az osztályéi." },
+        { "text": "Elforgatáskor a rendszer minden számváltozót kinulláz.", "correct": false, "why": "A rendszer nem nyúl a változókhoz, egy új objektum jön létre." }
+      ],
+      "explanation": "Elforgatáskor az Android alapesetben újra létrehozza a képernyőt. A megőrzendő állapotot ezért rajta kívül kell tartani, például ViewModelben vagy mentett állapotban.",
+      "learnMore": {"url": "https://developer.android.com/guide/components/activities/activity-lifecycle", "title": "Android Developers: The activity lifecycle"},
+      "checkedAt": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+    },
+    {
+      "id": "mobile-036",
+      "type": "matching",
+      "level": 2,
+      "question": "Milyen állapotban van az app képernyője az egyes helyzetekben?",
+      "pairs": [
+        { "left": "A felhasználó éppen gépel az egyik mezőjébe.", "right": "előtérben van, aktív" },
+        { "left": "A rendszer engedélykérő ablaka jelent meg fölötte, de mögötte még látszik.", "right": "látható, de szünetel" },
+        { "left": "A felhasználó átváltott egy másik appra.", "right": "háttérben van, nem látható" }
+      ],
+      "extra": ["végleg eltávolítva"],
+      "explanation": "Az app minden váltásról értesítést kap. Szüneteléskor és háttérbe kerüléskor érdemes elengedni a kamerát és az érzékelőket.",
+      "learnMore": {"url": "https://developer.android.com/guide/components/activities/activity-lifecycle", "title": "Android Developers: The activity lifecycle"},
+      "checkedAt": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+    },
+    {
+      "id": "mobile-037",
+      "type": "single",
+      "level": 2,
+      "question": "Egy app térképes képernyője másodpercenként lekéri a pontos helyet. A felhasználók arra panaszkodnak, hogy az app akkor is meríti az akkumulátort, amikor nem is nézik a térképet. Mi hiányzik a programból?",
+      "options": [
+        { "text": "A helymeghatározás leállítása, amikor a képernyő háttérbe kerül.", "correct": true, "why": "Amíg az app nem állítja le, a rendszer tovább küldi a helyadatokat." },
+        { "text": "A térkép képeinek tömörítése, mielőtt az app megjeleníti őket.", "correct": false, "why": "Ez a letöltött adatot csökkentené, a helymeghatározást nem." },
+        { "text": "Az engedély ismételt kérése minden egyes helymeghatározás előtt.", "correct": false, "why": "Az engedély megvan; az ismételt kérés csak zavarná a felhasználót." },
+        { "text": "A helyadatok mentése adatbázisba a memória helyett.", "correct": false, "why": "A tárolás helye alig hat az akkumulátorra, a folyamatos mérés igen." }
+      ],
+      "explanation": "Amit az app a képernyő megjelenésekor elindít (helymeghatározás, érzékelő, kamera), azt a képernyő elhagyásakor le is kell állítania.",
+      "learnMore": {"url": "https://developer.android.com/develop/sensors-and-location/location/battery/optimize", "title": "Android Developers: Optimize location use for battery life"},
+      "checkedAt": "https://developer.android.com/develop/sensors-and-location/location/battery/optimize"
+    },
+    {
+      "id": "mobile-038",
+      "type": "single",
+      "level": 2,
+      "question": "A szerver ezt a JSON-választ küldi, és az app a `data` változóba olvassa be. Melyik kifejezés adja a vasárnapi maximumot?",
+      "code": {"language": "json", "lines": ["{", "  \"city\": \"Eger\",", "  \"days\": [", "    { \"day\": \"szombat\", \"max\": 21 },", "    { \"day\": \"vasárnap\", \"max\": 24 }", "  ]", "}"]},
+      "options": [
+        { "text": "`data.days[2].max`", "correct": false, "why": "A tömb számozása nullától indul, kettes indexű elem itt nincs." },
+        { "text": "`data.days.max[1]`", "correct": false, "why": "A `days` tömb, nincs `max` nevű tulajdonsága; előbb az elemet kell kiválasztani." },
+        { "text": "`data[1].max`", "correct": false, "why": "A `data` objektum, nem tömb; a napok a `days` tulajdonságában vannak." },
+        { "text": "`data.days[1].max`", "correct": true, "why": "A `days` tömb második eleme a vasárnap, annak a `max` értéke 24." }
+      ],
+      "explanation": "A kapcsos zárójel objektumot jelöl, a szögletes tömböt. Az objektum részeit névvel, a tömb elemeit nullától számozott indexszel éred el.",
+      "learnMore": {"note": "maui", "chapter": "7.2"},
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "mobile-039",
+      "type": "single",
+      "level": 1,
+      "question": "Az app JSON-szöveget kap a szervertől, és ebből a saját osztályainak példányait hozza létre. Mi a neve ennek a lépésnek?",
+      "options": [
+        { "text": "szerializálás", "correct": false, "why": "Ez a fordított irány: objektumból lesz szöveg, például küldés előtt." },
+        { "text": "titkosítás", "correct": false, "why": "A titkosítás az olvashatóságot szünteti meg, nem objektumot készít." },
+        { "text": "deszerializálás", "correct": true, "why": "A szövegből vagy bájtokból újra objektum lesz." },
+        { "text": "virtualizálás", "correct": false, "why": "Listáknál használt módszer: csak a látható elemekhez készül felület." }
+      ],
+      "explanation": "Küldéskor az objektumot szerializáljuk (szöveggé alakítjuk), fogadáskor a szöveget deszerializáljuk.",
+      "learnMore": {"note": "maui", "chapter": "7.2"},
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview"
+    },
+    {
+      "id": "mobile-040",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy időjárásapp a hegyekben, térerő nélkül is legyen hasznos. Jelöld be az összes jó megoldást!",
+      "options": [
+        { "text": "Az utolsó sikeres választ elmenti, és kapcsolat nélkül azt mutatja.", "correct": true, "why": "A régebbi előrejelzés is többet ér az üres képernyőnél." },
+        { "text": "Kiírja, hogy a látható adatok mikoriak.", "correct": true, "why": "A felhasználó így tudja, hogy nem friss adatot lát." },
+        { "text": "A sikertelen kérést szünet nélkül ismétli, amíg nem kap választ.", "correct": false, "why": "Gyorsan meríti az akkumulátort; ritkuló próbálkozás vagy kézi frissítés kell." },
+        { "text": "A kapcsolati hibát elrejti, és üres képernyőt mutat.", "correct": false, "why": "A felhasználó nem tudja, mi történt, és mit tehet." },
+        { "text": "A kapcsolati hibát kezeli, így az app nem áll le.", "correct": true, "why": "Mobilon a kapcsolat megszakadása hétköznapi helyzet, nem kivételes hiba." }
+      ],
+      "explanation": "Mobilon a hálózat bármikor eltűnhet. A jó app ilyenkor a mentett adatot mutatja, ezt jelzi is, és nem áll le.",
+      "learnMore": {"note": "maui", "chapter": "7.4"},
+      "checkedAt": "https://developer.android.com/topic/architecture/data-layer/offline-first"
+    },
+    {
+      "id": "mobile-041",
+      "type": "multiple",
+      "level": 3,
+      "question": "Lassú mobilhálózaton a felhasználó kétszer nyomja meg a *Megrendelem* gombot, és a szerveren két rendelés jön létre. Mi segít ezen? Jelöld be az összes jó megoldást!",
+      "options": [
+        { "text": "A gomb a kérés idejére letiltott állapotba kerül.", "correct": true, "why": "Amíg az első kérés fut, nem indítható második." },
+        { "text": "A rendelést `POST` helyett `GET` kérés küldi el.", "correct": false, "why": "A `GET` lekérdezésre való; ha mégis rendelést hoz létre, a két kérésből ugyanúgy kettő lesz." },
+        { "text": "A kérés egyedi azonosítót kap, és a szerver egy azonosítót csak egyszer dolgoz fel.", "correct": true, "why": "Így akkor sem lesz két rendelés, ha ugyanaz a kérés kétszer érkezik meg." },
+        { "text": "Az app rövidebb ideig vár, és válasz nélkül automatikusan újra elküldi a kérést.", "correct": false, "why": "Az első kérés attól még célba érhetett, így még több rendelés jöhet létre." }
+      ],
+      "explanation": "Az app oldalán a gomb letiltása, a szerver oldalán az ismétlés felismerése véd. A kettő együtt biztonságos, mert a hálózat is okozhat ismétlést.",
+      "learnMore": {"url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Idempotency-Key", "title": "MDN: Idempotency-Key"},
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Idempotency-Key"
+    },
+    {
+      "id": "mobile-042",
+      "type": "single",
+      "level": 3,
+      "question": "Egy app a `http://192.168.1.20:5000` címen éri el az otthoni gépeden futó API-t. Otthon, Wi-Fin jól működik, az utcán, mobilneten viszont nem kap választ. Mi az ok?",
+      "options": [
+        { "text": "A mobilszolgáltató nem továbbítja a JSON formátumú válaszokat.", "correct": false, "why": "A hálózatnak mindegy, milyen adat van a válaszban." },
+        { "text": "Ez a cím csak az otthoni hálózaton belül érvényes.", "correct": true, "why": "A `192.168.x.x` privát cím, az internetről nem érhető el." },
+        { "text": "Mobilneten a telefon az 5000-es portot saját célra használja.", "correct": false, "why": "A kérés a szerver portjára megy, a telefon portjai nem számítanak." },
+        { "text": "A mobilnet lassabb, ezért a válasz mindig később érkezik.", "correct": false, "why": "A lassúság legfeljebb időnként okozna hibát; itt a cím nem is érhető el." }
+      ],
+      "explanation": "A privát címek csak a saját helyi hálózatukon belül használhatók. Éles apphoz nyilvánosan elérhető szerver kell, HTTPS-sel.",
+      "learnMore": {"url": "https://www.rfc-editor.org/rfc/rfc1918.html", "title": "RFC 1918: Address Allocation for Private Internets"},
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc1918.html"
+    },
+    {
+      "id": "mobile-043",
+      "type": "multiple",
+      "level": 2,
+      "question": "A felhasználó eltávolít egy androidos appot a telefonjáról. Biztonsági mentés nincs. Mi vész el az appal együtt? Jelöld be az összes helyes választ!",
+      "options": [
+        { "text": "az app beállításai", "correct": true, "why": "Az app saját tárában vannak, és vele együtt törlődnek." },
+        { "text": "az app által a közös galériába mentett fényképek", "correct": false, "why": "A közös tárhelyen lévő fájlok az eltávolítás után is megmaradnak." },
+        { "text": "az app helyi adatbázisa", "correct": true, "why": "Az adatbázisfájl az app saját mappájában van." },
+        { "text": "a felhasználó adatai az app szerverén", "correct": false, "why": "A telefonról való törlés a szerver adatbázisát nem érinti." }
+      ],
+      "explanation": "Az app saját tárhelye az eltávolításkor törlődik. Ami fontos, az közös tárhelyre, szerverre vagy biztonsági mentésbe való.",
+      "learnMore": {"url": "https://developer.android.com/training/data-storage", "title": "Android Developers: Data and file storage overview"},
+      "checkedAt": "https://developer.android.com/training/data-storage"
+    },
+    {
+      "id": "mobile-044",
+      "type": "multiple",
+      "level": 2,
+      "question": "Androidon melyik művelethez kell a felhasználótól futás közben engedélyt kérni? Jelöld be az összeset!",
+      "options": [
+        { "text": "élő kamerakép megjelenítése az app saját képernyőjén", "correct": true, "why": "A kamera közvetlen használata érzékeny, a felhasználónak jóvá kell hagynia." },
+        { "text": "adatok letöltése az internetről", "correct": false, "why": "Ezt elég a manifestben felsorolni, a rendszer telepítéskor megadja." },
+        { "text": "hang felvétele a mikrofonnal", "correct": true, "why": "A mikrofon a legérzékenyebb eszközök közé tartozik." },
+        { "text": "fájl írása az app saját mappájába", "correct": false, "why": "Az app a saját mappáját engedély nélkül használhatja." },
+        { "text": "a telefon pontos helyének lekérése", "correct": true, "why": "A helyadat személyes adat, ezért a felhasználó dönt róla." }
+      ],
+      "explanation": "A felhasználó személyes adataihoz és a megfigyelésre alkalmas eszközökhöz futás közbeni engedély kell. A hétköznapi műveletekhez elég a manifest, vagy az sem kell.",
+      "learnMore": {"url": "https://developer.android.com/guide/topics/permissions/overview", "title": "Android Developers: Permissions on Android"},
+      "checkedAt": "https://developer.android.com/guide/topics/permissions/overview; https://developer.android.com/develop/connectivity/network-ops/connecting; https://developer.android.com/training/data-storage/app-specific"
+    },
+    {
+      "id": "mobile-045",
+      "type": "single",
+      "level": 1,
+      "question": "Egy múzeumi app QR-kódot olvas a kiállított tárgyak mellett. A felhasználó nem engedélyezi a kamerát. Hogyan viselkedjen az app?",
+      "options": [
+        { "text": "Zárja be magát egy hibaüzenettel.", "correct": false, "why": "Az app többi része kamera nélkül is használható." },
+        { "text": "Kérje az engedélyt újra és újra.", "correct": false, "why": "A felhasználó döntését el kell fogadni." },
+        { "text": "Mutasson fekete képet a kamera helyén.", "correct": false, "why": "A felhasználó azt hinné, hogy az app hibás." },
+        { "text": "Kínálja fel a kód kézi beírását.", "correct": true, "why": "A feladat kamera nélkül is elvégezhető, az app használható marad." }
+      ],
+      "explanation": "Engedély nélkül csak az a funkció essen ki, amelyhez kell, és ha lehet, legyen helyette másik út.",
+      "learnMore": {"url": "https://developer.android.com/training/permissions/requesting", "title": "Android Developers: Request runtime permissions"},
+      "checkedAt": "https://developer.android.com/training/permissions/requesting"
+    },
+    {
+      "id": "mobile-046",
+      "type": "single",
+      "level": 3,
+      "question": "Az appod egy fizetős fordítószolgáltatást használ, amelyhez titkos API-kulcs kell. Hogyan akadályozod meg, hogy a kulcsot valaki kinyerje az appból?",
+      "options": [
+        { "text": "A kulcsot Base64 kódolással írod a programba.", "correct": false, "why": "A Base64 nem titkosítás, bárki egy lépésben visszaalakítja." },
+        { "text": "A kulcs egy külön, az appba csomagolt beállításfájlba kerül.", "correct": false, "why": "A telepítőcsomag kicsomagolható, a fájl ugyanúgy olvasható." },
+        { "text": "A szolgáltatást a saját szervered hívja, az app csak a szerverhez fordul.", "correct": true, "why": "A kulcs a szerveren marad, a telefonra el sem jut." },
+        { "text": "A kulcsot csak a kiadásra szánt változatba írod bele.", "correct": false, "why": "Éppen az a változat kerül a felhasználókhoz." }
+      ],
+      "explanation": "Ami az app csomagjában van, azt a felhasználó ki tudja olvasni. A titkos kulcs helye a szerver, amely a hívásokat korlátozni is tudja.",
+      "learnMore": {"url": "https://developer.android.com/privacy-and-security/risks/insecure-api-usage", "title": "Android Developers: Insecure API usage"},
+      "checkedAt": "https://developer.android.com/privacy-and-security/risks/insecure-api-usage"
+    },
+    {
+      "id": "mobile-047",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik érzékelő mire való egy telefonban?",
+      "pairs": [
+        { "left": "gyorsulásmérő", "right": "a rázás és a döntés észlelése" },
+        { "left": "közelségérzékelő", "right": "a kijelző kikapcsolása, amikor a telefont a füledhez emeled" },
+        { "left": "fényérzékelő", "right": "a kijelző fényerejének beállítása" },
+        { "left": "GPS", "right": "a földrajzi hely meghatározása" }
+      ],
+      "extra": ["a hálózati kapcsolat sebességének mérése"],
+      "explanation": "Az érzékelőket az app csak addig figyelje, amíg szüksége van rájuk, mert a folyamatos mérés fogyasztja az akkumulátort.",
+      "learnMore": {"url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview", "title": "Android Developers: Sensors Overview"},
+      "checkedAt": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview"
+    },
+    {
+      "id": "mobile-048",
+      "type": "matching",
+      "level": 3,
+      "question": "Az alábbi feladatok akkor is működjenek, amikor az app nincs a képernyőn. Melyikhez melyik megoldás illik?",
+      "pairs": [
+        { "left": "jelzés arról, hogy egy ismerősöd most üzenetet küldött", "right": "push értesítés a szerverről" },
+        { "left": "emlékeztető minden nap 8 órakor, internet nélkül is", "right": "időzített helyi értesítés" },
+        { "left": "a futás útvonalának folyamatos rögzítése, zsebre tett telefonnal", "right": "előtérben futó szolgáltatás, állandó értesítéssel" },
+        { "left": "a fényképek feltöltése, amikor a telefon tölt, és van Wi-Fi", "right": "feltételhez kötött, ütemezett háttérmunka" }
+      ],
+      "extra": ["végtelen ciklus az app főszálán"],
+      "explanation": "A rendszer erősen korlátozza a háttérben futó appokat. Azt a megoldást kell választani, amely a feladathoz a legkevesebb folyamatos futást kéri.",
+      "learnMore": {"url": "https://developer.android.com/develop/background-work", "title": "Android Developers: Background work"},
+      "checkedAt": "https://developer.android.com/develop/background-work/services/fgs; https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work; https://firebase.google.com/docs/cloud-messaging/server"
+    },
+    {
+      "id": "mobile-049",
+      "type": "multiple",
+      "level": 1,
+      "question": "Először teszel közzé appot a Google Play áruházban. Mire van szükség hozzá? Jelöld be az összeset!",
+      "options": [
+        { "text": "regisztrált fejlesztői fiókra", "correct": true, "why": "Az appot ebből a fiókból lehet feltölteni és kezelni." },
+        { "text": "a teljes forráskód feltöltésére", "correct": false, "why": "Az áruház a lefordított csomagot kapja meg, a forráskód a fejlesztőnél marad." },
+        { "text": "nyilatkozatra arról, milyen adatokat gyűjt az app", "correct": true, "why": "Akkor is ki kell tölteni, ha az app semmilyen adatot nem gyűjt." },
+        { "text": "külön csomagra minden telefontípushoz", "correct": false, "why": "Egyetlen feltöltött csomagból készülnek a készülékekre való változatok." }
+      ],
+      "explanation": "A közzététel nem csak feltöltés: fejlesztői fiók, adatkezelési nyilatkozat, leírás és képernyőképek is kellenek, az app pedig ellenőrzésen megy át.",
+      "learnMore": {"url": "https://support.google.com/googleplay/android-developer/answer/10787469", "title": "Play Console: Data safety"},
+      "checkedAt": "https://support.google.com/googleplay/android-developer/answer/10787469; https://developer.android.com/guide/app-bundle"
+    },
+    {
+      "id": "mobile-050",
+      "type": "single",
+      "level": 3,
+      "question": "Az androidos appodat a felhasználók a saját weboldaladról töltik le. Az aláíráshoz használt kulcsod végleg elveszett, másolat nincs róla. Hogyan adhatsz ki új változatot?",
+      "options": [
+        { "text": "Új kulcsot készítesz ugyanazzal a jelszóval és névvel, és kiadod a frissítést.", "correct": false, "why": "Az új kulcs akkor is másik kulcs, ha a jelszava és a neve megegyezik." },
+        { "text": "A kulcsot visszanyered egy korábban kiadott telepítőfájlból.", "correct": false, "why": "A telepítőfájlban csak a nyilvános tanúsítvány van, a titkos kulcs nincs." },
+        { "text": "Az új változatot aláírás nélkül teszed fel a weboldalra.", "correct": false, "why": "Az Android aláírás nélküli appot nem telepít." },
+        { "text": "Új azonosítóval, új kulccsal, önálló appként adod ki.", "correct": true, "why": "A régi app nem frissíthető, ezért a felhasználóknak az újat külön kell telepíteniük." }
+      ],
+      "explanation": "Az aláírókulcs nem pótolható, ezért biztonsági másolatot kell őrizni róla. Aki az áruház kulcskezelését használja, annak a telepített app végleges kulcsát az áruház őrzi.",
+      "learnMore": {"note": "maui", "chapter": "8.2"},
+      "checkedAt": "https://developer.android.com/studio/publish/app-signing"
     }
   ]
 }

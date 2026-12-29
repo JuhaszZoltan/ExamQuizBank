@@ -182,6 +182,732 @@
       "explanation": "A migráció az adatbázis szerkezetének egy lépése, kódban leírva. A kóddal együtt utazik, de minden adatbázison külön le kell futtatni.",
       "learnMore": { "note": "aspnet-web-api", "chapter": "6.2" },
       "checkedAt": "lefuttatva: EF Core 10.0.16, SQL Server 2022: futtatás előtt „Invalid column name”, utána a sorok megmaradtak"
+    },
+    {
+      "id": "backend-orm-011",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy kliens ezt a HTTP-kérést küldi. Melyik része micsoda?",
+      "code": {
+        "language": "http",
+        "lines": [
+          "POST /api/books HTTP/1.1",
+          "Host: example.com",
+          "Content-Type: application/json",
+          "",
+          "{ \"title\": \"Tüskevár\", \"price\": 3990 }"
+        ]
+      },
+      "pairs": [
+        { "left": "`POST`", "right": "metódus (method)" },
+        { "left": "`/api/books`", "right": "útvonal (path)" },
+        { "left": "`Content-Type: application/json`", "right": "fejléc (header)" },
+        { "left": "`{ \"title\": \"Tüskevár\", \"price\": 3990 }`", "right": "törzs (body)" }
+      ],
+      "extra": ["állapotkód (status code)"],
+      "explanation": "Az első sorban a metódus és az útvonal áll, utána jönnek a fejlécek, majd egy üres sor után a törzs. Állapotkód csak a válaszban van.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.2" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-6"
+    },
+    {
+      "id": "backend-orm-012",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy REST API-ban melyik HTTP-metódus mire való?",
+      "pairs": [
+        { "left": "`GET`", "right": "adatok lekérdezése" },
+        { "left": "`POST`", "right": "új elem felvétele" },
+        { "left": "`PUT`", "right": "egy elem teljes tartalmának cseréje" },
+        { "left": "`PATCH`", "right": "egy elem néhány mezőjének módosítása" },
+        { "left": "`DELETE`", "right": "egy elem eltávolítása" }
+      ],
+      "explanation": "A metódus mondja meg a műveletet, az URL pedig azt, hogy min kell elvégezni. Ugyanaz az URL többféle metódussal is hívható.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "2.4" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-9.3 és https://www.rfc-editor.org/rfc/rfc5789"
+    },
+    {
+      "id": "backend-orm-013",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik backend-keretrendszerhez melyik programozási nyelv tartozik?",
+      "pairs": [
+        { "left": "ASP.NET Core", "right": "C#" },
+        { "left": "Spring Boot", "right": "Java" },
+        { "left": "Laravel", "right": "PHP" },
+        { "left": "Django", "right": "Python" },
+        { "left": "Express", "right": "JavaScript" }
+      ],
+      "extra": ["SQL"],
+      "explanation": "A feladatuk közös: fogadják a kérést, a megfelelő metódushoz irányítják, és választ küldenek. A nyelvük és a szerkezetük más. Az SQL lekérdezőnyelv, webes keretrendszer nem készül benne.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks", "title": "MDN: Server-side web frameworks" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks"
+    },
+    {
+      "id": "backend-orm-014",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy könyvtár REST API-jához írsz klienst. Melyik adatnak hol a helye a kérésben?",
+      "pairs": [
+        { "left": "a törlendő könyv azonosítója", "right": "az útvonalban: `/api/books/12`" },
+        { "left": "a lista szűrésének feltétele", "right": "a query stringben: `/api/books?maxPrice=3000`" },
+        { "left": "az új könyv minden adata", "right": "a törzsben, JSON formátumban" },
+        { "left": "a felhasználót igazoló token", "right": "az egyik fejlécben" }
+      ],
+      "extra": ["az állapotkódban"],
+      "explanation": "Az útvonal azt mondja meg, melyik elemről van szó; a query string a lekérdezést finomítja; a törzsben utazik az elmentendő adat. Az állapotkódot a kiszolgáló küldi a válaszban.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.2" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-7.1 és #section-11.6.2; https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "backend-orm-015",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik HTTP-fejléc mit közöl?",
+      "pairs": [
+        { "left": "`Content-Type`", "right": "milyen formátumú adat van a törzsben" },
+        { "left": "`Accept`", "right": "milyen formátumú választ vár a kliens" },
+        { "left": "`Location`", "right": "milyen címen érhető el az újonnan létrehozott elem" },
+        { "left": "`Cache-Control`", "right": "meddig használható fel újra a válasz eltárolt példánya" }
+      ],
+      "extra": ["hány elem van a visszaküldött listában"],
+      "explanation": "A fejlécek a kérésről és a válaszról szóló kiegészítő adatok, név–érték párok. A `Location` átirányításnál az új címet adja meg.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers", "title": "MDN: HTTP headers" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-8.3, #section-12.5.1, #section-10.2.2; https://www.rfc-editor.org/rfc/rfc9111#section-5.2"
+    },
+    {
+      "id": "backend-orm-016",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy ORM-ben az osztályok egymásra hivatkozó tulajdonságaiból kiderül, milyen kapcsolat van a táblák között. Melyik kapcsolathoz melyik megoldás tartozik?",
+      "pairs": [
+        { "left": "egy a többhöz (1:N)", "right": "az egyik osztályban lista van, a másikban egyetlen hivatkozás" },
+        { "left": "több a többhöz (N:N)", "right": "mindkét osztályban lista van a másikból" },
+        { "left": "egy az egyhez (1:1)", "right": "mindkét osztályban egyetlen hivatkozás van a másikra" }
+      ],
+      "extra": ["egyik osztályban sincs hivatkozás a másikra"],
+      "explanation": "Egy szerzőnek több könyve van, egy könyvnek egy szerzője: 1:N. Egy könyvhöz több címke, egy címkéhez több könyv tartozik: N:N. Egy könyvhöz egy borító, egy borítóhoz egy könyv tartozik: 1:1.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "6.3" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: a modell kulcsai mindhárom esetben; https://learn.microsoft.com/en-us/ef/core/modeling/relationships"
+    },
+    {
+      "id": "backend-orm-017",
+      "type": "matching",
+      "level": 2,
+      "question": "Az ASP.NET Core a regisztrált osztályokból háromféle élettartammal készít példányt. Melyik mit jelent?",
+      "pairs": [
+        { "left": "`Singleton`", "right": "egy példány készül, és az alkalmazás leállásáig mindenki azt kapja" },
+        { "left": "`Scoped`", "right": "egy kérésen belül mindenki ugyanazt a példányt kapja, a következő kérés újat" },
+        { "left": "`Transient`", "right": "minden osztály, amelyik kéri, új példányt kap" }
+      ],
+      "extra": ["egy felhasználó a bejelentkezésétől a kijelentkezéséig ugyanazt a példányt kapja"],
+      "explanation": "Az adatbázis-kapcsolatot kezelő objektum (például a `DbContext`) általában `Scoped`: egy kérés osztályai közösen használják, de két egyszerre futó kérés nem osztozik rajta.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "7.2" },
+      "checkedAt": "lefuttatva: .NET 10, két kérés, mindkettőben két lekérés: 1, 2 és 4 példány; https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes"
+    },
+    {
+      "id": "backend-orm-018",
+      "type": "matching",
+      "level": 3,
+      "question": "Egy API ritkábban látott állapotkódokat küld. Melyik mit árul el a hibáról?",
+      "pairs": [
+        { "left": "`405`", "right": "az útvonal jó, de ezzel a metódussal nem hívható" },
+        { "left": "`409`", "right": "a kérés ütközik az adatok jelenlegi állapotával" },
+        { "left": "`415`", "right": "a törzs olyan formátumú, amelyet a kiszolgáló nem fogad el" },
+        { "left": "`429`", "right": "a kliens túl sok kérést küldött rövid idő alatt" }
+      ],
+      "extra": ["a kiszolgáló karbantartás miatt nem érhető el", "a kért oldal végleg más címre költözött"],
+      "explanation": "`405`-öt kapsz, ha `POST` helyett `PUT`-ot küldesz; `409`-et, ha már foglalt időpontot foglalnál; `415`-öt, ha a JSON-törzs mellől kimarad a `Content-Type`. A karbantartás kódja `503`, a végleges költözésé `301`.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status", "title": "MDN: HTTP response status codes" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-15.5; https://www.rfc-editor.org/rfc/rfc6585#section-4; a 405 és a 415 lefuttatva: .NET 10"
+    },
+    {
+      "id": "backend-orm-019",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy webáruház frontendje és backendje külön program. Mi a backend feladata? Jelöld be az összeset!",
+      "options": [
+        { "text": "A rendelés végösszegének kiszámítása az adatbázisban lévő árakból.", "correct": true, "why": "Ha a böngésző számolná ki, a vásárló át tudná írni az összeget." },
+        { "text": "A termékkártyák egymás alá rendezése kis képernyőn.", "correct": false, "why": "Ez megjelenítés, a CSS dolga a böngészőben." },
+        { "text": "Annak eldöntése, hogy a felhasználó törölheti-e a rendelést.", "correct": true, "why": "A jogosultságot ott kell ellenőrizni, ahol a felhasználó nem tudja megkerülni." },
+        { "text": "A menü kinyitása, amikor a felhasználó az ikonra kattint.", "correct": false, "why": "Ehhez nem kell adat a kiszolgálóról, a böngészőben futó kód elvégzi." },
+        { "text": "A rendelés mentése az adatbázisba.", "correct": true, "why": "Az adatbázist a backend éri el, a böngésző közvetlenül nem." },
+        { "text": "A visszaigazoló e-mail elküldése a vásárlónak.", "correct": true, "why": "Az e-mail-szolgáltatás jelszava nem kerülhet a böngészőbe, és a levélnek akkor is el kell mennie, ha a vásárló bezárta az oldalt." }
+      ],
+      "explanation": "A backend kezeli az adatokat, és betartatja a szabályokat; a frontend megjeleníti az adatokat, és kezeli a felhasználó műveleteit.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction", "title": "MDN: Introduction to the server side" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+    },
+    {
+      "id": "backend-orm-020",
+      "type": "multiple",
+      "level": 1,
+      "question": "A projekted külső csomagokat használ, amelyeket csomagkezelő (például NuGet, npm vagy Composer) telepít. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A projekt egyik fájlja felsorolja a szükséges csomagokat és a verziójukat.", "correct": true, "why": "Ilyen a `.csproj`, a `package.json` és a `composer.json`." },
+        { "text": "A letöltött csomagok mappáját is fel kell tölteni a Git-repóba.", "correct": false, "why": "A lista alapján bárki letöltheti őket; a repó mérete viszont nagyon megnőne." },
+        { "text": "Azok a csomagok is települnek, amelyekre a kért csomagnak szüksége van.", "correct": true, "why": "Ezek a közvetett függőségek, a csomagkezelő megkeresi őket." },
+        { "text": "Az alkalmazás minden indításakor települ a csomagok legújabb verziója.", "correct": false, "why": "A verziót a projekt rögzíti; frissíteni a fejlesztő szokott, amikor eldönti." }
+      ],
+      "explanation": "A csomagkezelő a projektben rögzített lista alapján minden gépen ugyanazokat a csomagokat telepíti.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow", "title": "Microsoft Learn: NuGet-csomagok használata" },
+      "checkedAt": "https://learn.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow"
+    },
+    {
+      "id": "backend-orm-021",
+      "type": "multiple",
+      "level": 2,
+      "question": "Ez az űrlap jelenik meg a böngészőben. A felhasználó semmit nem változtat rajta, csak rákattint a gombra. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<form method=\"post\" action=\"/books\">",
+          "  <input name=\"title\" value=\"Tüskevár\">",
+          "  <input id=\"price\" value=\"3990\">",
+          "  <input name=\"author\" value=\"Fekete István\" disabled>",
+          "  <input type=\"checkbox\" name=\"available\">",
+          "  <button>Mentés</button>",
+          "</form>"
+        ]
+      },
+      "options": [
+        { "text": "A kiszolgáló megkapja a `Tüskevár` címet.", "correct": true, "why": "A mezőnek van `name` attribútuma, ezért az értéke `title=…` alakban bekerül a kérésbe." },
+        { "text": "A kiszolgáló megkapja a `3990`-es árat.", "correct": false, "why": "Ennek a mezőnek csak `id`-ja van; a böngésző a `name` nélküli mezőt nem küldi el." },
+        { "text": "A szerző neve üres szövegként érkezik meg.", "correct": false, "why": "A letiltott (`disabled`) mező egyáltalán nem kerül bele a kérésbe, üresen sem." },
+        { "text": "Az `available` név nem szerepel a kérésben.", "correct": true, "why": "A be nem jelölt jelölőnégyzetről a böngésző semmit nem küld." },
+        { "text": "Az adatok az URL végén, a kérdőjel után utaznak.", "correct": false, "why": "Ez a `GET` metódusú űrlapra igaz; a `POST` a törzsben küldi az adatokat." }
+      ],
+      "explanation": "A backend csak azt látja az űrlapból, amit a böngésző elküld. A hiányzó mező helyett a paraméter alapértéke marad, ezért az ilyen hiba könnyen rejtve marad.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "4.1" },
+      "checkedAt": "lefuttatva: .NET 10, Chromium: az elküldött törzs `title=Tüskevár`, az URL `/books`"
+    },
+    {
+      "id": "backend-orm-022",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy ORM-mel kezelt adatbázisban egy szerzőnek több könyve lehet. A könyvnél a szerző megadása kötelező, a kapcsolat törlési szabálya kaszkádolt (cascade). Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A szerző törlésekor a könyvei is törlődnek.", "correct": true, "why": "A kaszkádolt törlés a szülő sorával együtt a hozzá tartozó sorokat is törli." },
+        { "text": "Az utolsó könyv törlésekor a szerzője is törlődik.", "correct": false, "why": "A kaszkádolás csak a szülőtől a gyerek felé működik." },
+        { "text": "Nem menthető olyan könyv, amelynek a szerzője nem létezik.", "correct": true, "why": "A külső kulcs ezt nem engedi: a mentés hibával leáll." },
+        { "text": "A szerző törlése után a könyvei szerző nélkül maradnak meg.", "correct": false, "why": "Ehhez a kapcsolat nem lehetne kötelező, és más törlési szabály kellene (set null)." },
+        { "text": "A külső kulcs oszlopa a könyvek táblájában van.", "correct": true, "why": "Mindig a „több” oldal hivatkozik az „egy” oldalra." }
+      ],
+      "explanation": "A törlési szabály dönti el, mi legyen a kapcsolódó sorokkal. Ha a könyveket meg kell őrizni, a törlést inkább le kell tiltani (restrict).",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "5.5" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16, SQL Server 2022: mindkét irányú törlés és a hibás külső kulcs; https://learn.microsoft.com/en-us/ef/core/saving/cascade-delete"
+    },
+    {
+      "id": "backend-orm-023",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy éles API egyik végpontja váratlan kivétellel leáll, mert az adatbázis nem érhető el. Melyik megoldás helyes? Jelöld be az összeset!",
+      "options": [
+        { "text": "A kivétel részletei a kiszolgáló naplójába kerülnek.", "correct": true, "why": "A fejlesztő innen tudja meg, mi és hol romlott el." },
+        { "text": "A kliens megkapja a kivétel szövegét és a hívási láncot (stack trace).", "correct": false, "why": "Ezek a kiszolgáló belső felépítését árulják el, a felhasználónak viszont nem segítenek." },
+        { "text": "A kliens általános hibaüzenetet és a kiszolgáló hibáját jelző állapotkódot kap.", "correct": true, "why": "A kliens így tudja, hogy nem az ő kérése volt rossz." },
+        { "text": "A kliens sikert jelző állapotkódot és üres listát kap.", "correct": false, "why": "A felhasználó azt hinné, hogy nincs adat, a hibáról pedig senki nem értesülne." },
+        { "text": "A váratlan hibákat egy közös hibakezelő fogja el, nem végpontonként külön kód.", "correct": true, "why": "Így egyetlen végpontból sem maradhat ki." }
+      ],
+      "explanation": "Befelé részletes napló, kifelé általános üzenet. Fejlesztés közben a részletes hibaoldal hasznos, éles környezetben viszont ki kell kapcsolni.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "7.3" },
+      "checkedAt": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+    },
+    {
+      "id": "backend-orm-024",
+      "type": "multiple",
+      "level": 2,
+      "question": "A `name` változóban a felhasználó által beírt szöveg van. A lekérdezés nem az ORM-mel készül, hanem saját SQL-lel. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "string sql = \"SELECT * FROM Books WHERE Title = '\" + name + \"'\";",
+          "",
+          "List<Book> books = context.Books.FromSqlRaw(sql).ToList();"
+        ]
+      },
+      "options": [
+        { "text": "A beírt szöveg megváltoztathatja, hogy mit kérdez le az SQL-utasítás.", "correct": true, "why": "Például a `' OR 1=1 --` beírásakor a feltétel minden sorra igaz." },
+        { "text": "Az ORM a `FromSqlRaw` hívásakor kiszűri a veszélyes karaktereket.", "correct": false, "why": "A metódus a kész szöveget kapja meg, és változtatás nélkül futtatja." },
+        { "text": "Az ORM `Where` hívásával írt feltételben ugyanez a veszély áll fenn.", "correct": false, "why": "A `Where(b => b.Title == name)` feltételből az ORM olyan SQL-t készít, amelyben a szöveg paraméter, tehát csak adat lehet." },
+        { "text": "A kód biztonságos, ha a beviteli mező csak 50 karaktert enged.", "correct": false, "why": "A támadáshoz ennyi bőven elég, a mező korlátja pedig megkerülhető." },
+        { "text": "A `Rock 'n' Roll` cím keresése hibát okoz.", "correct": true, "why": "Az aposztróf lezárja a szöveget, a maradék hibás SQL." }
+      ],
+      "explanation": "Ez az SQL-injekció. A védekezés: a felhasználó szövege soha ne az összefűzött SQL része legyen, hanem paraméter.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "17.5" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16, SQL Server 2022: az első szöveggel mind a 100 sor, a másodikkal „Incorrect syntax near 'n'”, a Where-rel írt feltétellel mindkettő 0 sor, hiba nélkül, az SQL-ben „= @name”"
+    },
+    {
+      "id": "backend-orm-025",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy API-t olyan mobilalkalmazás használ, amelyet a felhasználók nem egyszerre frissítenek. Melyik változtatás ronthatja el a régi, már telepített alkalmazásokat? Jelöld be az összeset!",
+      "options": [
+        { "text": "A válasz `price` mezőjének új neve `grossPrice` lesz.", "correct": true, "why": "A régi alkalmazás továbbra is a `price` mezőt keresi." },
+        { "text": "A válaszba egy új mező is bekerül, a `discount`.", "correct": false, "why": "Az ismeretlen mezőt a kliensek általában figyelmen kívül hagyják." },
+        { "text": "A rendelés felvételéhez kötelező lesz a telefonszám.", "correct": true, "why": "A régi alkalmazás nem küldi el, ezért minden rendelése hibás lesz." },
+        { "text": "A termékek listája új, elhagyható szűrési feltételt kap.", "correct": false, "why": "Aki nem adja meg, ugyanazt a választ kapja, mint eddig." },
+        { "text": "A válaszban a mezők sorrendje megváltozik.", "correct": false, "why": "A JSON-objektum mezőit a kliens a nevük alapján keresi, a sorrendjük nem számít." }
+      ],
+      "explanation": "Az API megállapodás a kliensekkel. Bővíteni általában lehet; ami meglévő mezőt nevez át, vesz el vagy tesz kötelezővé, ahhoz új verzió kell, a régi megtartásával.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "F.3" },
+      "checkedAt": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "backend-orm-026",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy API-ban a könyv törlését a `GET /api/books/5/delete` kérés végzi. Milyen baj lehet ebből? Jelöld be az összeset!",
+      "options": [
+        { "text": "Egy keresőrobot könyveket törölhet, miközben végigjárja a hivatkozásokat.", "correct": true, "why": "A robotok és a böngészők feltételezik, hogy a `GET` semmit nem változtat meg." },
+        { "text": "A böngésző elutasítja az olyan `GET` kérést, amelyik adatot töröl.", "correct": false, "why": "A böngésző nem tudja, mit csinál a kiszolgáló a kérés hatására." },
+        { "text": "Egy e-mailben kapott link a rákattintó felhasználó nevében törölhet könyvet.", "correct": true, "why": "A link is `GET` kérést küld, és a böngésző a bejelentkezést igazoló sütit is mellékeli hozzá." },
+        { "text": "A `GET` kérésben nem lehet azonosító, ezért a kiszolgáló nem tudja, mit töröljön.", "correct": false, "why": "Az útvonalban ott van az `5`, ezt a kiszolgáló ki tudja olvasni." },
+        { "text": "A választ a gyorsítótár is megadhatja, és akkor a kiszolgáló nem töröl semmit.", "correct": true, "why": "A `GET` kérésre adott válasz eltárolható és újra felhasználható." }
+      ],
+      "explanation": "A `GET` biztonságos (safe) metódus: a kliens csak olvasni akar vele. Aki erre épít (robot, gyorsítótár, előre betöltő böngésző), az a megkérdezésed nélkül is elküldheti.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "4.4" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1 és #section-9.2.3; https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie (SameSite=Lax)"
+    },
+    {
+      "id": "backend-orm-027",
+      "type": "single",
+      "level": 1,
+      "question": "Az 5-ös azonosítójú szerző könyveire van szükséged. Melyik kérés felel meg legjobban a REST URL-konvencióinak?",
+      "options": [
+        { "text": "`GET /api/authors/5/books`", "correct": true, "why": "Az URL azt nevezi meg, amire szükséged van: az 5-ös szerző könyveit. A műveletet a metódus fejezi ki." },
+        { "text": "`GET /api/getBooksByAuthor/5`", "correct": false, "why": "A művelet neve (get) nem az URL-be való, azt a metódus mondja meg." },
+        { "text": "`POST /api/authors/5/books`", "correct": false, "why": "Ez új könyvet venne fel a szerzőhöz." },
+        { "text": "`GET /api/books/5`", "correct": false, "why": "Ez az 5-ös azonosítójú könyvet kéri, nem az 5-ös szerző könyveit." }
+      ],
+      "explanation": "A REST-ben az URL erőforrást (resource) nevez meg, általában többes számú főnévvel.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.3" },
+      "checkedAt": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "backend-orm-028",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való egy REST API OpenAPI-leírása?",
+      "options": [
+        { "text": "Titkosítja a kliens és a kiszolgáló közötti adatforgalmat.", "correct": false, "why": "Ez a HTTPS (TLS) feladata." },
+        { "text": "Géppel is olvashatóan megadja a végpontokat, a paramétereket és a válaszokat.", "correct": true, "why": "Ebből dokumentáció, kipróbálható oldal, sőt klienskód is készíthető." },
+        { "text": "Rendszeresen ellenőrzi, hogy az API minden végpontja hibátlanul működik-e.", "correct": false, "why": "Ehhez teszt kell; a leírás önmagában nem fut le." },
+        { "text": "Átalakítja az adatbázis tábláit az API-nak megfelelő szerkezetűvé.", "correct": false, "why": "Az adatbázis szerkezetéhez nincs köze, csak az API kívülről látható részét írja le." }
+      ],
+      "explanation": "Az OpenAPI-leírásból a frontend fejlesztője a backend kódja nélkül is megtudja, mit küldhet, és mit kap vissza.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "8.4" },
+      "checkedAt": "https://spec.openapis.org/oas/latest.html"
+    },
+    {
+      "id": "backend-orm-029",
+      "type": "single",
+      "level": 1,
+      "question": "Elkészültél egy `POST` végponttal, de frontend még nincs hozzá. Hogyan próbálod ki?",
+      "options": [
+        { "text": "Beírom a végpont címét a böngésző címsorába.", "correct": false, "why": "A címsorból a böngésző mindig `GET` kérést küld." },
+        { "text": "Lefuttatok egy `INSERT` utasítást az adatbázisban.", "correct": false, "why": "Ezzel az adatbázist próbálod ki, az API kódja le sem fut." },
+        { "text": "Megnyitom az API kezdőlapját, és megnézem a HTML-kódját.", "correct": false, "why": "A HTML-kódból nem derül ki, mit válaszol a végpont, és kérést sem küld neki." },
+        { "text": "Egy API-klienssel, például a Postmannel küldök neki kérést.", "correct": true, "why": "Ott a metódus, a fejlécek és a törzs is megadható." }
+      ],
+      "explanation": "API-kliens a Postman, a VS Code több bővítménye, a Visual Studio `.http` fájlja és a parancssori `curl` is.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.2" },
+      "checkedAt": "lefuttatva: a címsorból megnyitott POST végpontra GET kérés érkezett, a válasz 405"
+    },
+    {
+      "id": "backend-orm-030",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a repository osztály feladata egy rétegelt alkalmazásban?",
+      "options": [
+        { "text": "Megőrzi a forráskód korábbi változatait.", "correct": false, "why": "Az a verziókezelő tárolója; a szó ugyanaz, a jelentése más." },
+        { "text": "Egy helyre gyűjti az adatok lekérdezését és mentését.", "correct": true, "why": "A többi réteg a metódusait hívja, és nem tudja, hogyan tárolódnak az adatok." },
+        { "text": "Megkeresi, hogy a kérést melyik metódus szolgálja ki.", "correct": false, "why": "Ezt az útválasztás végzi." },
+        { "text": "Eltárolja a kész válaszokat, hogy gyorsabban elküldhetők legyenek.", "correct": false, "why": "Ez a gyorsítótár (cache)." }
+      ],
+      "explanation": "A repository a tárolás részleteit rejti el. Az üzleti szabály nem ide való, az a fölötte lévő rétegben van.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "13.1" },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design"
+    },
+    {
+      "id": "backend-orm-031",
+      "type": "single",
+      "level": 1,
+      "question": "Már van egy működő adatbázis, tele adatokkal, és most írsz hozzá backendet ORM-mel. Mi a legcélszerűbb első lépés?",
+      "options": [
+        { "text": "Megírom az osztályokat, és az ORM-mel új adatbázist készíttetek belőlük.", "correct": false, "why": "Az új adatbázis üres lenne, a meglévő adatok nem kerülnének bele." },
+        { "text": "Az adatokat JSON-fájlokba mentem, és az ORM-mel azokat olvastatom be.", "correct": false, "why": "Az ORM adatbázissal dolgozik, a kitérő fölösleges." },
+        { "text": "Az ORM eszközével legeneráltatom az osztályokat a meglévő táblákból.", "correct": true, "why": "Az eszköz a táblák, az oszlopok és a külső kulcsok alapján elkészíti az osztályokat." },
+        { "text": "Minden táblához tárolt eljárást írok, mert az ORM csak azt tudja hívni.", "correct": false, "why": "Az ORM a táblákat közvetlenül is le tudja kérdezni." }
+      ],
+      "explanation": "Ez a database-first megközelítés. Ha az osztályok készülnek el előbb, és azokból az adatbázis, az a code-first.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "3.2" },
+      "checkedAt": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/"
+    },
+    {
+      "id": "backend-orm-032",
+      "type": "single",
+      "level": 1,
+      "question": "Mit nevezünk egy API végpontjának (endpoint)?",
+      "options": [
+        { "text": "A hálózatra kötött eszközt, amelyik a kérést elküldi.", "correct": false, "why": "A hálózatoknál ezt is végpontnak hívják, de az API-knál a szó mást jelent." },
+        { "text": "Az adatbázisnak azt a tábláját, amelyből a válasz készül.", "correct": false, "why": "Egy végpont mögött több tábla is lehet, vagy akár egy sem." },
+        { "text": "A kérés utolsó sorát, amelyik jelzi, hogy vége az adatoknak.", "correct": false, "why": "A kérésnek nincs ilyen sora; a törzs hosszát fejléc adja meg." },
+        { "text": "Egy URL-t és egy metódust, amelyre az API választ ad.", "correct": true, "why": "Például a `GET /api/books` és a `POST /api/books` két külön végpont." }
+      ],
+      "explanation": "Az API kívülről a végpontjaiból áll: mindegyikhez tartozik egy metódus a kódban, amelyik a választ elkészíti.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.1" },
+      "checkedAt": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing"
+    },
+    {
+      "id": "backend-orm-033",
+      "type": "single",
+      "level": 1,
+      "question": "Egy C# nyelvű backendet JavaScript-frontend és Kotlin nyelvű mobilalkalmazás is használ. Miért tudja mindkettő feldolgozni a válaszait?",
+      "options": [
+        { "text": "Mert a HTTP a C#-objektumot a kliens nyelvére fordítja le.", "correct": false, "why": "A HTTP csak továbbítja az adatot, a tartalmát nem alakítja át." },
+        { "text": "Mert a válasz JSON, vagyis nyelvtől független szöveges formátum.", "correct": true, "why": "Mindkét nyelvben van eszköz, amely a JSON-szövegből objektumot készít." },
+        { "text": "Mert az objektumok mindhárom nyelvben ugyanúgy tárolódnak a memóriában.", "correct": false, "why": "A tárolás nyelvenként más, és a memória tartalma nem is kerül át a kliensre." },
+        { "text": "Mert a backend minden nyelvhez külön végpontot tart fenn.", "correct": false, "why": "Erre nincs szükség, ugyanaz a válasz jó mindkettőnek." }
+      ],
+      "explanation": "A backend az objektumból JSON-szöveget készít (szerializálás), a kliens pedig a szövegből a saját nyelvén objektumot (deszerializálás).",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.3" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc8259"
+    },
+    {
+      "id": "backend-orm-034",
+      "type": "single",
+      "level": 1,
+      "question": "A gépeden fejlesztett API a `http://localhost:5000` címen érhető el. A csapattársad a saját gépén írja be ugyanezt a címet, és hibát kap. Miért?",
+      "options": [
+        { "text": "Mert az 5000-es portot egyszerre csak egy kliens használhatja.", "correct": false, "why": "Egy portra sok kliens kapcsolódhat egyszerre." },
+        { "text": "Mert a `localhost` címet más gépről csak HTTPS-sel lehet elérni.", "correct": false, "why": "A `localhost` más gépről HTTPS-sel sem a te gépedet jelenti." },
+        { "text": "Mert a `localhost` az ő gépén a saját gépét jelenti.", "correct": true, "why": "Ott nem fut az API, ezért nem kap választ." },
+        { "text": "Mert a `localhost` nevet előbb regisztrálni kell egy szolgáltatónál.", "correct": false, "why": "Ez lefoglalt név, nem lehet és nem is kell regisztrálni." }
+      ],
+      "explanation": "Hogy más is elérje, az API-t közzé kell tenni egy kiszolgálón (hosting), vagy a hálózaton a géped címével kell elérhetővé tenni.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "E.5" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc6761#section-6.3"
+    },
+    {
+      "id": "backend-orm-035",
+      "type": "single",
+      "level": 1,
+      "question": "A közzétett backendnek szüksége van az éles adatbázis jelszavára. Hol a legjobb helye ezek közül?",
+      "options": [
+        { "text": "A forráskódban, egy konstansban.", "correct": false, "why": "A forráskódot sokan látják, és a jelszó cseréjéhez újra kellene fordítani." },
+        { "text": "A Git-repóban lévő beállításfájlban.", "correct": false, "why": "Aki hozzáfér a repóhoz, látja a jelszót, és a repó előzményeiben a törlése után is megmarad." },
+        { "text": "A frontend kódjában.", "correct": false, "why": "A frontend kódja letöltődik a látogató gépére, ott bárki elolvashatja." },
+        { "text": "A kiszolgáló környezeti változójában.", "correct": true, "why": "A jelszó így nincs a kódban, és gépenként más lehet." }
+      ],
+      "explanation": "A titkos adat (jelszó, API-kulcs) nem kerülhet a repóba. A legbiztonságosabb erre a célra készült titoktárolót használni.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "12.3" },
+      "checkedAt": "https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets"
+    },
+    {
+      "id": "backend-orm-036",
+      "type": "single",
+      "level": 2,
+      "question": "Hogyan tárolja a backend a felhasználók jelszavát?",
+      "options": [
+        { "text": "Titkosítva, a kulcsot egy másik táblában tárolva.", "correct": false, "why": "A titkosítás visszafejthető: aki az adatbázist megszerzi, a kulcsot is megkapja." },
+        { "text": "Base64 formátumban, amely ránézésre olvashatatlan.", "correct": false, "why": "Ez csak átkódolás, kulcs nélkül, egy lépésben visszaalakítható." },
+        { "text": "Lassú, sózott hash-függvény eredményeként.", "correct": true, "why": "A hash-ből a jelszó nem fejthető vissza, a próbálgatást pedig a lassúság és a só nehezíti." },
+        { "text": "Olvashatóan, de csak a rendszergazda által elérhető táblában.", "correct": false, "why": "Ha a tábla kiszivárog, minden jelszó azonnal használható." }
+      ],
+      "explanation": "Belépéskor a backend a beírt jelszóból is hash-t készít, és a kettőt hasonlítja össze. Az eredeti jelszót senkinek nem kell tudnia.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "D.2" },
+      "checkedAt": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "id": "backend-orm-037",
+      "type": "single",
+      "level": 2,
+      "question": "Egy mozi weboldalán és a mobilalkalmazásának készült API-n is lehet jegyet foglalni. Egy foglalásban legfeljebb 6 jegy lehet. Hol a legjobb helye ennek a szabálynak a backendben?",
+      "options": [
+        { "text": "Mindkét controllerben, mert így nem függnek egymástól.", "correct": false, "why": "Ha a határ megváltozik, két helyen kell átírni, és az egyik könnyen kimarad." },
+        { "text": "Egy service osztályban, amelyet mindkét controller meghív.", "correct": true, "why": "A szabály egy helyen van, a weboldalra és az API-ra is érvényes." },
+        { "text": "Egy middleware-ben, mert azon minden kérés áthalad.", "correct": false, "why": "A middleware minden kérésnek közös feladatára való, nem egyetlen művelet üzleti szabályára." },
+        { "text": "A nézetben, mert a felhasználó ott adja meg a darabszámot.", "correct": false, "why": "A mobilalkalmazás kérése nem érinti a nézetet, a szabály ott nem érvényesülne." }
+      ],
+      "explanation": "A service réteg az üzleti szabályok helye. A controller átveszi a kérést, meghívja a service-t, és az eredményből választ készít.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "8.1" },
+      "checkedAt": "https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/models-data/validating-with-a-service-layer-cs"
+    },
+    {
+      "id": "backend-orm-038",
+      "type": "single",
+      "level": 2,
+      "question": "A `Book` osztály `Author` tulajdonsága a könyv szerzőjére hivatkozik, és az adatbázisban minden könyvnek van szerzője. Mi történik az EF Core alapbeállításaival?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Book book = context.Books.First();",
+          "",
+          "Console.WriteLine(book.Author.Name);"
+        ]
+      },
+      "options": [
+        { "text": "Kiírja a szerző nevét.", "correct": false, "why": "Ehhez a szerzőt is le kellene kérdezni, például `Include` hívással." },
+        { "text": "Üres sort ír ki.", "correct": false, "why": "Az `Author` értéke `null`, annak pedig nem lehet lekérdezni a `Name` tulajdonságát." },
+        { "text": "`NullReferenceException` lép fel.", "correct": true, "why": "A lekérdezés csak a könyv sorát olvasta be, ezért az `Author` értéke `null`." },
+        { "text": "Lefut egy második lekérdezés, amely az összes szerzőt beolvassa.", "correct": false, "why": "Az EF Core magától nem kérdez le kapcsolódó adatot, ha ezt (lazy loading) nem kapcsolod be." }
+      ],
+      "explanation": "A kapcsolódó objektumot kérni kell: `context.Books.Include(b => b.Author)`, vagy a `Select`-ben a szerző nevét is le kell kérdezni.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "5.2" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: NullReferenceException"
+    },
+    {
+      "id": "backend-orm-039",
+      "type": "single",
+      "level": 2,
+      "question": "A kliens sikeres választ kap, benne a könyv adataival, de a könyv később egyik lekérdezésben sem szerepel. Mi hiányzik a kódból?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "[HttpPost]",
+          "public IActionResult Create(Book book)",
+          "{",
+          "    context.Books.Add(book);",
+          "    return Ok(book);",
+          "}"
+        ]
+      },
+      "options": [
+        { "text": "A `book` ellenőrzése, mert a hibás könyvet az ORM kihagyja.", "correct": false, "why": "Az ORM a hibás adatnál kivételt dobna, szó nélkül nem hagyna ki semmit." },
+        { "text": "A `context.Books.ToList()` hívása, amely frissíti a listát.", "correct": false, "why": "Ez csak lekérdezés, semmit nem ment el." },
+        { "text": "Az `INSERT` utasítás, mert az ORM csak lekérdezni tud.", "correct": false, "why": "Az `INSERT` utasítást is az ORM készíti el, csak kérni kell a mentést." },
+        { "text": "A `context.SaveChanges()` hívása az `Add` után.", "correct": true, "why": "Az `Add` csak megjegyzi, hogy új elem van; az adatbázisba a `SaveChanges` írja be." }
+      ],
+      "explanation": "Az ORM a memóriában gyűjti a változásokat, és a mentés hívásakor egyszerre küldi el őket az adatbázisnak.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "3.4" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: a válasz 200, a darabszám nem változott"
+    },
+    {
+      "id": "backend-orm-040",
+      "type": "single",
+      "level": 2,
+      "question": "Egy szerveroldalon készülő weboldalon elküldöd a rendelés űrlapját. A kiszolgáló elmenti a rendelést, és a `POST` válaszában elküldi a „Köszönjük!” oldalt. Frissíted az oldalt (F5), jóváhagyod a böngésző kérdését, és két rendelésed lesz. Mi a megoldás?",
+      "options": [
+        { "text": "Mentés után a kiszolgáló átirányít a köszönőoldalra.", "correct": true, "why": "Így a frissítés már csak a köszönőoldal `GET` kérését ismétli meg." },
+        { "text": "Az űrlapot `GET` metódussal kell elküldeni.", "correct": false, "why": "Frissítéskor a böngésző a `GET` kérést is megismétli, ráadásul kérdés nélkül." },
+        { "text": "A küldés gombját az első kattintás után le kell tiltani.", "correct": false, "why": "A dupla kattintás ellen jó, de frissítéskor senki nem kattint a gombra." },
+        { "text": "A köszönőoldalt új böngészőlapon kell megnyitni.", "correct": false, "why": "Az új lapon is ugyanannak a kérésnek a válasza lenne, és az is frissíthető." }
+      ],
+      "explanation": "Ez a Post/Redirect/Get minta. A frissítés mindig az utolsó kérést ismétli meg, ezért annak ártalmatlannak kell lennie.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "4.2" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303; lefuttatva: .NET 10 és Chromium, frissítés után átirányítás nélkül 2, átirányítással 1 rendelés"
+    },
+    {
+      "id": "backend-orm-041",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik kérésre fut le ez a metódus úgy, hogy az `id` értéke 7, a `page` értéke 2?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "[Route(\"api/orders\")]",
+          "public class OrdersController : ControllerBase",
+          "{",
+          "    [HttpGet(\"{id}/items\")]",
+          "    public IActionResult GetItems(int id, int page = 1)",
+          "    {",
+          "        return Ok(new { id, page });",
+          "    }",
+          "}"
+        ]
+      },
+      "options": [
+        { "text": "`GET /api/orders/7/items/2`", "correct": false, "why": "Az útvonal végére írt `2`-höz nincs hely a sablonban, a válasz `404`." },
+        { "text": "`GET /api/orders/7/items?page=2`", "correct": true, "why": "Az `id` az útvonalból jön, a `page` a query stringből, mert az útvonalsablonban nem szerepel." },
+        { "text": "`GET /api/orders/items?id=7&page=2`", "correct": false, "why": "Az `id`-nek az útvonalban, az `orders` után a helye; így az útvonal nem illik a sablonra." },
+        { "text": "`GET /api/orders/7?page=2`", "correct": false, "why": "Hiányzik az útvonal végéről az `items`." }
+      ],
+      "explanation": "Az útvonalsablon `{id}` része egy útvonalszakasz értékét kapja meg. Ami a metódus paraméterei közül nincs a sablonban, az a query stringből jön.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.5" },
+      "checkedAt": "lefuttatva: .NET 10, mind a négy kérés"
+    },
+    {
+      "id": "backend-orm-042",
+      "type": "single",
+      "level": 2,
+      "question": "A `GET /api/books?maxPrice=500` kérés szűri a könyvek listáját, de 500 forintnál olcsóbb könyv nincs. Melyik a legjobb válasz?",
+      "options": [
+        { "text": "A nem létező elem állapotkódja, magyarázó szöveggel.", "correct": false, "why": "A könyvek listája létezik, csak most egyetlen elem sem felel meg a feltételnek." },
+        { "text": "A hibás kérés állapotkódja, mert a kliens rossz árat adott meg.", "correct": false, "why": "Az 500 érvényes ár, a kérésben nincs hiba." },
+        { "text": "Sikert jelző állapotkód, a törzsben üres lista.", "correct": true, "why": "A keresés sikerült, az eredménye nulla elem; a kliensnek ez nem külön eset." },
+        { "text": "Sikert jelző állapotkód, a törzsben a legolcsóbb könyv.", "correct": false, "why": "A kliens nem ezt kérte, és azt hinné, hogy ez a könyv 500 forint alatt van." }
+      ],
+      "explanation": "A kliens az üres listát ugyanúgy bejárja, mint a többit. Más a helyzet, ha egyetlen, azonosítóval megnevezett elem hiányzik.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.5" },
+      "checkedAt": "lefuttatva: .NET 10, a szűrt lista válasza 200 és []; https://www.rfc-editor.org/rfc/rfc9110#section-15.3.1"
+    },
+    {
+      "id": "backend-orm-043",
+      "type": "single",
+      "level": 2,
+      "question": "Egy ASP.NET Core API ebbe az osztályba olvassa be a kérés törzsét. A kliens ezt küldi: `{ \"title\": \"Tüskevár\", \"prise\": 3990 }`. Mi lesz a `Price` értéke?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "public class CreateBookDTO",
+          "{",
+          "    public string Title { get; set; } = \"\";",
+          "    public int Price { get; set; }",
+          "}"
+        ]
+      },
+      "options": [
+        { "text": "`3990`", "correct": false, "why": "A `prise` név nem egyezik a `Price` névvel; a kis- és nagybetű eltérhet, a többi betű nem." },
+        { "text": "`null`", "correct": false, "why": "Az `int` nem lehet `null`; ehhez `int?` típus kellene." },
+        { "text": "Nincs értéke, mert a kérés hibával leáll.", "correct": false, "why": "Az ismeretlen nevű mezőt az ASP.NET Core alapbeállítással figyelmen kívül hagyja." },
+        { "text": "`0`", "correct": true, "why": "A `prise` mezőhöz nem tartozik tulajdonság, ezért a `Price` az alapértékén marad." }
+      ],
+      "explanation": "Az elgépelt mezőnév nem okoz hibaüzenetet. Ezért kell az adatot ellenőrizni: egy `[Range(1, 100000)]` szabály itt azonnal jelezne.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "2.3" },
+      "checkedAt": "lefuttatva: .NET 10, a Price értéke 0, a válasz 200"
+    },
+    {
+      "id": "backend-orm-044",
+      "type": "single",
+      "level": 2,
+      "question": "A táblában 100 könyv van. A cím szerinti sorrendben hányadik könyveket adja vissza ez a lekérdezés?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "int page = 3;",
+          "int size = 10;",
+          "",
+          "List<Book> books = context.Books",
+          "    .OrderBy(b => b.Title)",
+          "    .Skip((page - 1) * size)",
+          "    .Take(size)",
+          "    .ToList();"
+        ]
+      },
+      "options": [
+        { "text": "a 21–30.", "correct": true, "why": "Az első 20 kimarad, utána a következő 10 jön." },
+        { "text": "a 20–29.", "correct": false, "why": "A `Skip(20)` húsz könyvet hagy ki, tehát az első visszaadott könyv a 21." },
+        { "text": "a 30–39.", "correct": false, "why": "Ehhez 29 könyvet kellene kihagyni; itt a szorzat 2 · 10." },
+        { "text": "a 31–40.", "correct": false, "why": "Ez a negyedik oldal lenne: a kihagyott könyvek száma `(page - 1) * size`." }
+      ],
+      "explanation": "Lapozásnál csak az éppen kért oldal sorai jönnek át az adatbázisból. Rendezés nélkül a sorrend nem lenne biztos.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "4.3" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: a 21–30. könyv"
+    },
+    {
+      "id": "backend-orm-045",
+      "type": "single",
+      "level": 2,
+      "question": "Egy webáruház oldalán kikapcsolod a böngészőben a JavaScriptet, és frissítesz. A termékek listája, benne a pillanatnyi készlettel, továbbra is megjelenik. Mire következtethetsz?",
+      "options": [
+        { "text": "A böngésző a listát egy REST API-tól kérte le.", "correct": false, "why": "Ehhez az oldalon JavaScript-kódnak kellene futnia." },
+        { "text": "A böngésző a JavaScript-kódot a gyorsítótárából futtatta.", "correct": false, "why": "A kikapcsolás minden JavaScriptre vonatkozik, akárhonnan töltődik be." },
+        { "text": "A lista egy régen elkészített, változatlan HTML-fájlban van.", "correct": false, "why": "Akkor nem a pillanatnyi készlet látszana benne." },
+        { "text": "A listát tartalmazó HTML-t a kiszolgáló állította elő.", "correct": true, "why": "A böngésző kész HTML-t kapott, az adatokkal együtt." }
+      ],
+      "explanation": "Ez a szerveroldali renderelés (server-side rendering): a kiszolgáló egy sablonba (például Razor, Blade, EJS, Thymeleaf) illeszti az adatokat, és kész oldalt küld.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "10.1" },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Glossary/SSR"
+    },
+    {
+      "id": "backend-orm-046",
+      "type": "single",
+      "level": 3,
+      "question": "Két munkatárs szerkesztésre megnyitja ugyanazt a terméket. Anna átírja az árát, és menti. Pár perccel később Béla a leírását írja át, és ő is menti; az űrlap mindig a termék összes adatát elküldi. Anna új ára eltűnik, hibaüzenet nincs. Mivel előzi meg ezt a backend?",
+      "options": [
+        { "text": "A két mentés külön tranzakcióban fut, így nem zavarhatják egymást.", "correct": false, "why": "Most is külön futnak, egymás után. Mindkettő szabályos, a második mégis felülírja az elsőt." },
+        { "text": "A mentés csak akkor sikerül, ha a termék verziószáma a megnyitás óta nem változott.", "correct": true, "why": "Béla mentése ütközést jelez: betöltheti a friss adatokat, és Anna munkája megmarad." },
+        { "text": "A backend mentés előtt lekérdezi az adatbázisból, hogy a termék létezik-e még.", "correct": false, "why": "A termék létezik. Azt kellene megnézni, hogy módosította-e közben más." },
+        { "text": "A backend mentés előtt ellenőrzi, hogy a felhasználónak van-e joga a termék szerkesztéséhez.", "correct": false, "why": "Mindkettőjüknek van joga hozzá, a gond az, hogy Béla űrlapján még a régi ár állt." }
+      ],
+      "explanation": "Ez az elveszett frissítés (lost update). A verziószámot az űrlap is visszaküldi, és minden mentés növeli. A módszer neve optimista ütközéskezelés: nem zárol, csak mentéskor veszi észre az ütközést.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "8.4" },
+      "checkedAt": "lefuttatva: SQL Server 2022: a verziófeltétellel az első UPDATE 1, a második 0 sort módosított, az új ár megmaradt; https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "backend-orm-047",
+      "type": "single",
+      "level": 3,
+      "question": "A kliens elküldött egy kérést, de megszakadt a kapcsolat, és nem tudja, hogy a kiszolgáló végrehajtotta-e. Melyik kérést ismételheti meg úgy, hogy a kétszeri végrehajtás se okozzon bajt?",
+      "options": [
+        { "text": "`POST /api/orders`, a törzsben egy új rendelés adataival", "correct": false, "why": "Ha az első is célba ért, két rendelés lesz." },
+        { "text": "`POST /api/orders/8/payments`, a törzsben a fizetett összeggel", "correct": false, "why": "Ha az első is célba ért, a rendelést kétszer fizették ki." },
+        { "text": "`PUT /api/orders/8`, a törzsben a rendelés minden adatával", "correct": true, "why": "Akárhányszor hajtják végre, a rendelés ugyanazokat az adatokat kapja." },
+        { "text": "`PATCH /api/products/3`, a törzsben: a készlet csökkenjen eggyel", "correct": false, "why": "Kétszer végrehajtva kettővel csökken a készlet." }
+      ],
+      "explanation": "Az ilyen művelet idempotens: többször végrehajtva is ugyanaz a végeredmény. A `GET`, a `PUT` és a `DELETE` a szabvány szerint ilyen, a `POST` és a `PATCH` nem feltétlenül.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "21.2" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2; https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+    },
+    {
+      "id": "backend-orm-048",
+      "type": "single",
+      "level": 3,
+      "question": "Egy tanfolyamra egy szabad hely maradt. A backend megszámolja a jelentkezőket, és ha van hely, elmenti az új jelentkezést. Ketten szinte egyszerre jelentkeznek, és mindkettőjüké sikerül. Mi akadályozza meg ezt biztosan?",
+      "options": [
+        { "text": "A frontend letiltja a gombot, amint a tanfolyam betelt.", "correct": false, "why": "Amikor a két jelentkező a gombra kattintott, még volt hely." },
+        { "text": "A backend a mentés előtt még egyszer megszámolja a jelentkezőket.", "correct": false, "why": "A két kérés a második számolás és a mentés között is összeérhet; csak ritkább lesz a hiba." },
+        { "text": "A számolás és a mentés egy tranzakció, amely zárolja a tanfolyam sorát.", "correct": true, "why": "A második kérés megvárja az elsőt, és már a friss létszámot látja." },
+        { "text": "A számolást és a mentést két külön service végzi.", "correct": false, "why": "A kód felosztása nem változtat azon, hogy a két kérés egyszerre fut." }
+      ],
+      "explanation": "Ez versenyhelyzet (race condition): két kérés ugyanazt a régi állapotot olvassa. A megoldás az adatbázisban van, mert ott találkozik minden kérés.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "10.5" },
+      "checkedAt": "lefuttatva: SQL Server 2022, két párhuzamos kapcsolat: zárolás nélkül 2 jelentkezés, UPDLOCK-kal 1"
+    },
+    {
+      "id": "backend-orm-049",
+      "type": "single",
+      "level": 3,
+      "question": "Egy ASP.NET Core API lekérdez egy szerzőt a könyveivel együtt, és az `Author` objektumot adja vissza. A lekérdezés hibátlan, a kliens mégis `500`-as választ kap. Mi az oka?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "public class Author",
+          "{",
+          "    public string Name { get; set; } = \"\";",
+          "    public List<Book> Books { get; set; } = new();",
+          "}",
+          "",
+          "public class Book",
+          "{",
+          "    public string Title { get; set; } = \"\";",
+          "    public Author? Author { get; set; }",
+          "}"
+        ]
+      },
+      "options": [
+        { "text": "Az objektumok körbe hivatkoznak egymásra, így a JSON sosem érne véget.", "correct": true, "why": "A szerzőben ott vannak a könyvei, a könyvekben a szerző, abban megint a könyvei." },
+        { "text": "A JSON-ban egy objektumon belül nem lehet lista, ezért külön végpont kell a könyveknek.", "correct": false, "why": "A JSON-ban egy mező értéke lista is lehet, objektumokkal." },
+        { "text": "A lista tulajdonságot JSON-ba írás előtt tömbbé kellene alakítani.", "correct": false, "why": "A sorosító a listát is JSON-tömbként írja ki." },
+        { "text": "Az `Author` és a `Book` osztálynak közös ősosztályra van szüksége a JSON-hoz.", "correct": false, "why": "Az átalakításhoz nem kell öröklés, a nyilvános tulajdonságok elegek." }
+      ],
+      "explanation": "A hibaüzenet: „A possible object cycle was detected.” A megoldás olyan válaszosztály, amelyben a könyvek nem hivatkoznak vissza a szerzőre.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "5.2" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: 500, JsonException, „A possible object cycle was detected”"
+    },
+    {
+      "id": "backend-orm-050",
+      "type": "single",
+      "level": 3,
+      "question": "A táblában 200 000 rendelés van, a 12-es vevőé ebből 5. Az eredmény helyes, de a végpont lassú. Mi az oka?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<Order> orders = context.Orders",
+          "    .ToList()",
+          "    .Where(o => o.CustomerId == 12)",
+          "    .ToList();"
+        ]
+      },
+      "options": [
+        { "text": "A `Where` minden rendeléshez külön lekérdezést futtat.", "correct": false, "why": "Összesen egy lekérdezés fut le, az viszont túl sok sort ad vissza." },
+        { "text": "A második `ToList` újra lefuttatja a lekérdezést.", "correct": false, "why": "A második `ToList` már a memóriában lévő elemekből készít listát." },
+        { "text": "Az ORM ezt a feltételt nem tudja SQL-re fordítani.", "correct": false, "why": "Tudja, ha a `Where` a `ToList` elé kerül." },
+        { "text": "Az adatbázis minden rendelést átad, a szűrés csak utána jön.", "correct": true, "why": "Az első `ToList` lefuttatja a lekérdezést, feltétel nélkül; a `Where` már a memóriában szűr." }
+      ],
+      "explanation": "Az ORM addig építi az SQL-t, amíg az eredményt el nem kéred (`ToList`, `First`, `Count`). A szűrésnek, a rendezésnek és a lapozásnak ez elé kell kerülnie.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "4.1" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16: az SQL-ben nincs WHERE"
     }
   ]
 }

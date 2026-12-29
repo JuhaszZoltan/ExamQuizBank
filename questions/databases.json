@@ -350,6 +350,1452 @@
         "chapter": "6.1"
       },
       "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-011",
+      "type": "matching",
+      "level": 1,
+      "question": "Milyen típusú a kapcsolat a két dolog között?",
+      "pairs": [
+        {
+          "left": "egy autó és a forgalmi engedélye",
+          "right": "egy az egyhez (1:1)"
+        },
+        {
+          "left": "egy iskolai osztály és a tanulói",
+          "right": "egy a többhöz (1:N)"
+        },
+        {
+          "left": "színészek és filmek",
+          "right": "több a többhöz (N:M)"
+        }
+      ],
+      "explanation": "Mindkét irányból fel kell tenni a kérdést: egyhez hány tartozhat a másikból? Egy színész sok filmben játszik, és egy filmben sok színész, ezért ez több a többhöz.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "10.3"
+      },
+      "checkedAt": "fogalom; https://support.microsoft.com/en-us/office/database-design-basics-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5"
+    },
+    {
+      "id": "databases-012",
+      "type": "single",
+      "level": 1,
+      "question": "Egy vevőnek sok rendelése lehet, de egy rendelés mindig egy vevőé. Melyik oszlop köti össze a két táblát?",
+      "options": [
+        {
+          "text": "`order_id` a `customers` táblában",
+          "correct": false,
+          "why": "Egy vevő sorában csak egy rendelés száma férne el."
+        },
+        {
+          "text": "`customer_id` az `orders` táblában",
+          "correct": true,
+          "why": "Minden rendelés sorában ott áll, melyik vevőé; több rendelés is mutathat ugyanarra a vevőre."
+        },
+        {
+          "text": "`order_count` a `customers` táblában",
+          "correct": false,
+          "why": "Ebből csak a rendelések száma derül ki, az nem, hogy melyek azok."
+        },
+        {
+          "text": "`customer_name` az `orders` táblában",
+          "correct": false,
+          "why": "A név nem azonosít: két vevőt is hívhatnak ugyanúgy, és a név meg is változhat."
+        }
+      ],
+      "explanation": "Egy a többhöz kapcsolatnál az idegen kulcs a „több” oldal táblájába kerül.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "10.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-013",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz a táblák elsődleges kulcsára? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Az értéke minden sorban különböző.",
+          "correct": true,
+          "why": "Ettől azonosítja egyértelműen a sort."
+        },
+        {
+          "text": "Az értéke nem lehet `NULL`.",
+          "correct": true,
+          "why": "Ami hiányzik, azzal nem lehet azonosítani."
+        },
+        {
+          "text": "Csak egész szám típusú oszlop lehet.",
+          "correct": false,
+          "why": "Szöveg is lehet, például egy országkód vagy egy rendszám."
+        },
+        {
+          "text": "Egy táblában több elsődleges kulcs is lehet.",
+          "correct": false,
+          "why": "Táblánként egy van. A többi egyedi oszlopra a `UNIQUE` való."
+        },
+        {
+          "text": "A neve minden táblában kötelezően `id`.",
+          "correct": false,
+          "why": "Ez elterjedt szokás, nem szabály."
+        }
+      ],
+      "explanation": "Az elsődleges kulcs egyedi és mindig kitöltött, ezért pontosan egy sort jelöl ki.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-014",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy webáruház minden rendelés sorában eltárolja a vevő nevét és lakcímét is, ezért ugyanaz a cím sokszor szerepel. Mi ennek a következménye? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Költözéskor a címet több sorban is át kell írni.",
+          "correct": true,
+          "why": "Ahány rendelése van a vevőnek, annyi helyen szerepel a régi cím."
+        },
+        {
+          "text": "Ugyanannak a vevőnek két különböző címe is lehet a táblában.",
+          "correct": true,
+          "why": "Ha egy sor kimarad a módosításból, az adatok ellentmondanak egymásnak."
+        },
+        {
+          "text": "Az adatbázis-kezelő magától egyformán tartja a másolatokat.",
+          "correct": false,
+          "why": "Az adatbázis nem tudja, hogy a két szöveg ugyanaz az adat."
+        },
+        {
+          "text": "A tábla lekérdezésekor hibaüzenet jelenik meg.",
+          "correct": false,
+          "why": "A lekérdezés lefut, legfeljebb rossz adatot ad. Épp ezért nehéz észrevenni."
+        }
+      ],
+      "explanation": "A redundancia (ugyanaz az adat több helyen) előbb-utóbb ellentmondáshoz vezet. Egy adatot egy helyen tárolunk.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "12.1"
+      },
+      "checkedAt": "fogalom; https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+    },
+    {
+      "id": "databases-015",
+      "type": "matching",
+      "level": 2,
+      "question": "Egyetlen `orders` táblában áll a rendelés, a vevő neve és a vevő címe. Melyik gond melyik anomália?",
+      "pairs": [
+        {
+          "left": "beszúrási anomália",
+          "right": "egy új vevő címe nem rögzíthető, amíg nem rendel"
+        },
+        {
+          "left": "módosítási anomália",
+          "right": "a vevő új címét minden rendelésénél át kell írni"
+        },
+        {
+          "left": "törlési anomália",
+          "right": "az egyetlen rendelés törlésével a vevő címe is elvész"
+        }
+      ],
+      "extra": [
+        "két rendelés nem rögzíthető ugyanazon a napon"
+      ],
+      "explanation": "Mindhárom gond oka ugyanaz: két különböző dolog, a rendelés és a vevő adatai egy táblában vannak. A szétválasztás mindet megszünteti.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "12.1"
+      },
+      "checkedAt": "fogalom; https://en.wikipedia.org/wiki/Database_normalization"
+    },
+    {
+      "id": "databases-016",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik normálformát sérti elsőként a leírt helyzet?",
+      "pairs": [
+        {
+          "left": "a `phones` mezőben vesszővel elválasztva több telefonszám áll",
+          "right": "az elsőt (1NF)"
+        },
+        {
+          "left": "a (`student_id`, `course_id`) kulcsú táblában a tanfolyam neve is ott van",
+          "right": "a másodikat (2NF)"
+        },
+        {
+          "left": "az `employees` táblában a `department_id` mellett a részleg telefonszáma is ott van",
+          "right": "a harmadikat (3NF)"
+        }
+      ],
+      "explanation": "1NF: egy mezőben egy érték. 2NF: minden a teljes kulcstól függ. 3NF: a nem kulcs oszlopok egymástól nem függnek.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "12.5"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+    },
+    {
+      "id": "databases-017",
+      "type": "single",
+      "level": 2,
+      "question": "A `products` táblában ott van a termék ára. Az `order_items` (rendelési tételek) tábla mégis külön eltárolja az egységárat. Miért?",
+      "options": [
+        {
+          "text": "Mert enélkül a két táblát nem lehetne összekapcsolni.",
+          "correct": false,
+          "why": "Az összekapcsoláshoz a termék azonosítója kell, nem az ára."
+        },
+        {
+          "text": "Mert a termék ára később változhat, a régi rendelésé viszont nem.",
+          "correct": true,
+          "why": "Az eladáskori ár önálló adat: a rendelés értéke áremelés után is ugyanannyi marad."
+        },
+        {
+          "text": "Mert a harmadik normálforma minden árat két táblában kér.",
+          "correct": false,
+          "why": "A normálformák épp az ismétlés ellen valók, ilyet egyik sem ír elő."
+        },
+        {
+          "text": "Mert az adatbázis csak így tudja összeszorozni a darabszámmal.",
+          "correct": false,
+          "why": "Összekapcsolás után a másik tábla oszlopával is lehet számolni."
+        }
+      ],
+      "explanation": "Ez nem redundancia: a jelenlegi ár és az eladáskori ár két különböző adat, csak kezdetben egyforma.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "11.4"
+      },
+      "checkedAt": "fogalom: pillanatkép; a jegyzet 11.4. része"
+    },
+    {
+      "id": "databases-018",
+      "type": "single",
+      "level": 2,
+      "question": "Mit jelent ez az ER-ábra?",
+      "code": {
+        "language": "mermaid",
+        "lines": [
+          "erDiagram",
+          "    authors ||--o{ books : \"írta\""
+        ]
+      },
+      "options": [
+        {
+          "text": "Egy szerzőnek legalább egy könyve van, és egy könyvnek pontosan egy szerzője.",
+          "correct": false,
+          "why": "A legalább egy jele a `|{` lenne; az `o{` a nullát is megengedi."
+        },
+        {
+          "text": "Egy szerzőnek akárhány könyve lehet, és egy könyvnek akárhány szerzője.",
+          "correct": false,
+          "why": "A szerző felőli `||` pontosan egyet jelent, tehát egy könyvnek egy szerzője van."
+        },
+        {
+          "text": "Egy szerzőnek nulla vagy több könyve lehet, egy könyvnek pontosan egy szerzője.",
+          "correct": true,
+          "why": "A `||` jelentése pontosan egy, az `o{` jelentése nulla vagy több."
+        },
+        {
+          "text": "Egy szerzőnek legfeljebb egy könyve lehet, egy könyvnek viszont több szerzője is.",
+          "correct": false,
+          "why": "Fordítva olvasod: az `o{` a könyvek oldalán áll, ott lehet több."
+        }
+      ],
+      "explanation": "A vonal végén álló jel azt mutatja, hogy abból a táblából hány sor tartozhat a másik egy sorához.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "10.11"
+      },
+      "checkedAt": "https://mermaid.js.org/syntax/entityRelationshipDiagram.html"
+    },
+    {
+      "id": "databases-019",
+      "type": "single",
+      "level": 3,
+      "question": "Egy könyvtár `loans` (kölcsönzések) táblájának elsődleges kulcsa a `member_id` és a `book_id` együtt. Mi következik ebből?",
+      "options": [
+        {
+          "text": "Egy tagnál egyszerre legfeljebb egy könyv lehet kint.",
+          "correct": false,
+          "why": "Másik könyvvel másik pár keletkezik, azt a kulcs megengedi."
+        },
+        {
+          "text": "Egy könyvet összesen csak egyetlen tag kölcsönözhet ki.",
+          "correct": false,
+          "why": "Másik taggal másik pár keletkezik, azt a kulcs megengedi."
+        },
+        {
+          "text": "Egy tag ugyanazt a könyvet később sem kölcsönözheti ki újra.",
+          "correct": true,
+          "why": "A második kölcsönzésnél ugyanaz a pár jönne, ezt a kulcs visszautasítja. A dátumnak is a kulcsba kellene kerülnie, vagy saját azonosító kell."
+        },
+        {
+          "text": "Mindkét oszlop értéke külön-külön is egyedi lesz a táblában.",
+          "correct": false,
+          "why": "Csak a pár egyedi, az egyes értékek ismétlődhetnek."
+        }
+      ],
+      "explanation": "Összetett kulcsnál az oszlopok együttes értéke egyedi. Ami többször is megtörténhet, ott kell még egy megkülönböztető adat.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "11.5"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-020",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik adathoz melyik oszloptípus való?",
+      "pairs": [
+        {
+          "left": "egy termék ára, két tizedesre pontosan",
+          "right": "`DECIMAL(10, 2)`"
+        },
+        {
+          "left": "egy ember születésnapja",
+          "right": "`DATE`"
+        },
+        {
+          "left": "egy vevő neve",
+          "right": "`VARCHAR(100)`"
+        },
+        {
+          "left": "egy raktárban lévő dobozok száma",
+          "right": "`INT`"
+        }
+      ],
+      "extra": [
+        "`BOOLEAN`"
+      ],
+      "explanation": "Pénzhez pontos tizedes típus kell, mert a `FLOAT` és a `DOUBLE` kerekít.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-021",
+      "type": "single",
+      "level": 1,
+      "question": "A `users` táblában az `id` az elsődleges kulcs. Mit teszel az `email` oszlopra, hogy ugyanazzal a címmel ne lehessen kétszer regisztrálni?",
+      "options": [
+        {
+          "text": "`NOT NULL`",
+          "correct": false,
+          "why": "Csak azt írja elő, hogy legyen kitöltve; ugyanaz a cím kétszer is bekerülhet."
+        },
+        {
+          "text": "`DEFAULT`",
+          "correct": false,
+          "why": "Alapértéket ad, ha nem írsz be semmit. Az ismétlődést nem figyeli."
+        },
+        {
+          "text": "`UNIQUE`",
+          "correct": true,
+          "why": "Az adatbázis visszautasítja azt a sort, amelyiknek a címe már szerepel."
+        },
+        {
+          "text": "`AUTO_INCREMENT`",
+          "correct": false,
+          "why": "Sorszámot oszt ki számoszlopban, szövegre nem használható."
+        }
+      ],
+      "explanation": "Az elsődleges kulcson kívül más oszlop is lehet egyedi: erre való a `UNIQUE`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-022",
+      "type": "single",
+      "level": 1,
+      "question": "Egy régi próbatáblára, az `old_test` nevűre, már semmi szükség: sem az adataira, sem a szerkezetére. Melyik utasítás tünteti el teljesen?",
+      "options": [
+        {
+          "text": "`DELETE FROM old_test;`",
+          "correct": false,
+          "why": "Minden sort töröl, de az üres tábla megmarad."
+        },
+        {
+          "text": "`DROP TABLE old_test;`",
+          "correct": true,
+          "why": "A táblát az adataival és a szerkezetével együtt törli."
+        },
+        {
+          "text": "`TRUNCATE TABLE old_test;`",
+          "correct": false,
+          "why": "Gyorsan kiüríti a táblát, de a szerkezete megmarad."
+        },
+        {
+          "text": "`ALTER TABLE old_test DROP;`",
+          "correct": false,
+          "why": "Hibás utasítás: az `ALTER TABLE … DROP` után egy oszlop vagy megkötés neve kell."
+        }
+      ],
+      "explanation": "A `DELETE` és a `TRUNCATE` a sorokat törli, a `DROP` magát a táblát.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.7"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-023",
+      "type": "single",
+      "level": 1,
+      "question": "Mi történik, ha ezt a szerver parancssori kliensében futtatod le?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "UPDATE products SET price = 500;"
+        ]
+      },
+      "options": [
+        {
+          "text": "Hibaüzenetet kapsz, mert hiányzik a `WHERE`.",
+          "correct": false,
+          "why": "A `WHERE` nem kötelező, az adatbázis szó nélkül végrehajtja. Egyes grafikus kliensek, például a MySQL Workbench, saját védelemmel állítják meg."
+        },
+        {
+          "text": "Az első termék ára 500 lesz, a többié marad.",
+          "correct": false,
+          "why": "Az `UPDATE` nem áll meg az első sornál, minden megfelelő sort módosít."
+        },
+        {
+          "text": "Minden termék ára 500 lesz.",
+          "correct": true,
+          "why": "Feltétel nélkül az utasítás a tábla összes sorára vonatkozik."
+        },
+        {
+          "text": "Új termék jön létre 500-as árral.",
+          "correct": false,
+          "why": "Új sort az `INSERT` vesz fel; az `UPDATE` csak a meglévőket írja át."
+        }
+      ],
+      "explanation": "Az `UPDATE` és a `DELETE` előtt érdemes ugyanazzal a feltétellel egy `SELECT`-et futtatni.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "9.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-024",
+      "type": "single",
+      "level": 2,
+      "question": "Az `orders` táblában ez a megkötés szerepel. Törlöd a 7-es vevőt, akinek öt rendelése van. Mi történik?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "FOREIGN KEY (customer_id)",
+          "    REFERENCES customers (id)",
+          "    ON DELETE CASCADE"
+        ]
+      },
+      "options": [
+        {
+          "text": "A törlés hibát ad, amíg a vevőnek van rendelése.",
+          "correct": false,
+          "why": "Ez az alapértelmezett viselkedés, `ON DELETE` nélkül."
+        },
+        {
+          "text": "A vevővel együtt az öt rendelése is törlődik.",
+          "correct": true,
+          "why": "A `CASCADE` a hivatkozó sorokat is törli."
+        },
+        {
+          "text": "A rendelések megmaradnak, a `customer_id` értékük `NULL` lesz.",
+          "correct": false,
+          "why": "Ehhez `ON DELETE SET NULL` kellene."
+        },
+        {
+          "text": "A rendelések megmaradnak, és továbbra is a 7-es vevőre mutatnak.",
+          "correct": false,
+          "why": "Az idegen kulcs soha nem enged nem létező sorra mutatni."
+        }
+      ],
+      "explanation": "Az `ON DELETE` mondja meg, mi legyen a hivatkozó sorokkal. A `CASCADE` kényelmes, de fontos adatnál veszélyes.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.5"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-025",
+      "type": "multiple",
+      "level": 2,
+      "question": "A táblában egy sor van: `(1, 'Toll', 200, 'T1')`. Melyik új sort utasítja vissza az adatbázis? Jelöld be az összeset!",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "CREATE TABLE products (",
+          "    id INT PRIMARY KEY,",
+          "    name VARCHAR(50) NOT NULL,",
+          "    price INT NOT NULL CHECK (price > 0),",
+          "    code VARCHAR(10) UNIQUE",
+          ");"
+        ]
+      },
+      "options": [
+        {
+          "text": "`(2, 'Füzet', 0, 'F1')`",
+          "correct": true,
+          "why": "A 0 nem nagyobb nullánál, ezért a `CHECK` megállítja."
+        },
+        {
+          "text": "`(3, NULL, 300, 'R1')`",
+          "correct": true,
+          "why": "A név `NOT NULL`, tehát nem hiányozhat."
+        },
+        {
+          "text": "`(1, 'Radír', 150, 'R2')`",
+          "correct": true,
+          "why": "Az 1-es azonosító már foglalt, az elsődleges kulcs egyedi."
+        },
+        {
+          "text": "`(4, 'Toll', 200, 'T2')`",
+          "correct": false,
+          "why": "A név és az ár ismétlődhet, csak az `id` és a `code` egyedi."
+        },
+        {
+          "text": "`(5, 'Ceruza', 120, NULL)`",
+          "correct": false,
+          "why": "A `code` oszlopon nincs `NOT NULL`, ezért hiányozhat."
+        }
+      ],
+      "explanation": "A megkötéseket az adatbázis minden beszúrásnál ellenőrzi, bármelyik program küldi is az adatot.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-026",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik feltétel találja meg azokat a neveket, amelyek `né` végűek, például *Kovácsné*?",
+      "options": [
+        {
+          "text": "`name LIKE 'né%'`",
+          "correct": false,
+          "why": "Ez a `né` kezdetű neveket keresi."
+        },
+        {
+          "text": "`name LIKE '%né'`",
+          "correct": true,
+          "why": "A `%` helyén bármennyi karakter állhat, utána a szöveg végén a `né`."
+        },
+        {
+          "text": "`name LIKE '_né'`",
+          "correct": false,
+          "why": "Az `_` pontosan egy karaktert jelent, ez csak hárombetűs szövegre illik."
+        },
+        {
+          "text": "`name = '%né'`",
+          "correct": false,
+          "why": "Az `=` betű szerint hasonlít: olyan nevet keres, amelyben tényleg ott a százalékjel."
+        }
+      ],
+      "explanation": "A `LIKE` mintájában a `%` tetszőleges hosszúságú szöveget, az `_` pontosan egy karaktert helyettesít.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-027",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik lekérdezés sorolja fel, hogy milyen városokban laknak a vevők, minden várost csak egyszer?",
+      "options": [
+        {
+          "text": "`SELECT city FROM customers`",
+          "correct": false,
+          "why": "Ahány vevő, annyi sor: egy város többször is szerepel."
+        },
+        {
+          "text": "`SELECT COUNT(city) FROM customers`",
+          "correct": false,
+          "why": "Egyetlen számot ad: hány vevőnél van kitöltve a város."
+        },
+        {
+          "text": "`SELECT DISTINCT city FROM customers`",
+          "correct": true,
+          "why": "A `DISTINCT` az egyforma eredménysorokból egyet tart meg."
+        },
+        {
+          "text": "`SELECT city FROM customers ORDER BY city`",
+          "correct": false,
+          "why": "Az egyforma városok egymás alá kerülnek, de mind ott marad."
+        }
+      ],
+      "explanation": "Az ismétlődő eredménysorokat a `DISTINCT` szűri ki.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.7"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-028",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik feltétel jelenti ugyanazt, mint a `price BETWEEN 100 AND 200`?",
+      "options": [
+        {
+          "text": "`price > 100 AND price < 200`",
+          "correct": false,
+          "why": "A `BETWEEN` a két határt is magában foglalja, ez kihagyja őket."
+        },
+        {
+          "text": "`price >= 100 AND price < 200`",
+          "correct": false,
+          "why": "A 200 is beletartozik a tartományba."
+        },
+        {
+          "text": "`price = 100 OR price = 200`",
+          "correct": false,
+          "why": "Ez csak a két határértéket találja meg, a köztük lévőket nem."
+        },
+        {
+          "text": "`price >= 100 AND price <= 200`",
+          "correct": true,
+          "why": "Mindkét határ beletartozik."
+        }
+      ],
+      "explanation": "A `BETWEEN` zárt tartomány: az alsó és a felső határ is benne van.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-029",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik kérdésre melyik kifejezés felel egy `products` táblán?",
+      "pairs": [
+        {
+          "left": "Hány termék van?",
+          "right": "`COUNT(*)`"
+        },
+        {
+          "left": "Mennyibe kerülne mindenből egy darab?",
+          "right": "`SUM(price)`"
+        },
+        {
+          "left": "Mennyi az átlagos ár?",
+          "right": "`AVG(price)`"
+        },
+        {
+          "left": "Mennyibe kerül a legdrágább?",
+          "right": "`MAX(price)`"
+        }
+      ],
+      "extra": [
+        "`ROUND(price)`"
+      ],
+      "explanation": "Az összesítő függvények sok sorból egyetlen értéket számolnak.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "4.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-030",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik termékeket adja vissza ez a lekérdezés?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "SELECT name FROM products",
+          "WHERE category = 'ital'",
+          "   OR category = 'süti' AND price < 500;"
+        ]
+      },
+      "options": [
+        {
+          "text": "Az 500 forintnál olcsóbb italokat és az 500 forintnál olcsóbb sütiket.",
+          "correct": false,
+          "why": "Ehhez zárójel kellene: `(category = 'ital' OR category = 'süti') AND price < 500`."
+        },
+        {
+          "text": "Minden italt, és azokat a sütiket, amelyek 500 forintnál olcsóbbak.",
+          "correct": true,
+          "why": "Az `AND` előbb dől el, mint az `OR`, ezért az ár feltétele csak a sütikre vonatkozik."
+        },
+        {
+          "text": "Minden sütit, és azokat az italokat, amelyek 500 forintnál olcsóbbak.",
+          "correct": false,
+          "why": "Az árfeltétel az `AND` miatt a mellette álló `'süti'` feltételhez tartozik, nem az italhoz."
+        },
+        {
+          "text": "Egyetlen terméket sem, mert egy termék nem lehet egyszerre ital és süti.",
+          "correct": false,
+          "why": "Az `OR`-hoz elég, ha az egyik oldal igaz."
+        }
+      ],
+      "explanation": "Az `AND` erősebb az `OR`-nál. Ha a kettő keveredik, írj zárójelet.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-031",
+      "type": "single",
+      "level": 2,
+      "question": "Egy filmre három néző jelentkezett be. Két értékelés érkezett, 4 és 2 pont, a harmadik nézőnél a `rating` értéke `NULL`. Mennyi az `AVG(rating)`?",
+      "options": [
+        {
+          "text": "2",
+          "correct": false,
+          "why": "Így akkor jönne ki, ha a hiányzó értékelés 0 pontnak számítana: 6 / 3."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "why": "Az `AVG` a `NULL` értékeket kihagyja: (4 + 2) / 2."
+        },
+        {
+          "text": "`NULL`",
+          "correct": false,
+          "why": "Soron belüli számításban a `NULL` továbbterjed, az összesítő függvények viszont átugorják."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "why": "Ez a legnagyobb érték, azt a `MAX(rating)` adja."
+        }
+      ],
+      "explanation": "Az összesítő függvények a `NULL` értékeket nem veszik figyelembe. Ha 0-nak kell számítania: `AVG(COALESCE(rating, 0))`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "4.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-032",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik lekérdezés sorolja fel azokat a vevőket, akiknek még nincs rendelésük?",
+      "options": [
+        {
+          "text": "`SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL`",
+          "correct": false,
+          "why": "A sima `JOIN` már kihagyta a rendelés nélküli vevőket, ezért az eredmény üres."
+        },
+        {
+          "text": "`SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = 0`",
+          "correct": false,
+          "why": "A hiányzó pár oszlopai `NULL` értéket kapnak, nem nullát."
+        },
+        {
+          "text": "`SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL`",
+          "correct": true,
+          "why": "A `LEFT JOIN` a pár nélküli vevőt is megtartja, az `IS NULL` pedig csak őket hagyja meg."
+        },
+        {
+          "text": "`SELECT c.name FROM customers c JOIN orders o ON o.customer_id <> c.id WHERE o.id IS NOT NULL`",
+          "correct": false,
+          "why": "Minden vevőt összepárosít mások rendeléseivel, így szinte mindenki megjelenik, többször is."
+        }
+      ],
+      "explanation": "Aminek nincs párja: `LEFT JOIN`, majd `IS NULL` a jobb oldali tábla kulcsára.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "6.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-033",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik lekérdezés adja meg az átlagárnál drágább termékeket?",
+      "options": [
+        {
+          "text": "`SELECT name FROM products WHERE price > AVG(price)`",
+          "correct": false,
+          "why": "Hiba: a `WHERE` soronként dönt, amikor összesített érték még nincs."
+        },
+        {
+          "text": "`SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products)`",
+          "correct": true,
+          "why": "A zárójeles lekérdezés előbb kiszámolja az átlagot, a külső ehhez hasonlít."
+        },
+        {
+          "text": "`SELECT name FROM products GROUP BY name HAVING MAX(price) > AVG(price)`",
+          "correct": false,
+          "why": "Itt minden név külön csoport, és mindegyiket a saját átlagához hasonlítja."
+        },
+        {
+          "text": "`SELECT name, AVG(price) FROM products GROUP BY name ORDER BY AVG(price) DESC`",
+          "correct": false,
+          "why": "Minden terméket felsorol, csak sorba rendezve."
+        }
+      ],
+      "explanation": "Az egyetlen értéket adó allekérdezés ott állhat, ahol egy szám is állhatna.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "7.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-034",
+      "type": "single",
+      "level": 2,
+      "question": "Az `order_items` tábla egy sora egy tétel: `order_id`, `quantity`, `unit_price`. A rendelések végösszegét `GROUP BY order_id` mellett számolod. Melyik kifejezés jó?",
+      "options": [
+        {
+          "text": "`SUM(quantity) * SUM(unit_price)`",
+          "correct": false,
+          "why": "Az összes darabot megszorozza az összes árral, ezért két tételnél már túl nagy szám jön ki."
+        },
+        {
+          "text": "`SUM(quantity * unit_price)`",
+          "correct": true,
+          "why": "Tételenként szoroz, és a szorzatokat adja össze."
+        },
+        {
+          "text": "`SUM(quantity) * AVG(unit_price)`",
+          "correct": false,
+          "why": "Csak akkor lenne pontos, ha minden tételből ugyanannyi fogyna."
+        },
+        {
+          "text": "`SUM(unit_price) * COUNT(quantity)`",
+          "correct": false,
+          "why": "A `COUNT` a tételek számát adja, nem a darabszámot."
+        }
+      ],
+      "explanation": "Előbb a soron belüli számítás, utána az összesítés: a szorzás a `SUM` zárójelén belülre kerül.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "4.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-035",
+      "type": "single",
+      "level": 3,
+      "question": "Minden vevőt látni szeretnél a 2026-os rendelései számával, a nullákat is. A rendelés nélküli vevők mégis hiányoznak. Miért?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "SELECT c.name, COUNT(o.id) AS orders",
+          "FROM customers c",
+          "LEFT JOIN orders o ON o.customer_id = c.id",
+          "WHERE o.ordered_on >= '2026-01-01'",
+          "GROUP BY c.id, c.name;"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `COUNT(o.id)` a nulla darabszámú csoportokat nem írja ki.",
+          "correct": false,
+          "why": "A `COUNT` nullát ad rájuk, és ki is írná, ha a soruk megmaradt volna."
+        },
+        {
+          "text": "A `WHERE` kihagyja azokat a sorokat, ahol az `o.ordered_on` `NULL`.",
+          "correct": true,
+          "why": "A pár nélküli vevő rendelési oszlopai üresek, a feltétel rájuk nem igaz. A dátum az `ON` feltételébe való."
+        },
+        {
+          "text": "A `GROUP BY` a rendelés nélküli vevőket egyetlen csoportba vonja össze.",
+          "correct": false,
+          "why": "A csoportosítás a vevő szerint történik, mindenki külön csoport lenne."
+        },
+        {
+          "text": "A `LEFT JOIN` a jobb oldali tábla minden sorát tartja meg, nem a balét.",
+          "correct": false,
+          "why": "Fordítva: a bal oldali tábla, itt a vevők sorai maradnak meg."
+        }
+      ],
+      "explanation": "A `LEFT JOIN` után a jobb oldali táblára írt `WHERE` feltétel visszaveszi a pár nélküli sorokat. Az ilyen feltétel helye az `ON`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "6.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-036",
+      "type": "single",
+      "level": 3,
+      "question": "Egy terméknek 3 értékelése és 2 képe van. Mennyit ad ez a lekérdezés?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "SELECT COUNT(*)",
+          "FROM products p",
+          "JOIN reviews r ON r.product_id = p.id",
+          "JOIN images i ON i.product_id = p.id",
+          "WHERE p.id = 1;"
+        ]
+      },
+      "options": [
+        {
+          "text": "2",
+          "correct": false,
+          "why": "Ennyi a képek száma, de minden képhez mindhárom értékelés hozzákapcsolódik."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "why": "Ennyi az értékelések száma, de mindegyik kétszer jelenik meg, képenként egyszer."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "why": "Az összekapcsolás nem egymás alá teszi a két listát, hanem minden párosítást előállít."
+        },
+        {
+          "text": "6",
+          "correct": true,
+          "why": "Minden értékelés minden képpel párba kerül: 3 × 2."
+        }
+      ],
+      "explanation": "Két egymástól független lista összekapcsolása megsokszorozza a sorokat, és elrontja az összesítést. Külön allekérdezésben kell számolni.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "5.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-037",
+      "type": "single",
+      "level": 3,
+      "question": "Tíz vevő van, közülük három rendelt már. Az `orders` táblában van olyan rendelés is, amelynél a `customer_id` értéke `NULL`. Hány sort ad ez a lekérdezés?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "SELECT name FROM customers",
+          "WHERE id NOT IN (SELECT customer_id FROM orders);"
+        ]
+      },
+      "options": [
+        {
+          "text": "0",
+          "correct": true,
+          "why": "A `NULL` miatt egyik vevőről sem mondható ki, hogy biztosan nincs a listában, ezért a feltétel senkire nem igaz."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "why": "Ez a már rendelt vevők száma, őket az `IN` adná, `NOT` nélkül."
+        },
+        {
+          "text": "7",
+          "correct": false,
+          "why": "Ennyi jönne, ha a listában nem lenne `NULL`."
+        },
+        {
+          "text": "8",
+          "correct": false,
+          "why": "A `NULL` nem külön vevő: nem egy sort ad hozzá, hanem az egész feltételt teszi ismeretlenné."
+        }
+      ],
+      "explanation": "Ha a lista `NULL`-t is tartalmazhat, a `NOT IN` helyett a `NOT EXISTS` ad jó eredményt.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "7.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Az `ordered_at` típusa `DATETIME` (dátum és idő). Melyik feltétel adja vissza hiánytalanul a 2026. márciusi rendeléseket, és csak azokat? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`ordered_at >= '2026-03-01' AND ordered_at < '2026-04-01'`",
+          "correct": true,
+          "why": "Március első pillanatától április első pillanatáig, de azt már nem beleértve."
+        },
+        {
+          "text": "`YEAR(ordered_at) = 2026 AND MONTH(ordered_at) = 3`",
+          "correct": true,
+          "why": "Az eredmény jó, bár nagy táblán lassabb lehet, mert az oszlopon függvény áll."
+        },
+        {
+          "text": "`ordered_at BETWEEN '2026-03-01' AND '2026-03-31'`",
+          "correct": false,
+          "why": "A felső határ március 31. 00:00, ezért az utolsó nap rendelései szinte mind kimaradnak."
+        },
+        {
+          "text": "`ordered_at >= '2026-03-01' AND ordered_at <= '2026-04-01'`",
+          "correct": false,
+          "why": "Az április 1-jén pontban éjfélkor leadott rendelés is bekerül."
+        },
+        {
+          "text": "`MONTH(ordered_at) = 3`",
+          "correct": false,
+          "why": "Minden év márciusát visszaadja, nem csak 2026-ét."
+        }
+      ],
+      "explanation": "Időpontoknál a legbiztosabb a félig nyitott tartomány: a kezdete benne van, a vége már nincs.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "3.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025"
+    },
+    {
+      "id": "databases-039",
+      "type": "single",
+      "level": 1,
+      "question": "Egy lekérdezés lassú. Mit tudsz meg, ha az `EXPLAIN` szót írod elé?",
+      "options": [
+        {
+          "text": "Azt, hogy az adatbázis hogyan tervezi végrehajtani, például használ-e indexet.",
+          "correct": true,
+          "why": "A végrehajtási terv megmutatja, melyik táblát milyen úton és körülbelül hány soron át olvassa."
+        },
+        {
+          "text": "Azt, hogy milyen szintaktikai hibák vannak a lekérdezésben, és hogyan javítsd ki őket.",
+          "correct": false,
+          "why": "Hibás lekérdezésnél az `EXPLAIN` is ugyanazt a hibaüzenetet adja."
+        },
+        {
+          "text": "Azt, hogy a tábláknak milyen oszlopaik vannak, és milyen típusúak.",
+          "correct": false,
+          "why": "Ezt a `DESCRIBE` vagy a `SHOW CREATE TABLE` mutatja meg."
+        },
+        {
+          "text": "Azt, hogy hányan futtatták már a lekérdezést, és átlagosan mennyi ideig tartott.",
+          "correct": false,
+          "why": "Ilyen statisztika a szerver naplóiban van, az `EXPLAIN` egyetlen lekérdezés tervét mutatja."
+        }
+      ],
+      "explanation": "Az optimalizálás első lépése a terv megnézése, nem a találgatás.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "13.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-040",
+      "type": "multiple",
+      "level": 3,
+      "question": "A nagy `people` táblán egy index van, a `(last_name, first_name)` oszlopokon, ebben a sorrendben. Melyik feltételhez tudja az adatbázis az indexben való gyors keresést használni? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`last_name = 'Kiss'`",
+          "correct": true,
+          "why": "Az index elsősorban vezetéknév szerint rendezett, a Kissek egymás mellett vannak."
+        },
+        {
+          "text": "`last_name = 'Kiss' AND first_name = 'Anna'`",
+          "correct": true,
+          "why": "Mindkét oszlop sorban következik, ez a legszűkebb keresés."
+        },
+        {
+          "text": "`last_name LIKE 'Ki%'`",
+          "correct": true,
+          "why": "A szöveg eleje ismert, ezért a `Ki` kezdetű nevek egy összefüggő szakaszt alkotnak."
+        },
+        {
+          "text": "`first_name = 'Anna'`",
+          "correct": false,
+          "why": "Az Annák az egész indexben szétszórva vannak, mint a telefonkönyvben."
+        },
+        {
+          "text": "`last_name LIKE '%ss'`",
+          "correct": false,
+          "why": "A szöveg eleje ismeretlen, ezért a rendezettség nem segít."
+        }
+      ],
+      "explanation": "Az összetett index olyan, mint a telefonkönyv: balról jobbra használható, az első oszlop nélkül nem.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "13.5"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, EXPLAIN 50 000 soron"
+    },
+    {
+      "id": "databases-041",
+      "type": "matching",
+      "level": 2,
+      "question": "Mit jelentenek a tranzakciók ACID-tulajdonságai?",
+      "pairs": [
+        {
+          "left": "atomiság (atomicity)",
+          "right": "minden lépése érvényes lesz, vagy egyetlen lépése sem"
+        },
+        {
+          "left": "konzisztencia (consistency)",
+          "right": "a végén minden megkötés teljesül"
+        },
+        {
+          "left": "elszigetelés (isolation)",
+          "right": "az egyszerre futók nem látják egymás félkész munkáját"
+        },
+        {
+          "left": "tartósság (durability)",
+          "right": "a véglegesített adat áramszünet után is megmarad"
+        }
+      ],
+      "extra": [
+        "a módosítás minden lépése külön naplófájlba kerül"
+      ],
+      "explanation": "Az ACID a négy angol szó kezdőbetűje. Ezek miatt bízhatunk pénzt vagy rendelést egy adatbázisra.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "14.3"
+      },
+      "checkedAt": "https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html"
+    },
+    {
+      "id": "databases-042",
+      "type": "matching",
+      "level": 3,
+      "question": "Két tranzakció egyszerre fut. Hogyan nevezzük azt, ami az egyikkel történik?",
+      "pairs": [
+        {
+          "left": "piszkos olvasás",
+          "right": "olyan értéket lát, amelyet a másik később visszavon"
+        },
+        {
+          "left": "nem ismételhető olvasás",
+          "right": "ugyanazt a sort újra kiolvasva más értéket kap"
+        },
+        {
+          "left": "fantomolvasás (fantom sor)",
+          "right": "ugyanarra a feltételre másodszor több sort kap"
+        },
+        {
+          "left": "holtpont",
+          "right": "olyan zárra vár, amelynek a gazdája őrá vár"
+        }
+      ],
+      "explanation": "Az első három az izolációs szinttel szabályozható. A holtpontot az adatbázis úgy oldja fel, hogy az egyik tranzakciót visszavonja.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "14.5"
+      },
+      "checkedAt": "lefuttatva: MySQL 8.4, két kapcsolattal"
+    },
+    {
+      "id": "databases-043",
+      "type": "single",
+      "level": 3,
+      "question": "MySQL-ben lefuttatod ezt a négy utasítást. Mi marad meg az adatbázisban?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "START TRANSACTION;",
+          "INSERT INTO orders (id) VALUES (1);",
+          "CREATE TABLE notes (id INT);",
+          "ROLLBACK;"
+        ]
+      },
+      "options": [
+        {
+          "text": "A rendelés és az új tábla is.",
+          "correct": true,
+          "why": "A `CREATE TABLE` magától véglegesíti az addigi módosításokat, ezért a `ROLLBACK`-nek már nincs mit visszavonnia."
+        },
+        {
+          "text": "Csak a rendelés, a tábla nem.",
+          "correct": false,
+          "why": "A tábla létrehozását a MySQL nem tudja visszavonni."
+        },
+        {
+          "text": "Csak az új tábla, a rendelés nem.",
+          "correct": false,
+          "why": "A rendelést a `CREATE TABLE` már a `ROLLBACK` előtt véglegesítette."
+        },
+        {
+          "text": "Sem a rendelés, sem az új tábla.",
+          "correct": false,
+          "why": "Ez lenne a várt eredmény, ha a tábla létrehozása nem zárná le a tranzakciót."
+        }
+      ],
+      "explanation": "MySQL-ben a szerkezetet módosító utasítások (`CREATE`, `ALTER`, `DROP`) előtt automatikus `COMMIT` történik.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "14.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-044",
+      "type": "multiple",
+      "level": 2,
+      "question": "A `clerk` felhasználó csak ezt az egy jogot kapta. Mit tehet meg? Jelöld be az összeset!",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "GRANT SELECT, INSERT ON shop.orders",
+          "TO 'clerk'@'localhost';"
+        ]
+      },
+      "options": [
+        {
+          "text": "Új rendelést rögzíthet az `orders` táblában.",
+          "correct": true,
+          "why": "Erre való az `INSERT` jog."
+        },
+        {
+          "text": "Lekérdezheti a korábbi rendeléseket.",
+          "correct": true,
+          "why": "Erre való a `SELECT` jog."
+        },
+        {
+          "text": "Kijavíthatja egy meglévő rendelés dátumát.",
+          "correct": false,
+          "why": "Ehhez `UPDATE` jog kellene."
+        },
+        {
+          "text": "Lekérdezheti a `shop` adatbázis `customers` tábláját.",
+          "correct": false,
+          "why": "A jog csak a `shop.orders` táblára szól."
+        },
+        {
+          "text": "Továbbadhatja a jogait egy másik felhasználónak.",
+          "correct": false,
+          "why": "Ehhez a végén `WITH GRANT OPTION` kellene."
+        }
+      ],
+      "explanation": "Amit a `GRANT` nem sorol fel, azt a felhasználó nem teheti meg. Mindenki csak annyi jogot kapjon, amennyi a munkájához kell.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "16.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-045",
+      "type": "single",
+      "level": 1,
+      "question": "Húsz pultos dolgozik az adatbázissal, mind ugyanazokkal a jogokkal, és havonta jön új ember. Mi a legjobb megoldás?",
+      "options": [
+        {
+          "text": "Mindenki a `root` felhasználóval lép be, így nem kell jogokat osztani.",
+          "correct": false,
+          "why": "A `root` mindent törölhet, és nem derül ki, ki mit csinált."
+        },
+        {
+          "text": "A pultosok egy közös felhasználót és jelszót használnak.",
+          "correct": false,
+          "why": "Nem tudni, ki mit módosított, és kilépéskor mindenkinek új jelszó kell."
+        },
+        {
+          "text": "Egy szerepkör kapja meg a jogokat, és a pultosok ezt a szerepkört.",
+          "correct": true,
+          "why": "A jogokat egy helyen kell karbantartani, és mindenkinek saját felhasználója marad."
+        },
+        {
+          "text": "Mindenki minden táblára minden jogot megkap, hogy ne akadjon el a munka.",
+          "correct": false,
+          "why": "Egy tévedés vagy ellopott jelszó így az egész adatbázist veszélyezteti."
+        }
+      ],
+      "explanation": "A szerepkör (role) jogok névvel ellátott csoportja. Új dolgozónál elég azt odaadni.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "16.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-046",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik tárolt objektum mire való?",
+      "pairs": [
+        {
+          "left": "nézet (view)",
+          "right": "elmentett lekérdezés, táblaként kérdezhető le"
+        },
+        {
+          "left": "tárolt függvény (function)",
+          "right": "egy értéket számol ki, a `SELECT`-ben is hívható"
+        },
+        {
+          "left": "tárolt eljárás (procedure)",
+          "right": "több utasítást futtat egymás után, a `CALL` indítja"
+        },
+        {
+          "left": "trigger",
+          "right": "beszúrásnál, módosításnál vagy törlésnél magától lefut"
+        }
+      ],
+      "extra": [
+        "a gyakori keresést gyorsítja, rendezve tárolt kulcsokkal"
+      ],
+      "explanation": "Mind a négy az adatbázisban él, ezért minden program ugyanazt a működést kapja.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "15"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-047",
+      "type": "multiple",
+      "level": 2,
+      "question": "Az `active_customers` egy hagyományos (nem materializált) nézet a `customers` táblán. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Ha a `customers` tábla változik, a nézet a következő lekérdezéskor már az új adatokat mutatja.",
+          "correct": true,
+          "why": "A nézet mögötti lekérdezés minden alkalommal újra lefut."
+        },
+        {
+          "text": "Adhatsz rá olvasási jogot úgy, hogy a `customers` táblára nem adsz.",
+          "correct": true,
+          "why": "Így el lehet rejteni azokat az oszlopokat, amelyekhez a felhasználónak nincs köze."
+        },
+        {
+          "text": "Létrehozáskor lemásolja a sorokat, és a másolatot külön tárolja.",
+          "correct": false,
+          "why": "Csak a lekérdezés szövegét tárolja. A materializált nézet az, amelyik az adatot is."
+        },
+        {
+          "text": "Ha törlöd a nézetet, a benne látható vevők is törlődnek.",
+          "correct": false,
+          "why": "A `DROP VIEW` csak az elmentett lekérdezést törli."
+        }
+      ],
+      "explanation": "A nézet elmentett lekérdezés: nem másolat, hanem ablak a táblára.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "15.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4"
+    },
+    {
+      "id": "databases-048",
+      "type": "single",
+      "level": 1,
+      "question": "Mit tartalmaz egy adatbázis SQL-dump mentése?",
+      "options": [
+        {
+          "text": "Az adatbázis-kezelő program telepítőjét és a beállításait.",
+          "correct": false,
+          "why": "A dump csak az adatbázisról szól, a szervert külön kell telepíteni."
+        },
+        {
+          "text": "SQL-utasításokat, amelyek újra létrehozzák a táblákat és az adatokat.",
+          "correct": true,
+          "why": "`CREATE TABLE` és `INSERT` utasítások sora: lefuttatva az adatbázis újra felépül."
+        },
+        {
+          "text": "Az eddig lefuttatott összes lekérdezés időrendi naplóját.",
+          "correct": false,
+          "why": "A dump egy pillanat állapota, nem az odáig vezető út."
+        },
+        {
+          "text": "A táblák szerkezetét, az adatokat viszont biztonsági okból kihagyja.",
+          "correct": false,
+          "why": "Alapból az adatok is benne vannak, különben nem lenne mentés."
+        }
+      ],
+      "explanation": "A dump szövegfájl, ezért másik gépre is átvihető, és bármelyik szövegszerkesztőben megnézhető.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "17.1"
+      },
+      "checkedAt": "lefuttatva: mariadb-dump 12.3, mysqldump 8.4"
+    },
+    {
+      "id": "databases-049",
+      "type": "multiple",
+      "level": 2,
+      "question": "Vasárnap éjjel teljes mentés készül, a többi éjjel növekményes: csak az **előző mentés óta** történt változás. Szerdán délben tönkremegy a szerver. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A visszaállításhoz a vasárnapi teljes mentés is kell.",
+          "correct": true,
+          "why": "A növekményes mentések erre épülnek, önmagukban nem elegendők."
+        },
+        {
+          "text": "A hétfő éjjeli és a kedd éjjeli növekményes mentés is kell, ebben a sorrendben.",
+          "correct": true,
+          "why": "Mindegyik csak egy nap változásait tartalmazza, ezért egy sem hagyható ki."
+        },
+        {
+          "text": "Elég a kedd éjjeli mentés, mert abban a hétfői változások is benne vannak.",
+          "correct": false,
+          "why": "Ez a különbségi mentésre igaz, amelyik mindig az utolsó teljes mentéshez hasonlít."
+        },
+        {
+          "text": "A szerda délelőtt rögzített adatok is visszaállíthatók ezekből a mentésekből.",
+          "correct": false,
+          "why": "Az utolsó mentés kedd éjjel készült, ami azóta történt, az nincs bennük."
+        }
+      ],
+      "explanation": "A növekményes mentés kicsi és gyors, de a visszaállításhoz a teljes lánc kell. A mentések sűrűsége dönti el, mennyi adat veszhet el.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "17.2"
+      },
+      "checkedAt": "fogalom; https://dev.mysql.com/doc/refman/8.4/en/backup-types.html"
+    },
+    {
+      "id": "databases-050",
+      "type": "single",
+      "level": 2,
+      "question": "Egy program így állítja össze a lekérdezést, a `name` a felhasználó által beírt szöveg. Hogyan véded ki az SQL-injekciót?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "string sql = \"SELECT * FROM users WHERE name = '\"",
+          "    + name + \"'\";"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `name` hosszát húsz karakterre korlátozod a beviteli mezőben.",
+          "correct": false,
+          "why": "Rövid szöveg is lehet veszélyes, például a `' OR '1'='1` csak tizenegy karakter."
+        },
+        {
+          "text": "A lekérdezés végére `LIMIT 1` kerül, hogy csak egy sort adjon vissza.",
+          "correct": false,
+          "why": "A beírt szöveg megváltoztathatja vagy megjegyzéssé teheti a lekérdezés végét."
+        },
+        {
+          "text": "A `name` értékét paraméterként adod át, nem fűzöd bele a szövegbe.",
+          "correct": true,
+          "why": "A paraméter mindig adat marad, soha nem értelmeződik SQL-utasításként."
+        },
+        {
+          "text": "A lekérdezést tárolt szövegállandóba teszed, és onnan fűzöd össze.",
+          "correct": false,
+          "why": "Az összefűzés ugyanaz marad, csak a szöveg másik fele kerül máshová."
+        }
+      ],
+      "explanation": "Felhasználótól érkező érték csak paraméterként kerülhet a lekérdezésbe: `WHERE name = @name`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "16.4"
+      },
+      "checkedAt": "a befecskendezett feltétel lefuttatva: MariaDB 12.3, MySQL 8.4; https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
     }
   ]
 }

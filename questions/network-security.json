@@ -147,6 +147,593 @@
       "explanation": "Otthon WPA3-at, régebbi eszközökhöz WPA2-t (AES) állíts be, hosszú jelszóval.",
       "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/Connectivity-Networking/wi-fi-network-not-secure-in-windows", "title": "Microsoft: Wi-Fi hálózat nem biztonságos a Windowsban" },
       "checkedAt": "https://support.microsoft.com/en-US/Windows/Experience/Connectivity-Networking/wi-fi-network-not-secure-in-windows; https://support.microsoft.com/en-us/windows/set-up-a-wireless-network-97914e31-3aa4-406d-cef6-f1629e2c3721"
+    },
+    {
+      "id": "network-security-011",
+      "type": "single",
+      "level": 1,
+      "question": "Az iskola parkolójában találsz egy pendrive-ot „Fizetések” felirattal. Mit teszel vele?",
+      "options": [
+        { "text": "Leadod a rendszergazdának, és nem dugod be", "correct": true, "why": "Ő elkülönített környezetben meg tudja vizsgálni." },
+        { "text": "Megnézed a saját gépeden, kié lehet", "correct": false, "why": "Már a csatlakoztatással is megfertőzheti a gépedet." },
+        { "text": "Kipróbálod egy iskolai gépen, mert ott van vírusirtó", "correct": false, "why": "A vírusirtó nem ismer fel mindent, és az iskolai hálózat is veszélybe kerül." },
+        { "text": "Formázod, és utána nyugodtan használod", "correct": false, "why": "A formázáshoz is csatlakoztatni kell, és a preparált eszköz nem is biztosan tárolóként viselkedik." }
+      ],
+      "explanation": "A szándékosan elhagyott, kíváncsivá tevő feliratú adathordozó ismert támadási módszer.",
+      "learnMore": { "url": "https://www.csa.gov.sg/alerts-advisories/Advisories/2024/ad-2024-009", "title": "CSA: Malware Threats Spread Through USB Devices" },
+      "checkedAt": "https://www.csa.gov.sg/alerts-advisories/Advisories/2024/ad-2024-009"
+    },
+    {
+      "id": "network-security-012",
+      "type": "single",
+      "level": 1,
+      "question": "Böngészés közben teljes képernyős ablak jelenik meg: „Fertőzött a gépe, hívja a Microsoftot ezen a számon!” Mi ez?",
+      "options": [
+        { "text": "Hamis ügyfélszolgálatos csalás", "correct": true, "why": "A telefonáló pénzt vagy távoli hozzáférést kérne." },
+        { "text": "A Windows beépített figyelmeztetése", "correct": false, "why": "A Windows Biztonság nem kér telefonhívást." },
+        { "text": "A vírusirtó találata", "correct": false, "why": "A vírusirtó a saját ablakában jelez, és maga kezeli a kártevőt." },
+        { "text": "Az internetszolgáltató hibaüzenete", "correct": false, "why": "A szolgáltató nem látja, mi van a gépeden, és nem a Microsoft nevében ír." }
+      ],
+      "explanation": "Zárd be a böngészőt (szükség esetén a Feladatkezelőből), és ne hívd fel a megadott számot.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2026/01/ouch_hungarian_january_2026_tech_support_scams.pdf", "title": "NKI: Álcázott technikai ügyfélszolgálatos csalások" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2026/01/ouch_hungarian_january_2026_tech_support_scams.pdf"
+    },
+    {
+      "id": "network-security-013",
+      "type": "single",
+      "level": 1,
+      "question": "Miért érdemes a biztonsági frissítéseket minél hamarabb telepíteni?",
+      "options": [
+        { "text": "Mert ismertté vált hibákat javítanak, amelyeket a támadók is keresnek", "correct": true, "why": "A javítás megjelenésével a hiba is nyilvános lesz." },
+        { "text": "Mert a frissítés törli a gépről a már bejutott kártevőket", "correct": false, "why": "A frissítés a rést zárja be, a bent lévő kártevőt a vírusirtó keresi." },
+        { "text": "Mert frissítés nélkül a Windows néhány nap után nem indul el", "correct": false, "why": "A rendszer frissítés nélkül is elindul, csak sebezhető marad." },
+        { "text": "Mert a frissített gépre már nem kell vírusirtó", "correct": false, "why": "A frissítés és a vírusirtó egymást egészíti ki." }
+      ],
+      "explanation": "A sikeres támadások nagy része olyan hibát használ ki, amelyre már létezik javítás.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2019/11/201910-OUCH-October-Hungarian.pdf", "title": "NKI: OUCH! hírlevél a biztonság alapjairól" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2019/11/201910-OUCH-October-Hungarian.pdf ; https://help.eset.com/glossary/hu-HU/zero_day.html"
+    },
+    {
+      "id": "network-security-014",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a jelszókezelő legfőbb előnye?",
+      "options": [
+        { "text": "Minden fiókhoz más, hosszú jelszót használhatsz", "correct": true, "why": "A programnak egyetlen erős mesterjelszót kell megjegyezned." },
+        { "text": "Mindenhol ugyanazt a jelszót állítja be", "correct": false, "why": "Éppen azt teszi fölöslegessé, hogy ugyanazt a jelszót használd." },
+        { "text": "Nem kell többé bejelentkezned sehová", "correct": false, "why": "A bejelentkezés megmarad, csak a jelszót nem neked kell beírnod." },
+        { "text": "Fölöslegessé teszi a kétfaktoros hitelesítést", "correct": false, "why": "A második faktor akkor is véd, ha a jelszó kiszivárog." }
+      ],
+      "explanation": "A mesterjelszó legyen hosszú és egyedi, és védd második faktorral is.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2019/11/201910-OUCH-October-Hungarian.pdf", "title": "NKI: OUCH! hírlevél a biztonság alapjairól" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2019/11/201910-OUCH-October-Hungarian.pdf"
+    },
+    {
+      "id": "network-security-015",
+      "type": "single",
+      "level": 1,
+      "question": "A vírusirtó azt írja, hogy egy fájlt karanténba helyezett. Mit jelent ez?",
+      "options": [
+        { "text": "Elkülönítve tárolja, így nem tud elindulni", "correct": true, "why": "Ha tévedés volt, a fájl innen vissza is állítható." },
+        { "text": "Végleg törölte a lemezről", "correct": false, "why": "A karanténból a fájl még visszaállítható, tehát nem törlődött." },
+        { "text": "Elküldte a rendszergazdának e-mailben", "correct": false, "why": "A karantén a gépen van, a fájl nem megy el sehová." },
+        { "text": "Megtisztította, és a helyére visszatette", "correct": false, "why": "Ez a fertőzés eltávolítása lenne; a karanténban a fájl elzárva marad." }
+      ],
+      "explanation": "A karantén akkor hasznos, ha nem biztos, hogy a találat valódi kártevő.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/quarantine.html", "title": "ESET szójegyzék: Karantén" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/quarantine.html"
+    },
+    {
+      "id": "network-security-016",
+      "type": "single",
+      "level": 2,
+      "question": "Egy webáruházból kiszivárognak a felhasználók jelszavai. Másnap valaki belép a levelezésedbe, pedig a levelezőszolgáltatót nem törték fel. Mi történhetett?",
+      "options": [
+        { "text": "Ugyanazt a jelszót használtad mindkét helyen", "correct": true, "why": "A támadók a kiszivárgott adatokat más oldalakon is kipróbálják (credential stuffing)." },
+        { "text": "A levelezőszolgáltató megosztja a jelszavakat a webáruházzal", "correct": false, "why": "A szolgáltatók nem adják át egymásnak a jelszavaidat." },
+        { "text": "A webáruház sütije beléptette a támadót", "correct": false, "why": "Egy oldal sütije nem érvényes egy másik oldalon." },
+        { "text": "A támadó a képernyőfelbontásodból kitalálta a jelszót", "correct": false, "why": "A felbontásból nem lehet jelszót kiszámolni." }
+      ],
+      "explanation": "Ezért kell minden fiókhoz külön jelszó. A második faktor itt is megállította volna a támadót.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/credential_stuffing.html", "title": "ESET szójegyzék: Credential stuffing" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/credential_stuffing.html"
+    },
+    {
+      "id": "network-security-017",
+      "type": "single",
+      "level": 2,
+      "question": "Egy webáruház címe előtt lakat jelenik meg, vagyis a kapcsolat HTTPS. Mit tudsz ebből biztosan?",
+      "options": [
+        { "text": "Titkosítva kommunikálsz a címsorban látható oldallal", "correct": true, "why": "A tanúsítvány a címhez tartozik, az oldal szándékairól nem mond semmit." },
+        { "text": "Az áruház megbízható, a termékeket biztosan kiszállítja", "correct": false, "why": "Tanúsítványt a csalók is szerezhetnek a saját oldalukhoz." },
+        { "text": "Az oldalon nincs kártevő, mert átvizsgálták", "correct": false, "why": "A tanúsítvány kiállításához nem vizsgálják át az oldal tartalmát." },
+        { "text": "Az oldal nem gyűjt rólad adatot", "correct": false, "why": "A HTTPS a továbbítást védi, azt nem, hogy az oldal mit tárol." }
+      ],
+      "explanation": "Az adathalász oldalak nagy része is HTTPS-t használ. Mindig a címet olvasd el.",
+      "learnMore": { "url": "https://www.kaspersky.com/blog/https-does-not-mean-safe/20725/", "title": "Kaspersky: HTTPS doesn’t mean safe" },
+      "checkedAt": "https://www.kaspersky.com/blog/https-does-not-mean-safe/20725/"
+    },
+    {
+      "id": "network-security-018",
+      "type": "single",
+      "level": 2,
+      "question": "Privát (InPrivate, inkognitó) ablakban böngészel az iskolai hálózaton. Ki **nem** látja, hogy melyik webhelyeken jártál?",
+      "options": [
+        { "text": "Aki később ugyanezt a böngészőt megnyitja", "correct": true, "why": "A privát ablak bezárásakor az előzmények és a sütik törlődnek." },
+        { "text": "Az iskola hálózatának üzemeltetője", "correct": false, "why": "A forgalom ugyanúgy áthalad a hálózaton, a webhelyek neve látszik." },
+        { "text": "Az internetszolgáltató", "correct": false, "why": "A privát mód a gépen tárolt adatokra vonatkozik, a hálózati forgalomra nem." },
+        { "text": "Maga a meglátogatott webhely", "correct": false, "why": "A webhely látja a kérést és az IP-címet." }
+      ],
+      "explanation": "A privát mód a gép többi használója elől rejti el az előzményeket, a hálózat elől nem.",
+      "learnMore": { "url": "https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing", "title": "Mozilla: Common Myths about Private Browsing" },
+      "checkedAt": "https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing"
+    },
+    {
+      "id": "network-security-019",
+      "type": "single",
+      "level": 2,
+      "question": "A fiókjaidat hitelesítő alkalmazás kódja is védi. A telefonod elveszett, új telefonod még nincs beállítva. Mivel tudsz belépni?",
+      "options": [
+        { "text": "Az előre elmentett helyreállítási kóddal", "correct": true, "why": "Ezeket az egyszer használható kódokat a kétfaktoros védelem bekapcsolásakor kapod." },
+        { "text": "A jelszó kétszeri beírásával", "correct": false, "why": "Kétszer ugyanaz a jelszó továbbra is csak egy faktor." },
+        { "text": "Az alkalmazásban utoljára látott kóddal", "correct": false, "why": "A kód fél-egy perc alatt lejár." },
+        { "text": "Másik böngészővel, mert az nem kér kódot", "correct": false, "why": "Új böngészőben a szolgáltatás éppen hogy kéri a második faktort." }
+      ],
+      "explanation": "A helyreállítási kódokat ne csak a telefonodon tárold, mert azzal együtt elvesznek.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf", "title": "NKI: A kétfaktoros hitelesítés jelentősége" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf"
+    },
+    {
+      "id": "network-security-020",
+      "type": "single",
+      "level": 2,
+      "question": "Hogyan tárolja helyesen egy webhely a felhasználói jelszavait?",
+      "options": [
+        { "text": "Egyedi sóval (salt) kiegészített, lassú hashként", "correct": true, "why": "Az eredeti jelszó nem nyerhető vissza belőle, a só miatt pedig az egyforma jelszavak hash-e is más." },
+        { "text": "Titkosítva, a kulcsot az adatbázis egy másik táblájában tartva", "correct": false, "why": "Aki az adatbázist ellopja, a kulcsot is megkapja, és minden jelszót visszafejt." },
+        { "text": "Olvasható szövegként, erős tűzfal mögött", "correct": false, "why": "Egyetlen adatszivárgással minden jelszó nyilvánosságra kerül." },
+        { "text": "Base64-kódolással, mert az nem olvasható szabad szemmel", "correct": false, "why": "A Base64 nem titkosítás, bárki visszaalakíthatja." }
+      ],
+      "explanation": "Ha egy oldal el tudja küldeni e-mailben a jelenlegi jelszavadat, akkor rosszul tárolja.",
+      "learnMore": { "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", "title": "OWASP: Password Storage Cheat Sheet" },
+      "checkedAt": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "id": "network-security-021",
+      "type": "single",
+      "level": 2,
+      "question": "Egy kávézóban két, azonos nevű nyilvános Wi-Fi látszik, az egyiknek erősebb a jele. Mi a veszély?",
+      "options": [
+        { "text": "Az egyiket egy támadó üzemeltetheti a forgalom megfigyelésére", "correct": true, "why": "A hálózat nevét bárki lemásolhatja (evil twin)." },
+        { "text": "Az azonos nevű hálózatok kioltják egymás jelét", "correct": false, "why": "Az azonos név nem okoz kioltást, egy nagyobb hálózatban szokásos is." },
+        { "text": "Az erősebb jel túlmelegíti a telefon antennáját", "correct": false, "why": "A Wi-Fi jele ehhez nagyságrendekkel gyengébb." },
+        { "text": "A telefon mindkettőhöz csatlakozik, és kétszer fogyaszt adatot", "correct": false, "why": "A telefon egyszerre csak az egyikhez csatlakozik." }
+      ],
+      "explanation": "Nyilvános hálózaton VPN-t vagy mobilnetet használj, és kapcsold ki az automatikus csatlakozást.",
+      "learnMore": { "url": "https://www.okta.com/identity-101/evil-twin-attack/", "title": "Okta: Evil Twin Attack" },
+      "checkedAt": "https://www.okta.com/identity-101/evil-twin-attack/"
+    },
+    {
+      "id": "network-security-022",
+      "type": "single",
+      "level": 2,
+      "question": "Új otthoni routert állítasz be. Miért kell lecserélni a gyári rendszergazdai jelszavát?",
+      "options": [
+        { "text": "Mert a típushoz tartozó gyári jelszó az interneten megtalálható", "correct": true, "why": "Aki a hálózatra csatlakozik, azzal beléphet, és átállíthatja a routert." },
+        { "text": "Mert a gyári jelszó néhány hét után lejár", "correct": false, "why": "A gyári jelszónak nincs lejárata, éppen ez a baj." },
+        { "text": "Mert a gyári jelszóval lassabb a Wi-Fi", "correct": false, "why": "A jelszó a sebességre nem hat." },
+        { "text": "Mert a gyári jelszóval nem működik a DHCP", "correct": false, "why": "A DHCP a jelszótól függetlenül működik." }
+      ],
+      "explanation": "A router kezelőfelületének jelszava nem ugyanaz, mint a Wi-Fi jelszava. Mindkettő legyen egyedi.",
+      "learnMore": { "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5", "title": "CISA: Otthoni Wi-Fi védelme (angol)" },
+      "checkedAt": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+    },
+    {
+      "id": "network-security-023",
+      "type": "single",
+      "level": 2,
+      "question": "Miért érdemes az okosizzót és az olcsó IP-kamerát a router vendéghálózatára tenni?",
+      "options": [
+        { "text": "Mert ha feltörik őket, onnan nem érik el a többi gépedet", "correct": true, "why": "A vendéghálózat eszközei csak az internetet látják." },
+        { "text": "Mert a vendéghálózaton nem kell jelszó", "correct": false, "why": "A vendéghálózatot is jelszóval kell védeni." },
+        { "text": "Mert a vendéghálózaton gyorsabb az internet", "correct": false, "why": "Ugyanazt az internetkapcsolatot használja, sokszor korlátozott sebességgel." },
+        { "text": "Mert a vendéghálózaton maguktól frissülnek", "correct": false, "why": "A frissítést az eszköz gyártója adja, a hálózattól függetlenül." }
+      ],
+      "explanation": "Az okoseszközök gyakran évekig nem kapnak javítást, ezért jobb elkülöníteni őket.",
+      "learnMore": { "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5", "title": "CISA: Otthoni Wi-Fi védelme (angol)" },
+      "checkedAt": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+    },
+    {
+      "id": "network-security-024",
+      "type": "single",
+      "level": 2,
+      "question": "Otthoni gépeden játékszervert futtatsz, és a barátaid az internetről szeretnének csatlakozni. Melyik beállítás kell hozzá a routeren?",
+      "options": [
+        { "text": "Porttovábbítás a gép belső címére", "correct": true, "why": "A router a megadott portra érkező kapcsolatot a kijelölt gépnek adja tovább." },
+        { "text": "A Wi-Fi nevének elrejtése", "correct": false, "why": "Ez a hálózat nevét rejti el, bejövő kapcsolatot nem enged be." },
+        { "text": "A DHCP kikapcsolása", "correct": false, "why": "Ettől a gépek nem kapnak címet, a barátaid pedig továbbra sem érik el a szervert." },
+        { "text": "Vendéghálózat a barátoknak", "correct": false, "why": "A vendéghálózat a lakásban lévőknek szól, nem az internetről érkezőknek." }
+      ],
+      "explanation": "A megnyitott porton bárki próbálkozhat, ezért csak a szükséges portot továbbítsd, és tartsd frissen a szervert.",
+      "learnMore": { "url": "https://nordvpn.com/en/blog/port-forwarding/", "title": "NordVPN: Port forwarding" },
+      "checkedAt": "https://nordvpn.com/en/blog/port-forwarding/"
+    },
+    {
+      "id": "network-security-025",
+      "type": "single",
+      "level": 2,
+      "question": "Ellopnak egy kikapcsolt laptopot, amelynek a teljes meghajtója BitLockerrel titkosítva van. A tolvaj kiszereli az SSD-t, és egy másik gépbe teszi. Mit lát?",
+      "options": [
+        { "text": "Kulcs nélkül olvashatatlan adatot", "correct": true, "why": "A titkosítás a meghajtón lévő adatokra vonatkozik, ezért másik gépben is véd." },
+        { "text": "Minden fájlt, mert a Windows jelszava csak az eredeti gépen véd", "correct": false, "why": "Titkosítás nélkül ez igaz lenne, itt azonban maguk az adatok titkosítottak." },
+        { "text": "Üres meghajtót, mert kiszereléskor törlődik", "correct": false, "why": "A titkosítás nem töröl semmit, csak kulcs nélkül olvashatatlan." },
+        { "text": "Csak a fájlok nevét, a tartalmukat nem", "correct": false, "why": "A teljes meghajtó titkosításakor a fájlnevek sem olvashatók." }
+      ],
+      "explanation": "A Windows-jelszó önmagában nem védi a kiszerelt meghajtót. A helyreállítási kulcsot a laptoptól külön kell őrizni.",
+      "learnMore": { "url": "https://www.asus.com/hu/support/faq/1044341/", "title": "ASUS: Eszköz titkosítása (BitLocker)" },
+      "checkedAt": "https://www.asus.com/hu/support/faq/1044341/"
+    },
+    {
+      "id": "network-security-026",
+      "type": "single",
+      "level": 2,
+      "question": "Egy cég használt, bizalmas adatokat tároló SSD-ket selejtez. Melyik a megfelelő módszer?",
+      "options": [
+        { "text": "Az SSD saját biztonságos törlése vagy fizikai megsemmisítés", "correct": true, "why": "Ezek az SSD rejtett területein lévő adatokra is hatnak." },
+        { "text": "A fájlok törlése és a Lomtár ürítése", "correct": false, "why": "A törölt fájlok tartalma visszaállítható maradhat." },
+        { "text": "Gyorsformázás a Windowsban", "correct": false, "why": "Csak a fájlrendszer nyilvántartását cseréli le, az adatokat nem semmisíti meg." },
+        { "text": "Erős mágnes (degausser) használata", "correct": false, "why": "A mágnes a merevlemez és a szalag ellen jó, az SSD nem mágnesesen tárol." }
+      ],
+      "explanation": "Az SSD-n a felülírás sem elég megbízható, mert a vezérlő olyan cellákat is használ, amelyeket az operációs rendszer nem lát.",
+      "learnMore": { "url": "https://www.uthsc.edu/its/cybersecurity/sanitization.php", "title": "UTHSC: Data sanitization" },
+      "checkedAt": "https://www.uthsc.edu/its/cybersecurity/sanitization.php"
+    },
+    {
+      "id": "network-security-027",
+      "type": "single",
+      "level": 3,
+      "question": "Egy megosztott mappán a megosztási engedélyed „Olvasás”, az NTFS-engedélyed „Módosítás”. Másik gépről, a hálózaton keresztül nyitod meg. Mit tehetsz?",
+      "options": [
+        { "text": "Csak olvashatod a fájlokat", "correct": true, "why": "Hálózati eléréskor a kettő közül a szigorúbb érvényesül." },
+        { "text": "Módosíthatod is a fájlokat", "correct": false, "why": "Ez akkor lenne igaz, ha magán a kiszolgálón, helyben nyitnád meg a mappát." },
+        { "text": "Semmit, mert a két engedély ütközik", "correct": false, "why": "Az eltérő engedélyek nem tiltják le a hozzáférést, a szigorúbb érvényes." },
+        { "text": "Az engedélyeket is átállíthatod", "correct": false, "why": "Ahhoz teljes hozzáférés kellene mindkét helyen." }
+      ],
+      "explanation": "Helyi megnyitáskor csak az NTFS-engedély számít, hálózaton mindkettő.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-in/000137238/understanding-file-and-folder-permissions-in-windows", "title": "Dell: File and folder permissions in Windows" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-in/000137238/understanding-file-and-folder-permissions-in-windows"
+    },
+    {
+      "id": "network-security-028",
+      "type": "single",
+      "level": 3,
+      "question": "Egy tűzfal a szabályokat fentről lefelé olvassa, és az elsőt alkalmazza, amelyik illik a csomagra. A `192.168.1.50` gépet ki akarták tiltani, mégis eléri a netet. Mi a hiba?",
+      "code": { "language": "text", "lines": ["1. ENGED  forrás: 192.168.1.0/24  cél: bármi", "2. TILT   forrás: 192.168.1.50    cél: bármi", "3. TILT   forrás: bármi           cél: bármi"] },
+      "options": [
+        { "text": "Az engedélyező szabály előbb áll, mint a tiltó", "correct": true, "why": "A gép címe már az 1. szabályra illik, ezért a 2. szabályig el sem jut a vizsgálat." },
+        { "text": "A 2. szabályban rossz a gép címe", "correct": false, "why": "A cím helyes, csak a szabályra nem kerül sor." },
+        { "text": "A 3. szabály felülírja a tiltást", "correct": false, "why": "A 3. szabály is tilt, és nem is ér el odáig a vizsgálat." },
+        { "text": "Egyetlen gépet nem lehet tűzfallal tiltani", "correct": false, "why": "Egy címre is írható szabály." }
+      ],
+      "explanation": "Ilyen tűzfalnál a különleges szabály kerül előre, az általános utána.",
+      "learnMore": { "url": "https://www.paloaltonetworks.com/cyberpedia/what-are-firewall-rules", "title": "Palo Alto Networks: What Are Firewall Rules?" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve: 192.168.1.50 benne van a 192.168.1.0/24 hálózatban ; https://www.paloaltonetworks.com/cyberpedia/what-are-firewall-rules"
+    },
+    {
+      "id": "network-security-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy hamis banki oldal elkéri a jelszavadat **és** az SMS-ben kapott kódot, majd azonnal továbbítja a valódi banknak. Melyik második faktor állítaná meg ezt?",
+      "options": [
+        { "text": "Hardverkulcs (FIDO2)", "correct": true, "why": "A kulcs csak azon a webcímen válaszol, amelyen regisztráltad, a hamis oldalon nem." },
+        { "text": "Hosszabb SMS-kód", "correct": false, "why": "A hosszabb kódot is ugyanúgy beírnád a hamis oldalra." },
+        { "text": "Hitelesítő alkalmazás 30 másodperces kódja", "correct": false, "why": "A támadó azonnal továbbítja, ennyi idő bőven elég neki." },
+        { "text": "E-mailben küldött kód", "correct": false, "why": "Ezt is te írnád be a hamis oldalra." }
+      ],
+      "explanation": "Minden begépelhető kód továbbítható. A FIDO2 a webcímet is ellenőrzi, ezért ellenáll az adathalászatnak.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf", "title": "NKI: A kétfaktoros hitelesítés jelentősége" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf"
+    },
+    {
+      "id": "network-security-030",
+      "type": "single",
+      "level": 3,
+      "question": "Egy cég beállítja, hogy 3 hibás jelszó után a fiók zárolódjon, és csak a rendszergazda oldhassa fel. Milyen új kockázat jelenik meg?",
+      "options": [
+        { "text": "Bárki szándékosan kizárhatja a dolgozókat", "correct": true, "why": "Elég a nevükkel háromszor hibás jelszót megadni, és nem tudnak dolgozni." },
+        { "text": "A támadó három próbálkozással biztosan belép", "correct": false, "why": "Éppen ellenkezőleg: a zárolás a próbálgatást állítja meg." },
+        { "text": "A jelszavak három próbálkozás után nyilvánossá válnak", "correct": false, "why": "A zárolás nem fedi fel a jelszót." },
+        { "text": "A felhasználók rövidebb jelszót használhatnak", "correct": false, "why": "A jelszó hosszát másik házirend szabályozza." }
+      ],
+      "explanation": "Ezért szokás magasabb küszöböt és rövid, magától lejáró zárolást beállítani.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/services-hub/microsoft-engage-center/health/remediation-steps-ad/set-the-account-lockout-threshold-to-the-recommended-value", "title": "Microsoft: Account lockout threshold" },
+      "checkedAt": "https://learn.microsoft.com/en-us/services-hub/microsoft-engage-center/health/remediation-steps-ad/set-the-account-lockout-threshold-to-the-recommended-value"
+    },
+    {
+      "id": "network-security-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mire figyelj, ha egy e-mailről el kell döntened, hogy adathalász levél-e? Jelöld be az összes gyanús jelet!",
+      "options": [
+        { "text": "A feladó címének végén nem a cég domainje áll.", "correct": true, "why": "A megjelenített név bármi lehet, a cím végét nézd." },
+        { "text": "A levél sürget, és következménnyel fenyeget.", "correct": true, "why": "A sürgetés célja, hogy ne gondold végig a kérést." },
+        { "text": "A link a szövegtől eltérő címre mutat.", "correct": true, "why": "Az egérmutatót fölé víve a valódi cím látszik." },
+        { "text": "A levélben szerepel a cég telefonszáma.", "correct": false, "why": "A telefonszám a valódi levelekben is megszokott, önmagában nem gyanús." }
+      ],
+      "explanation": "Ha bizonytalan vagy, ne a levél linkjét használd, hanem te írd be a szolgáltató címét.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/phishing.html", "title": "ESET szójegyzék: Adathalászat" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/phishing.html"
+    },
+    {
+      "id": "network-security-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy kávézóban, közös asztalnál dolgozol a laptopodon. Jelöld be az összeset, ami növeli a biztonságot!",
+      "options": [
+        { "text": "Zárolod a gépet, amikor elmész a pultig.", "correct": true, "why": "Zárolt géphez más nem fér hozzá, amíg nem vagy ott." },
+        { "text": "Betekintésvédő fóliát használsz.", "correct": true, "why": "A melletted ülő nem látja a képernyőt oldalról." },
+        { "text": "VPN-en keresztül éred el a céges rendszert.", "correct": true, "why": "A nyilvános hálózaton is titkosított a forgalom." },
+        { "text": "A jelszavadat a gép aljára írod, hogy ne felejtsd el.", "correct": false, "why": "Aki a géphez hozzáfér, a jelszót is megkapja." }
+      ],
+      "explanation": "A biztonság nem csak programokon múlik: a képernyőd és a géped fizikailag is védelemre szorul.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/vpn.html", "title": "ESET szójegyzék: VPN" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/vpn.html ; általános ismeret"
+    },
+    {
+      "id": "network-security-033",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik mentés marad használható akkor is, ha egy zsarolóvírus a gépről elérhető összes fájlt titkosítja? Jelöld be az összeset!",
+      "options": [
+        { "text": "Mentés után leválasztott külső lemez", "correct": true, "why": "Amihez a gép nem fér hozzá, azt a kártevő sem tudja titkosítani." },
+        { "text": "Felhőmentés, amely a régi változatokat is megőrzi", "correct": true, "why": "A titkosítás előtti változat visszaállítható." },
+        { "text": "Állandóan csatlakoztatott külső lemez", "correct": false, "why": "A kártevő ezt is ugyanúgy eléri, mint a belső lemezt." },
+        { "text": "Másolat ugyanannak a lemeznek egy másik mappájában", "correct": false, "why": "Ez is elérhető a gépről, ezért ez is titkosítva lesz." }
+      ],
+      "explanation": "A mentés akkor véd a zsarolóvírus ellen, ha a fertőzött gépről nem írható felül.",
+      "learnMore": { "url": "https://www.eset.com/hu/zsarolovirus/", "title": "ESET Tudástár: A zsarolóvírus" },
+      "checkedAt": "https://www.eset.com/hu/zsarolovirus/"
+    },
+    {
+      "id": "network-security-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mivel csökkented egy otthoni router támadhatóságát? Jelöld be az összeset!",
+      "options": [
+        { "text": "Kikapcsolod az internet felőli távoli kezelést.", "correct": true, "why": "Így a beállításokhoz csak a saját hálózatodról lehet hozzáférni." },
+        { "text": "Kikapcsolod a WPS-t.", "correct": true, "why": "A WPS megkönnyíti az illetéktelen csatlakozást." },
+        { "text": "Rendszeresen frissíted a firmware-t.", "correct": true, "why": "A frissítés az ismert hibákat javítja." },
+        { "text": "Megnöveled a Wi-Fi adóteljesítményét.", "correct": false, "why": "Ettől csak messzebbről lesz fogható a hálózatod." }
+      ],
+      "explanation": "A router az otthoni hálózat bejárata, ezért a beállításait ugyanúgy karban kell tartani, mint a gépét.",
+      "learnMore": { "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5", "title": "CISA: Otthoni Wi-Fi védelme (angol)" },
+      "checkedAt": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+    },
+    {
+      "id": "network-security-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "VPN-en keresztül csatlakozol a céged hálózatához egy szállodai Wi-Firől. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A szálloda hálózatán nem olvasható a céges forgalmad.", "correct": true, "why": "A gép és a VPN-kiszolgáló között titkosított a kapcsolat." },
+        { "text": "Elérheted a cég belső kiszolgálóit.", "correct": true, "why": "A géped úgy viselkedik, mintha a céges hálózaton lenne." },
+        { "text": "A VPN megvéd attól, hogy fertőzött csatolmányt nyiss meg.", "correct": false, "why": "A VPN a továbbítást védi, a tartalmat nem vizsgálja." },
+        { "text": "A gyenge jelszavad is biztonságossá válik.", "correct": false, "why": "A VPN a jelszó erősségén nem változtat." }
+      ],
+      "explanation": "A VPN a kapcsolatot titkosítja. A kártevők és a gyenge jelszavak ellen más védelem kell.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/vpn.html", "title": "ESET szójegyzék: VPN" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/vpn.html"
+    },
+    {
+      "id": "network-security-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Hogyan használják ki a támadók az embereket technikai feltörés helyett? Jelöld be az összes megtévesztésen alapuló módszert!",
+      "options": [
+        { "text": "Valaki a rendszergazda nevében telefonál, és a jelszót kéri.", "correct": true, "why": "A bizalmadra és a tekintélyre épít." },
+        { "text": "Futárnak öltözve bejut az irodába a kinyitott ajtón.", "correct": true, "why": "Az emberek udvariasságát használja ki, nem a zárat töri fel." },
+        { "text": "Egy program percenként ezer jelszót próbál ki a belépőoldalon.", "correct": false, "why": "Ez próbálgatás (brute force), embert nem téveszt meg." },
+        { "text": "Egy program végignézi, mely portok vannak nyitva.", "correct": false, "why": "Ez portfigyelés, technikai felderítés." }
+      ],
+      "explanation": "Ezt pszichológiai manipulációnak (social engineering) nevezik. Legjobb védekezés: visszahívni az illetőt egy ismert számon.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/social_engineering.html", "title": "ESET szójegyzék: Pszichológiai manipuláció" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/social_engineering.html"
+    },
+    {
+      "id": "network-security-037",
+      "type": "multiple",
+      "level": 3,
+      "question": "Letöltöttél egy telepítőt, és kiszámoltad az SHA-256 ujjlenyomatát. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Ha megegyezik a gyártó oldalán közölttel, a fájl nem sérült meg.", "correct": true, "why": "Egyetlen bit eltérésétől is teljesen más lenne az érték." },
+        { "text": "Az érték ugyanolyan hosszú egy kis és egy nagy fájlnál.", "correct": true, "why": "Az SHA-256 kimenete mindig 256 bit, vagyis 64 hexadecimális számjegy." },
+        { "text": "Az ujjlenyomatból a fájl visszaállítható.", "correct": false, "why": "A hash egyirányú, a tartalom nem nyerhető vissza belőle." },
+        { "text": "Az egyezés bizonyítja, hogy a program hasznos és hibátlan.", "correct": false, "why": "Csak azt igazolja, hogy ugyanaz a fájl, amelyiket a gyártó közzétett." }
+      ],
+      "explanation": "A hash a sértetlenséget ellenőrzi. Csak akkor ér valamit, ha a közölt érték megbízható helyről származik.",
+      "learnMore": { "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", "title": "OWASP: Password Storage Cheat Sheet" },
+      "checkedAt": "lefuttatva sha256sum paranccsal (Linux): azonos tartalom azonos hash, egy betű eltérésnél teljesen más, 4 bájtos és 5 MB-os fájlnál is 64 számjegy"
+    },
+    {
+      "id": "network-security-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy Linux-kiszolgáló naplójában ez a részlet áll, előtte több száz ugyanilyen hibás sorral. Jelöld be az összes megalapozott következtetést!",
+      "code": { "language": "text", "lines": ["09:14:01 sshd: Failed password for root from 203.0.113.9 port 40112", "09:14:02 sshd: Failed password for root from 203.0.113.9 port 40114", "09:14:03 sshd: Failed password for root from 203.0.113.9 port 40118", "09:14:04 sshd: Accepted password for root from 203.0.113.9 port 40121"] },
+      "options": [
+        { "text": "Valaki jelszót próbálgatott a `root` fiókhoz.", "correct": true, "why": "Másodpercenként érkeznek a hibás kísérletek ugyanarra a fiókra." },
+        { "text": "Az utolsó próbálkozás sikeres belépéssel végződött.", "correct": true, "why": "Az utolsó sorban az „Accepted password” sikeres belépést jelent." },
+        { "text": "A próbálkozások mind ugyanarról a címről jöttek.", "correct": true, "why": "Minden sorban a `203.0.113.9` cím szerepel." },
+        { "text": "A kiszolgáló a sok hibás kísérlet miatt zárolta a fiókot.", "correct": false, "why": "Zárolt fiókba nem lehetett volna belépni." }
+      ],
+      "explanation": "Több száz hiba utáni sikeres belépésnél betörésre kell gyanakodni: a gépet le kell választani, és a jelszót cserélni. Megelőzés: kulcsos belépés, a root távoli belépésének tiltása.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/services-hub/microsoft-engage-center/health/remediation-steps-ad/set-the-account-lockout-threshold-to-the-recommended-value", "title": "Microsoft: Account lockout threshold" },
+      "checkedAt": "az OpenSSH naplóinak szokásos formája, a részlet kitalált ; a cím dokumentációs tartomány (RFC 5737)"
+    },
+    {
+      "id": "network-security-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit csinálnak ezek a kéretlen programok a gépen?",
+      "pairs": [
+        { "left": "kémprogram (spyware)", "right": "titokban adatokat gyűjt, például billentyűleütéseket" },
+        { "left": "rootkit", "right": "elrejti magát, és fenntartja a támadó hozzáférését" },
+        { "left": "reklámprogram (adware)", "right": "kéretlen hirdetéseket jelenít meg" },
+        { "left": "bot", "right": "a gépet egy távolról irányított hálózat részévé teszi" }
+      ],
+      "extra": ["kijavítja a rendszer hibáit"],
+      "explanation": "Egy valódi kártevő egyszerre többféle is lehet, például rootkittel elrejtett kémprogram.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/malware.html", "title": "ESET szójegyzék: Kártevők" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/spyware.html ; https://help.eset.com/glossary/hu-HU/rootkits.html ; https://help.eset.com/glossary/hu-HU/botnet.html"
+    },
+    {
+      "id": "network-security-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik megtévesztés melyik leíráshoz tartozik?",
+      "pairs": [
+        { "left": "vishing", "right": "telefonhívásban kérnek banki adatot" },
+        { "left": "smishing", "right": "SMS-ben küldenek hamis csomagkövető linket" },
+        { "left": "célzott adathalászat (spear phishing)", "right": "egy adott személynek írt, róla szóló adatokkal hitelesített levél" },
+        { "left": "megtévesztő üzenet (hoax)", "right": "továbbküldésre buzdító, hamis riasztás" }
+      ],
+      "extra": ["titkosított, aláírt hivatalos levél"],
+      "explanation": "A csatorna változik, a cél ugyanaz: elérni, hogy magad add ki az adatot vagy kattints.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/social_engineering.html", "title": "ESET szójegyzék: Pszichológiai manipuláció" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/hoax.html ; https://help.eset.com/glossary/hu-HU/spearphishing.html ; https://nki.gov.hu/wp-content/uploads/2021/05/OUCH-Hungarian_May_2021_-_Vishing_Phone_Call_Attacks_and_Scams_HU.pdf"
+    },
+    {
+      "id": "network-security-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik hitelesítési mód melyik csoportba tartozik?",
+      "pairs": [
+        { "left": "PIN-kód", "right": "amit tudsz" },
+        { "left": "bankkártya", "right": "amid van" },
+        { "left": "arcfelismerés", "right": "ami vagy" }
+      ],
+      "extra": ["ahol laksz"],
+      "explanation": "Erős hitelesítéshez legalább két különböző csoportból kell bizonyíték.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf", "title": "NKI: A kétfaktoros hitelesítés jelentősége" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2025/06/2FA-jelentosege-a-kiberbiztonsagban.pdf"
+    },
+    {
+      "id": "network-security-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Az információbiztonság melyik alapelve sérül?",
+      "pairs": [
+        { "left": "bizalmasság", "right": "egy idegen elolvassa a dolgozók fizetési listáját" },
+        { "left": "sértetlenség", "right": "valaki észrevétlenül átír egy számlaszámot" },
+        { "left": "rendelkezésre állás", "right": "túlterheléses támadás miatt nem nyílik meg a webáruház" }
+      ],
+      "extra": ["a rendszergazda új monitort kap"],
+      "explanation": "A három alapelv angol kezdőbetűi: CIA (confidentiality, integrity, availability).",
+      "learnMore": { "url": "https://www.splunk.com/en_us/blog/learn/cia-triad-confidentiality-integrity-availability", "title": "Splunk: The CIA Triad" },
+      "checkedAt": "https://www.splunk.com/en_us/blog/learn/cia-triad-confidentiality-integrity-availability"
+    },
+    {
+      "id": "network-security-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik mentés mit tartalmaz?",
+      "pairs": [
+        { "left": "teljes (full)", "right": "minden kijelölt adatot" },
+        { "left": "különbségi (differenciális)", "right": "az utolsó teljes mentés óta változott adatokat" },
+        { "left": "növekményes (inkrementális)", "right": "az utolsó bármilyen mentés óta változott adatokat" }
+      ],
+      "extra": ["csak a törölt fájlokat"],
+      "explanation": "A növekményes mentés a legkisebb és a leggyorsabb, a visszaállítása viszont a leghosszabb.",
+      "learnMore": { "url": "https://www.acronis.com/en-us/articles/incremental-differential-backups/", "title": "Acronis: Incremental vs. differential backup" },
+      "checkedAt": "https://www.acronis.com/en-us/articles/incremental-differential-backups/"
+    },
+    {
+      "id": "network-security-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik fogalom mit jelent?",
+      "pairs": [
+        { "left": "sebezhetőség", "right": "hiba a programban, amelyen át támadható" },
+        { "left": "exploit", "right": "a hibát kihasználó kód vagy módszer" },
+        { "left": "nulladik napi (zero-day) hiba", "right": "olyan hiba, amelyre még nincs javítás" },
+        { "left": "javítócsomag (patch)", "right": "a hibát megszüntető frissítés" }
+      ],
+      "extra": ["a jelszavak titkosított tárolója"],
+      "explanation": "Nulladik napi hiba ellen a frissítés még nem véd, ezért kell több, egymást kiegészítő védelmi réteg.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/zero_day.html", "title": "ESET szójegyzék: Nulladik nap" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/zero_day.html ; https://help.eset.com/glossary/hu-HU/exploit.html"
+    },
+    {
+      "id": "network-security-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik biztonsági igényre melyik megoldás való?",
+      "pairs": [
+        { "left": "ellopott laptop adatainak védelme", "right": "a teljes lemez titkosítása" },
+        { "left": "bejövő hálózati kapcsolatok szűrése", "right": "tűzfal" },
+        { "left": "otthonról a céges hálózat elérése", "right": "VPN" },
+        { "left": "véletlenül törölt fájl visszaszerzése", "right": "biztonsági mentés" }
+      ],
+      "extra": ["nagyobb monitor"],
+      "explanation": "Egyetlen eszköz sem véd minden ellen, a védelem több rétegből áll.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/firewall.html", "title": "ESET szójegyzék: Tűzfal" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/firewall.html ; https://help.eset.com/glossary/hu-HU/vpn.html ; https://www.asus.com/hu/support/faq/1044341/"
+    },
+    {
+      "id": "network-security-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Melyik titkosítási fogalomra melyik leírás illik?",
+      "pairs": [
+        { "left": "szimmetrikus titkosítás", "right": "ugyanaz a kulcs titkosít és fejt vissza" },
+        { "left": "aszimmetrikus titkosítás", "right": "a nyilvános kulccsal titkosítottat csak a privát kulcs fejti vissza" },
+        { "left": "digitális aláírás", "right": "a privát kulccsal készül, a nyilvános kulccsal ellenőrizhető" },
+        { "left": "hash", "right": "kulcs nélkül készül, és nem fejthető vissza" }
+      ],
+      "extra": ["a fájl kisebb méretűre tömörítése"],
+      "explanation": "A HTTPS mindegyiket használja: aláírással azonosít, aszimmetrikus módszerrel egyeztet kulcsot, majd szimmetrikusan titkosít.",
+      "learnMore": { "url": "https://help.eset.com/glossary/hu-HU/encryption.html", "title": "ESET szójegyzék: Titkosítás" },
+      "checkedAt": "https://help.eset.com/glossary/hu-HU/encryption.html ; https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html ; digitális aláírás: általános ismeret"
+    },
+    {
+      "id": "network-security-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Windowson a Windows billentyű és a(z) ____ betű együttes lenyomásával azonnal zárolod a gépet.",
+      "answers": ["L"],
+      "explanation": "Zároláskor a programjaid tovább futnak, de a folytatáshoz be kell jelentkezni.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/accessibility/windows/keyboard-shortcuts-in-windows", "title": "Microsoft: A Windows billentyűparancsai" },
+      "checkedAt": "https://support.microsoft.com/hu-hu/accessibility/windows/keyboard-shortcuts-in-windows"
+    },
+    {
+      "id": "network-security-048",
+      "type": "fill",
+      "level": 2,
+      "question": "A mentés csak akkor ér valamit, ha a ____ is működik.",
+      "answers": ["visszaállítás", "visszaallitas", "visszaállítása", "visszaallitasa", "helyreállítás", "helyreallitas", "helyreállítása", "helyreallitasa", "visszatöltés", "visszatoltes", "visszatöltése", "visszatoltese", "restore"],
+      "explanation": "Sok helyen éppen a baj után derül ki, hogy a mentés hiányos vagy olvashatatlan. Ezért rendszeresen ki kell próbálni.",
+      "learnMore": { "url": "https://www.acronis.com/en-us/articles/incremental-differential-backups/", "title": "Acronis: Incremental vs. differential backup" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "network-security-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy zár négy számjegyű PIN-kóddal nyílik, minden számjegy 0–9 lehet. Aki minden lehetőséget végigpróbál, legfeljebb ____ próbálkozásból kinyitja (szóköz nélkül írd).",
+      "answers": ["10000"],
+      "explanation": "10 · 10 · 10 · 10 = 10 000. Hat számjegynél már egymillió lehetőség van, ezért számít a hossz, és ezért kell korlátozni a próbálkozások számát.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/services-hub/microsoft-engage-center/health/remediation-steps-ad/set-the-account-lockout-threshold-to-the-recommended-value", "title": "Microsoft: Account lockout threshold" },
+      "checkedAt": "számítás: 10**4 = 10000"
+    },
+    {
+      "id": "network-security-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Vasárnap este teljes, hétfőtől minden este növekményes mentés készül. A lemez csütörtök délben tönkremegy. A visszaállításhoz összesen ____ mentést kell egymás után betölteni.",
+      "answers": ["4", "négy", "negy"],
+      "explanation": "A vasárnapi teljes, majd sorban a hétfői, a keddi és a szerdai növekményes mentés kell. Ha bármelyik hiányzik, az utána következők sem használhatók.",
+      "learnMore": { "url": "https://www.acronis.com/en-us/articles/incremental-differential-backups/", "title": "Acronis: Incremental vs. differential backup" },
+      "checkedAt": "levezetés: 1 teljes + 3 növekményes (hétfő, kedd, szerda)"
     }
   ]
 }

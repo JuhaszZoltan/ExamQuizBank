@@ -389,6 +389,1563 @@
         "chapter": "19.2"
       },
       "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-011",
+      "type": "single",
+      "level": 1,
+      "question": "Miben más az objektumorientált program, mint a procedurális?",
+      "options": [
+        {
+          "text": "Az adat és a rajta dolgozó műveletek egy egységbe kerülnek.",
+          "correct": true,
+          "why": "Procedurális programban az adat és a rá vonatkozó függvények külön élnek, itt az objektum mindkettőt magában foglalja."
+        },
+        {
+          "text": "Nincs benne elágazás és ciklus, csak metódusok hívják egymást.",
+          "correct": false,
+          "why": "A metódusok törzsében ugyanúgy van elágazás és ciklus."
+        },
+        {
+          "text": "Csak ablakos programot lehet így írni, konzolosat nem.",
+          "correct": false,
+          "why": "A felületnek ehhez nincs köze: konzolos program is épülhet objektumokból."
+        },
+        {
+          "text": "Mindig gyorsabban fut, mert az objektumok a memóriában vannak.",
+          "correct": false,
+          "why": "A változók is a memóriában vannak; a szemlélet a kód rendjéről szól, nem a sebességről."
+        }
+      ],
+      "explanation": "Procedurális szemlélet: milyen lépések kellenek? Objektumorientált szemlélet: kik a szereplők, mit tudnak magukról, és mit lehet tőlük kérni?",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "18.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-012",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik C#-kulcsszó mit jelent?",
+      "pairs": [
+        {
+          "left": "`new`",
+          "right": "új objektumot hoz létre"
+        },
+        {
+          "left": "`this`",
+          "right": "az az objektum, amelyiken a metódus éppen fut"
+        },
+        {
+          "left": "`base`",
+          "right": "az ősosztály konstruktorát vagy metódusát éri el"
+        },
+        {
+          "left": "`static`",
+          "right": "a tag magához az osztályhoz tartozik"
+        },
+        {
+          "left": "`override`",
+          "right": "az örökölt metódusnak saját változatot ad"
+        }
+      ],
+      "explanation": "Javában a `base` párja a `super`, az `override` helyén pedig az `@Override` jelölés áll; a többi ugyanaz.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "22.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/"
+    },
+    {
+      "id": "oop-013",
+      "type": "single",
+      "level": 2,
+      "question": "A születési dátumot a konstruktor állítja be. Utána mindenki olvashatja, de senki sem változtathatja meg, még az osztály többi metódusa sem. Melyik tulajdonság ilyen?",
+      "options": [
+        {
+          "text": "`public DateOnly Birthday { get; set; }`",
+          "correct": false,
+          "why": "Ezt a program bármelyik része átírhatja."
+        },
+        {
+          "text": "`public DateOnly Birthday { get; private set; }`",
+          "correct": false,
+          "why": "Kívülről csak olvasható, de az osztály bármelyik metódusa átírhatja."
+        },
+        {
+          "text": "`public DateOnly Birthday { get; }`",
+          "correct": true,
+          "why": "`set` ág nélkül csak a konstruktor adhat neki értéket."
+        },
+        {
+          "text": "`private DateOnly Birthday { get; set; }`",
+          "correct": false,
+          "why": "Ezt kívülről olvasni sem lehet."
+        }
+      ],
+      "explanation": "Adj minden tulajdonságnak pontosan annyi jogot, amennyi kell: ami nem változhat, annak ne legyen `set` ága.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0200, CS0272, CS0122"
+    },
+    {
+      "id": "oop-014",
+      "type": "single",
+      "level": 1,
+      "question": "A `Book` osztályban egyetlen konstruktort sem írtál meg. Mi történik a `new Book()` hívásra?",
+      "options": [
+        {
+          "text": "Fordítási hiba, mert konstruktor nélkül nincs példányosítás.",
+          "correct": false,
+          "why": "Ha egyet sem írsz, a fordító ad egy paraméter nélkülit."
+        },
+        {
+          "text": "Létrejön az objektum, a mezői alapértelmezett értékkel.",
+          "correct": true,
+          "why": "A fordító paraméter nélküli konstruktort ad az osztálynak."
+        },
+        {
+          "text": "Az eredmény `null`, mert nincs, ami létrehozza az objektumot.",
+          "correct": false,
+          "why": "A `new` mindig objektumot ad, vagy kivétellel leáll; `null` értéket sosem ad."
+        },
+        {
+          "text": "Futás közbeni hiba, mert a program nem találja a konstruktort.",
+          "correct": false,
+          "why": "Hogy van-e megfelelő konstruktor, azt már a fordító ellenőrzi."
+        }
+      ],
+      "explanation": "Az ajándék konstruktor csak addig van meg, amíg nem írsz sajátot: utána a paraméter nélkülit is neked kell megírnod, ha szükséged van rá.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-015",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy C#-osztály mezői nem kaptak kezdőértéket. Mi van bennük közvetlenül az objektum létrehozása után?",
+      "pairs": [
+        {
+          "left": "`private int count;`",
+          "right": "`0`"
+        },
+        {
+          "left": "`private bool isOpen;`",
+          "right": "`false`"
+        },
+        {
+          "left": "`private string name;`",
+          "right": "`null`"
+        }
+      ],
+      "extra": [
+        "`\"\"`",
+        "`true`"
+      ],
+      "explanation": "Szám: nulla, logikai érték: hamis, minden hivatkozás (szöveg, lista, objektum): `null`. Ezért kell a listákat a konstruktorban vagy a mezőnél létrehozni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-016",
+      "type": "single",
+      "level": 1,
+      "question": "Miért nem kell `new` a `Math.Max(3, 8)` hívásához?",
+      "options": [
+        {
+          "text": "Mert a számokkal dolgozó metódusokhoz sosem kell objektum.",
+          "correct": false,
+          "why": "Ez nem a számokon múlik: egy saját osztály számoló metódusához is kellhet objektum."
+        },
+        {
+          "text": "Mert a `Math` objektumot a program induláskor létrehozza.",
+          "correct": false,
+          "why": "`Math` objektum nem készül, nincs is rá szükség."
+        },
+        {
+          "text": "Mert a `Max` neve nagybetűvel kezdődik.",
+          "correct": false,
+          "why": "C#-ban minden metódus neve nagybetűvel kezdődik, az objektumhoz tartozóké is."
+        },
+        {
+          "text": "Mert a `Max` statikus: az osztályhoz tartozik, nem objektumhoz.",
+          "correct": true,
+          "why": "Nincs szüksége egyetlen objektum adataira sem, csak a két paraméterére."
+        }
+      ],
+      "explanation": "Statikus metódus: `Osztály.Metódus()`. Példánymetódus: `objektum.Metódus()`. A másodiknak kell egy objektum, amelynek az adataival dolgozik.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "20.2"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members"
+    },
+    {
+      "id": "oop-017",
+      "type": "single",
+      "level": 1,
+      "question": "A `Truck` osztály a `Vehicle` osztályból származik. Melyik állítás igaz?",
+      "options": [
+        {
+          "text": "Minden `Vehicle` objektum egyben `Truck` is.",
+          "correct": false,
+          "why": "Fordítva: a jármű lehet autó vagy motor is."
+        },
+        {
+          "text": "Minden `Truck` objektum egyben `Vehicle` is.",
+          "correct": true,
+          "why": "A teherautó egyfajta jármű: mindent tud, amit egy jármű, és még többet is."
+        },
+        {
+          "text": "Minden `Truck` objektum mellé egy külön `Vehicle` is készül.",
+          "correct": false,
+          "why": "Egyetlen objektum készül, amelyben az örökölt adatok is benne vannak."
+        },
+        {
+          "text": "Minden `Vehicle` metódust a `Truck` osztályban újra meg kell írni.",
+          "correct": false,
+          "why": "Éppen az az öröklődés haszna, hogy nem kell."
+        }
+      ],
+      "explanation": "Az öröklődés „egyfajta” kapcsolat, és csak egy irányban igaz.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-018",
+      "type": "single",
+      "level": 1,
+      "question": "Egy osztály megvalósítja az `IPlayable` interfészt. Mit jelent ez?",
+      "options": [
+        {
+          "text": "Megkapja az interfészben tárolt adatokat.",
+          "correct": false,
+          "why": "Az interfész nem tárol adatot, csak előírja, mi legyen meg."
+        },
+        {
+          "text": "Nem lehet ősosztálya, csak interfésze.",
+          "correct": false,
+          "why": "Az ősosztály és az interfész együtt is megadható."
+        },
+        {
+          "text": "Vállalja, hogy minden előírt tagja megvan.",
+          "correct": true,
+          "why": "Az interfész szerződés: a fordító ellenőrzi, hogy az osztály teljesíti-e."
+        },
+        {
+          "text": "Csak lejátszó típusú listába kerülhet.",
+          "correct": false,
+          "why": "Bármilyen listába kerülhet, amelynek a típusa megengedi; az interfész csak eggyel több lehetőséget ad."
+        }
+      ],
+      "explanation": "Az interfész azt mondja meg, **mit** tud az osztály, azt nem, hogy **hogyan** csinálja.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.2"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces"
+    },
+    {
+      "id": "oop-019",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik fogalomra melyik kódrészlet a példa?",
+      "pairs": [
+        {
+          "left": "öröklődés",
+          "right": "`class Dog : Animal`"
+        },
+        {
+          "left": "példányosítás",
+          "right": "`new Dog(\"Morzsa\")`"
+        },
+        {
+          "left": "metódushívás",
+          "right": "`dog.Bark();`"
+        },
+        {
+          "left": "tulajdonság",
+          "right": "`public string Name { get; set; }`"
+        },
+        {
+          "left": "privát mező",
+          "right": "`private int age;`"
+        }
+      ],
+      "explanation": "Az osztály fejéből az öröklődés, a `new` szóból a példányosítás, a `get` és a `set` szóból a tulajdonság ismerhető fel.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-020",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy iskolai programhoz `Student` osztály készül. Melyik legyen benne **adat**, és nem metódus? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "a diák neve",
+          "correct": true,
+          "why": "Amit az objektum tud magáról, az adat."
+        },
+        {
+          "text": "az eddig kapott jegyek",
+          "correct": true,
+          "why": "Egy lista is lehet egy objektum adata."
+        },
+        {
+          "text": "a diák születési dátuma",
+          "correct": true,
+          "why": "Állandó adat, a konstruktor állíthatja be."
+        },
+        {
+          "text": "egy új jegy beírása",
+          "correct": false,
+          "why": "Ez művelet: megváltoztatja a jegyek listáját."
+        },
+        {
+          "text": "átlépés a következő évfolyamba",
+          "correct": false,
+          "why": "Ez művelet, az évfolyam értékét módosítja."
+        }
+      ],
+      "explanation": "Amit az objektum **tud** magáról, az adat (tulajdonság, mező). Amit **csinál**, vagy amit kérni lehet tőle, az metódus.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-021",
+      "type": "single",
+      "level": 1,
+      "question": "Egy objektumváltozó értéke `null`. Mit jelent ez?",
+      "options": [
+        {
+          "text": "Az objektum megvan, de minden adata nulla vagy üres.",
+          "correct": false,
+          "why": "Ilyenkor nincs objektum, ezért adatai sincsenek."
+        },
+        {
+          "text": "A változó típusa addig ismeretlen, amíg értéket nem kap.",
+          "correct": false,
+          "why": "C#-ban a változó típusa már a létrehozásakor eldől."
+        },
+        {
+          "text": "Az objektumot egy másik változó már lefoglalta.",
+          "correct": false,
+          "why": "Egy objektumra több változó is hivatkozhat, nem foglalják el egymás elől."
+        },
+        {
+          "text": "A változó egyetlen objektumra sem hivatkozik.",
+          "correct": true,
+          "why": "Ha ilyenkor metódust hívsz rajta, `NullReferenceException` kivétel lesz belőle."
+        }
+      ],
+      "explanation": "A `null` jelentése: „nincs objektum”. Nem azonos a nullával, sem az üres szöveggel.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-022",
+      "type": "single",
+      "level": 1,
+      "question": "Mi lesz C#-ban és Javában azzal az objektummal, amelyre már egyetlen változó sem hivatkozik?",
+      "options": [
+        {
+          "text": "A program végéig foglalja a memóriát, csak utána szabadul fel.",
+          "correct": false,
+          "why": "Egy sokáig futó program így hamar megtöltené a memóriát."
+        },
+        {
+          "text": "A programozónak kell törölnie, külön utasítással.",
+          "correct": false,
+          "why": "Más nyelvekben (például C-ben) így van, itt nem."
+        },
+        {
+          "text": "A szemétgyűjtő később felszabadítja a helyét.",
+          "correct": true,
+          "why": "A szemétgyűjtő (garbage collector) időnként megkeresi az elérhetetlen objektumokat."
+        },
+        {
+          "text": "Abban a pillanatban törlődik, amikor az utolsó hivatkozás megszűnik.",
+          "correct": false,
+          "why": "Nem azonnal: a szemétgyűjtő maga dönti el, mikor fut le."
+        }
+      ],
+      "explanation": "A memóriát a futtatókörnyezet kezeli, a megnyitott fájlt vagy kapcsolatot viszont neked kell lezárnod.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "3.5"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+    },
+    {
+      "id": "oop-023",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelentenek ezek a jelek egy UML-osztálydiagramon?",
+      "pairs": [
+        {
+          "left": "`+` a tag neve előtt",
+          "right": "nyilvános (`public`)"
+        },
+        {
+          "left": "`-` a tag neve előtt",
+          "right": "privát (`private`)"
+        },
+        {
+          "left": "`#` a tag neve előtt",
+          "right": "védett (`protected`)"
+        },
+        {
+          "left": "folytonos vonal, a végén üres háromszöggel",
+          "right": "öröklődés: az ősosztályra mutat"
+        }
+      ],
+      "extra": [
+        "a két osztály neve megegyezik"
+      ],
+      "explanation": "Egy osztály téglalapjában felül a név, középen az adatok, alul a metódusok állnak; az előttük álló jel a láthatóság.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "OMG UML 2.5.1, 7.8 és 9.2 (Visibility, Generalization)"
+    },
+    {
+      "id": "oop-024",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik sor lehet a `Book` osztály konstruktorának a feje?",
+      "options": [
+        {
+          "text": "`public void Book(string title)`",
+          "correct": false,
+          "why": "A konstruktornak nincs visszatérési típusa, `void` sem."
+        },
+        {
+          "text": "`public Book Create(string title)`",
+          "correct": false,
+          "why": "Ez egy `Create` nevű metódus, amely könyvet ad vissza."
+        },
+        {
+          "text": "`public Book(string title)`",
+          "correct": true,
+          "why": "A neve megegyezik az osztályéval, és nincs visszatérési típusa."
+        },
+        {
+          "text": "`public new Book(string title)`",
+          "correct": false,
+          "why": "A `new` a hívásnál kell, a konstruktor fejében nem állhat."
+        }
+      ],
+      "explanation": "Két dologról ismered fel: ugyanaz a neve, mint az osztálynak, és nem áll előtte visszatérési típus.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0542, CS0106"
+    },
+    {
+      "id": "oop-025",
+      "type": "single",
+      "level": 1,
+      "question": "Hány ősosztályt és hány interfészt adhatsz meg egy osztálynak C#-ban és Javában?",
+      "options": [
+        {
+          "text": "Egy ősosztályt és akárhány interfészt.",
+          "correct": true,
+          "why": "Kész kódot és adatot egy helyről örököl, szerződést viszont többet is vállalhat."
+        },
+        {
+          "text": "Akárhány ősosztályt és akárhány interfészt.",
+          "correct": false,
+          "why": "Két ősosztálynál nem volna egyértelmű, melyik azonos nevű metódus öröklődjön. A C++ és a Python megengedi, ez a két nyelv nem."
+        },
+        {
+          "text": "Egy ősosztályt és legfeljebb egy interfészt.",
+          "correct": false,
+          "why": "Interfészből több is lehet, vesszővel elválasztva."
+        },
+        {
+          "text": "Vagy egy ősosztályt, vagy egy interfészt.",
+          "correct": false,
+          "why": "A kettő együtt is megadható."
+        }
+      ],
+      "explanation": "C#-ban: `class Duck : Animal, IFlyer, ISwimmer`. Elöl az ősosztály, utána az interfészek.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS1721"
+    },
+    {
+      "id": "oop-026",
+      "type": "single",
+      "level": 1,
+      "question": "A termosztát célhőmérsékletét a program sok pontjáról állítják, de mindig 5 és 30 fok között kell maradnia. Hová kerüljön az ellenőrzés?",
+      "options": [
+        {
+          "text": "A felhasználói felületre, a beviteli mező mellé.",
+          "correct": false,
+          "why": "Csak azt a beállítást védi, amelyik a felületről jön."
+        },
+        {
+          "text": "A főprogramba, minden egyes beállítás elé.",
+          "correct": false,
+          "why": "Sok helyen kell megírni, és elég egyet elfelejteni."
+        },
+        {
+          "text": "Külön metódusba, amelyet a beállítás előtt illik meghívni.",
+          "correct": false,
+          "why": "Semmi sem kényszeríti ki, hogy valaki tényleg meghívja."
+        },
+        {
+          "text": "A `Thermostat` osztályba, a beállító műveletbe.",
+          "correct": true,
+          "why": "Egyetlen helyen áll, és nem lehet megkerülni."
+        }
+      ],
+      "explanation": "Az objektum maga vigyázzon az adataira: ha a szabály az osztályban van, érvénytelen állapotú objektum nem létezhet.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "18.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-027",
+      "type": "multiple",
+      "level": 2,
+      "question": "Az osztályban már van egy `void Print(string text)` metódus. Melyiket veheted fel mellé? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`void Print()`",
+          "correct": true,
+          "why": "Nincs paramétere, a fordító meg tudja különböztetni."
+        },
+        {
+          "text": "`void Print(int number)`",
+          "correct": true,
+          "why": "A paraméter típusa más."
+        },
+        {
+          "text": "`void Print(string text, int copies)`",
+          "correct": true,
+          "why": "A paraméterek száma más."
+        },
+        {
+          "text": "`int Print(string text)`",
+          "correct": false,
+          "why": "Csak a visszatérési típusa más, és a hívásból nem derülne ki, melyikre gondolsz."
+        },
+        {
+          "text": "`void Print(string message)`",
+          "correct": false,
+          "why": "Csak a paraméter neve más, a híváskor ez nem számít."
+        }
+      ],
+      "explanation": "A túlterhelt metódusokat a paraméterek száma és típusa különbözteti meg. A visszatérési típus és a paraméterek neve nem számít.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "19.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0111"
+    },
+    {
+      "id": "oop-028",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Dog dog = new Dog(\"Morzsa\");",
+          "Console.WriteLine($\"[{dog.GetName()}]\");",
+          "",
+          "class Dog",
+          "{",
+          "    private string name;",
+          "    public Dog(string name) { name = name; }",
+          "    public string GetName() => name;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`[Morzsa]`",
+          "correct": false,
+          "why": "Ez akkor jelenne meg, ha a konstruktorban `this.name = name;` állna."
+        },
+        {
+          "text": "`[]`",
+          "correct": true,
+          "why": "A konstruktorban mindkét `name` a paraméter: önmagának kap értéket, a mező `null` marad."
+        },
+        {
+          "text": "`[name]`",
+          "correct": false,
+          "why": "A változó nevét a program sosem írja ki, csak az értékét."
+        },
+        {
+          "text": "Semmit, mert a mező és a paraméter neve nem egyezhet meg.",
+          "correct": false,
+          "why": "Megegyezhet; a fordító csak figyelmeztet, hogy a változó önmagának kap értéket."
+        }
+      ],
+      "explanation": "Ha a mezőnek és a paraméternek ugyanaz a neve, a `this.` mondja meg, hogy a mezőre gondolsz.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS1717 figyelmeztetés"
+    },
+    {
+      "id": "oop-029",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Dog dog = new Dog();",
+          "",
+          "class Animal",
+          "{",
+          "    public Animal() { Console.Write(\"állat \"); }",
+          "}",
+          "class Dog : Animal",
+          "{",
+          "    public Dog() { Console.Write(\"kutya \"); }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`kutya állat`",
+          "correct": false,
+          "why": "Fordítva: előbb az örökölt részeknek kell készen lenniük."
+        },
+        {
+          "text": "`kutya`",
+          "correct": false,
+          "why": "Az ős konstruktora akkor is lefut, ha nem írod ki a `base()` hívást."
+        },
+        {
+          "text": "`állat kutya`",
+          "correct": true,
+          "why": "Előbb az ős konstruktora fut le, utána a leszármazotté."
+        },
+        {
+          "text": "`állat`",
+          "correct": false,
+          "why": "A `Dog` saját konstruktora is lefut, hiszen azt hívja a `new`."
+        }
+      ],
+      "explanation": "Az objektum felülről lefelé épül fel: ősosztály, azután leszármazott.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-030",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Ticket first = new Ticket();",
+          "Ticket second = new Ticket();",
+          "Ticket third = new Ticket();",
+          "Console.WriteLine($\"{first.Number} {Ticket.Sold}\");",
+          "",
+          "class Ticket",
+          "{",
+          "    public static int Sold;",
+          "    public int Number;",
+          "    public Ticket() { Sold++; Number = Sold; }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`1 3`",
+          "correct": true,
+          "why": "A `Number` jegyenként külön van, a `Sold` egyetlen közös számláló."
+        },
+        {
+          "text": "`3 3`",
+          "correct": false,
+          "why": "A `Number` nem statikus: az első jegyé nem változik, amikor a többi elkészül."
+        },
+        {
+          "text": "`1 1`",
+          "correct": false,
+          "why": "A `Sold` közös, ezért mindhárom konstruktor ugyanazt növelte."
+        },
+        {
+          "text": "`0 3`",
+          "correct": false,
+          "why": "A növelés az értékadás előtt áll, az első jegy már 1-et kap."
+        }
+      ],
+      "explanation": "Statikus mezőből osztályonként egy van, a többiből objektumonként egy.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "20.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-031",
+      "type": "single",
+      "level": 2,
+      "question": "A `Book` egyszerű osztály, az egyenlőségről semmit sem ír elő. Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Book a = new Book(\"Köd\");",
+          "Book b = new Book(\"Köd\");",
+          "Console.WriteLine(a == b);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`True`, mert a két könyvnek ugyanaz a címe.",
+          "correct": false,
+          "why": "Osztálynál az `==` alapesetben nem az adatokat hasonlítja össze."
+        },
+        {
+          "text": "`False`, mert két külön objektum készült.",
+          "correct": true,
+          "why": "Az `==` itt azt nézi, hogy a két változó ugyanarra az objektumra hivatkozik-e."
+        },
+        {
+          "text": "`True`, mert a két változónak ugyanaz a típusa.",
+          "correct": false,
+          "why": "A típus egyezése csak ahhoz kell, hogy össze lehessen hasonlítani őket."
+        },
+        {
+          "text": "Semmit, mert objektumokra nem használható az `==`.",
+          "correct": false,
+          "why": "Használható, csak mást jelent, mint a számoknál."
+        }
+      ],
+      "explanation": "Ha az azonos adatú objektumoknak egyenlőnek kell lenniük, azt az osztályban meg kell írni, vagy rekordot (`record`) kell használni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "11.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-032",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Box box = new Box { Width = 2, Height = 3 };",
+          "box.Width = 10;",
+          "Console.WriteLine(box.Area);",
+          "",
+          "class Box",
+          "{",
+          "    public int Width { get; set; }",
+          "    public int Height { get; set; }",
+          "    public int Area => Width * Height;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`6`",
+          "correct": false,
+          "why": "Ez akkor jönne ki, ha a terület a létrehozáskor kiszámolt, eltárolt érték volna."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "why": "Az `Area` nem tárolt érték, ezért nincs is olyan pillanat, amikor még üres."
+        },
+        {
+          "text": "Semmit, mert az `Area` nem kapott értéket.",
+          "correct": false,
+          "why": "Nem is kell neki: a másik két tulajdonságból számol."
+        },
+        {
+          "text": "`30`",
+          "correct": true,
+          "why": "A terület minden lekérdezéskor újra kiszámolódik, a pillanatnyi méretekből."
+        }
+      ],
+      "explanation": "A számított tulajdonság nem tárol semmit, ezért sosem maradhat el a többi adattól.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-033",
+      "type": "matching",
+      "level": 2,
+      "question": "A `Ticket` osztálynak három konstruktora van. Melyik hívás után mi lesz a `Text` értéke?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Ticket",
+          "{",
+          "    public string Text;",
+          "    public Ticket() : this(\"állóhely\", 2000) { }",
+          "    public Ticket(string seat) : this(seat, 3500) { }",
+          "    public Ticket(string seat, int price)",
+          "    {",
+          "        Text = $\"{seat}: {price} Ft\";",
+          "    }",
+          "}"
+        ]
+      },
+      "pairs": [
+        {
+          "left": "`new Ticket()`",
+          "right": "`állóhely: 2000 Ft`"
+        },
+        {
+          "left": "`new Ticket(\"A5\")`",
+          "right": "`A5: 3500 Ft`"
+        },
+        {
+          "left": "`new Ticket(\"A5\", 900)`",
+          "right": "`A5: 900 Ft`"
+        }
+      ],
+      "extra": [
+        "`állóhely: 3500 Ft`"
+      ],
+      "explanation": "A `: this(…)` egy másik konstruktort hív meg ugyanabból az osztályból: a közös munka így egyetlen helyen marad.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "19.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-034",
+      "type": "single",
+      "level": 2,
+      "question": "Miért nem fordul le ez a kód?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Animal",
+          "{",
+          "    public Animal(string name) { Name = name; }",
+          "    public string Name { get; }",
+          "}",
+          "class Dog : Animal",
+          "{",
+          "    public Dog() { }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `Dog` konstruktora nem ad át nevet az ősosztályénak.",
+          "correct": true,
+          "why": "Az ősnek csak névvel hívható konstruktora van, ezért kell a `: base(…)` hívás."
+        },
+        {
+          "text": "Az ősosztály konstruktorának nem lehet paramétere.",
+          "correct": false,
+          "why": "Lehet, csak a leszármazottnak át kell adnia az értéket."
+        },
+        {
+          "text": "A `Dog` osztályban legalább egy metódusnak lennie kell.",
+          "correct": false,
+          "why": "Üres törzsű osztály is lefordul."
+        },
+        {
+          "text": "Az `Animal` osztálynak absztraktnak kellene lennie.",
+          "correct": false,
+          "why": "Bármelyik osztályból lehet örökölni, amelyik nincs lezárva."
+        }
+      ],
+      "explanation": "A konstruktor nem öröklődik. A leszármazotté hívja meg az ősét, és ha annak paraméter kell, át is kell adni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS7036"
+    },
+    {
+      "id": "oop-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mit érnek el közvetlenül a `SavingsAccount` osztály saját metódusai? Jelöld be az összeset!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Account",
+          "{",
+          "    private decimal balance;",
+          "    protected string owner;",
+          "    public int Id { get; set; }",
+          "    protected void Log(string text) { /* … */ }",
+          "}",
+          "class SavingsAccount : Account { /* … */ }"
+        ]
+      },
+      "options": [
+        {
+          "text": "az `owner` mezőt",
+          "correct": true,
+          "why": "A `protected` tag az osztályban és a leszármazottaiban látszik."
+        },
+        {
+          "text": "az `Id` tulajdonságot",
+          "correct": true,
+          "why": "A nyilvános tag bárhonnan elérhető."
+        },
+        {
+          "text": "a `Log` metódust",
+          "correct": true,
+          "why": "A `protected` metódusra is igaz: a leszármazottak használhatják."
+        },
+        {
+          "text": "a `balance` mezőt",
+          "correct": false,
+          "why": "A mező a leszármazott objektumban is benne van, de csak az `Account` saját metódusai érik el."
+        }
+      ],
+      "explanation": "Privát: csak az osztály. Védett: az osztály és a leszármazottai. Nyilvános: mindenki.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0122"
+    },
+    {
+      "id": "oop-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Az `IShape` interfészt a `Circle` és a `Square` osztály is megvalósítja. Mi igaz? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Egy `List<IShape>` listába mindkét osztály objektumai betehetők.",
+          "correct": true,
+          "why": "A lista azt kéri, hogy az elem teljesítse a szerződést, és mindkettő teljesíti."
+        },
+        {
+          "text": "Ha az `IShape` új, törzs nélküli metódust kap, mindkét osztályt bővíteni kell.",
+          "correct": true,
+          "why": "A szerződés minden pontját teljesíteni kell, különben az osztály nem fordul le."
+        },
+        {
+          "text": "A `new IShape()` hívás egy általános alakzatot hoz létre.",
+          "correct": false,
+          "why": "Interfészből nem készíthető objektum: nincs benne megírva, mit csináljon."
+        },
+        {
+          "text": "A két osztálynak előbb egy közös, saját ősosztály kell.",
+          "correct": false,
+          "why": "Éppen az az interfész haszna, hogy rokonság nélkül is közösen kezelhetők."
+        }
+      ],
+      "explanation": "Az interfész típusként is használható: a változó és a lista típusa lehet, objektum viszont mindig a megvalósító osztályból készül.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0144, CS0535"
+    },
+    {
+      "id": "oop-037",
+      "type": "single",
+      "level": 2,
+      "question": "Mi történik, ha ezt a programot fordítod és futtatod?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Animal pet = new Cat();",
+          "pet.Purr();",
+          "",
+          "class Animal { }",
+          "class Cat : Animal",
+          "{",
+          "    public void Purr() => Console.WriteLine(\"dorr\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Kiírja, hogy `dorr`, mert az objektum macska.",
+          "correct": false,
+          "why": "Az objektum tényleg macska, de a fordító csak a változó típusát ismeri."
+        },
+        {
+          "text": "Futás közben kivétellel leáll a `Purr` hívásnál.",
+          "correct": false,
+          "why": "Odáig el sem jut: a hibát már a fordító jelzi."
+        },
+        {
+          "text": "Nem fordul le, mert `Animal` változóba nem tehető `Cat`.",
+          "correct": false,
+          "why": "Az első sor jó: a leszármazott mindig betehető az ős típusú változóba."
+        },
+        {
+          "text": "Nem fordul le, mert az `Animal` nem ismeri a `Purr` metódust.",
+          "correct": true,
+          "why": "Azt, hogy mi hívható, a változó típusa dönti el."
+        }
+      ],
+      "explanation": "A változó típusa dönti el, **mit** hívhatsz; az objektum típusa azt, hogy a felülírt metódusból **melyik** fut le.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS1061"
+    },
+    {
+      "id": "oop-038",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Book book = new Book { Title = \"Köd\" };",
+          "Console.WriteLine(book);",
+          "",
+          "class Book",
+          "{",
+          "    public string Title { get; set; }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`Köd`",
+          "correct": false,
+          "why": "A program nem találja ki, melyik adat a fontos; ezt neked kell megírnod."
+        },
+        {
+          "text": "`Book`",
+          "correct": true,
+          "why": "Felülírás nélkül az `object` osztály `ToString` metódusa fut le, amely a típus nevét adja."
+        },
+        {
+          "text": "Egy üres sort.",
+          "correct": false,
+          "why": "A `ToString` ilyenkor is ad vissza szöveget."
+        },
+        {
+          "text": "Semmit, mert csak szöveget és számot lehet kiírni.",
+          "correct": false,
+          "why": "Bármelyik objektum kiírható: mindegyiknek van `ToString` metódusa."
+        }
+      ],
+      "explanation": "Ha azt szeretnéd, hogy az objektum olvashatóan jelenjen meg, írd felül a `ToString` metódust.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-039",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy kölcsönző programjában a `Vehicle` a `Car` és a `Bike` ősosztálya, és van egy `Rental` osztály is. Melyik adat melyik osztályba kerüljön?",
+      "pairs": [
+        {
+          "left": "a napi díj, amely minden járműnek van",
+          "right": "`Vehicle`"
+        },
+        {
+          "left": "a csomagtartó mérete",
+          "right": "`Car`"
+        },
+        {
+          "left": "a vázméret",
+          "right": "`Bike`"
+        },
+        {
+          "left": "az elvitel és a visszahozatal napja",
+          "right": "`Rental`"
+        }
+      ],
+      "explanation": "A közös adat az ősbe kerül, a különleges a leszármazottba. Ami két dolog kapcsolatáról szól (ki, mit, mikor), annak saját osztály jár.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-040",
+      "type": "single",
+      "level": 2,
+      "question": "A program három listában tárolja a diákok nevét, osztályát és pontszámát; az azonos sorszámú elemek tartoznak össze. Egy rendezés után a nevek mellé rossz pontszám került. Mi szünteti meg a hiba okát?",
+      "options": [
+        {
+          "text": "Ha mindhárom listát ugyanúgy, pontszám szerint rendezed.",
+          "correct": false,
+          "why": "A nevek listájában nincs pontszám, ezért aszerint nem rendezhető."
+        },
+        {
+          "text": "Ha a három lista helyett három tömböt használsz.",
+          "correct": false,
+          "why": "A tömb elemei ugyanúgy elcsúszhatnak egymáshoz képest."
+        },
+        {
+          "text": "Ha a diákokból objektum lesz, és csak egy lista van.",
+          "correct": true,
+          "why": "Ami összetartozik, az egy objektumban van, így a rendezés együtt mozgatja."
+        },
+        {
+          "text": "Ha rendezés előtt mindhárom listáról másolatot készítesz.",
+          "correct": false,
+          "why": "Az eredeti megmarad, de a rendezett listák ugyanúgy szétcsúsznak."
+        }
+      ],
+      "explanation": "A párhuzamos listákat csak a fegyelem tartja össze, az objektumot a típus.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-041",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi szól amellett, hogy a közös típus **absztrakt osztály** legyen, és ne interfész? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "Mindegyik fajtának ugyanaz a három mezője van.",
+          "correct": true,
+          "why": "Közös adatot csak osztály tud tárolni, így elég egyszer leírni."
+        },
+        {
+          "text": "A kezdőértékeket közös konstruktor ellenőrizné.",
+          "correct": true,
+          "why": "Interfésznek nincs konstruktora."
+        },
+        {
+          "text": "Egymástól független osztályok is megvalósítanák.",
+          "correct": false,
+          "why": "Ez az interfész mellett szól: rokonság nélkül is vállalható."
+        },
+        {
+          "text": "Egy osztály több ilyen típust is vállalna egyszerre.",
+          "correct": false,
+          "why": "Ez is az interfész mellett szól, mert ősosztály csak egy lehet."
+        }
+      ],
+      "explanation": "Közös **adat és kód**: absztrakt osztály. Közös **képesség**: interfész. A kettő együtt is használható.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces; lefuttatva: .NET 10 (SDK 10.0.115), CS0525, CS0526"
+    },
+    {
+      "id": "oop-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Az `Animal animal = new Cat();` sor után melyik kifejezés mit ad? (A `Cat` és a `Dog` is az `Animal` leszármazottja.)",
+      "pairs": [
+        {
+          "left": "`animal is Cat`",
+          "right": "`true`"
+        },
+        {
+          "left": "`animal is Dog`",
+          "right": "`false`"
+        },
+        {
+          "left": "`animal as Dog`",
+          "right": "`null`"
+        },
+        {
+          "left": "`(Dog)animal`",
+          "right": "kivétel (`InvalidCastException`)"
+        }
+      ],
+      "extra": [
+        "egy új `Dog` objektum"
+      ],
+      "explanation": "Az átalakítás az objektumot nem változtatja meg, csak más típusként nézi. Az `is` előre megmondja, sikerülne-e.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "21.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-043",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program? (A fordító egy figyelmeztetést ad, de a program lefut.)",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Animal pet = new Dog();",
+          "Console.WriteLine(pet.Voice());",
+          "",
+          "class Animal",
+          "{",
+          "    public string Voice() => \"csend\";",
+          "}",
+          "class Dog : Animal",
+          "{",
+          "    public string Voice() => \"vau\";",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`vau`",
+          "correct": false,
+          "why": "Ez akkor jelenne meg, ha az ősben `virtual`, a leszármazottban `override` állna."
+        },
+        {
+          "text": "`csend`",
+          "correct": true,
+          "why": "A `Voice` nem virtuális, ezért a változó típusa dönt, és az az `Animal`."
+        },
+        {
+          "text": "`csendvau`",
+          "correct": false,
+          "why": "Egy hívás egyetlen metódust futtat le; az ősét csak a `base` hívná meg."
+        },
+        {
+          "text": "Üres sort, mert a két metódus kioltja egymást.",
+          "correct": false,
+          "why": "Mindkét metódus megvan, a hívás az egyiket választja."
+        }
+      ],
+      "explanation": "`virtual` és `override` nélkül a leszármazott nem felülírja, csak elfedi az ős metódusát. A figyelmeztetés (CS0108) éppen erre hívja fel a figyelmet.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "23.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0108 figyelmeztetés"
+    },
+    {
+      "id": "oop-044",
+      "type": "single",
+      "level": 3,
+      "question": "A `Box` osztály. Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Box box = new Box { Size = 1 };",
+          "Change(box);",
+          "Console.WriteLine(box.Size);",
+          "",
+          "void Change(Box b)",
+          "{",
+          "    b.Size = 5;",
+          "    b = new Box { Size = 9 };",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "why": "A metódus a `b` változón át az eredeti objektum adatát írja át."
+        },
+        {
+          "text": "`9`",
+          "correct": false,
+          "why": "Az új dobozra csak a `b` helyi változó hivatkozik, a főprogram változója nem."
+        },
+        {
+          "text": "`5`",
+          "correct": true,
+          "why": "Az első sor még az eredeti dobozt módosítja, a második után a `b` már egy másikra mutat."
+        },
+        {
+          "text": "`15`",
+          "correct": false,
+          "why": "Az értékadás lecseréli a régi értéket, nem adja hozzá az újat."
+        }
+      ],
+      "explanation": "A metódus a hivatkozás másolatát kapja: az objektumot módosítani tudja, azt viszont nem, hogy a hívó változója melyik objektumra mutasson.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "11.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-045",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "new Invoice().Print();",
+          "",
+          "class Document",
+          "{",
+          "    public void Print() => Console.WriteLine($\"* {Title()} *\");",
+          "    protected virtual string Title() => \"Dokumentum\";",
+          "}",
+          "class Invoice : Document",
+          "{",
+          "    protected override string Title() => \"Számla\";",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`* Dokumentum *`, mert a `Print` az ősosztályban van megírva.",
+          "correct": false,
+          "why": "A `Print` ott van, de a benne álló `Title()` hívás is az objektum valódi típusát követi."
+        },
+        {
+          "text": "Semmit, mert az `Invoice` osztálynak nincs `Print` metódusa.",
+          "correct": false,
+          "why": "Van: megörökölte a `Document` osztálytól."
+        },
+        {
+          "text": "Semmit, mert a `protected` metódus nem írható felül.",
+          "correct": false,
+          "why": "Felülírható: a leszármazott látja, és a `virtual` meg is engedi."
+        },
+        {
+          "text": "`* Számla *`, mert az objektum egy `Invoice`.",
+          "correct": true,
+          "why": "Virtuális metódusnál akkor is a valódi típus dönt, ha a hívás az ős kódjában áll."
+        }
+      ],
+      "explanation": "Így írható meg egy közös váz: az ős adja a menetét, a leszármazott csak azt a lépést cseréli le, amelyben eltér.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "23.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-046",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy böngésző előzményeihez csak hozzáadni szabad, törölni nem. A `History` osztály a `List<string>` leszármazottja, és saját `Visit` metódusa van. Mi igaz? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A főprogram a `Clear` metódust is meghívhatja rajta.",
+          "correct": true,
+          "why": "A lista minden nyilvános metódusát megörökölte, a törlőket is."
+        },
+        {
+          "text": "Ha a listát privát mezőben tárolná, csak a `Visit` látszana.",
+          "correct": true,
+          "why": "Tartalmazásnál az osztály maga dönti el, mit enged meg."
+        },
+        {
+          "text": "A `Clear` csak akkor hívható, ha a `History` felülírja.",
+          "correct": false,
+          "why": "Az örökölt nyilvános metódus felülírás nélkül is hívható."
+        },
+        {
+          "text": "Az öröklődés illik ide, mert így kevesebb kódot kell írni.",
+          "correct": false,
+          "why": "A kevesebb kód nem elég ok: az előzmény nem tudja mindazt, amit egy lista, ezért nem „egyfajta” lista."
+        }
+      ],
+      "explanation": "Öröklődéssel mindent átveszel, azt is, ami megsérti a szabályaidat. Ha csak használnád a másik osztályt, tedd privát mezőbe.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "22.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-047",
+      "type": "multiple",
+      "level": 3,
+      "question": "A `Money` objektum a létrehozása után nem változtatható meg; a `Plus` metódusa új `Money` objektumot ad vissza. Mi igaz? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Két változó gond nélkül hivatkozhat ugyanarra a `Money` objektumra.",
+          "correct": true,
+          "why": "Egyiken át sem módosítható, ezért a másik sem érheti meglepetés."
+        },
+        {
+          "text": "Az `a.Plus(b);` sor önmagában nem változtatja meg az `a` értékét.",
+          "correct": true,
+          "why": "Az eredmény új objektum; ha nem teszed el, elvész."
+        },
+        {
+          "text": "Az `a = a.Plus(b);` sor hibás, mert az `a` nem változhat.",
+          "correct": false,
+          "why": "Az objektum nem változik, a változó viszont hivatkozhat egy másikra."
+        },
+        {
+          "text": "Elég a konstruktorban ellenőrizni, hogy az összeg érvényes-e.",
+          "correct": true,
+          "why": "Később már nem romolhat el, mert nincs, ami átírja."
+        }
+      ],
+      "explanation": "A változtathatatlan (immutable) objektum egyszer készül el, és utána biztonságosan megosztható. A C# szöveg típusa is ilyen.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "18.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-048",
+      "type": "single",
+      "level": 3,
+      "question": "A `Seat` osztály. Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<Seat> seats = [];",
+          "Seat seat = new Seat();",
+          "for (int i = 1; i <= 3; i++)",
+          "{",
+          "    seat.Number = i;",
+          "    seats.Add(seat);",
+          "}",
+          "Console.WriteLine($\"{seats[0].Number} {seats[2].Number}\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "`3 3`",
+          "correct": true,
+          "why": "A listában háromszor ugyanaz az objektum van, és a száma végül 3 lett."
+        },
+        {
+          "text": "`1 3`",
+          "correct": false,
+          "why": "Ez akkor jönne ki, ha a `new Seat()` a cikluson belül állna."
+        },
+        {
+          "text": "`1 1`",
+          "correct": false,
+          "why": "Az objektum száma minden körben változott, nem maradt meg az első."
+        },
+        {
+          "text": "`0 3`",
+          "correct": false,
+          "why": "A szám már az első hozzáadás előtt értéket kapott."
+        }
+      ],
+      "explanation": "A lista is csak hivatkozásokat tárol. Ha minden elem külön objektum legyen, a `new` a ciklusba kell.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-049",
+      "type": "matching",
+      "level": 3,
+      "question": "Melyik hívás mennyit ad vissza?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Basic { public virtual int Fee() => 1000; }",
+          "class Plus : Basic { public override int Fee() => base.Fee() + 500; }",
+          "class Family : Plus { public override int Fee() => base.Fee() * 2; }",
+          "class Student : Basic { public override int Fee() => base.Fee() / 2; }"
+        ]
+      },
+      "pairs": [
+        {
+          "left": "`new Basic().Fee()`",
+          "right": "`1000`"
+        },
+        {
+          "left": "`new Plus().Fee()`",
+          "right": "`1500`"
+        },
+        {
+          "left": "`new Family().Fee()`",
+          "right": "`3000`"
+        },
+        {
+          "left": "`new Student().Fee()`",
+          "right": "`500`"
+        }
+      ],
+      "extra": [
+        "`2000`"
+      ],
+      "explanation": "A `base` mindig a közvetlen őst jelenti: a `Family` esetén a `Plus` osztályt, nem a legfelsőt.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "22.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-050",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy klub programjában a `Coach` osztály a `Member` leszármazottja. Egy régi tagból edző lesz, egy másik tag pedig egyszerre edző és pénztáros. Mi igaz erre a tervre? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A meglévő `Member` objektumból nem lehet `Coach` objektum.",
+          "correct": true,
+          "why": "Az objektum típusa a létrehozásakor eldől; új objektum kellene, átmásolt adatokkal."
+        },
+        {
+          "text": "Jobban illene ide, ha a tagnak lenne egy listája a szerepeiről.",
+          "correct": true,
+          "why": "A szerep így futás közben is adható és elvehető, és egyszerre több is lehet."
+        },
+        {
+          "text": "A `Coach` objektum nem fér hozzá a tag nevéhez.",
+          "correct": false,
+          "why": "Hozzáfér, hiszen örökölte a nyilvános tulajdonságot."
+        },
+        {
+          "text": "`List<Member>` típusú listába nem kerülhet `Coach`.",
+          "correct": false,
+          "why": "Kerülhet: minden edző egyben tag is."
+        }
+      ],
+      "explanation": "Az öröklődés arra való, ami az objektum egész élete alatt igaz. Ami változhat, vagy amiből több is lehet, az legyen adat vagy alkatrész.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "22.4"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance"
     }
   ]
 }

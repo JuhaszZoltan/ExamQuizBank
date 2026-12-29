@@ -358,6 +358,1372 @@
         "title": "Git: gittutorial (angol)"
       },
       "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-011",
+      "type": "single",
+      "level": 1,
+      "question": "Miért készít egy csapat minden új funkcióhoz külön ágat (branch)?",
+      "options": [
+        {
+          "text": "Hogy a félkész munka ne zavarja a közös, működő főágat.",
+          "correct": true,
+          "why": "Az ágon bármi elromolhat, a főág közben futtatható marad."
+        },
+        {
+          "text": "Hogy a repó mérete kisebb legyen, és gyorsabb a klónozás.",
+          "correct": false,
+          "why": "Az ág egy commitra mutató név; a repó méretét nem csökkenti."
+        },
+        {
+          "text": "Hogy mindenki csak a saját ágán lévő fájlokat láthassa.",
+          "correct": false,
+          "why": "Az ág nem jogosultság: aki a repót látja, minden feltöltött ágát látja."
+        },
+        {
+          "text": "Hogy az ágak módosításai maguktól bekerüljenek a főágba.",
+          "correct": false,
+          "why": "Az összefésülés mindig külön lépés, te döntöd el, mikor történik."
+        }
+      ],
+      "explanation": "Az ág önálló fejlesztési vonal. A kész munka összefésüléssel (merge) kerül a főágba.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.1"
+      },
+      "checkedAt": "https://git-scm.com/docs/gittutorial"
+    },
+    {
+      "id": "git-012",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a **fork** a GitHubon?",
+      "options": [
+        {
+          "text": "Más repójának saját másolata a te fiókodban.",
+          "correct": true,
+          "why": "Ebbe akkor is pusholhatsz, ha az eredetihez nincs írási jogod."
+        },
+        {
+          "text": "Egy repó új ága, amelyen többen dolgoznak.",
+          "correct": false,
+          "why": "Az ág a repón belül van; a fork külön repó."
+        },
+        {
+          "text": "Két ág összefésülésekor keletkező új commit a repóban.",
+          "correct": false,
+          "why": "Ez a merge commit."
+        },
+        {
+          "text": "Egy repó letöltése a saját számítógépedre.",
+          "correct": false,
+          "why": "Ez a klónozás. A fork a GitHubon jön létre, nem a gépeden."
+        }
+      ],
+      "explanation": "Nyílt forráskódú projekthez így lehet hozzájárulni: fork, módosítás, majd pull request az eredeti repóba.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-013",
+      "type": "single",
+      "level": 1,
+      "question": "Mit mutat a `git diff`, ha nem adsz meg hozzá semmit?",
+      "options": [
+        {
+          "text": "Soronként a még ki nem jelölt módosításaidat.",
+          "correct": true,
+          "why": "A munkafájljaidat hasonlítja a kijelölt állapothoz."
+        },
+        {
+          "text": "A commitok listáját, a legújabbal kezdve.",
+          "correct": false,
+          "why": "Ez a `git log`."
+        },
+        {
+          "text": "A módosult fájlok nevét, a tartalmuk nélkül, listában.",
+          "correct": false,
+          "why": "A nevek listájához a `git status` való."
+        },
+        {
+          "text": "A helyi és a távoli repó közti eltérést.",
+          "correct": false,
+          "why": "Ehhez meg kellene adni a távoli ágat is; magától a távoli repóval nem foglalkozik."
+        }
+      ],
+      "explanation": "Commit előtt érdemes végignézni: kiderül belőle a bent felejtett próbakód is. A már kijelölt módosításokat a `git diff --staged` mutatja.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-diff",
+        "title": "git diff: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "git-014",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a kódátnézés (code review) célja?",
+      "options": [
+        {
+          "text": "Más fejlesztő is ellenőrzi a változást, mielőtt a közös kódba kerül.",
+          "correct": true,
+          "why": "Hibákat talál, és a csapatból így többen ismerik a kódot."
+        },
+        {
+          "text": "A program megméri, melyik fejlesztő hány sort írt a héten.",
+          "correct": false,
+          "why": "Az átnézés a kód minőségéről szól, nem a szerző teljesítményének méréséről."
+        },
+        {
+          "text": "A megrendelő jóváhagyja a kész program felületét és működését az átadás előtt.",
+          "correct": false,
+          "why": "Ez az átvétel; a kódot fejlesztő nézi át."
+        },
+        {
+          "text": "A fordító megkeresi a forráskódban a szintaktikai hibákat.",
+          "correct": false,
+          "why": "Ezt a fordító magától elvégzi, ember nem kell hozzá."
+        }
+      ],
+      "explanation": "Az átnéző a változást látja, és sorokhoz is írhat megjegyzést. A cél a jobb kód és a közös tudás.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews",
+        "title": "GitHub: Pull request reviews (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/pull-requests/concepts/giving-reviews"
+    },
+    {
+      "id": "git-015",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való a `git stash`?",
+      "options": [
+        {
+          "text": "Félreteszi a nem commitolt módosításokat, hogy később folytasd őket.",
+          "correct": true,
+          "why": "A `git stash pop` később visszahozza őket."
+        },
+        {
+          "text": "Véglegesen eldobja a nem commitolt módosításokat a projekt összes fájljából.",
+          "correct": false,
+          "why": "Eldobni a `git restore` paranccsal lehet; a stash megőrzi őket."
+        },
+        {
+          "text": "Feltölti a félkész munkát a távoli repó egy rejtett ágára.",
+          "correct": false,
+          "why": "A félretett módosítás csak a gépeden van meg."
+        },
+        {
+          "text": "Összevonja az utolsó néhány commitot egyetlen commitba.",
+          "correct": false,
+          "why": "Ez a squash."
+        }
+      ],
+      "explanation": "Akkor jön jól, ha félkész munka közben sürgősen másik ágra kell váltanod.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-stash",
+        "title": "git stash: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mit jelent, ha egy GitHub-issue-nál te vagy a felelős (assignee)?",
+      "options": [
+        {
+          "text": "Hozzád rendelték a feladatot, te foglalkozol vele.",
+          "correct": true,
+          "why": "A többiek ebből látják, hogy a feladatnak van gazdája."
+        },
+        {
+          "text": "Te írtad az issue-t, ezért csak te zárhatod le később.",
+          "correct": false,
+          "why": "A szerző és a felelős nem feltétlenül ugyanaz, és más is lezárhatja."
+        },
+        {
+          "text": "Te okoztad azt a hibát, amelyről az issue szól.",
+          "correct": false,
+          "why": "A felelős a megoldásért felel, nem a hiba okozója."
+        },
+        {
+          "text": "Te kapsz egyedül értesítést a hozzászólásokról.",
+          "correct": false,
+          "why": "Értesítést más résztvevők és feliratkozók is kapnak."
+        }
+      ],
+      "explanation": "Felelős nélkül a feladat könnyen gazdátlan marad; ha több ember is dolgozna rajta, a felelős beosztja.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-017",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a rövid napi megbeszélés (daily, stand-up) célja egy fejlesztőcsapatban?",
+      "options": [
+        {
+          "text": "Egyeztetni, hol tart a csapat, és mi akadályozza a munkát.",
+          "correct": true,
+          "why": "Rövid, és a következő nap munkáját igazítja a célhoz."
+        },
+        {
+          "text": "Részletesen megbeszélni és megoldani az előző nap talált hibákat.",
+          "correct": false,
+          "why": "A megoldás utána, az érintettek között történik, nem a teljes csapat idejében."
+        },
+        {
+          "text": "Bemutatni a megrendelőnek az elkészült új funkciókat.",
+          "correct": false,
+          "why": "Ez a bemutató (sprint review), és nem naponta van."
+        },
+        {
+          "text": "Értékelni és pontozni a csapattagok egyéni munkáját.",
+          "correct": false,
+          "why": "A megbeszélés a közös célról szól, nem számonkérés."
+        }
+      ],
+      "explanation": "A napi megbeszélés a fejlesztők rövid egyeztetése: Scrumban legfeljebb 15 perc.",
+      "learnMore": {
+        "url": "https://scrumguides.org/scrum-guide.html",
+        "title": "The Scrum Guide (angol)"
+      },
+      "checkedAt": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "id": "git-018",
+      "type": "single",
+      "level": 1,
+      "question": "A `main` ágon állsz, és kiadod a `git merge search` parancsot. Mi történik, ha nincs ütközés?",
+      "options": [
+        {
+          "text": "A `search` ág változásai bekerülnek a `main` ágba.",
+          "correct": true,
+          "why": "Mindig az az ág kapja a változásokat, amelyiken állsz."
+        },
+        {
+          "text": "A `main` ág változásai bekerülnek a `search` ágba.",
+          "correct": false,
+          "why": "Fordítva: ehhez a `search` ágon állva kellene összefésülni."
+        },
+        {
+          "text": "A két ágból egy új, harmadik ág jön létre.",
+          "correct": false,
+          "why": "Új ág nem keletkezik, a `main` lép előre."
+        },
+        {
+          "text": "A `search` ág törlődik, a commitjai a `main` ágra kerülnek.",
+          "correct": false,
+          "why": "Az összefésülés nem töröl ágat, arra külön parancs van."
+        }
+      ],
+      "explanation": "Összefésülés előtt mindig nézd meg, melyik ágon állsz: oda kerül a változás.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-019",
+      "type": "single",
+      "level": 1,
+      "question": "Egy sor kódot nem értesz, és megkérdeznéd azt, aki legutóbb módosította. Melyik parancs mondja meg soronként, ki volt az?",
+      "options": [
+        {
+          "text": "`git blame`",
+          "correct": true,
+          "why": "Minden sor mellé kiírja az utolsó módosító commitot, a szerzőt és az időt."
+        },
+        {
+          "text": "`git status`",
+          "correct": false,
+          "why": "Ez a te mostani, még nem commitolt módosításaidról szól."
+        },
+        {
+          "text": "`git branch`",
+          "correct": false,
+          "why": "Ez az ágakat listázza."
+        },
+        {
+          "text": "`git remote`",
+          "correct": false,
+          "why": "Ez a távoli repókat listázza."
+        }
+      ],
+      "explanation": "A neve (blame: hibáztatás) ellenére nem bűnbakkeresésre való: a commit üzenete gyakran meg is magyarázza a sort.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-blame",
+        "title": "git blame: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-020",
+      "type": "single",
+      "level": 2,
+      "question": "A `login` ágat összefésülted a `main` ággal, majd törölted: `git branch -d login`. Mi lett az ág commitjaival?",
+      "options": [
+        {
+          "text": "Megmaradtak, mert a `main` ág előtörténetének a részei.",
+          "correct": true,
+          "why": "Az ág csak egy név volt; a commitok a `main` ágról elérhetők."
+        },
+        {
+          "text": "Eltűntek, a `main` ágon csak a fájlok végső állapota maradt.",
+          "correct": false,
+          "why": "A sima összefésülés a commitokat is átviszi, nem csak az eredményüket."
+        },
+        {
+          "text": "Átkerültek a távoli repóba, a helyi repóból eltűntek.",
+          "correct": false,
+          "why": "A törlés helyi művelet, a távoli repóval nem beszél."
+        },
+        {
+          "text": "Egyetlen közös commitba olvadtak össze a törléskor.",
+          "correct": false,
+          "why": "Az ág törlése nem ír át commitot."
+        }
+      ],
+      "explanation": "Összefésült ágat nyugodtan törölhetsz. Ha még nem fésülted össze, a `-d` hibát jelez, és nem töröl.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-021",
+      "type": "single",
+      "level": 2,
+      "question": "A `help` ág a `main` legutolsó commitjáról indult, és három commit készült rajta. A `main` ágra azóta nem került semmi. Mit tesz alapesetben a `git merge help` a `main` ágon?",
+      "options": [
+        {
+          "text": "A `main` egyszerűen előrelép a `help` utolsó commitjára.",
+          "correct": true,
+          "why": "Ez a fast-forward: nincs mit egyesíteni, ezért külön merge commit sem kell."
+        },
+        {
+          "text": "Merge commit jön létre, amely a két ágat egymással összeköti.",
+          "correct": false,
+          "why": "Merge commit akkor kell, ha a szétválás óta mindkét ágon történt valami."
+        },
+        {
+          "text": "Hibát jelez, mert a `main` ágon nincs új commit.",
+          "correct": false,
+          "why": "Ez nem hiba, hanem a legegyszerűbb eset."
+        },
+        {
+          "text": "A három commitot egyetlen új commitba vonja össze.",
+          "correct": false,
+          "why": "Ehhez a `--squash` kapcsoló kellene."
+        }
+      ],
+      "explanation": "Fast-forward: ha a cél ág nem változott, a Git csak a nevét állítja át a másik ág végére.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-merge",
+        "title": "git merge: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-022",
+      "type": "single",
+      "level": 2,
+      "question": "Az imént commitoltál, és észreveszed, hogy elgépelted az üzenetet. Még nem pusholtál. Mi a legegyszerűbb javítás?",
+      "options": [
+        {
+          "text": "`git commit --amend -m \"A jó üzenet\"`",
+          "correct": true,
+          "why": "Lecseréli az utolsó commitot egy javított üzenetűre."
+        },
+        {
+          "text": "`git revert HEAD`",
+          "correct": false,
+          "why": "Ez egy új committal a commit tartalmát vonná vissza, a hibás üzenet pedig megmaradna."
+        },
+        {
+          "text": "`git commit -m \"A jó üzenet\"`",
+          "correct": false,
+          "why": "Új commit nem készül, mert nincs kijelölt módosítás; a régi üzenet marad."
+        },
+        {
+          "text": "`git reset --hard HEAD~1`",
+          "correct": false,
+          "why": "Ez a commit teljes tartalmát eldobná, nem csak az üzenetét."
+        }
+      ],
+      "explanation": "Az amend új commitot tesz a régi helyére, ezért csak olyan commitnál használd, amelyet még nem osztottál meg.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-023",
+      "type": "single",
+      "level": 2,
+      "question": "Átírtad az `app.js` fájlt, elmentetted, de rosszabb lett. Se `git add`, se commit nem volt. Melyik parancs állítja vissza az utolsó commit szerinti tartalmát?",
+      "options": [
+        {
+          "text": "`git restore app.js`",
+          "correct": true,
+          "why": "Eldobja a fájl nem commitolt módosításait."
+        },
+        {
+          "text": "`git revert app.js`",
+          "correct": false,
+          "why": "A revert commitot von vissza, nem fájlt."
+        },
+        {
+          "text": "`git pull`",
+          "correct": false,
+          "why": "A pull a távoli repó új commitjait hozza le, a saját módosításodat nem dobja el."
+        },
+        {
+          "text": "`git switch app.js`",
+          "correct": false,
+          "why": "A switch ágat vált, fájlnevet nem fogad el."
+        }
+      ],
+      "explanation": "Vigyázz: az így eldobott módosítás a Gitből nem hozható vissza, mert sosem volt commitolva.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.3"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-024",
+      "type": "single",
+      "level": 2,
+      "question": "Az utolsó, még nem pusholt commitodból kimaradt egy fájl, ezért kiadod a `git reset --soft HEAD~1` parancsot. Mi lesz a commit módosításaival?",
+      "options": [
+        {
+          "text": "Kijelölve maradnak, és újra commitolhatod őket.",
+          "correct": true,
+          "why": "A commit megszűnik az ágon, a tartalma a kijelölt módosítások közé kerül vissza."
+        },
+        {
+          "text": "Eltűnnek a fájljaidból, az eggyel korábbi állapot tér vissza.",
+          "correct": false,
+          "why": "Ez a `--hard` hatása."
+        },
+        {
+          "text": "Félretéve megmaradnak, és a `git stash pop` hozza vissza őket.",
+          "correct": false,
+          "why": "A resetnek nincs köze a félretett módosításokhoz."
+        },
+        {
+          "text": "Átkerülnek egy új ágra, amelynek a Git ad nevet.",
+          "correct": false,
+          "why": "A reset nem hoz létre ágat."
+        }
+      ],
+      "explanation": "`--soft`: a commit megszűnik, a munkád megmarad. `--hard`: a munkád is eltűnik a fájljaidból.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-025",
+      "type": "single",
+      "level": 2,
+      "question": "Egy pull request leírásába ezt írod: `Closes #12`. Mi történik, amikor a pull requestet beolvasztják a repó alapértelmezett ágába?",
+      "options": [
+        {
+          "text": "A 12-es issue magától lezárul.",
+          "correct": true,
+          "why": "A `closes`, `fixes`, `resolves` kulcsszavak az issue-hoz kötik a pull requestet."
+        },
+        {
+          "text": "A 12-es pull request elutasítva lezárul.",
+          "correct": false,
+          "why": "A kulcsszó issue lezárására való, más pull requestet nem utasít el."
+        },
+        {
+          "text": "Az ág 12 nap múlva magától törlődik.",
+          "correct": false,
+          "why": "A `#` után egy issue vagy pull request száma áll, nem idő."
+        },
+        {
+          "text": "Semmi, ez csak a csapatnak szóló megjegyzés.",
+          "correct": false,
+          "why": "A GitHub felismeri a kulcsszót, és műveletet köt hozzá."
+        }
+      ],
+      "explanation": "Így a feladat, a kód és a lezárás összekapcsolódik: később is látszik, melyik változás oldotta meg az issue-t.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+        "title": "GitHub: Linking a pull request to an issue (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+    },
+    {
+      "id": "git-026",
+      "type": "single",
+      "level": 2,
+      "question": "A pull requestedben az átnéző javítást kér egy metódusban. Mi a teendőd?",
+      "options": [
+        {
+          "text": "Ugyanazon az ágon javítasz, commitolsz és pusholsz.",
+          "correct": true,
+          "why": "A nyitott pull request magától frissül az új committal."
+        },
+        {
+          "text": "Lezárod, és új ágról új pull requestet nyitsz.",
+          "correct": false,
+          "why": "Felesleges, és az eddigi megjegyzések is szétválnának a javítástól."
+        },
+        {
+          "text": "Beolvasztod, és a javítást a `main` ágon készíted el.",
+          "correct": false,
+          "why": "Így a hibás kód közben bekerülne a közös ágba."
+        },
+        {
+          "text": "Megkéred az átnézőt, hogy javítsa ki a `main` ágon.",
+          "correct": false,
+          "why": "A kód még nincs a `main` ágon, és a javítás a szerző dolga."
+        }
+      ],
+      "explanation": "A pull request egy ágat követ: ami az ágra felkerül, az a pull requestben is megjelenik.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "title": "GitHub flow (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/using-github/github-flow"
+    },
+    {
+      "id": "git-027",
+      "type": "single",
+      "level": 2,
+      "question": "A `main` ág védett: változás csak jóváhagyott pull requesttel kerülhet bele. Egy fejlesztő, akire a szabály vonatkozik, a gépén a `main` ágra commitol, és pusholni próbál. Mi történik?",
+      "options": [
+        {
+          "text": "A GitHub elutasítja a pusht, a commit csak a gépén marad meg.",
+          "correct": true,
+          "why": "A védelem a távoli ágra szól; a helyi repóban szabadon commitolhat."
+        },
+        {
+          "text": "Már a `git commit` hibát jelez, mert az ág védett.",
+          "correct": false,
+          "why": "A helyi Git nem tud a GitHubon beállított védelemről."
+        },
+        {
+          "text": "A push sikerül, de a GitHub a commitot másnap visszavonja.",
+          "correct": false,
+          "why": "A szabályt a GitHub a push pillanatában ellenőrzi."
+        },
+        {
+          "text": "A push sikerül, és a GitHub utólag pull requestet nyit belőle.",
+          "correct": false,
+          "why": "Pull requestet a fejlesztőnek kell nyitnia, egy másik ágról."
+        }
+      ],
+      "explanation": "Megoldás: a commitot külön ágra teszi, azt pusholja, és pull requestet nyit belőle.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+        "title": "GitHub: About protected branches (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+    },
+    {
+      "id": "git-028",
+      "type": "single",
+      "level": 2,
+      "question": "Létrehoztad a `login` ágat, commitoltál rajta, de a `git push` ezt írja: `The current branch login has no upstream branch.` Mit tegyél?",
+      "options": [
+        {
+          "text": "`git push -u origin login`",
+          "correct": true,
+          "why": "Létrehozza a távoli ágat, és megjegyzi a párját; legközelebb elég a `git push`."
+        },
+        {
+          "text": "`git pull origin login`",
+          "correct": false,
+          "why": "A távoli repóban még nincs ilyen ág, nincs mit lehozni."
+        },
+        {
+          "text": "`git merge origin login`",
+          "correct": false,
+          "why": "Az összefésülés nem tölt fel semmit."
+        },
+        {
+          "text": "`git clone origin login`",
+          "correct": false,
+          "why": "A repó már megvan a gépeden, klónozni nem kell."
+        }
+      ],
+      "explanation": "Upstream: a távoli ág, amelyhez a helyi ág tartozik. Új ágnál egyszer meg kell adni.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-029",
+      "type": "single",
+      "level": 2,
+      "question": "A csapat Kanban-tábláján a „Folyamatban” oszlopban egyszerre legfeljebb három kártya lehet, és most három van ott. Végeztél a feladatoddal, a kártyád már továbbkerült, de közben más feltöltötte a helyét. Mi a legjobb következő lépés?",
+      "options": [
+        {
+          "text": "Segítesz befejezni valamelyik folyamatban lévő feladatot.",
+          "correct": true,
+          "why": "A korlát célja éppen az, hogy előbb elkészüljön, amit a csapat elkezdett."
+        },
+        {
+          "text": "Elkezdesz egy új feladatot, de nem teszed fel a táblára.",
+          "correct": false,
+          "why": "Így a tábla nem a valóságot mutatná, és a korlát értelmét vesztené."
+        },
+        {
+          "text": "Felemeled a korlátot négyre, hogy legyen helyed.",
+          "correct": false,
+          "why": "Ha mindig emelitek, nincs korlát; ezt csak a csapat döntheti el, okkal."
+        },
+        {
+          "text": "Visszateszel egy félkész kártyát a „Tennivaló” oszlopba.",
+          "correct": false,
+          "why": "Más félbehagyott munkájától a csapat nem lesz gyorsabb."
+        }
+      ],
+      "explanation": "A folyamatban lévő munka korlátja (WIP limit) megmutatja, hol torlódik a munka, és a befejezésre ösztönöz.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/agile/kanban",
+        "title": "Atlassian: What is kanban? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/agile/kanban"
+    },
+    {
+      "id": "git-030",
+      "type": "single",
+      "level": 3,
+      "question": "A `search` ágon közösen dolgoztok, a commitjai már mindenkinél megvannak. Az egyikőtök `git rebase main` paranccsal áthelyezi az ágat, majd kényszerítve (`--force`) felküldi. Mi a gond ezzel?",
+      "options": [
+        {
+          "text": "Az ág commitjai új azonosítót kaptak, így a többiek ága eltér a távolitól.",
+          "correct": true,
+          "why": "A rebase új commitokat készít a régiek helyett, a többieknél viszont a régiek vannak meg."
+        },
+        {
+          "text": "A rebase a `main` ág commitjait is törli, ezért az alkalmazás a többieknél sem indul el.",
+          "correct": false,
+          "why": "A `main` ág nem változik, csak a `search` ág commitjai készülnek újra."
+        },
+        {
+          "text": "A rebase után a `search` ág többé nem fésülhető össze a `main` ággal.",
+          "correct": false,
+          "why": "Éppen könnyebb lesz: a `search` most a `main` végéről indul."
+        },
+        {
+          "text": "A kényszerített push a többiek gépén is azonnal törli a helyi commitokat.",
+          "correct": false,
+          "why": "A push csak a távoli repót módosítja, más gépén semmit."
+        }
+      ],
+      "explanation": "Szabály: amit már megosztottál, annak az előtörténetét ne írd át. Saját, még meg nem osztott ágon a rebase hasznos.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-rebase",
+        "title": "git rebase: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-031",
+      "type": "single",
+      "level": 3,
+      "question": "Az ábra két ág commitjait mutatja. Mely commitokat listázza a `git log --oneline main..login`?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "A --- B --- E            main",
+          "       \\",
+          "        C --- D          login"
+        ]
+      },
+      "options": [
+        {
+          "text": "`C` és `D`",
+          "correct": true,
+          "why": "Azokat, amelyek a `login` ágon megvannak, a `main` ágon viszont nincsenek."
+        },
+        {
+          "text": "`A`, `B`, `C` és `D`",
+          "correct": false,
+          "why": "Ez a `git log login` eredménye volna: az ág teljes előtörténete."
+        },
+        {
+          "text": "`E`",
+          "correct": false,
+          "why": "Ez a fordított irány: `login..main`."
+        },
+        {
+          "text": "`C`, `D` és `E`",
+          "correct": false,
+          "why": "Ez a két ág összes eltérése; ahhoz három pont kell: `main...login`."
+        }
+      ],
+      "explanation": "A `main..login` jelentése: mi van a `login` ágon, ami a `main` ágon még nincs. Összefésülés előtt ezzel nézhető meg, mi fog bekerülni.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-log",
+        "title": "git log: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-032",
+      "type": "single",
+      "level": 3,
+      "question": "Az egyik ágon a `GetPrice` metódust átnevezték `GetNetPrice`-ra, minden hívásával együtt. A másik ágon közben új fájl készült, amely a `GetPrice` metódust hívja. Mi történik az összefésüléskor?",
+      "options": [
+        {
+          "text": "A Git nem jelez ütközést, de az összefésült program nem fordul le.",
+          "correct": true,
+          "why": "A két változás más fájlban van, a Git pedig nem érti, melyik sor melyik metódust hívja."
+        },
+        {
+          "text": "A Git ütközést jelez az új fájlban, ott kell kijavítani a hívást.",
+          "correct": false,
+          "why": "Az új fájlt csak az egyik ágon írták, így nincs mivel ütköznie."
+        },
+        {
+          "text": "A Git az új fájlban is átnevezi a hívást, és a program lefordul.",
+          "correct": false,
+          "why": "A Git szövegsorokat fésül össze, a kód jelentését nem ismeri."
+        },
+        {
+          "text": "A Git megszakítja az összefésülést, amíg a két név nem egyezik.",
+          "correct": false,
+          "why": "A nevek eltérését nem veszi észre, az összefésülés lefut."
+        }
+      ],
+      "explanation": "Az ütközésmentes összefésülés nem jelent hibátlan programot. Utána mindig fordíts, és futtasd le a teszteket.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43 (Pythonban, átnevezett függvénnyel)"
+    },
+    {
+      "id": "git-033",
+      "type": "single",
+      "level": 3,
+      "question": "Megnézed a program régi állapotát: `git switch --detach v1.0`. Kijavítasz egy hibát, commitolsz, majd visszaváltasz: `git switch main`. Hol van a javításod?",
+      "options": [
+        {
+          "text": "Egy commitban, amely egyik ágon sincs rajta.",
+          "correct": true,
+          "why": "Detached HEAD állapotban nem ágon álltál; ágat a commithoz neked kell létrehoznod."
+        },
+        {
+          "text": "A `main` ág végén, a legújabb commitként.",
+          "correct": false,
+          "why": "A `main` ág nem mozdult, mert nem azon álltál."
+        },
+        {
+          "text": "A `v1.0` címkénél, amely az új commitra lépett át.",
+          "correct": false,
+          "why": "A címke mindig ugyanazon a commiton marad."
+        },
+        {
+          "text": "Sehol, mert ebben az állapotban nem lehet commitolni.",
+          "correct": false,
+          "why": "Commitolni lehet, csak nem lesz ág, amely a commitra mutat."
+        }
+      ],
+      "explanation": "Ha régi állapotból indulva módosítanál, előbb készíts ágat: `git switch -c fix-1.0 v1.0`. A gazdátlan commit az azonosítójával egy ideig még elérhető.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.7"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-034",
+      "type": "single",
+      "level": 3,
+      "question": "Véletlenül a `main` ágon készítetted el azt az egy commitot, amelynek egy új `login` ágra kellett volna kerülnie. Nem pusholtál, más módosításod nincs. Melyik két parancs teszi helyre a `main` ágon állva?",
+      "options": [
+        {
+          "text": "`git branch login`, majd `git reset --hard HEAD~1`",
+          "correct": true,
+          "why": "Az új ág megőrzi a commitot, a `main` pedig visszalép eggyel."
+        },
+        {
+          "text": "`git reset --hard HEAD~1`, majd `git branch login`",
+          "correct": false,
+          "why": "Fordított sorrendben az új ág már a visszaléptetett állapotról indulna, a commit nélkül."
+        },
+        {
+          "text": "`git branch login`, majd `git revert HEAD`",
+          "correct": false,
+          "why": "A `main` ágon ott maradna a commit és a visszavonása is, és ez a későbbi összefésülést is megzavarná."
+        },
+        {
+          "text": "`git switch -c login`, majd `git reset --hard HEAD~1`",
+          "correct": false,
+          "why": "Ekkor már a `login` ágon állsz, tehát az lép vissza, a `main` ágon pedig ott marad a commit."
+        }
+      ],
+      "explanation": "Előbb nevet adsz a commitnak (új ág), csak utána lépteted vissza a `main` ágat.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-035",
+      "type": "multiple",
+      "level": 1,
+      "question": "Jelöld be mindazt, amit egy pull request **átnézője** a GitHubon megtehet!",
+      "options": [
+        {
+          "text": "Megjegyzést írhat a kód egy adott sorához.",
+          "correct": true,
+          "why": "Így pontosan látszik, melyik részről van szó."
+        },
+        {
+          "text": "Jóváhagyhatja a változást.",
+          "correct": true,
+          "why": "Az *approve* azt jelzi, hogy szerinte beolvasztható."
+        },
+        {
+          "text": "Módosítást kérhet a szerzőtől.",
+          "correct": true,
+          "why": "A *request changes* jelzi, hogy előbb javítani kell."
+        },
+        {
+          "text": "Láthatja a szerző gépén a még nem pusholt módosításokat.",
+          "correct": false,
+          "why": "A pull request csak azt mutatja, ami a távoli ágra felkerült."
+        }
+      ],
+      "explanation": "Az átnézés eredménye háromféle lehet: megjegyzés, jóváhagyás vagy javítási kérés.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews",
+        "title": "GitHub: Pull request reviews (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews"
+    },
+    {
+      "id": "git-036",
+      "type": "multiple",
+      "level": 1,
+      "question": "Jelöld be mindazt, ami megkönnyíti egy pull request átnézését!",
+      "options": [
+        {
+          "text": "Egyetlen témáról szól.",
+          "correct": true,
+          "why": "Az átnézőnek egy dolgot kell átgondolnia."
+        },
+        {
+          "text": "A leírásából kiderül, mit és miért változtat.",
+          "correct": true,
+          "why": "Az átnéző tudja, mihez mérje a kódot."
+        },
+        {
+          "text": "A szerző előtte maga is lefuttatta a programot.",
+          "correct": true,
+          "why": "Az átnéző ideje nem a könnyen észrevehető hibákra megy el."
+        },
+        {
+          "text": "Egy hónap összes munkáját egyben tartalmazza.",
+          "correct": false,
+          "why": "Több ezer sort senki sem tud alaposan átnézni."
+        }
+      ],
+      "explanation": "Kicsi, egy témájú, leírt és kipróbált változás: ezt nézik át gyorsan és alaposan.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "title": "GitHub flow (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/using-github/github-flow"
+    },
+    {
+      "id": "git-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy ágon hat commit készült, és a pull requestet *Squash and merge* módon olvasztják be a `main` ágba. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `main` ágra egyetlen új commit kerül.",
+          "correct": true,
+          "why": "A hat commit változásai egy commitban egyesülnek."
+        },
+        {
+          "text": "Az ág összes kódmódosítása bekerül a `main` ágba.",
+          "correct": true,
+          "why": "Csak a commitok száma változik, a végeredmény tartalma nem."
+        },
+        {
+          "text": "A `main` ágon külön-külön is látszik a hat commit.",
+          "correct": false,
+          "why": "Ez a sima összefésülésre (merge commit) igaz."
+        },
+        {
+          "text": "Csak a hatodik commit módosítása kerül be.",
+          "correct": false,
+          "why": "Mind a hat commit változása benne van az új commitban."
+        }
+      ],
+      "explanation": "Squash: áttekinthető főág, egy feladat egy commit. Az ára: a köztes lépések a főágon nem látszanak.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/pull-requests/reference/pull-request-merges",
+        "title": "GitHub: Pull request merges (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/pull-requests/reference/pull-request-merges; lefuttatva: git 2.43 (merge --squash)"
+    },
+    {
+      "id": "git-038",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be az összes műveletet, amely meglévő commit helyett **új azonosítójú** commitot készít, vagyis átírja az előtörténetet!",
+      "options": [
+        {
+          "text": "`git commit --amend`",
+          "correct": true,
+          "why": "Az utolsó commit helyére egy új kerül."
+        },
+        {
+          "text": "`git rebase main`, ha a `main` ág közben előrébb lépett",
+          "correct": true,
+          "why": "Az ág saját commitjai új alapra kerülnek, új azonosítóval."
+        },
+        {
+          "text": "`git revert HEAD`",
+          "correct": false,
+          "why": "A régi commit marad, és mellé kerül egy új, amely visszavonja."
+        },
+        {
+          "text": "`git fetch`",
+          "correct": false,
+          "why": "Csak letölt, a meglévő commitokhoz nem nyúl."
+        }
+      ],
+      "explanation": "Az előtörténetet átíró műveletet csak olyan commitokon használd, amelyeket még nem osztottál meg.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/git-rebase",
+        "title": "git rebase: hivatalos leírás (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-039",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be mindazt, ami **csökkenti** az ütközések (merge conflict) esélyét vagy méretét egy csapatban!",
+      "options": [
+        {
+          "text": "Rövid életű ágak, amelyek pár napon belül beolvadnak",
+          "correct": true,
+          "why": "Minél tovább él külön egy ág, annál jobban eltér a többitől."
+        },
+        {
+          "text": "A főág változásainak gyakori átvétele a saját ágra",
+          "correct": true,
+          "why": "Így az eltérés kicsi marad, és hamar kiderül."
+        },
+        {
+          "text": "A feladatok felosztása úgy, hogy más-más fájlokat érintsenek",
+          "correct": true,
+          "why": "Ha nem ugyanazokat a sorokat írjátok, nincs mi ütközzön."
+        },
+        {
+          "text": "Az egész fájl újraformázása minden commit előtt",
+          "correct": false,
+          "why": "Így minden sor megváltozik, és szinte biztos az ütközés."
+        }
+      ],
+      "explanation": "Az ütközés nem hiba, de kicsiben könnyebb megoldani.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.7"
+      },
+      "checkedAt": "https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "git-040",
+      "type": "multiple",
+      "level": 2,
+      "question": "A repóban folyamatos integráció (CI) működik: minden pull requesten automatikusan lefut a fordítás és a tesztelés. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Az eredmény a pull request oldalán látható.",
+          "correct": true,
+          "why": "Az átnéző így rögtön látja, hogy a változás átment-e a teszteken."
+        },
+        {
+          "text": "Beállítható, hogy hibás eredménnyel ne lehessen beolvasztani.",
+          "correct": true,
+          "why": "A védett ág megkövetelheti a sikeres ellenőrzést."
+        },
+        {
+          "text": "Ha minden teszt sikeres, a kód biztosan hibátlan.",
+          "correct": false,
+          "why": "A teszt csak azt a hibát találja meg, amelyre írtak tesztet."
+        },
+        {
+          "text": "A hibás kódot a CI kijavítja, és újra feltölti.",
+          "correct": false,
+          "why": "Jelzi a hibát, a javítás a fejlesztő dolga."
+        }
+      ],
+      "explanation": "A CI minden változásnál ugyanazt az ellenőrzést futtatja le, így a hiba még a beolvasztás előtt kiderül.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/actions/get-started/continuous-integration",
+        "title": "GitHub: Continuous integration (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/actions/get-started/continuous-integration; https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+    },
+    {
+      "id": "git-041",
+      "type": "multiple",
+      "level": 3,
+      "question": "Kiadtad a `git fetch`, majd a `git status` parancsot, és ezt látod. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "text",
+        "lines": [
+          "On branch main",
+          "Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.",
+          "  (use \"git pull\" to update your local branch)",
+          "",
+          "nothing to commit, working tree clean"
+        ]
+      },
+      "options": [
+        {
+          "text": "A távoli `main` ágon három olyan commit van, amely a helyi `main` ágon még nincs.",
+          "correct": true,
+          "why": "Erre utal a `behind … by 3 commits`."
+        },
+        {
+          "text": "A `git pull` most ütközés nélkül lefut.",
+          "correct": true,
+          "why": "Nálad nincs új commit és módosítás, ezért a helyi ág egyszerűen előrelép."
+        },
+        {
+          "text": "A három commit módosításai már látszanak a fájljaidban.",
+          "correct": false,
+          "why": "A fetch csak letöltötte őket; a fájljaidba a pull vagy a merge viszi be."
+        },
+        {
+          "text": "Van olyan commitod, amelyet még nem töltöttél fel.",
+          "correct": false,
+          "why": "Akkor `ahead` vagy `diverged` is szerepelne az üzenetben."
+        }
+      ],
+      "explanation": "`can be fast-forwarded`: a helyi ágon nincs saját új commit, ezért összefésülni sem kell, elég előrelépni.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.5"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-042",
+      "type": "multiple",
+      "level": 3,
+      "question": "Módosítottad a már commitolt `style.css` fájlt, de az új módosítást nem commitoltad. Ekkor kiadod a `git reset --hard HEAD~1` parancsot. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `style.css` nem commitolt módosítása elveszett.",
+          "correct": true,
+          "why": "A `--hard` a követett fájlokat a megadott commit állapotára írja vissza."
+        },
+        {
+          "text": "Az ág egy committal korábbi állapotra lépett vissza.",
+          "correct": true,
+          "why": "A `HEAD~1` az eggyel korábbi commit."
+        },
+        {
+          "text": "A `style.css` módosítása kijelölve megmaradt.",
+          "correct": false,
+          "why": "A módosításokat a `--soft` tartja meg."
+        },
+        {
+          "text": "Új commit készült, amely visszavonja az előzőt.",
+          "correct": false,
+          "why": "Ez a `git revert`; a reset nem készít commitot."
+        }
+      ],
+      "explanation": "A `reset --hard` az a parancs, amellyel a Gitben is el lehet veszíteni munkát. Előtte `git status`, és ami kell, azt commitold.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-043",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit csinálnak ezek az ágakkal dolgozó parancsok?",
+      "pairs": [
+        {
+          "left": "`git branch`",
+          "right": "kilistázza a helyi ágakat"
+        },
+        {
+          "left": "`git switch login`",
+          "right": "átvált a már létező `login` ágra"
+        },
+        {
+          "left": "`git merge login`",
+          "right": "beolvasztja a `login` ágat abba, amelyen állsz"
+        },
+        {
+          "left": "`git branch -d login`",
+          "right": "törli a `login` ágat, ha már összefésülted"
+        }
+      ],
+      "extra": [
+        "feltölti a `login` ágat a távoli repóba"
+      ],
+      "explanation": "Az ágak kezelése helyi művelet; a távoli repóba az ág csak pushsal kerül.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-044",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy fejlesztőcsapat feladattábláján négy oszlop van. Melyik kártya hova való?",
+      "pairs": [
+        {
+          "left": "Tennivaló (To do)",
+          "right": "eldöntött feladat, amelyet még senki sem kezdett el"
+        },
+        {
+          "left": "Folyamatban (In progress)",
+          "right": "feladat, amelyen most dolgozik valaki"
+        },
+        {
+          "left": "Átnézés (Review)",
+          "right": "megírt kód, amely más fejlesztő véleményére vár"
+        },
+        {
+          "left": "Kész (Done)",
+          "right": "átnézett, beolvasztott változás"
+        }
+      ],
+      "extra": [
+        "elvetett ötlet, amellyel nem foglalkoztok"
+      ],
+      "explanation": "A kártya balról jobbra halad. Ha egy oszlopban sok kártya gyűlik össze, ott akad el a munka.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/agile/kanban/boards",
+        "title": "Atlassian: What is a kanban board? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/agile/kanban/boards"
+    },
+    {
+      "id": "git-045",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelentenek ezek egy GitHub-issue vagy pull request szövegében?",
+      "pairs": [
+        {
+          "left": "`@anna`",
+          "right": "megszólítod Annát, aki értesítést kap"
+        },
+        {
+          "left": "`#27`",
+          "right": "hivatkozol a 27-es issue-ra vagy pull requestre"
+        },
+        {
+          "left": "`- [ ] teszt írása`",
+          "right": "kipipálható teendő"
+        },
+        {
+          "left": "fordított aposztrófok között: `` `Main()` ``",
+          "right": "kódként megjelenő szövegrész"
+        }
+      ],
+      "extra": [
+        "a szöveg csak a repó tulajdonosának látszik"
+      ],
+      "explanation": "A GitHub szövegei Markdownban íródnak, néhány saját kiegészítéssel.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+        "title": "GitHub: Basic writing and formatting syntax (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+    },
+    {
+      "id": "git-046",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy könyvtár (library) mostani verziója `2.4.1`, és szemantikus verziózást (SemVer) használ. Melyik változás után melyik verzió következik?",
+      "pairs": [
+        {
+          "left": "hibajavítás, minden régi hívás működik",
+          "right": "`2.4.2`"
+        },
+        {
+          "left": "új metódus, minden régi hívás működik",
+          "right": "`2.5.0`"
+        },
+        {
+          "left": "átnevezett metódus, a régi hívások hibát adnak",
+          "right": "`3.0.0`"
+        }
+      ],
+      "extra": [
+        "`2.4.1`"
+      ],
+      "explanation": "FŐ.AL.JAVÍTÁS (MAJOR.MINOR.PATCH): nem kompatibilis változás, új képesség, hibajavítás. Ha egy szám nő, az utána állók nullázódnak.",
+      "learnMore": {
+        "url": "https://semver.org/",
+        "title": "Semantic Versioning (angol)"
+      },
+      "checkedAt": "https://semver.org/"
+    },
+    {
+      "id": "git-047",
+      "type": "matching",
+      "level": 1,
+      "question": "Scrumban ki miért felel, illetve melyik esemény mire való?",
+      "pairs": [
+        {
+          "left": "Product Owner",
+          "right": "eldönti, melyik igény értékesebb, és sorba rendezi őket"
+        },
+        {
+          "left": "Scrum Master",
+          "right": "segíti a csapatot a Scrum helyes használatában"
+        },
+        {
+          "left": "Developers (fejlesztők)",
+          "right": "elkészítik a termék következő, használható változatát"
+        },
+        {
+          "left": "Sprint Retrospective",
+          "right": "a csapat megbeszéli, hogyan dolgozhatna jobban"
+        }
+      ],
+      "extra": [
+        "a megrendelő kifizeti az elkészült terméket"
+      ],
+      "explanation": "A Scrumban nincs hagyományos főnök: a termék értékéért, a módszerért és az elkészítésért más-más felel.",
+      "learnMore": {
+        "url": "https://scrumguides.org/scrum-guide.html",
+        "title": "The Scrum Guide (angol)"
+      },
+      "checkedAt": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "id": "git-048",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik helyzetben melyik parancs segít?",
+      "pairs": [
+        {
+          "left": "Egyetlen commit kell egy másik ágról, a többi nem.",
+          "right": "`git cherry-pick`"
+        },
+        {
+          "left": "Száz commit közül keresed azt, amelyik elrontotta a programot.",
+          "right": "`git bisect`"
+        },
+        {
+          "left": "Egy adott commit teljes tartalmát néznéd meg.",
+          "right": "`git show`"
+        },
+        {
+          "left": "Letörölnéd a távoli repóban már megszűnt ágak helyi nyomait.",
+          "right": "`git fetch --prune`"
+        }
+      ],
+      "extra": [
+        "`git init`"
+      ],
+      "explanation": "A `bisect` felezéssel keres: száz commitnál legfeljebb hét kipróbálás elég.",
+      "learnMore": {
+        "url": "https://git-scm.com/cheat-sheet",
+        "title": "Git cheat sheet (angol)"
+      },
+      "checkedAt": "https://git-scm.com/docs/git-cherry-pick; https://git-scm.com/docs/git-bisect; https://git-scm.com/docs/git-show; https://git-scm.com/docs/git-fetch"
+    },
+    {
+      "id": "git-049",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelent egy pull request állapota a GitHubon?",
+      "pairs": [
+        {
+          "left": "Draft",
+          "right": "félkész, még nem kér átnézést"
+        },
+        {
+          "left": "Open",
+          "right": "átnézésre, beolvasztásra vár"
+        },
+        {
+          "left": "Merged",
+          "right": "a változás bekerült a cél ágba"
+        },
+        {
+          "left": "Closed",
+          "right": "beolvasztás nélkül lezárták"
+        }
+      ],
+      "extra": [
+        "a cél ágat törölték a repóból"
+      ],
+      "explanation": "A lezárt, be nem olvasztott pull request beszélgetése is megmarad: később is látszik, miért döntöttetek így.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/pull-requests/reference/pull-requests",
+        "title": "GitHub: Pull requests (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/pull-requests/reference/pull-requests"
+    },
+    {
+      "id": "git-050",
+      "type": "matching",
+      "level": 3,
+      "question": "Mi az oka ezeknek a hibaüzeneteknek?",
+      "pairs": [
+        {
+          "left": "`! [rejected] main -> main (fetch first)`",
+          "right": "a távoli ágon olyan commit van, amely nálad nincs meg"
+        },
+        {
+          "left": "`CONFLICT (content): Merge conflict in app.js`",
+          "right": "a két ág ugyanazt a részt eltérően írta át"
+        },
+        {
+          "left": "`Your local changes … would be overwritten by checkout`",
+          "right": "ágváltáskor nem commitolt módosításod veszne el"
+        },
+        {
+          "left": "`the branch 'test' is not fully merged`",
+          "right": "a törlendő ágnak van sehová be nem olvasztott commitja"
+        }
+      ],
+      "extra": [
+        "nincs beállítva a szerző neve"
+      ],
+      "explanation": "Mind a négy üzenet munkát véd: a Git inkább megáll, mint hogy elveszítsen valamit.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.10"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
     }
   ]
 }

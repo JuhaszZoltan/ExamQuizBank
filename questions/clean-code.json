@@ -394,6 +394,1521 @@
         "chapter": "24.2"
       },
       "checkedAt": "Robert C. Martin: Clean Code, 10. fejezet (Classes), Organizing for Change"
+    },
+    {
+      "id": "clean-code-011",
+      "type": "matching",
+      "level": 1,
+      "question": "A C#-ban a név alakja is elárulja, mit nevez meg. Melyik név melyik programelemhez illik?",
+      "pairs": [
+        {
+          "left": "`Invoice`",
+          "right": "osztály"
+        },
+        {
+          "left": "`IPrintable`",
+          "right": "interfész"
+        },
+        {
+          "left": "`SendInvoice`",
+          "right": "metódus"
+        },
+        {
+          "left": "`hasDiscount`",
+          "right": "logikai változó"
+        },
+        {
+          "left": "`invoices`",
+          "right": "lista vagy más gyűjtemény"
+        }
+      ],
+      "explanation": "Osztály: főnév, nagy kezdőbetűvel. Metódus: igével kezdődik. Interfész: `I` betűvel. Logikai változó: állítás. Gyűjtemény: többes szám.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names",
+        "title": "Microsoft Learn: Identifier names"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names"
+    },
+    {
+      "id": "clean-code-012",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik név **félrevezető**, vagyis mond mást, mint amit a változó tárol?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<string> guestNames = LoadGuests();",
+          "Dictionary<int, string> roomList = LoadRooms();",
+          "int guestCount = guestNames.Count;",
+          "bool isFull = guestCount >= 40;"
+        ]
+      },
+      "options": [
+        {
+          "text": "`guestNames`",
+          "correct": false,
+          "why": "Többes számú főnév, és tényleg neveket tárol."
+        },
+        {
+          "text": "`roomList`",
+          "correct": true,
+          "why": "A neve listát ígér, pedig szótár: másképp kell keresni és bejárni. Jobb név: `roomsByNumber`."
+        },
+        {
+          "text": "`guestCount`",
+          "correct": false,
+          "why": "Darabszámot ígér, és azt is tárol."
+        },
+        {
+          "text": "`isFull`",
+          "correct": false,
+          "why": "Állítás, amely vagy igaz, vagy hamis, ahogy a típusa is."
+        }
+      ],
+      "explanation": "A félrevezető név rosszabb a semmitmondónál: az olvasó elhiszi, és rossz következtetést von le belőle.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.3"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 2. fejezet (Meaningful Names: Avoid Disinformation)"
+    },
+    {
+      "id": "clean-code-013",
+      "type": "single",
+      "level": 1,
+      "question": "Hol fogadható el az egybetűs változónév?",
+      "options": [
+        {
+          "text": "Egy osztály mezőjénél, ha megjegyzés áll fölötte.",
+          "correct": false,
+          "why": "A mezőt az osztály bármelyik metódusa használhatja, a megjegyzés pedig nem kíséri végig."
+        },
+        {
+          "text": "Egy metódus paraméterénél, ha a hívó tudja, mit ad át.",
+          "correct": false,
+          "why": "A metódus olvasója viszont nem tudja, és a szerkesztő híváskor is ezt az egy betűt mutatja."
+        },
+        {
+          "text": "Egy háromsoros `for` ciklus számlálójánál.",
+          "correct": true,
+          "why": "Az `i` bevett jelölés, és a jelentése néhány soron belül elfér a fejedben."
+        },
+        {
+          "text": "Egy hosszú metódus elején, ha a típusa egyértelmű.",
+          "correct": false,
+          "why": "A típus nem mondja el, mire való a változó, és húsz sorral lejjebb már az sem látszik."
+        }
+      ],
+      "explanation": "Minél nagyobb területen él egy változó, annál többet kell elmondania a nevének.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "2.3"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 2. fejezet (Meaningful Names: Avoid Mental Mapping)"
+    },
+    {
+      "id": "clean-code-014",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik metódusnak árulja el már a neve is, hogy egynél több feladata van?",
+      "options": [
+        {
+          "text": "`CalculateAverageTemperature`",
+          "correct": false,
+          "why": "Hosszú név, de egyetlen feladatot ír le."
+        },
+        {
+          "text": "`IsValidEmailAddress`",
+          "correct": false,
+          "why": "Egyetlen kérdésre ad igaz vagy hamis választ."
+        },
+        {
+          "text": "`PrintReceipt`",
+          "correct": false,
+          "why": "Egy dolga van: kiírja a nyugtát."
+        },
+        {
+          "text": "`ValidateAndSaveOrder`",
+          "correct": true,
+          "why": "Az „és” két feladatot köt össze: az ellenőrzést és a mentést. Külön metódusban mindkettő önállóan is használható."
+        }
+      ],
+      "explanation": "Egy metódus egy dolgot csináljon. Ha a pontos nevébe „és” kerül, érdemes kettőbe vágni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.1"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 3. fejezet (Functions: Do One Thing)"
+    },
+    {
+      "id": "clean-code-015",
+      "type": "single",
+      "level": 2,
+      "question": "A rendelés állapotát szöveg tárolja: `\"new\"`, `\"paid\"` vagy `\"sent\"`. Az egyik feltételbe `\"piad\"` került, és ez csak hetek múlva derült ki. Melyik megoldásnál jelezte volna a hibát már a fordító?",
+      "options": [
+        {
+          "text": "Ha az állapot felsorolás volna, például `OrderStatus.Paid`.",
+          "correct": true,
+          "why": "A felsorolásnak nincs `Piad` nevű értéke, ezért az elírás fordítási hiba."
+        },
+        {
+          "text": "Ha az állapot szám volna: 0, 1 és 2, megjegyzéssel mellette.",
+          "correct": false,
+          "why": "A rossz szám ugyanúgy lefordul, ráadásul még kevésbé olvasható."
+        },
+        {
+          "text": "Ha a program összehasonlítás előtt kisbetűssé tenné a szöveget.",
+          "correct": false,
+          "why": "A betűcsere kisbetűvel is betűcsere marad."
+        },
+        {
+          "text": "Ha a `switch` utasítás `default` ága hibaüzenetet írna ki.",
+          "correct": false,
+          "why": "Ez segít, de csak futás közben, és csak akkor, ha a program odáig eljut."
+        }
+      ],
+      "explanation": "Amit a típus kizár, azt nem kell ellenőrizni. Néhány rögzített lehetőséghez felsorolás (`enum`) való.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "11.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0117"
+    },
+    {
+      "id": "clean-code-016",
+      "type": "single",
+      "level": 1,
+      "question": "Hová kerüljön egy helyi változó létrehozása egy húszsoros metódusban?",
+      "options": [
+        {
+          "text": "A metódus elejére, az összes többi változóval együtt.",
+          "correct": false,
+          "why": "Régi szokás. Mire az olvasó odaér, ahol a változót használod, el is felejti, mi volt benne."
+        },
+        {
+          "text": "Az osztályba mezőnek, hogy minden metódus elérje.",
+          "correct": false,
+          "why": "Így bárki megváltoztathatja, és nehéz követni, mikor mi van benne."
+        },
+        {
+          "text": "Közvetlenül az első használata elé.",
+          "correct": true,
+          "why": "Ami összetartozik, az egymás mellett van, és a metódus eleje sem telik meg változókkal."
+        },
+        {
+          "text": "Bárhová, mert a program sebességét nem befolyásolja.",
+          "correct": false,
+          "why": "A sebességet nem, de a kódot emberek olvassák, és nekik számít."
+        }
+      ],
+      "explanation": "Tartsd egymás közelében, ami összetartozik: a változót a használatához, a hívott metódust a hívójához.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "2.3"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 5. fejezet (Formatting: Vertical Distance)"
+    },
+    {
+      "id": "clean-code-017",
+      "type": "single",
+      "level": 1,
+      "question": "Mire jó a metódus fölé írt dokumentációs megjegyzés (C#-ban `///`, Javában `/** … */`)?",
+      "options": [
+        {
+          "text": "A fordító ellenőrzi, hogy a kód azt csinálja-e, amit leír.",
+          "correct": false,
+          "why": "A fordító nem érti a szöveget. Ha a kód változik, a megjegyzést neked kell átírnod."
+        },
+        {
+          "text": "A szerkesztő a hívás helyén is megmutatja a szövegét.",
+          "correct": true,
+          "why": "Aki használja a metódust, annak nem kell megnyitnia: a leírás gépelés közben megjelenik."
+        },
+        {
+          "text": "A benne leírt példákat a fordító tesztként lefuttatja.",
+          "correct": false,
+          "why": "Tesztet külön kell írni, a megjegyzésből nem készül."
+        },
+        {
+          "text": "A szövege a program futásakor a naplófájlba kerül.",
+          "correct": false,
+          "why": "A megjegyzésnek futás közben nincs hatása."
+        }
+      ],
+      "explanation": "A dokumentációs megjegyzés annak szól, aki **használja** a metódust: mit ad vissza, mit vár, mikor dob kivételt.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/"
+    },
+    {
+      "id": "clean-code-018",
+      "type": "single",
+      "level": 1,
+      "question": "Egy program vendéglistát olvas fájlból, és kivételt dob, mert az egyik sorban nem szám áll az életkor helyén. Melyik üzenettel találod meg leghamarabb a hibát?",
+      "options": [
+        {
+          "text": "`Váratlan hiba történt a vendéglista beolvasása közben.`",
+          "correct": false,
+          "why": "Kiderül, mit csinált a program, de az nem, hogy hol és mi a baj."
+        },
+        {
+          "text": "`A fájl hibás adatot tartalmaz, javítsd ki, és próbáld újra!`",
+          "correct": false,
+          "why": "Azt kéri, hogy javítsd ki, de nem mondja meg, mit."
+        },
+        {
+          "text": "`guests.csv, 42. sor: az életkor nem szám: „x7”`",
+          "correct": true,
+          "why": "Megvan a fájl, a sor, a mező és a hibás érték: rögtön oda tudsz ugrani."
+        },
+        {
+          "text": "`FormatException: a szöveg formátuma nem megfelelő.`",
+          "correct": false,
+          "why": "A hiba fajtája kiderül, a helye és a hibás adat nem."
+        }
+      ],
+      "explanation": "A jó hibaüzenet megmondja, **hol** történt a hiba, **mi** a baj, és melyik **érték** okozta.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "10.2"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions"
+    },
+    {
+      "id": "clean-code-019",
+      "type": "single",
+      "level": 1,
+      "question": "Egy teszt elbukik, és a listában csak a neve látszik. Melyik név mondja meg a legtöbbet?",
+      "options": [
+        {
+          "text": "`Withdraw_MoreThanBalance_Throws`",
+          "correct": true,
+          "why": "Kiderül belőle a metódus, a helyzet és az elvárt eredmény."
+        },
+        {
+          "text": "`TestAllAccountClassMethodsTogether`",
+          "correct": false,
+          "why": "Hosszú, de nem derül ki belőle, melyik eset romlott el."
+        },
+        {
+          "text": "`WithdrawShouldAlwaysWorkCorrectly`",
+          "correct": false,
+          "why": "A „helyesen működik” nem mondja meg, mi volt az elvárt eredmény."
+        },
+        {
+          "text": "`WithdrawTest2`",
+          "correct": false,
+          "why": "A sorszámból nem lehet tudni, mit ellenőriz."
+        }
+      ],
+      "explanation": "A teszt neve is dokumentáció: mit hívsz, milyen helyzetben, és mit vársz tőle.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+        "title": "Microsoft Learn: Best practices for writing unit tests"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+    },
+    {
+      "id": "clean-code-020",
+      "type": "matching",
+      "level": 1,
+      "question": "A SOLID öt tervezési elv kezdőbetűiből áll. Melyik elv mit mond ki?",
+      "pairs": [
+        {
+          "left": "**S**: egyetlen felelősség",
+          "right": "egy osztálynak egyetlen oka legyen a változásra"
+        },
+        {
+          "left": "**O**: nyílt–zárt",
+          "right": "bővíteni új kóddal lehessen, a régi átírása nélkül"
+        },
+        {
+          "left": "**L**: Liskov-féle helyettesítés",
+          "right": "a leszármazott mindenhol megállja a helyét, ahol az őse"
+        },
+        {
+          "left": "**I**: az interfészek szétválasztása",
+          "right": "senkinek ne kelljen olyan metódust megírnia, amely nem az ő dolga"
+        },
+        {
+          "left": "**D**: a függőség megfordítása",
+          "right": "a kód szerződésre épüljön, ne konkrét osztályra"
+        }
+      ],
+      "explanation": "Az öt elv közös célja, hogy egy változás minél kevesebb osztályt érintsen.",
+      "learnMore": {
+        "url": "https://en.wikipedia.org/wiki/SOLID",
+        "title": "Wikipedia: SOLID (angolul)"
+      },
+      "checkedAt": "Robert C. Martin: Clean Architecture, III. rész; https://en.wikipedia.org/wiki/SOLID"
+    },
+    {
+      "id": "clean-code-021",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik szakszó mit jelent?",
+      "pairs": [
+        {
+          "left": "technikai adósság",
+          "right": "a gyors, de rossz megoldás ára: később minden módosítás lassabb"
+        },
+        {
+          "left": "mellékhatás",
+          "right": "a metódus a visszaadott értéken kívül mást is megváltoztat"
+        },
+        {
+          "left": "kohézió",
+          "right": "mennyire tartoznak össze az egy osztályba tett dolgok"
+        },
+        {
+          "left": "csatolás",
+          "right": "mennyire függ két osztály egymás részleteitől"
+        }
+      ],
+      "extra": [
+        "mennyi memóriát foglal a program futás közben"
+      ],
+      "explanation": "A cél az erős kohézió és a laza csatolás: ami összetartozik, legyen együtt, a többi tudjon minél kevesebbet egymásról.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/patterns-in-practice-cohesion-and-coupling",
+        "title": "MSDN Magazine: Cohesion and Coupling"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 10. fejezet (Classes: Cohesion); https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/patterns-in-practice-cohesion-and-coupling"
+    },
+    {
+      "id": "clean-code-022",
+      "type": "single",
+      "level": 1,
+      "question": "A fejlesztői környezet jelzi, hogy az osztályod egyik privát metódusának egyetlen hívása sincs. Mi legyen vele?",
+      "options": [
+        {
+          "text": "Tedd megjegyzésbe, hátha később még jól jön valakinek.",
+          "correct": false,
+          "why": "A kikommentelt kód csak zavarja az olvasót, és senki sem meri majd kitörölni."
+        },
+        {
+          "text": "Töröld ki: a verziókezelőből szükség esetén visszahozható.",
+          "correct": true,
+          "why": "A nem használt kódot is el kell olvasni és karban kell tartani, pedig nem csinál semmit."
+        },
+        {
+          "text": "Hagyd a helyén, mert ami nem fut le, az nem is zavar senkit.",
+          "correct": false,
+          "why": "Az olvasó nem tudja, hogy nem fut le, és időt tölt a megértésével."
+        },
+        {
+          "text": "Nevezd át `OldCalculate` névre, hogy látszódjon a kora.",
+          "correct": false,
+          "why": "Ettől még ott marad, és a neve sem mondja meg, törölhető-e."
+        }
+      ],
+      "explanation": "A nem használt kód (dead code) neve halott kód. A verziókezelő megőrzi, a programban nincs helye.",
+      "learnMore": {
+        "url": "https://refactoring.com/catalog/",
+        "title": "Refactoring: Catalog of Refactorings"
+      },
+      "checkedAt": "https://refactoring.com/catalog/ (Remove Dead Code)"
+    },
+    {
+      "id": "clean-code-023",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik bonyolult kódrészlet melyik egyszerűvel egyenértékű?",
+      "pairs": [
+        {
+          "left": "`if (isOpen == true)`",
+          "right": "`if (isOpen)`"
+        },
+        {
+          "left": "`if (isOpen == false)`",
+          "right": "`if (!isOpen)`"
+        },
+        {
+          "left": "`if (a > b) { return true; } return false;`",
+          "right": "`return a > b;`"
+        },
+        {
+          "left": "`if (a > b) { return a; } return b;`",
+          "right": "`return Math.Max(a, b);`"
+        }
+      ],
+      "extra": [
+        "`return a < b;`"
+      ],
+      "explanation": "Egy összehasonlítás eredménye már logikai érték: nem kell külön igazzal vagy hamissal összevetni, és `if` nélkül is visszaadható.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "2.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-024",
+      "type": "single",
+      "level": 1,
+      "question": "Mit vizsgál egy statikus kódelemző (linter)?",
+      "options": [
+        {
+          "text": "A futó programot: megméri, melyik metódus mennyi ideig tart.",
+          "correct": false,
+          "why": "Ezt a teljesítménymérő (profiler) végzi, futás közben."
+        },
+        {
+          "text": "A forráskódot, a program elindítása nélkül.",
+          "correct": true,
+          "why": "Szabályok alapján keres gyanús részeket: nem használt változót, elnyelt kivételt, szokatlan nevet."
+        },
+        {
+          "text": "A verziókezelő történetét: melyik módosítás okozta a hibát.",
+          "correct": false,
+          "why": "A történetben a verziókezelő saját parancsaival lehet keresni."
+        },
+        {
+          "text": "A tesztek eredményét, és jelenti, melyik nem sikerült.",
+          "correct": false,
+          "why": "Ez a tesztfuttató dolga, és ahhoz a programot futtatni kell."
+        }
+      ],
+      "explanation": "A statikus elemzés gyors és olcsó: a gépies hibákat megtalálja, így az emberi átnézésnek a lényeg marad.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/overview",
+        "title": "Microsoft Learn: Code analysis"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/overview"
+    },
+    {
+      "id": "clean-code-025",
+      "type": "multiple",
+      "level": 1,
+      "question": "Egy programban többször összekeverték a másodpercet az ezredmásodperccel. Melyik név előzi meg ezt a tévedést? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`timeoutMs`",
+          "correct": true,
+          "why": "Az `Ms` ezredmásodpercet (millisecond) jelent, a hívó tudja, mit adjon meg."
+        },
+        {
+          "text": "`delaySeconds`",
+          "correct": true,
+          "why": "A név kimondja, hogy másodpercről van szó."
+        },
+        {
+          "text": "`maxDelay`",
+          "correct": false,
+          "why": "Azt elárulja, hogy felső határ, de a mértékegységet nem."
+        },
+        {
+          "text": "`timeoutInt`",
+          "correct": false,
+          "why": "A típust ismétli meg, amelyet a fordító is tud, a mértékegységet nem."
+        },
+        {
+          "text": "`waitingTime`",
+          "correct": false,
+          "why": "Szép név, de egy `5` értékről nem derül ki, mennyi idő."
+        }
+      ],
+      "explanation": "Ami a típusból nem derül ki (mértékegység, pénznem), az kerüljön a névbe.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.3"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 2. fejezet (Meaningful Names)"
+    },
+    {
+      "id": "clean-code-026",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mit tud magától rendbe tenni egy automatikus kódformázó? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "a rossz behúzásokat",
+          "correct": true,
+          "why": "A behúzás a kód szerkezetéből kiszámítható."
+        },
+        {
+          "text": "a hiányzó vagy fölösleges szóközöket",
+          "correct": true,
+          "why": "Ezek szabály szerint pótolhatók vagy törölhetők, a működés nem változik."
+        },
+        {
+          "text": "a kapcsos zárójelek helyét",
+          "correct": true,
+          "why": "Hogy külön sorba kerülnek-e, az a csapat beállítása, a formázó követi."
+        },
+        {
+          "text": "a semmitmondó változóneveket",
+          "correct": false,
+          "why": "Ahhoz érteni kellene, mire való a változó. Az átnevezést neked kell kezdeményezned."
+        },
+        {
+          "text": "a több helyen megismételt számításokat",
+          "correct": false,
+          "why": "A közös metódus kiemelése tervezési döntés, nem formázás."
+        }
+      ],
+      "explanation": "A formázást bízd a gépre, közös beállításokkal: így a kódátnézésen a tartalomról lehet beszélni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "1.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/code-style-rule-options"
+    },
+    {
+      "id": "clean-code-027",
+      "type": "single",
+      "level": 2,
+      "question": "Mindhárom metódus azonosító alapján tölt be egy elemet az adatbázisból. Mi a baj az elnevezésükkel?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Customer GetCustomer(int id)",
+          "Order FetchOrder(int id)",
+          "Invoice RetrieveInvoice(int id)"
+        ]
+      },
+      "options": [
+        {
+          "text": "Ugyanarra a műveletre három különböző igét használnak.",
+          "correct": true,
+          "why": "Az olvasó joggal hiszi, hogy a három ige három különböző dolgot jelent, és keresni kezdi a különbséget."
+        },
+        {
+          "text": "Az `id` paraméter neve túl rövid, nem derül ki, mire való.",
+          "correct": false,
+          "why": "Az `id` bevett rövidítés, és a metódus neve megmondja, minek az azonosítója."
+        },
+        {
+          "text": "Nem derül ki belőlük, hogy adatbázisból töltik az adatot.",
+          "correct": false,
+          "why": "A hívónak ezt nem is kell tudnia: így később máshonnan is jöhet az adat."
+        },
+        {
+          "text": "Mindegyik végén ott a típus neve, pedig az fölösleges.",
+          "correct": false,
+          "why": "A típus neve itt azt mondja el, mit tölt be a metódus; nélküle három egyforma név maradna."
+        }
+      ],
+      "explanation": "Egy fogalomhoz egy szó tartozzon az egész programban. Mindegy, hogy `Get` vagy `Fetch`, csak mindig ugyanaz legyen.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.3"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 2. fejezet (Meaningful Names: Pick One Word per Concept)"
+    },
+    {
+      "id": "clean-code-028",
+      "type": "single",
+      "level": 2,
+      "question": "A hívás második paramétere azt mondja meg, legyen-e fejléc a jegyen. Melyik átalakítás teszi a hívást a legolvashatóbbá?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "PrintTicket(ticket, true);"
+        ]
+      },
+      "options": [
+        {
+          "text": "A paraméter neve a metódus fejében `isTrue` lesz.",
+          "correct": false,
+          "why": "A hívás helyén továbbra is csak `true` látszik, és a név sem mond semmit."
+        },
+        {
+          "text": "A `true` helyett `1`, a `false` helyett `0` lesz az érték.",
+          "correct": false,
+          "why": "A szám még kevesebbet árul el, mint az igaz és a hamis."
+        },
+        {
+          "text": "A logikai paraméter az első helyre kerül, a jegy elé.",
+          "correct": false,
+          "why": "A sorrendtől nem derül ki, mit jelent az igaz érték."
+        },
+        {
+          "text": "Két metódus lesz: `PrintTicket` és `PrintTicketWithHeader`.",
+          "correct": true,
+          "why": "A név mondja meg, mi történik, nem egy jelentés nélküli igaz vagy hamis."
+        }
+      ],
+      "explanation": "A logikai kapcsoló (flag argument) azt jelzi, hogy a metódus kétféle dolgot csinál. Két beszédes nevű metódus mindkét hívást érthetővé teszi.",
+      "learnMore": {
+        "url": "https://martinfowler.com/bliki/FlagArgument.html",
+        "title": "Martin Fowler: Flag Argument"
+      },
+      "checkedAt": "https://martinfowler.com/bliki/FlagArgument.html"
+    },
+    {
+      "id": "clean-code-029",
+      "type": "single",
+      "level": 2,
+      "question": "A feltételt korai kilépésre írod át: a metódus elején álló `if` lépjen ki `return` utasítással, ha a látogató nem mehet be. Melyik feltétel kerül bele?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "if (age >= 18 && hasTicket)",
+          "{",
+          "    Enter();",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`age < 18 && !hasTicket`",
+          "correct": false,
+          "why": "Ez csak akkor lép ki, ha mindkét baj fennáll: a jegy nélküli felnőtt bejutna."
+        },
+        {
+          "text": "`age <= 18 || !hasTicket`",
+          "correct": false,
+          "why": "A 18 éves, jegyes látogatót is kizárja, pedig ő eddig bemehetett."
+        },
+        {
+          "text": "`age < 18 || !hasTicket`",
+          "correct": true,
+          "why": "Az „és” tagadása „vagy”, és mindkét rész az ellentétére fordul."
+        },
+        {
+          "text": "`age < 18 || hasTicket`",
+          "correct": false,
+          "why": "Az életkor feltétele megfordult, a jegyé nem: éppen a jegyeseket küldi el."
+        }
+      ],
+      "explanation": "Összetett feltétel tagadásakor az `&&` helyére `||` kerül, és minden rész az ellentétére változik (De Morgan-azonosság).",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "7.7"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); minden életkorra 0-tól 40-ig, jeggyel és jegy nélkül"
+    },
+    {
+      "id": "clean-code-030",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "int stock = 5;",
+          "if (stock < 3)",
+          "    Console.Write(\"rendelni \");",
+          "    stock = 20;",
+          "Console.WriteLine(stock);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`5`",
+          "correct": false,
+          "why": "A behúzás ezt sugallja, de kapcsos zárójel nélkül csak az első utasítás tartozik az `if` alá."
+        },
+        {
+          "text": "`20`",
+          "correct": true,
+          "why": "Az értékadás már nem része az `if` utasításnak, ezért mindig lefut."
+        },
+        {
+          "text": "`rendelni 20`",
+          "correct": false,
+          "why": "A kiírás az `if` alá tartozik, a feltétel pedig hamis."
+        },
+        {
+          "text": "Semmit, mert a hiányzó kapcsos zárójel fordítási hiba.",
+          "correct": false,
+          "why": "Egyetlen utasításnál elhagyható, éppen ezért csúszik be könnyen ez a hiba."
+        }
+      ],
+      "explanation": "A C# a behúzást nem veszi figyelembe, az olvasó viszont igen. Ezért ír sok csapat egyetlen utasítás köré is kapcsos zárójelet.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "1.6"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-031",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik átalakítás után lesz **fölösleges** a megjegyzés?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "// hétköznap a nyugdíjasok és a diákok kedvezményt kapnak",
+          "if ((age >= 65 || isStudent)",
+          "    && day != DayOfWeek.Saturday && day != DayOfWeek.Sunday)",
+          "{",
+          "    price = price / 2;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A feltétel minden része külön sorba kerül, egymás alá.",
+          "correct": false,
+          "why": "Könnyebb végigolvasni, de továbbra is ki kell találni, mit jelent az egész."
+        },
+        {
+          "text": "A `65` helyére a `RetirementAge` nevű konstans kerül.",
+          "correct": false,
+          "why": "Hasznos lépés, de a feltétel egészének a jelentését nem mondja el."
+        },
+        {
+          "text": "Az `if` helyére egy feltételes operátor (`? :`) kerül.",
+          "correct": false,
+          "why": "Rövidebb lesz, de nem érthetőbb."
+        },
+        {
+          "text": "A feltételből `HasWeekdayDiscount` nevű metódus lesz.",
+          "correct": true,
+          "why": "A név ugyanazt mondja el, mint a megjegyzés, és a kóddal együtt változik."
+        }
+      ],
+      "explanation": "Ha megjegyzést írnál egy kódrészlet fölé, előbb nézd meg, nem lehetne-e belőle egy metódus neve.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.1"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 4. fejezet (Comments: Explain Yourself in Code)"
+    },
+    {
+      "id": "clean-code-032",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik metódus ad **mindig** ugyanarra a bemenetre ugyanolyan választ? Jelöld be az összeset!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "int Double(int n) => n * 2;",
+          "int Roll(int sides) => Random.Shared.Next(1, sides + 1);",
+          "bool IsLong(string text) => text.Length > 20;",
+          "int NextId(int step) => lastId += step;",
+          "int AgeOf(int birthYear) => DateTime.Today.Year - birthYear;"
+        ]
+      },
+      "options": [
+        {
+          "text": "`Double`",
+          "correct": true,
+          "why": "Csak a paraméteréből számol, semmi mást nem olvas és nem módosít."
+        },
+        {
+          "text": "`Roll`",
+          "correct": false,
+          "why": "Véletlen számot ad, ezért minden hívásnál más lehet az eredmény."
+        },
+        {
+          "text": "`IsLong`",
+          "correct": true,
+          "why": "A szöveg hosszán kívül semmitől sem függ."
+        },
+        {
+          "text": "`NextId`",
+          "correct": false,
+          "why": "A `lastId` mezőtől függ, és minden hívás meg is változtatja azt."
+        },
+        {
+          "text": "`AgeOf`",
+          "correct": false,
+          "why": "A mai dátumtól függ: jövőre ugyanarra az évszámra mást ad."
+        }
+      ],
+      "explanation": "Az ilyen metódus neve tiszta függvény (pure function). Ezt a legkönnyebb megérteni és tesztelni: nem kell hozzá előkészíteni semmit.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "25.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-033",
+      "type": "single",
+      "level": 2,
+      "question": "A `FindFreeRooms` most `null` értéket ad vissza, ha nincs szabad szoba, és ilyenkor a program leáll. Mi a legjobb javítás?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<Room> rooms = FindFreeRooms(date);",
+          "foreach (Room room in rooms)",
+          "{",
+          "    Console.WriteLine(room.Name);",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Minden hívója vizsgálja meg az eredményt a ciklus előtt.",
+          "correct": false,
+          "why": "Működik, de mindenhol meg kell írni, és elég egyszer elfelejteni."
+        },
+        {
+          "text": "Minden hívója tegye `try` és `catch` közé a ciklust.",
+          "correct": false,
+          "why": "A szoba hiánya nem kivételes hiba, és a `catch` más hibát is elrejthet."
+        },
+        {
+          "text": "A metódus adjon vissza egy „nincs szoba” nevű elemet.",
+          "correct": false,
+          "why": "Ez nem szoba: a hívó megszámolná, kiírná, és talán le is foglalná."
+        },
+        {
+          "text": "A metódus a `null` helyett adjon vissza üres listát.",
+          "correct": true,
+          "why": "Az üres listán a `foreach` egyszer sem fut le, a hívónak semmit sem kell vizsgálnia."
+        }
+      ],
+      "explanation": "Gyűjteményt visszaadó metódusnál a „nincs találat” jele az üres gyűjtemény, ne a `null`.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); null esetén NullReferenceException; Robert C. Martin: Clean Code, 7. fejezet (Error Handling: Don’t Return Null)"
+    },
+    {
+      "id": "clean-code-034",
+      "type": "single",
+      "level": 2,
+      "question": "Egy konzolos program életkort kér be, és a felhasználók gyakran írnak be betűt. Melyik megoldás illik ehhez a legjobban?",
+      "options": [
+        {
+          "text": "`int.Parse`, és ha kivétel jön, az életkor legyen 0.",
+          "correct": false,
+          "why": "A 0 érvényes számnak látszik, és a hibás adat továbbmegy a programban."
+        },
+        {
+          "text": "`int.Parse`, és ha kivétel jön, a program álljon le.",
+          "correct": false,
+          "why": "Egy elgépelés miatt a felhasználó mindent elveszítene, amit addig beírt."
+        },
+        {
+          "text": "`int.TryParse`, és ha hamisat ad, a program kérdezzen újra.",
+          "correct": true,
+          "why": "Az elgépelés várható eset: egy `if` kezeli, kivétel nélkül."
+        },
+        {
+          "text": "`int.TryParse`, és a visszaadott értékkel nem kell törődni.",
+          "correct": false,
+          "why": "Hibás bemenetnél az eredmény 0 lesz, és senki sem veszi észre."
+        }
+      ],
+      "explanation": "A kivétel a váratlan helyzeteké. Ami naponta előfordul, azt feltétellel kezeld.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "1.6"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions"
+    },
+    {
+      "id": "clean-code-035",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik helyzetben melyik válasz illik a legjobban?",
+      "pairs": [
+        {
+          "left": "a keresett vendég nincs a listában, és ez gyakran előfordul",
+          "right": "olyan visszatérési érték, amelyből kiderül, hogy nincs találat"
+        },
+        {
+          "left": "a metódus negatív árat kapott, pedig a hívónak ügyelnie kellett volna rá",
+          "right": "kivétel dobása, amely megnevezi a hibás paramétert"
+        },
+        {
+          "left": "induláskor hiányzik a kötelező beállításfájl",
+          "right": "érthető üzenet, és a program leáll"
+        },
+        {
+          "left": "egy hálózati kérésre időben nem jött válasz",
+          "right": "néhány újrapróbálás, csak utána hibajelzés"
+        }
+      ],
+      "extra": [
+        "üres `catch` blokk, hogy a program biztosan fusson tovább"
+      ],
+      "explanation": "Előbb döntsd el, mi történt: várható eset, a hívó hibája vagy a környezeté. Ebből következik, ki tud vele mit kezdeni.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions",
+        "title": "Microsoft Learn: Best practices for exceptions"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions"
+    },
+    {
+      "id": "clean-code-036",
+      "type": "single",
+      "level": 2,
+      "question": "A `WriteReport` néha kivételt dob, és ilyenkor a fájl nyitva marad. Melyik módosítás biztosítja, hogy mindig bezáruljon?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "StreamWriter writer = new(\"report.txt\");",
+          "WriteReport(writer);",
+          "writer.Close();"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `Close` elé egy `if (writer != null)` feltétel kerül.",
+          "correct": false,
+          "why": "A kivétel miatt a program ehhez a sorhoz el sem jut."
+        },
+        {
+          "text": "A megnyitás és az írás `using` blokkba kerül.",
+          "correct": true,
+          "why": "A `using` a blokk végén akkor is bezárja a fájlt, ha közben kivétel történt."
+        },
+        {
+          "text": "A `Close` hívás a `WriteReport` elé kerül.",
+          "correct": false,
+          "why": "Lezárt fájlba már nem lehet írni, így minden írás hibás lenne."
+        },
+        {
+          "text": "A `Close` hívásból kettő lesz, egymás alatt.",
+          "correct": false,
+          "why": "Ha a program az elsőig nem jut el, a másodikig sem."
+        }
+      ],
+      "explanation": "Amit megnyitsz, azt hiba esetén is be kell zárni. C#-ban erre való a `using`, Javában a *try-with-resources*.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "9.6"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "A program negyven helyen közvetlenül hívja egy fizetési szolgáltató csomagját. A hívásokat egy saját `PaymentGateway` osztály mögé teszitek. Mit nyertek vele? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "Ha szolgáltatót váltotok, elég egyetlen osztályt átírni.",
+          "correct": true,
+          "why": "A többi kód csak a saját osztályt ismeri, a csomagot nem."
+        },
+        {
+          "text": "A program többi része a saját fogalmaitokat használhatja.",
+          "correct": true,
+          "why": "A burkoló metódusai a ti feladatotokhoz illő nevet kapnak, nem a csomagét."
+        },
+        {
+          "text": "A csomag hibái nem okozhatnak többé gondot a programban.",
+          "correct": false,
+          "why": "A hibák ugyanúgy megtörténnek, de már egy helyen lehet kezelni őket."
+        },
+        {
+          "text": "A fizetés gyorsabb lesz, mert kevesebb hívás történik.",
+          "correct": false,
+          "why": "Eggyel több hívás történik, nem kevesebb; a különbség elhanyagolható."
+        },
+        {
+          "text": "A csomag frissítéseit többé nem kell követni.",
+          "correct": false,
+          "why": "A csomag a program része marad, a biztonsági javításai is kellenek."
+        }
+      ],
+      "explanation": "A külső kód határát érdemes egy helyen tartani: így a változása is csak ott okoz munkát.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.4"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 8. fejezet (Boundaries)"
+    },
+    {
+      "id": "clean-code-038",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy számlázó programban minden osztálynak egyetlen felelőssége van. Melyik feladat melyik osztályé?",
+      "pairs": [
+        {
+          "left": "a tételekből kiszámolja a végösszeget",
+          "right": "`Invoice`"
+        },
+        {
+          "left": "adatbázisba menti a számlát, és visszatölti onnan",
+          "right": "`InvoiceRepository`"
+        },
+        {
+          "left": "nyomtatható oldalakra tördeli a számlát",
+          "right": "`InvoicePrinter`"
+        },
+        {
+          "left": "elküldi a számlát a vevőnek",
+          "right": "`InvoiceMailer`"
+        }
+      ],
+      "extra": [
+        "`InvoiceManager`"
+      ],
+      "explanation": "A számolás szabálya, az adatbázis, a nyomtatás és a levelezés más-más okból változik, ezért külön osztály a helyük. A „Manager” név semmit sem ígér, ezért minden belefér.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "25.2"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+    },
+    {
+      "id": "clean-code-039",
+      "type": "matching",
+      "level": 2,
+      "question": "Az ismétlődő kódproblémáknak nevük is van. Melyik név mit takar?",
+      "pairs": [
+        {
+          "left": "duplikált kód (*duplicated code*)",
+          "right": "ugyanaz a részlet majdnem szó szerint több helyen is megvan"
+        },
+        {
+          "left": "mindentudó osztály (*god class*)",
+          "right": "egyetlen osztály végez szinte mindent, a többi csak adatot tart"
+        },
+        {
+          "left": "sörétes módosítás (*shotgun surgery*)",
+          "right": "egyetlen új igény miatt sok osztályba kell egy kicsit belenyúlni"
+        },
+        {
+          "left": "irigy metódus (*feature envy*)",
+          "right": "a metódus egy másik osztály adataival többet foglalkozik, mint a sajátjaival"
+        }
+      ],
+      "extra": [
+        "a program ugyanarra a bemenetre néha hibás eredményt ad"
+      ],
+      "explanation": "A kódszag (code smell) nem hiba, a program működik tőle. Arra figyelmeztet, hogy a módosítás itt drága lesz.",
+      "learnMore": {
+        "url": "https://martinfowler.com/bliki/CodeSmell.html",
+        "title": "Martin Fowler: Code Smell"
+      },
+      "checkedAt": "https://refactoring.com/catalog/; Martin Fowler: Refactoring, 3. fejezet"
+    },
+    {
+      "id": "clean-code-040",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik átalakítás szünteti meg a probléma **okát**?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "interface IMachine { void Print(); void Scan(); void Fax(); }",
+          "",
+          "class SimplePrinter : IMachine",
+          "{",
+          "    public void Print() { /* … */ }",
+          "    public void Scan() => throw new NotSupportedException();",
+          "    public void Fax() => throw new NotSupportedException();",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A két kivétel helyett üres marad a metódusok törzse.",
+          "correct": false,
+          "why": "Rosszabb lesz: a hívó azt hiszi, hogy a beolvasás megtörtént."
+        },
+        {
+          "text": "Három interfész lesz: `IPrinter`, `IScanner` és `IFax`.",
+          "correct": true,
+          "why": "A nyomtató csak azt vállalja, amit tud, és a hívó sem kérhet tőle mást."
+        },
+        {
+          "text": "Az `IMachine` absztrakt osztály lesz, ugyanezzel a három metódussal.",
+          "correct": false,
+          "why": "A nyomtatónak ugyanúgy meg kellene írnia azt is, amit nem tud."
+        },
+        {
+          "text": "Az osztály fölé megjegyzés kerül: csak nyomtatni tud.",
+          "correct": false,
+          "why": "A megjegyzést a fordító nem ellenőrzi, a hibás hívás továbbra is lefordul."
+        }
+      ],
+      "explanation": "Az interfészek szétválasztása: több kis szerződés jobb egy nagynál, amelynek a fele nem teljesíthető.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-041",
+      "type": "single",
+      "level": 3,
+      "question": "A program húsz helyen kéri le így a várost. Később a cím a vevőtől átkerül a rendeléshez, és mind a húsz sort át kell írni. Mi előzte volna ezt meg?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "string city = order.Customer.Address.City;"
+        ]
+      },
+      "options": [
+        {
+          "text": "Ha a rendelésnek lett volna egy saját `ShippingCity` tulajdonsága.",
+          "correct": true,
+          "why": "Akkor csak a rendelés tudta volna, hol a cím, és csak ezt az egy tulajdonságot kellett volna átírni."
+        },
+        {
+          "text": "Ha minden hely előbb külön változóba tette volna a `Customer` értékét.",
+          "correct": false,
+          "why": "Több sor lesz belőle, de mind a húsz hely ugyanúgy ismeri a szerkezetet."
+        },
+        {
+          "text": "Ha a pontok helyett mindenhol `?.` állt volna a sorban.",
+          "correct": false,
+          "why": "Ez a `null` értékek ellen véd, a szerkezet változása ellen nem."
+        },
+        {
+          "text": "Ha az `Address` osztály minden adata nyilvános mező lett volna.",
+          "correct": false,
+          "why": "Attól csak még több hely függne a cím belső felépítésétől."
+        }
+      ],
+      "explanation": "Csak a közvetlen szomszédaiddal beszélj (Demeter törvénye): attól kérd az adatot, akivel dolgozol, ne járd végig a belső szerkezetét.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/patterns-in-practice-cohesion-and-coupling",
+        "title": "MSDN Magazine: Cohesion and Coupling"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/patterns-in-practice-cohesion-and-coupling"
+    },
+    {
+      "id": "clean-code-042",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik hívásról derül ki a metódus megnyitása nélkül is, mit csinál? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`booking.Cancel();`",
+          "correct": true,
+          "why": "Tárgy és ige együtt: a foglalás lemondása."
+        },
+        {
+          "text": "`Resize(width: 800, height: 600);`",
+          "correct": true,
+          "why": "A paraméterek neve a hívásban is látszik, így nem lehet felcserélni őket."
+        },
+        {
+          "text": "`basket.RemoveExpiredItems();`",
+          "correct": true,
+          "why": "A név megmondja, honnan és mit töröl."
+        },
+        {
+          "text": "`Rent(\"Kajak\", 2, 3);`",
+          "correct": false,
+          "why": "Két kajakot három napra, vagy hármat kettőre? A hívásból nem derül ki."
+        },
+        {
+          "text": "`Handle(data, 3, false);`",
+          "correct": false,
+          "why": "Sem az ige, sem az adat, sem a két paraméter nem mond semmit."
+        }
+      ],
+      "explanation": "A kódot sokkal többször olvassuk, mint írjuk. A jó hívás mondatként olvasható.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.1"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 3. fejezet (Functions)"
+    },
+    {
+      "id": "clean-code-043",
+      "type": "single",
+      "level": 2,
+      "question": "Egy program lassú. Valaki az egyik ciklust nehezen olvasható, de szerinte gyorsabb kódra cserélné. Mi legyen az első lépés?",
+      "options": [
+        {
+          "text": "Lecserélni, mert a felhasználónak a sebesség a legfontosabb.",
+          "correct": false,
+          "why": "Lehet, hogy a futásidő századrésze telik itt: az olvashatóság elveszne, a program lassú maradna."
+        },
+        {
+          "text": "Lecserélni, és megjegyzésben elmagyarázni a trükköt.",
+          "correct": false,
+          "why": "A megjegyzés csak akkor kell, ha a mérés igazolja, hogy érdemes volt."
+        },
+        {
+          "text": "Elvetni, mert a tiszta kódban nincs helye gyorsításnak.",
+          "correct": false,
+          "why": "Van helye, de ott, ahol a mérés szerint számít."
+        },
+        {
+          "text": "Megmérni, tényleg ez a ciklus lassítja-e a programot.",
+          "correct": true,
+          "why": "A lassú részt ritkán lehet megérzésből eltalálni, a mérés viszont megmutatja."
+        }
+      ],
+      "explanation": "Előbb legyen helyes és olvasható, azután mérj, és csak a mérés szerint lassú részt gyorsítsd.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "27.1"
+      },
+      "checkedAt": "Martin Fowler: Refactoring, 2. fejezet (Refactoring and Performance)"
+    },
+    {
+      "id": "clean-code-044",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik változat csinálja **pontosan ugyanezt**, ismétlés nélkül?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "if (isMember)",
+          "{",
+          "    total = total * 0.9m;",
+          "    Print(total);",
+          "}",
+          "else",
+          "{",
+          "    Print(total);",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`Print(total); if (isMember) { total = total * 0.9m; }`",
+          "correct": false,
+          "why": "A tag is a kedvezmény nélküli árat látná, mert a kiírás megelőzi a számítást."
+        },
+        {
+          "text": "`if (isMember) { total = total * 0.9m; } Print(total);`",
+          "correct": true,
+          "why": "A kiírás mindkét ágban az utolsó lépés volt, ezért az elágazás mögé kerülhet."
+        },
+        {
+          "text": "`if (isMember) { total = total * 0.9m; } else { Print(total); }`",
+          "correct": false,
+          "why": "A tagoknál elmaradna a kiírás."
+        },
+        {
+          "text": "`if (isMember) { total = total * 0.9m; Print(total); } Print(total);`",
+          "correct": false,
+          "why": "A tagoknál kétszer jelenne meg az ár."
+        }
+      ],
+      "explanation": "Ami mindkét ág végén megvan, az kiemelhető az elágazás mögé. Ami az elején van, csak akkor kerülhet elé, ha a feltételt nem befolyásolja.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "2.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-045",
+      "type": "multiple",
+      "level": 3,
+      "question": "A Liskov-elv szerint a leszármazott mindenhol használható, ahol az ősosztálya. Melyik leszármazott **szegi meg** ezt? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`Penguin : Bird`, amelynek a `Fly` metódusa kivételt dob",
+          "correct": true,
+          "why": "Aki madarakat röptet, annál a pingvin leállítja a programot."
+        },
+        {
+          "text": "`Square : Rectangle`, amelynek a `Width` beállítása a `Height` értékét is átírja",
+          "correct": true,
+          "why": "Aki egy téglalap szélességét állítja, nem számít rá, hogy a magassága is megváltozik."
+        },
+        {
+          "text": "`GiftAccount : Account`, amelynek a `Deposit` metódusa szó nélkül nem csinál semmit",
+          "correct": true,
+          "why": "A hívó azt hiszi, hogy a befizetés megtörtént."
+        },
+        {
+          "text": "`FileLogger : Logger`, amely a képernyő helyett fájlba írja az üzenetet",
+          "correct": false,
+          "why": "A naplózó azt ígéri, hogy rögzíti az üzenetet; ezt a leszármazott is teljesíti, csak másképp."
+        },
+        {
+          "text": "`Circle : Shape`, amely más képlettel számolja a területét, mint a többi alakzat",
+          "correct": false,
+          "why": "Éppen erre való a felülírás: az ígéret (a terület) ugyanaz, csak a kiszámítása más."
+        }
+      ],
+      "explanation": "A leszármazott másképp is teljesítheti az ős ígéretét, de nem szegheti meg. A kivétel és a szó nélkül elmaradó művelet szegés.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "22.4"
+      },
+      "checkedAt": "Robert C. Martin: Clean Architecture, 9. fejezet (LSP)"
+    },
+    {
+      "id": "clean-code-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Melyik helyzet melyik SOLID-elvet sérti?",
+      "pairs": [
+        {
+          "left": "Az `Order` osztály árat számol, adatbázisba ment, és levelet is küld.",
+          "right": "egyetlen felelősség"
+        },
+        {
+          "left": "Minden új fizetési módhoz öt meglévő metódus `switch` utasítását kell bővíteni.",
+          "right": "nyílt–zárt elv"
+        },
+        {
+          "left": "A csak olvasásra való osztálynak a `Save` és a `Delete` metódust is meg kell írnia, mert a szerződés előírja.",
+          "right": "az interfészek szétválasztása"
+        },
+        {
+          "left": "A jelentéskészítő maga hozza létre a `MySqlConnection` objektumot, ezért más adatbázissal nem használható.",
+          "right": "a függőség megfordítása"
+        }
+      ],
+      "explanation": "Az elvek akkor hasznosak, ha a tünetről ismered fel őket: mit kellett átírni, és miért éppen ott.",
+      "learnMore": {
+        "url": "https://en.wikipedia.org/wiki/SOLID",
+        "title": "Wikipedia: SOLID (angolul)"
+      },
+      "checkedAt": "Robert C. Martin: Clean Architecture, III. rész; https://en.wikipedia.org/wiki/SOLID"
+    },
+    {
+      "id": "clean-code-047",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy régi modulhoz nincsenek tesztek, és módosítanod kell. Melyik lépés csökkenti a kockázatot? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "Előbb tesztet írsz arra, amit a modul most csinál.",
+          "correct": true,
+          "why": "Ha közben elrontasz valamit, a teszt megmutatja. Az sem baj, ha a mostani működés furcsa: a teszt rögzíti."
+        },
+        {
+          "text": "Kis lépésekben haladsz, és mindegyik után tesztelsz.",
+          "correct": true,
+          "why": "Ha hiba jön, csak az utolsó kis lépésben kell keresni."
+        },
+        {
+          "text": "Az átszervezés és az új működés külön commitba kerül.",
+          "correct": true,
+          "why": "Így az átnéző látja, mi változtatott a működésen, és mi nem, és külön is visszavonhatók."
+        },
+        {
+          "text": "Az egész modult egyszerre újraírod, hogy egységes legyen.",
+          "correct": false,
+          "why": "A régi kód apró, leíratlan szabályai könnyen kimaradnak, és nincs teszt, amely szólna."
+        },
+        {
+          "text": "Előbb minden sor fölé megjegyzést írsz arról, mit csinál.",
+          "correct": false,
+          "why": "A megértést segítheti, de az elrontott működést nem jelzi."
+        }
+      ],
+      "explanation": "Teszt nélküli kódnál előbb a biztonsági háló készül el, azután jön a módosítás.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "25.3"
+      },
+      "checkedAt": "Michael Feathers: Working Effectively with Legacy Code (characterization tests)"
+    },
+    {
+      "id": "clean-code-048",
+      "type": "single",
+      "level": 3,
+      "question": "Két metódus törzse most éppen egyforma: a diákjegy és a nyugdíjasjegy is féláras. A két kedvezményről más-más szervezet dönt. Mit érdemes tenni?",
+      "options": [
+        {
+          "text": "Összevonni őket, mert a DRY elv minden egyforma sort tilt.",
+          "correct": false,
+          "why": "A DRY a szabály megismétlését tiltja. Itt két szabály van, csak most ugyanaz a szám szerepel bennük."
+        },
+        {
+          "text": "Külön hagyni őket, mert a két szabály külön is változhat.",
+          "correct": true,
+          "why": "Ha csak a diákjegy lesz drágább, egyetlen metódust kell átírni, és a másik nem romlik el."
+        },
+        {
+          "text": "Összevonni őket, és egy logikai paraméterrel elágaztatni.",
+          "correct": false,
+          "why": "Ezzel két külön szabály kerülne egy metódusba, és minden változásnál mindkettőt vizsgálni kell."
+        },
+        {
+          "text": "Törölni az egyiket, és mindkét jegyhez a másikat hívni.",
+          "correct": false,
+          "why": "A nyugdíjasjegy ára a diákjegy metódusából jönne: félrevezető, és az első változásnál elromlik."
+        }
+      ],
+      "explanation": "Nem az egyforma szöveg a gond, hanem az, ha **ugyanaz a szabály** szerepel több helyen. A véletlen egyezést hagyd meg.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.2"
+      },
+      "checkedAt": "Andrew Hunt, David Thomas: The Pragmatic Programmer, DRY"
+    },
+    {
+      "id": "clean-code-049",
+      "type": "multiple",
+      "level": 3,
+      "question": "Mi igaz erre a kódra? Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "try",
+          "{",
+          "    int index = names.IndexOf(\"Réka\");",
+          "    Console.WriteLine(ages[index]);",
+          "    SaveLog(\"kész\");",
+          "}",
+          "catch (Exception)",
+          "{",
+          "    Console.WriteLine(\"A naplót nem sikerült menteni.\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Ha Réka nincs a listában, a program a naplóra fogja a hibát.",
+          "correct": true,
+          "why": "Az `IndexOf` −1-et ad, az `ages[-1]` kivételt dob, és ezt is a naplós üzenet jelenti."
+        },
+        {
+          "text": "Jobb volna, ha a `try` csak a `SaveLog` hívást venné körül.",
+          "correct": true,
+          "why": "Akkor az üzenet mindig igaz lenne, a másik hiba pedig a maga helyén derülne ki."
+        },
+        {
+          "text": "A `catch` csak azokat a hibákat kapja el, amelyek a fájlírásból jönnek.",
+          "correct": false,
+          "why": "Az `Exception` minden kivétel őse, ezért mindet elkapja."
+        },
+        {
+          "text": "Ha a mentés nem sikerül, Réka életkora sem jelenik meg.",
+          "correct": false,
+          "why": "A kiírás a mentés előtt már megtörtént."
+        }
+      ],
+      "explanation": "Szűk `try` blokk, konkrét kivétel: így a hibaüzenet arról szól, ami tényleg történt.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "10.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-050",
+      "type": "single",
+      "level": 3,
+      "question": "Egy osztály metódusainak a fele csak a `bands` és a `stages` mezőt használja, a másik fele csak az `smtpHost` és az `smtpPort` mezőt. Mire utal ez?",
+      "options": [
+        {
+          "text": "A négy mezőt nyilvánossá kell tenni, hogy minden metódus elérje.",
+          "correct": false,
+          "why": "A privát mezőt az osztály minden metódusa eléri. A gond nem az elérés, hanem az, hogy nincs szükségük rá."
+        },
+        {
+          "text": "Minden metódust át kell írni, hogy mind a négy mezőt használja.",
+          "correct": false,
+          "why": "Ettől csak bonyolultabb lenne, összetartozni attól még nem fognak."
+        },
+        {
+          "text": "A négy mező helyett egyetlen szótárban kell tárolni az adatokat.",
+          "correct": false,
+          "why": "A típusok elvesznének, és a két külön feladat ugyanúgy összekeverve maradna."
+        },
+        {
+          "text": "Két osztály van összezárva: a műsor és a levélküldés.",
+          "correct": true,
+          "why": "A két csoport nem használja egymás adatait: szétválasztva mindkettő kisebb és érthetőbb."
+        }
+      ],
+      "explanation": "Ha a metódusok a mezők külön csoportjait használják, gyenge az osztály kohéziója: több osztály lakik benne.",
+      "learnMore": {
+        "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/patterns-in-practice-cohesion-and-coupling",
+        "title": "MSDN Magazine: Cohesion and Coupling"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 10. fejezet (Classes: Cohesion)"
     }
   ]
 }

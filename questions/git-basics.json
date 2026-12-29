@@ -321,6 +321,1338 @@
         "chapter": "8.5"
       },
       "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-011",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a repó (repository) a Gitben?",
+      "options": [
+        {
+          "text": "A projekt fájljai a teljes előtörténetükkel együtt.",
+          "correct": true,
+          "why": "A repó a mostani fájlokat és minden korábbi commitot is tartalmazza."
+        },
+        {
+          "text": "A projekt legutóbbi állapotáról készült tömörített fájl.",
+          "correct": false,
+          "why": "Egy tömörített fájlban csak egyetlen állapot van, előtörténet nélkül."
+        },
+        {
+          "text": "A csapat tagjainak és jogosultságaiknak a listája.",
+          "correct": false,
+          "why": "A jogosultságokat a tárhelyszolgáltató (például a GitHub) kezeli, nem a Git-repó."
+        },
+        {
+          "text": "A programozási nyelv telepített csomagjainak mappája.",
+          "correct": false,
+          "why": "A csomagok mappáját a csomagkezelő hozza létre, és általában nem is kerül a repóba."
+        }
+      ],
+      "explanation": "A repó a projekt mappája az előtörténetével együtt. Lehet helyi (a gépeden) és távoli (például a GitHubon).",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.3"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-012",
+      "type": "single",
+      "level": 1,
+      "question": "Mit jegyez fel a Git minden commithoz a módosításokon kívül?",
+      "options": [
+        {
+          "text": "A szerzőt, az időpontot és az üzenetet.",
+          "correct": true,
+          "why": "Ezért látszik később, ki, mikor és miért módosított."
+        },
+        {
+          "text": "A program verziószámát és a licencét.",
+          "correct": false,
+          "why": "Ezeket a Git nem ismeri; ha kellenek, a projekt fájljaiban a helyük."
+        },
+        {
+          "text": "A gép nevét és a futó operációs rendszert.",
+          "correct": false,
+          "why": "A commit nem tárol adatot a gépről, amelyen készült."
+        },
+        {
+          "text": "A csapat tagjait és a feladataikat.",
+          "correct": false,
+          "why": "A feladatokat feladattábla vagy issue tartja nyilván, nem a commit."
+        }
+      ],
+      "explanation": "Egy commit: a változás, a szerző neve és e-mail-címe, az idő és az üzenet.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: git 2.43, git log"
+    },
+    {
+      "id": "git-basics-013",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való a repó gyökerében a `README.md` fájl?",
+      "options": [
+        {
+          "text": "Leírja, mi ez a projekt, és hogyan lehet elindítani.",
+          "correct": true,
+          "why": "A GitHub a repó kezdőlapján meg is jeleníti, általában ezt olvassák el először."
+        },
+        {
+          "text": "Felsorolja, mely fájlokat ne kövessen a Git.",
+          "correct": false,
+          "why": "Ez a `.gitignore` feladata."
+        },
+        {
+          "text": "A Git ebben tárolja a commitok listáját.",
+          "correct": false,
+          "why": "A commitok a rejtett `.git` mappában vannak."
+        },
+        {
+          "text": "Beállítja, kik olvashatják a repót a GitHubon.",
+          "correct": false,
+          "why": "Ezt a repó láthatósága és a meghívott közreműködők döntik el."
+        }
+      ],
+      "explanation": "A README a projekt bemutatkozása: mi ez, mi kell hozzá, hogyan indul.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-014",
+      "type": "single",
+      "level": 1,
+      "question": "Ki láthatja egy **privát** GitHub-repó tartalmát?",
+      "options": [
+        {
+          "text": "A tulajdonosa, és akit közreműködőnek meghív.",
+          "correct": true,
+          "why": "Privát repóhoz csak az fér hozzá, aki jogot kapott rá."
+        },
+        {
+          "text": "Bárki, de módosítani csak a tulajdonosa tudja.",
+          "correct": false,
+          "why": "Ez a publikus repóra igaz: azt bárki elolvashatja."
+        },
+        {
+          "text": "Bárki, aki be van jelentkezve a GitHubra.",
+          "correct": false,
+          "why": "A saját fiók önmagában nem ad jogot más privát repójához."
+        },
+        {
+          "text": "Kizárólag a tulajdonosa, más nem vehető fel.",
+          "correct": false,
+          "why": "Közreműködőt privát repóhoz is meg lehet hívni."
+        }
+      ],
+      "explanation": "Publikus repó: mindenki olvashatja. Privát repó: a tulajdonosa és a meghívottak.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "2.3"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-015",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik commitüzenet segít a legtöbbet fél évvel később?",
+      "options": [
+        {
+          "text": "„A keresés megtalálja az ékezetes neveket is”",
+          "correct": true,
+          "why": "Kiderül belőle, mit tud most a program, amit előtte nem."
+        },
+        {
+          "text": "„Néhány apróbb javítás és módosítás a kódban”",
+          "correct": false,
+          "why": "Hosszú, de nem derül ki belőle, mi változott."
+        },
+        {
+          "text": "„A december 12-i órai munka végleges állapota”",
+          "correct": false,
+          "why": "A dátumot a Git magától feljegyzi, a tartalomról viszont nem szól."
+        },
+        {
+          "text": "„Program.cs és Search.cs fájlok módosítva”",
+          "correct": false,
+          "why": "A módosult fájlok listája a commitból is látszik; az a kérdés, mit és miért."
+        }
+      ],
+      "explanation": "A jó üzenet a változás lényegét mondja el. A dátumot, a szerzőt és a fájlok listáját a Git úgyis tárolja.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "https://git-scm.com/docs/git-commit"
+    },
+    {
+      "id": "git-basics-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mit csinál a `git init` egy meglévő mappában?",
+      "options": [
+        {
+          "text": "Létrehoz benne egy új, üres helyi repót.",
+          "correct": true,
+          "why": "A mappában megjelenik a rejtett `.git` mappa; a fájljaid nem változnak."
+        },
+        {
+          "text": "Elkészíti az első commitot a mappa fájljaiból.",
+          "correct": false,
+          "why": "Commit még nem készül, ahhoz `git add` és `git commit` kell."
+        },
+        {
+          "text": "Létrehoz egy azonos nevű repót a GitHubon.",
+          "correct": false,
+          "why": "A parancs csak a gépeden dolgozik, a GitHubhoz nem kapcsolódik."
+        },
+        {
+          "text": "Letölti a mappába a projekt távoli repóját.",
+          "correct": false,
+          "why": "Távoli repót a `git clone` hoz le."
+        }
+      ],
+      "explanation": "A `git init` után a Git már figyeli a mappát, de az első commitot neked kell elkészítened.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.3"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-017",
+      "type": "single",
+      "level": 1,
+      "question": "Az iskolában dolgoztál, és mindent feltöltöttél a GitHubra. Otthon a projektet már korábban klónoztad. Mi az első lépésed otthon?",
+      "options": [
+        {
+          "text": "`git pull`",
+          "correct": true,
+          "why": "Lehozza az iskolában készült commitokat, így a legfrissebb állapotból folytatod."
+        },
+        {
+          "text": "`git clone`",
+          "correct": false,
+          "why": "Klónozni csak egyszer kell; otthon a repó már megvan."
+        },
+        {
+          "text": "`git init`",
+          "correct": false,
+          "why": "Ez új, üres repót hozna létre, a meglévő projekthez nem kell."
+        },
+        {
+          "text": "`git push`",
+          "correct": false,
+          "why": "Otthon még nincs mit feltölteni, előbb az új commitokat kell lehozni."
+        }
+      ],
+      "explanation": "Munka előtt pull, munka után commit és push: így mindkét gépen ugyanonnan folytatod.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "3.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-018",
+      "type": "single",
+      "level": 1,
+      "question": "Négyen, egy időben szeretnétek megírni egy közös beszámolót. Melyik megoldás a legkényelmesebb?",
+      "options": [
+        {
+          "text": "Egy megosztott online dokumentum (például Google Dokumentumok, Word a weben)",
+          "correct": true,
+          "why": "Mindenki ugyanazt a példányt szerkeszti, és rögtön látja a többiek módosításait."
+        },
+        {
+          "text": "Egy e-mail-lánc, amelyben mindig a legújabb változat van csatolva",
+          "correct": false,
+          "why": "Egyszerre több változat keletkezne, és valakinek össze kellene másolnia őket."
+        },
+        {
+          "text": "Egy közös pendrive, amely mindig az éppen dolgozó embernél van",
+          "correct": false,
+          "why": "Így egyszerre csak egy ember tudna dolgozni."
+        },
+        {
+          "text": "Egy videóhívás, amelyben mindenki a saját gépén írja a saját példányát",
+          "correct": false,
+          "why": "A megbeszélést segíti, de a végén négy külön dokumentum marad."
+        }
+      ],
+      "explanation": "Az online szövegszerkesztők egyszerre több ember munkáját is kezelik egyetlen közös példányban.",
+      "learnMore": {
+        "url": "https://support.google.com/docs/answer/190843?hl=en&co=GENIE.Platform%3DDesktop",
+        "title": "Google Docs: Find what's changed in a file (angol)"
+      },
+      "checkedAt": "https://support.google.com/docs/answer/16722399"
+    },
+    {
+      "id": "git-basics-019",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik helyzetben érdemes üzenetváltás helyett videóhívást kérni?",
+      "options": [
+        {
+          "text": "Két napja vitáztok üzenetben a program felépítéséről, és nem jutottatok közelebb.",
+          "correct": true,
+          "why": "Az összetett, vitás kérdés élőben hamarabb tisztázható, és a képernyő is megosztható."
+        },
+        {
+          "text": "Elküldenéd a csapatnak annak a leírásnak a linkjét, amelyet tegnap találtál.",
+          "correct": false,
+          "why": "Egy linket üzenetben jobb küldeni: megmarad, és később is megkereshető."
+        },
+        {
+          "text": "Jeleznéd, hogy elkészültél a feladatoddal, és a többiek is letölthetik.",
+          "correct": false,
+          "why": "Ehhez elég egy rövid üzenet, vagy a feladatkártya áthúzása."
+        },
+        {
+          "text": "Megkérdeznéd, hogy valaki elviszi-e holnap a közös laptopot.",
+          "correct": false,
+          "why": "Egyszerű kérdés: mindenki akkor válaszol, amikor ráér."
+        }
+      ],
+      "explanation": "Egyszerű, nem sürgős dologhoz üzenet; összetett, vitás kérdéshez élő megbeszélés, a végén leírt döntéssel.",
+      "learnMore": {
+        "url": "https://slack.com/help/articles/360017938993-What-is-a-channel",
+        "title": "Slack: What is a channel? (angol)"
+      },
+      "checkedAt": "saját megfogalmazás, általános munkaszervezési gyakorlat"
+    },
+    {
+      "id": "git-basics-020",
+      "type": "single",
+      "level": 2,
+      "question": "Módosítottad és elmentetted a `Program.cs` fájlt, majd ezt futtattad: `git commit -m \"Új menü\"`. A `git add` kimaradt. Mi történik?",
+      "options": [
+        {
+          "text": "Nem készül commit, mert nincs kijelölt módosítás.",
+          "correct": true,
+          "why": "A Git kiírja, hogy a módosítás nincs kijelölve (`no changes added to commit`)."
+        },
+        {
+          "text": "A commit elkészül, benne a `Program.cs` módosításával.",
+          "correct": false,
+          "why": "A commitba csak a `git add` paranccsal kijelölt módosítás kerül."
+        },
+        {
+          "text": "A commit elkészül, de a Git a régi `Program.cs`-t állítja vissza.",
+          "correct": false,
+          "why": "A Git a módosított fájlodhoz ilyenkor nem nyúl."
+        },
+        {
+          "text": "A Git megkérdezi, mely módosítások kerüljenek a commitba.",
+          "correct": false,
+          "why": "A parancs nem kérdez, egyszerűen nem készít commitot."
+        }
+      ],
+      "explanation": "A mentés, a kijelölés (`git add`) és a commit három külön lépés.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-021",
+      "type": "single",
+      "level": 2,
+      "question": "A `git status` kimenetének egy részét látod. Mi kerül bele a következő commitba, ha most kiadod a `git commit -m \"Kész\"` parancsot?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "Changes to be committed:",
+          "        modified:   menu.js",
+          "",
+          "Changes not staged for commit:",
+          "        modified:   style.css",
+          "",
+          "Untracked files:",
+          "        notes.txt"
+        ]
+      },
+      "options": [
+        {
+          "text": "csak a `menu.js`",
+          "correct": true,
+          "why": "Egyedül ez szerepel a kijelölt módosítások (`Changes to be committed`) között."
+        },
+        {
+          "text": "a `menu.js` és a `style.css`",
+          "correct": false,
+          "why": "A `style.css` módosult, de nincs kijelölve (`not staged`)."
+        },
+        {
+          "text": "a `menu.js` és a `notes.txt`",
+          "correct": false,
+          "why": "A `notes.txt` új, a Git még nem követi (`Untracked`)."
+        },
+        {
+          "text": "mindhárom fájl",
+          "correct": false,
+          "why": "A commitba csak a kijelölt módosítások kerülnek."
+        }
+      ],
+      "explanation": "A `git status` három csoportot mutat: kijelölt, módosított, de nem kijelölt, és még nem követett fájlok.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-022",
+      "type": "single",
+      "level": 2,
+      "question": "Egy projekt mappájából valaki letörli a rejtett `.git` mappát. Mi a következménye ezen a gépen?",
+      "options": [
+        {
+          "text": "A fájlok megmaradnak, de a helyi előtörténet elveszik.",
+          "correct": true,
+          "why": "A munkafájlok érintetlenek, a commitok viszont a `.git` mappában voltak."
+        },
+        {
+          "text": "A fájlok is törlődnek, mert a Git tárolta őket.",
+          "correct": false,
+          "why": "A munkafájlok a mappában, a `.git` mellett vannak, ezért megmaradnak."
+        },
+        {
+          "text": "Semmi, a Git a következő parancsnál újra létrehozza.",
+          "correct": false,
+          "why": "A következő parancs hibát jelez: ez a mappa már nem Git-repó."
+        },
+        {
+          "text": "A GitHubon lévő repó is törlődik a következő pushnál.",
+          "correct": false,
+          "why": "A távoli repóra nincs hatással; onnan a projekt újra klónozható."
+        }
+      ],
+      "explanation": "A helyi repó maga a `.git` mappa. Ha van távoli példány, onnan klónozással az előtörténet is visszakapható.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-023",
+      "type": "single",
+      "level": 2,
+      "question": "Egy GitHub-repót ZIP-fájlként is le lehet tölteni. Miben más ez, mint a `git clone`?",
+      "options": [
+        {
+          "text": "A ZIP-ben nincs előtörténet, és a mappa nem kapcsolódik a távoli repóhoz.",
+          "correct": true,
+          "why": "Csak a fájlok egyetlen állapotát kapod meg: pull és push nem működik benne."
+        },
+        {
+          "text": "A ZIP-ben benne van az előtörténet, de csak kicsomagolás után nézhető meg.",
+          "correct": false,
+          "why": "A ZIP-ben nincs `.git` mappa, így előtörténet sincs."
+        },
+        {
+          "text": "A ZIP a forráskód helyett a lefordított, futtatható programot tartalmazza.",
+          "correct": false,
+          "why": "A ZIP is a repó fájljait tartalmazza, vagyis a forráskódot."
+        },
+        {
+          "text": "A ZIP csak publikus, a `git clone` csak privát repónál használható.",
+          "correct": false,
+          "why": "Mindkettő mindkét fajta repónál működik, ha van hozzá jogod."
+        }
+      ],
+      "explanation": "Ha csak megnéznéd a kódot, a ZIP is elég. Ha dolgoznál vele, klónozd.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.7"
+      },
+      "checkedAt": "https://git-scm.com/docs/git-clone; https://git-scm.com/docs/git-archive"
+    },
+    {
+      "id": "git-basics-024",
+      "type": "single",
+      "level": 2,
+      "question": "Mire használja a Git a `user.name` és a `user.email` beállítást?",
+      "options": [
+        {
+          "text": "Ezeket írja a commitokba a szerző adataiként.",
+          "correct": true,
+          "why": "Ezek látszanak a `git log` listájában minden commit mellett."
+        },
+        {
+          "text": "Ezekkel jelentkezik be a GitHubra a feltöltéskor.",
+          "correct": false,
+          "why": "A bejelentkezés külön lépés; ez a két beállítás csak a commit szerzőjét nevezi meg."
+        },
+        {
+          "text": "Erre a címre küld értesítést, ha valaki pushol.",
+          "correct": false,
+          "why": "A Git nem küld levelet. Értesítést a GitHub tud küldeni, a saját beállításai szerint."
+        },
+        {
+          "text": "Ezek alapján dönti el, ki módosíthatja a repót.",
+          "correct": false,
+          "why": "A jogosultságot a tárhelyszolgáltató kezeli, a fiókod alapján."
+        }
+      ],
+      "explanation": "Közös gépen ezért fontos ellenőrizni: különben a commitod más nevén jelenik meg.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.2"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "git-basics-025",
+      "type": "single",
+      "level": 2,
+      "question": "Ezen a héten már a harmadik csapattársad kérdezi meg tőled privát üzenetben, hogyan kell elindítani a projektet. Mi segít a legtöbbet?",
+      "options": [
+        {
+          "text": "Leírod a lépéseket a repó README-jébe, és a linket kiteszed a közös csatornára.",
+          "correct": true,
+          "why": "Egyszer kell megírni, mindenki megtalálja, és az is, aki később csatlakozik."
+        },
+        {
+          "text": "Elmented a válaszodat, és mindenkinek bemásolod, aki privátban rákérdez.",
+          "correct": false,
+          "why": "Neked könnyebb, de a tudás továbbra is csak rajtad keresztül érhető el."
+        },
+        {
+          "text": "Mindenkit megkérsz, hogy ezentúl e-mailben tegye fel az ilyen kérdéseket.",
+          "correct": false,
+          "why": "Csak a csatorna változna, a kérdés ugyanúgy ismétlődne."
+        },
+        {
+          "text": "Külön videóhívást szervezel mindenkinek, aki nem tudja elindítani.",
+          "correct": false,
+          "why": "Sok idő, és a következő csapattagnak elölről kellene kezdeni."
+        }
+      ],
+      "explanation": "Ami többeknek kell, annak közös, kereshető helye legyen: a repóban vagy a csapat csatornáján.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "saját megfogalmazás; README: https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-026",
+      "type": "single",
+      "level": 2,
+      "question": "Van egy **publikus** repód a GitHubon. Mit tehet vele egy idegen, akit nem hívtál meg?",
+      "options": [
+        {
+          "text": "Elolvashatja és klónozhatja, de közvetlenül nem pusholhat bele.",
+          "correct": true,
+          "why": "Az olvasás mindenkié, az írási jogot te adod."
+        },
+        {
+          "text": "Csak a README fájlját olvashatja el, a többi fájlt nem.",
+          "correct": false,
+          "why": "Publikus repóban minden fájl és minden commit látható."
+        },
+        {
+          "text": "Pusholhat bele, te pedig utólag visszavonhatod a módosítását.",
+          "correct": false,
+          "why": "Írási jog nélkül a push hibát ad."
+        },
+        {
+          "text": "Csak a nevét látja, megnyitni a jóváhagyásod után tudja.",
+          "correct": false,
+          "why": "A publikus repóhoz nem kell jóváhagyás."
+        }
+      ],
+      "explanation": "A publikus azt jelenti, hogy bárki olvashatja. Írni továbbra is csak a tulajdonos és a meghívott közreműködők tudnak.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "7.2"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-027",
+      "type": "single",
+      "level": 3,
+      "question": "A program ma hibásan számol kedvezményt. Kipróbáltad: a `7c1e` commit állapotában a kedvezmény még jó volt, az `a94b` állapotában már rossz. Melyik commitot nézed meg a hiba okáért?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "$ git log --oneline",
+          "e530 Lábléc szövege",
+          "a94b Kupon kezelése",
+          "7c1e Kosár összesítése",
+          "19fd Terméklista"
+        ]
+      },
+      "options": [
+        {
+          "text": "`a94b`: Kupon kezelése",
+          "correct": true,
+          "why": "Az előző állapot jó volt, tehát a hiba ezzel a committal került be."
+        },
+        {
+          "text": "`7c1e`: Kosár összesítése",
+          "correct": false,
+          "why": "Ebben az állapotban a kedvezmény még jó volt."
+        },
+        {
+          "text": "`e530`: Lábléc szövege",
+          "correct": false,
+          "why": "Ez a legújabb, de a hiba már előtte is megvolt."
+        },
+        {
+          "text": "`19fd`: Terméklista",
+          "correct": false,
+          "why": "Ez a jó állapot előtt készült."
+        }
+      ],
+      "explanation": "A lista a legújabb committal kezdődik. A hiba az utolsó jó és az első rossz állapot között keletkezett; kis commitoknál ez kevés kód.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.2"
+      },
+      "checkedAt": "lefuttatva: git 2.43 (a git log sorrendje); a többi a leírásból következik"
+    },
+    {
+      "id": "git-basics-028",
+      "type": "single",
+      "level": 3,
+      "question": "A `list.txt` fájlt kétszer mentetted el. Mi lesz a `list.txt` tartalma a commitban?",
+      "code": {
+        "language": "text",
+        "lines": [
+          "1. list.txt tartalma: alma            (mentve)",
+          "2. git add list.txt",
+          "3. list.txt tartalma: alma, körte     (mentve)",
+          "4. git commit -m \"Lista\""
+        ]
+      },
+      "options": [
+        {
+          "text": "`alma`",
+          "correct": true,
+          "why": "A `git add` az akkori tartalmat jelölte ki; a későbbi mentés már nem került bele."
+        },
+        {
+          "text": "`alma, körte`",
+          "correct": false,
+          "why": "Ehhez a második mentés után újra kellett volna a `git add`."
+        },
+        {
+          "text": "üres",
+          "correct": false,
+          "why": "Az első mentés tartalma ki volt jelölve, tehát az belekerült."
+        },
+        {
+          "text": "mindkét változat, külön-külön",
+          "correct": false,
+          "why": "Egy commit egy fájlnak egyetlen állapotát tárolja."
+        }
+      ],
+      "explanation": "A `git add` pillanatképet készít a fájlról. Ha utána tovább írod, commit előtt add hozzá újra.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-029",
+      "type": "single",
+      "level": 3,
+      "question": "Tegnap este minden munkádat feltöltötted a GitHubra. Ma két commitot készítettél, és egy fájlt commit nélkül módosítottál. Pusholni nem tudtál, és a géped végleg elromlik. Mit tudsz visszaszerezni egy másik gépen?",
+      "options": [
+        {
+          "text": "A tegnap esti állapotot az addigi előtörténettel",
+          "correct": true,
+          "why": "A távoli repóban az utolsó pushig van meg minden."
+        },
+        {
+          "text": "A mai két commitot is, csak a nem commitolt módosítást nem",
+          "correct": false,
+          "why": "A commit a helyi repóban volt, a géppel együtt elveszett."
+        },
+        {
+          "text": "Mindent, mert a Git a commitokat a háttérben feltölti",
+          "correct": false,
+          "why": "A Git magától nem tölt fel semmit."
+        },
+        {
+          "text": "Csak a tegnapi fájlokat, az előtörténetük nélkül",
+          "correct": false,
+          "why": "A push a commitokat viszi fel, így az előtörténet is megvan a távoli repóban."
+        }
+      ],
+      "explanation": "A commit a hibás módosítástól véd, a push a gép elvesztésétől. A nap végén pusholj.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-030",
+      "type": "single",
+      "level": 3,
+      "question": "Egy csapat közös felhőmappában (például OneDrive, Google Drive) tartja a program forráskódját, Git nélkül. Ketten egyszerre módosítják a saját gépükön ugyanazt a fájlt. Mire számíthatnak?",
+      "options": [
+        {
+          "text": "Két eltérő példány keletkezik, vagy az egyik módosítás elvész.",
+          "correct": true,
+          "why": "A felhőmappa egész fájlokat szinkronizál, a sorokat nem fésüli össze."
+        },
+        {
+          "text": "A felhőmappa soronként összefésüli a két ember módosításait.",
+          "correct": false,
+          "why": "Ezt a verziókezelő tudja; a szinkronizálás a fájlt egyben kezeli."
+        },
+        {
+          "text": "A második ember nem tudja megnyitni a fájlt, amíg az első dolgozik.",
+          "correct": false,
+          "why": "Mindkettőnek saját helyi példánya van, így a megnyitást semmi sem akadályozza."
+        },
+        {
+          "text": "A felhőmappa megkérdezi, melyik módosítás melyik ágra kerüljön.",
+          "correct": false,
+          "why": "Az ág a verziókezelő fogalma, a felhőmappa nem ismeri."
+        }
+      ],
+      "explanation": "A felhőmappa fájlok megosztására jó. Forráskódhoz verziókezelő kell, mert az tudja, ki melyik sort módosította.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.1"
+      },
+      "checkedAt": "a szinkronizálás elve; https://git-scm.com/docs/gittutorial"
+    },
+    {
+      "id": "git-basics-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Jelöld be mindazt, aminek egy projekt `README.md` fájljában a helye!",
+      "options": [
+        {
+          "text": "A program rövid leírása",
+          "correct": true,
+          "why": "Ebből derül ki, mire való a projekt."
+        },
+        {
+          "text": "Az indítás lépései",
+          "correct": true,
+          "why": "Ezzel más is ki tudja próbálni."
+        },
+        {
+          "text": "Az adatbázis jelszava",
+          "correct": false,
+          "why": "Jelszó nem kerülhet a repóba, a README-t ráadásul mindenki elolvassa."
+        },
+        {
+          "text": "A teljes forráskód másolata",
+          "correct": false,
+          "why": "A forráskód a saját fájljaiban van, másolni felesleges."
+        }
+      ],
+      "explanation": "A README annak szól, aki most látja először a projektet: mi ez, és hogyan indul.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Jelöld be az összes verziókezelő rendszert!",
+      "options": [
+        {
+          "text": "Git",
+          "correct": true,
+          "why": "A legelterjedtebb, elosztott verziókezelő."
+        },
+        {
+          "text": "Subversion (SVN)",
+          "correct": true,
+          "why": "Régebbi, központi szerverre épülő verziókezelő."
+        },
+        {
+          "text": "Trello",
+          "correct": false,
+          "why": "Feladattábla, a fájlok változásait nem követi."
+        },
+        {
+          "text": "Slack",
+          "correct": false,
+          "why": "Csapatok üzenőprogramja."
+        },
+        {
+          "text": "Webex",
+          "correct": false,
+          "why": "Videóértekezlethez és csevegéshez való."
+        }
+      ],
+      "explanation": "A verziókezelő fájlok változásait tartja nyilván. A feladattábla és az üzenőprogram mellette, nem helyette kell.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.1"
+      },
+      "checkedAt": "https://git-scm.com/docs/gittutorial; https://subversion.apache.org/"
+    },
+    {
+      "id": "git-basics-033",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be az összes jó szokást a commitok készítésénél!",
+      "options": [
+        {
+          "text": "Egy commitba összetartozó módosítások kerülnek.",
+          "correct": true,
+          "why": "Így egy hiba könnyen megtalálható és külön visszavonható."
+        },
+        {
+          "text": "Commit előtt megnézed, mely fájlok változtak.",
+          "correct": true,
+          "why": "Így nem kerül bele véletlenül felesleges vagy titkos fájl."
+        },
+        {
+          "text": "Hetente egyszer, egyetlen nagy commitot készítesz.",
+          "correct": false,
+          "why": "Abból nem derül ki, melyik módosítás mire való, és hét közben nincs hova visszalépni."
+        },
+        {
+          "text": "Üzenetnek mindig ugyanazt írod, hogy egységes legyen.",
+          "correct": false,
+          "why": "Az üzenet arra való, hogy megkülönböztesse a commitokat."
+        }
+      ],
+      "explanation": "Kicsi, egy témájú commitok, beszédes üzenettel: ebből lesz használható előtörténet.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.4"
+      },
+      "checkedAt": "https://git-scm.com/docs/git-commit"
+    },
+    {
+      "id": "git-basics-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Klónoztál egy repót a GitHubról. Jelöld be az összes állítást, amely a klónozás után igaz!",
+      "options": [
+        {
+          "text": "Internet nélkül is megnézheted a korábbi commitokat.",
+          "correct": true,
+          "why": "A klón a teljes előtörténetet tartalmazza."
+        },
+        {
+          "text": "A Git megjegyezte, honnan származik a repó.",
+          "correct": true,
+          "why": "Ezért működik a `git pull` a cím újbóli megadása nélkül."
+        },
+        {
+          "text": "A csapattársak új commitjai maguktól megjelennek nálad.",
+          "correct": false,
+          "why": "Az új commitokat neked kell lehoznod, például a `git pull` paranccsal."
+        },
+        {
+          "text": "Csak a legutóbbi commit állapota került a gépedre.",
+          "correct": false,
+          "why": "Alapesetben minden commit letöltődik."
+        }
+      ],
+      "explanation": "A klón teljes értékű repó: előtörténettel és a távoli repó címével.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.7"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Az iskolai projektedet **publikus** repóba töltöd fel. Jelöld be mindazt, ami **nem** kerülhet bele!",
+      "options": [
+        {
+          "text": "A valódi osztálynévsor telefonszámokkal",
+          "correct": true,
+          "why": "Személyes adat; a program kitalált adatokkal is kipróbálható."
+        },
+        {
+          "text": "A levelezőfiókod jelszavát tartalmazó beállításfájl",
+          "correct": true,
+          "why": "Publikus repóban bárki elolvashatja."
+        },
+        {
+          "text": "A program C#-forráskódja",
+          "correct": false,
+          "why": "A repó éppen erre való."
+        },
+        {
+          "text": "Egy fájl kitalált mintaadatokkal",
+          "correct": false,
+          "why": "Kitalált adat senkit sem érint, és segít kipróbálni a programot."
+        }
+      ],
+      "explanation": "Publikus repóba csak olyat tölts fel, amit bárkinek megmutatnál. A törölt fájl is megmarad a korábbi commitokban.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "2.3"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "A csapat minden feladatáról kártya készül egy feladattáblán (például a Trellóban). Jelöld be mindazt, amit egy ilyen kártyán **rögzíteni** érdemes!",
+      "options": [
+        {
+          "text": "A feladat felelősét",
+          "correct": true,
+          "why": "Így látszik, kitől lehet kérdezni."
+        },
+        {
+          "text": "A feladat határidejét",
+          "correct": true,
+          "why": "Így a csapat látja, mi sürgős."
+        },
+        {
+          "text": "A feladat részlépéseit",
+          "correct": true,
+          "why": "Kipipálható listaként a haladás is látszik."
+        },
+        {
+          "text": "A felelős jelszavát, ha beteg lenne",
+          "correct": false,
+          "why": "Jelszó sehova nem írható fel, ahol más is látja; a helyettesnek saját hozzáférés kell."
+        }
+      ],
+      "explanation": "A kártyáról kiderül, mi a feladat, ki végzi, és meddig. A vita és a döntés is odaírható hozzászólásként.",
+      "learnMore": {
+        "url": "https://support.atlassian.com/trello/docs/add-and-customize-cards-and-lists/",
+        "title": "Trello: Add and customize cards and lists (angol)"
+      },
+      "checkedAt": "https://support.atlassian.com/trello/docs/add-and-customize-cards-and-lists/"
+    },
+    {
+      "id": "git-basics-037",
+      "type": "multiple",
+      "level": 3,
+      "question": "A `git status` ezt írja ki. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "text",
+        "lines": [
+          "On branch main",
+          "Your branch is ahead of 'origin/main' by 2 commits.",
+          "",
+          "nothing to commit, working tree clean"
+        ]
+      },
+      "options": [
+        {
+          "text": "Két commitod még nincs a távoli repóban.",
+          "correct": true,
+          "why": "Erre utal az `ahead … by 2 commits`: ennyivel jársz előrébb."
+        },
+        {
+          "text": "Minden módosításod benne van valamelyik commitban.",
+          "correct": true,
+          "why": "Erre utal a `working tree clean`: nincs commitra váró változás."
+        },
+        {
+          "text": "A távoli repóban van két commit, amely nálad hiányzik.",
+          "correct": false,
+          "why": "Annál `behind` (lemaradva) állna."
+        },
+        {
+          "text": "A feltöltés előtt még ki kell adnod a `git add` parancsot.",
+          "correct": false,
+          "why": "Nincs mit kijelölni, a commitok készen vannak; `git push` kell."
+        }
+      ],
+      "explanation": "`ahead`: nálad van több commit, tehát push jön. `behind`: a távoli ágon van több, tehát pull.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Az iskolai gépen commitoltál, de elfelejtettél pusholni. Otthon kiadod a `git pull` parancsot a projekt korábban klónozott mappájában. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Az otthoni mappában nem jelenik meg az iskolai munkád.",
+          "correct": true,
+          "why": "A távoli repóba nem jutott el, ezért nincs mit lehozni."
+        },
+        {
+          "text": "A commit az iskolai gépen megvan, onnan később feltölthető.",
+          "correct": true,
+          "why": "A helyi repóban van, amíg ott nem törlik."
+        },
+        {
+          "text": "A `git pull` figyelmeztet, hogy hiányzik egy commit.",
+          "correct": false,
+          "why": "A Git csak a távoli repót látja, az iskolai gépről nem tud; azt írja, minden friss."
+        },
+        {
+          "text": "A commit elveszett, mert egy napon belül fel kellett volna tölteni.",
+          "correct": false,
+          "why": "A feltöltésnek nincs határideje."
+        }
+      ],
+      "explanation": "A két gép csak a távoli repón keresztül „beszél” egymással. Ami oda nem került fel, arról a másik gép nem tud.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43: „Already up to date.”"
+    },
+    {
+      "id": "git-basics-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Mi a szerepe ezeknek egy Git-repóban?",
+      "pairs": [
+        {
+          "left": "`.git` mappa",
+          "right": "a helyi repó adatai, minden korábbi committal"
+        },
+        {
+          "left": "`.gitignore`",
+          "right": "a figyelmen kívül hagyandó fájlok listája"
+        },
+        {
+          "left": "`README.md`",
+          "right": "a projekt bemutatása az olvasónak"
+        },
+        {
+          "left": "`LICENSE`",
+          "right": "mások milyen feltételekkel használhatják a kódot"
+        }
+      ],
+      "extra": [
+        "a repó közreműködőinek jelszavai"
+      ],
+      "explanation": "A `.git` mappához kézzel ne nyúlj; a másik három fájlt te írod.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.3"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary; https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "git-basics-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit jelentenek ezek a fogalmak a GitHubon?",
+      "pairs": [
+        {
+          "left": "issue",
+          "right": "javaslat, feladat vagy kérdés a repóhoz"
+        },
+        {
+          "left": "collaborator",
+          "right": "a repóba meghívott, írási jogú felhasználó"
+        },
+        {
+          "left": "star",
+          "right": "könyvjelző, a repó iránti tetszés jele"
+        },
+        {
+          "left": "organization",
+          "right": "több felhasználó közös fiókja, közös repókkal"
+        }
+      ],
+      "extra": [
+        "a helyi repó biztonsági másolata"
+      ],
+      "explanation": "Ezek a GitHub fogalmai, nem a Gitéi: más tárhelyszolgáltatónál más nevük lehet.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary",
+        "title": "GitHub glossary (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    },
+    {
+      "id": "git-basics-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik csapatmunka-feladathoz melyik eszköz illik a legjobban?",
+      "pairs": [
+        {
+          "left": "időpontot keresni, amikor mindenki ráér",
+          "right": "megosztott naptár"
+        },
+        {
+          "left": "közösen, egyszerre írni egy szöveget",
+          "right": "online szövegszerkesztő"
+        },
+        {
+          "left": "élőben megmutatni a képernyődet",
+          "right": "videóhívás"
+        },
+        {
+          "left": "átadni egy nagy videófájlt",
+          "right": "közös felhőtárhely"
+        }
+      ],
+      "extra": [
+        "`.gitignore` fájl"
+      ],
+      "explanation": "Az eszközt a feladathoz választjuk; ezek gyakran egyetlen csomag részei (például Microsoft 365, Google Workspace).",
+      "learnMore": {
+        "url": "https://support.google.com/docs/answer/16722399",
+        "title": "Google Docs: Learn more about access to Google files (angol)"
+      },
+      "checkedAt": "https://support.google.com/docs/answer/16722399; általános eszközismeret"
+    },
+    {
+      "id": "git-basics-042",
+      "type": "matching",
+      "level": 1,
+      "question": "Mit csinálnak ezek a parancsok?",
+      "pairs": [
+        {
+          "left": "`git init`",
+          "right": "új, üres repót hoz létre a mappában"
+        },
+        {
+          "left": "`git status`",
+          "right": "megmutatja, mi változott a legutóbbi commit óta"
+        },
+        {
+          "left": "`git add`",
+          "right": "kijelöli a módosítást a következő commitba"
+        },
+        {
+          "left": "`git log`",
+          "right": "kilistázza az eddigi commitokat"
+        }
+      ],
+      "extra": [
+        "feltölti a commitokat a távoli repóba"
+      ],
+      "explanation": "A `status` és a `log` csak kiír, semmit sem módosít: bármikor nyugodtan kiadható.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Hol van meg biztosan a módosításod a megadott lépés után?",
+      "pairs": [
+        {
+          "left": "mentetted a szerkesztőben",
+          "right": "csak a projekt mappájában lévő fájlban"
+        },
+        {
+          "left": "`git add`",
+          "right": "a következő commitba kijelölt módosítások között"
+        },
+        {
+          "left": "`git commit`",
+          "right": "a gépeden, az előtörténetben"
+        },
+        {
+          "left": "`git push`",
+          "right": "a távoli repóban is"
+        }
+      ],
+      "extra": [
+        "minden csapattárs gépén"
+      ],
+      "explanation": "A módosítás négy lépésben jut el a mentéstől a távoli repóig. A csapattársakhoz csak akkor, ha ők lehozzák.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Mit tehet egy megosztott online dokumentummal az, aki ezt a jogot kapta?",
+      "pairs": [
+        {
+          "left": "megtekintő",
+          "right": "elolvashatja, hozzászólni nem tud"
+        },
+        {
+          "left": "megjegyzésíró",
+          "right": "hozzászólhat, a szöveget nem írhatja át"
+        },
+        {
+          "left": "szerkesztő",
+          "right": "átírhatja a szöveget"
+        }
+      ],
+      "extra": [
+        "bejelentkezhet a tulajdonos nevében"
+      ],
+      "explanation": "Mindenkinek annyi jogot adj, amennyi a feladatához kell: átnézéshez elég a megjegyzésírás.",
+      "learnMore": {
+        "url": "https://support.google.com/docs/answer/16722399",
+        "title": "Google Docs: Learn more about access to Google files (angol)"
+      },
+      "checkedAt": "https://support.google.com/docs/answer/16722399"
+    },
+    {
+      "id": "git-basics-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy meglévő projektmappát töltesz fel először egy üres GitHub-repóba. Melyik parancs hányadik a sorban? (A távoli repó címét a commit után, külön paranccsal adod meg.)",
+      "pairs": [
+        {
+          "left": "első",
+          "right": "`git init`"
+        },
+        {
+          "left": "második",
+          "right": "`git add .`"
+        },
+        {
+          "left": "harmadik",
+          "right": "`git commit -m \"Első változat\"`"
+        },
+        {
+          "left": "utolsó",
+          "right": "`git push -u origin main`"
+        }
+      ],
+      "extra": [
+        "`git clone`"
+      ],
+      "explanation": "Repó, kijelölés, commit, távoli cím (`git remote add`), feltöltés. Klónozni akkor kell, ha a repó már létezik a GitHubon, és onnan indulsz.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Mi okozhatja ezeket az üzeneteket?",
+      "pairs": [
+        {
+          "left": "`fatal: not a git repository`",
+          "right": "nem a projekt mappájában adtad ki a parancsot"
+        },
+        {
+          "left": "`nothing to commit, working tree clean`",
+          "right": "a legutóbbi commit óta nem mentettél módosítást"
+        },
+        {
+          "left": "`Please tell me who you are`",
+          "right": "nincs beállítva a szerző neve és e-mail-címe"
+        },
+        {
+          "left": "`Everything up-to-date` (push után)",
+          "right": "a feltöltés előtt nem készült új commit"
+        }
+      ],
+      "extra": [
+        "nincs internetkapcsolat"
+      ],
+      "explanation": "A második és a negyedik nem hiba: a Git azt közli, hogy nincs tennivalója. Ilyenkor nézd meg, mentettél-e, illetve commitoltál-e.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.9"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Egészítsd ki a parancsot úgy, hogy a commit üzenete rögtön meg legyen adva: `git commit -____ \"Kész a menü\"`",
+      "answers": [
+        "m"
+      ],
+      "explanation": "Az `-m` a `message` (üzenet) rövidítése. Nélküle a Git megnyit egy szövegszerkesztőt, és ott kéri az üzenetet.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.6"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-048",
+      "type": "fill",
+      "level": 2,
+      "question": "Délelőtt háromszor mentetted a fájlt a szerkesztőben, kétszer adtad ki a `git add`, és egyszer a `git commit` parancsot. Az előtörténetbe ____ új bejegyzés került.",
+      "answers": [
+        "1",
+        "egy"
+      ],
+      "explanation": "Új bejegyzés csak a `git commit` hatására készül. A mentés a fájlt írja, a `git add` csak kijelöl.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.4"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-049",
+      "type": "fill",
+      "level": 2,
+      "question": "A `git clone https://github.com/anna/recipes.git` parancs egy ____ nevű mappát hoz létre, és abba kerül a projekt.",
+      "answers": [
+        "recipes"
+      ],
+      "explanation": "Ha nem adsz meg mást, a mappa neve a repó neve lesz, a `.git` végződés nélkül.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "4.7"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy új repó mappájában ezek a fájlok vannak, commit még nem készült. Kiadod a `git add .`, majd a `git commit -m \"Első\"` parancsot. A commitba ____ fájl kerül.",
+      "code": {
+        "language": "text",
+        "lines": [
+          ".gitignore      (egyetlen sora: *.log)",
+          "app.py",
+          "data.csv",
+          "error.log",
+          "notes.txt",
+          "old.log"
+        ]
+      },
+      "answers": [
+        "4",
+        "négy",
+        "negy"
+      ],
+      "explanation": "A két `.log` fájl kimarad a `*.log` sor miatt. Bekerül az `app.py`, a `data.csv`, a `notes.txt` és maga a `.gitignore` is.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "3.7"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
     }
   ]
 }
