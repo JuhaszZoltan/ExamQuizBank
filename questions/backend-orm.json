@@ -1,0 +1,187 @@
+{
+  "topic": "backend-orm",
+  "questions": [
+    {
+      "id": "backend-orm-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való egy backendben az ORM?",
+      "options": [
+        { "text": "Az objektumokat és az adatbázistáblák sorait felelteti meg egymásnak.", "correct": true, "why": "A kódban írt lekérdezésből SQL-t készít, az eredmény soraiból pedig objektumokat." },
+        { "text": "A beérkező kérést az URL alapján a megfelelő metódushoz irányítja.", "correct": false, "why": "Ez az útválasztás (routing), a webes keretrendszer dolga." },
+        { "text": "Az objektumokat JSON formátumú szöveggé alakítja, hogy elküldhetők legyenek.", "correct": false, "why": "Ez a szerializálás." },
+        { "text": "Az adatbázis-szervert váltja ki: az adatokat objektumként tárolja a lemezen.", "correct": false, "why": "Az adat továbbra is az adatbázisban van, az ORM csak a kód és az adatbázis között fordít." }
+      ],
+      "explanation": "Az ORM (object-relational mapper) osztályokra képezi le a táblákat: a kódban objektumokkal dolgozol, az SQL-t ő állítja elő.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "3.2" },
+      "checkedAt": "https://learn.microsoft.com/en-us/ef/core/"
+    },
+    {
+      "id": "backend-orm-002",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik HTTP-állapotkód mit jelez egy REST API-ban?",
+      "pairs": [
+        { "left": "`201`", "right": "új elem jött létre" },
+        { "left": "`204`", "right": "a kérés sikerült, de nincs visszaküldött adat" },
+        { "left": "`400`", "right": "a kérésben hibás adat van" },
+        { "left": "`404`", "right": "a kért elem nem létezik" }
+      ],
+      "extra": ["a kiszolgáló programja váratlan hibába futott", "a kliensnek előbb be kell jelentkeznie"],
+      "explanation": "A 2-vel kezdődő kód siker, a 4-gyel kezdődő a kliens hibája, az 5-tel kezdődő a kiszolgálóé. A váratlan hiba kódja `500`, a hiányzó bejelentkezésé `401`.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.2" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-15"
+    },
+    {
+      "id": "backend-orm-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy MVC-mintát követő webalkalmazásban melyik résznek mi a feladata?",
+      "pairs": [
+        { "left": "modell (model)", "right": "az adatok és a rájuk vonatkozó szabályok" },
+        { "left": "nézet (view)", "right": "HTML készítése a kapott adatokból" },
+        { "left": "vezérlő (controller)", "right": "a kérés kezelése, a megfelelő nézet kiválasztása" },
+        { "left": "útválasztás (routing)", "right": "az URL alapján a végrehajtandó metódus megkeresése" }
+      ],
+      "extra": ["a táblák szerkezetének módosítása az adatbázisban"],
+      "explanation": "Az útválasztás megkeresi a vezérlő metódusát, az a modelltől kéri az adatokat, és átadja őket a nézetnek. Így a megjelenítés a többi résztől függetlenül módosítható.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "10.1" },
+      "checkedAt": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview"
+    },
+    {
+      "id": "backend-orm-004",
+      "type": "single",
+      "level": 1,
+      "question": "Mit jelent a függőséginjektálás (dependency injection)?",
+      "options": [
+        { "text": "Az osztály a konstruktorában, a `new` kulcsszóval hozza létre a szükséges objektumokat.", "correct": false, "why": "Így az osztály egyetlen megvalósításhoz kötődik; a függőséginjektálás éppen ezt kerüli el." },
+        { "text": "Az osztály kívülről, például a konstruktorában kapja meg a szükséges objektumokat.", "correct": true, "why": "Az objektumokat rendszerint a keretrendszer hozza létre és adja át." },
+        { "text": "A csomagkezelő letölti a projekthez a szükséges külső könyvtárakat.", "correct": false, "why": "Ott a függőség egy telepítendő csomag, itt viszont egy objektum, amelyet az osztály használ." },
+        { "text": "A keretrendszer a kérés törzséből objektumot készít a metódus paraméterének.", "correct": false, "why": "Ez a modellkötés (model binding)." }
+      ],
+      "explanation": "Az osztály csak azt mondja meg, mire van szüksége. Ezért kaphat tesztben egy helyettesítő objektumot, például olyat, amelyik nem küld valódi e-mailt.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "2.1" },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection"
+    },
+    {
+      "id": "backend-orm-005",
+      "type": "single",
+      "level": 2,
+      "question": "Egy REST API-t három egyforma kiszolgáló futtat, a kéréseket terheléselosztó osztja szét közöttük. Melyik megoldás felel meg az állapotmentesség (statelessness) elvének?",
+      "options": [
+        { "text": "A kiszolgáló a saját memóriájában jegyzi fel, hogy a kliens már bejelentkezett.", "correct": false, "why": "A másik két kiszolgáló erről nem tud, náluk a kliens ismeretlen." },
+        { "text": "A terheléselosztó egy klienst mindig ugyanahhoz a kiszolgálóhoz irányít.", "correct": false, "why": "Erre éppen akkor van szükség, ha a kiszolgáló megjegyez valamit a kliensről." },
+        { "text": "A kliens minden kéréshez mellékeli a bejelentkezéskor kapott tokent.", "correct": true, "why": "A kérés mindent tartalmaz, ami a teljesítéséhez kell, ezért bármelyik kiszolgáló megkaphatja." },
+        { "text": "A kiszolgáló megjegyzi, hányadik oldalnál tart a kliens, így elég a következőt kérni.", "correct": false, "why": "Az ilyen kérés önmagában nem érthető; az oldal számának a kérésben a helye." }
+      ],
+      "explanation": "Állapotmentes API-nál minden kérés önmagában is érthető: a kiszolgáló nem emlékszik a kliens korábbi kéréseire.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "1.3" },
+      "checkedAt": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+    },
+    {
+      "id": "backend-orm-006",
+      "type": "single",
+      "level": 2,
+      "question": "Egy ASP.NET Core-alkalmazásban csak ez a két middleware van. Milyen sorrendben jelennek meg a betűk a kiszolgáló konzolján egyetlen kérés után?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "app.Use(async (context, next) =>",
+          "{",
+          "    Console.Write(\"A \");",
+          "    await next(context);",
+          "    Console.Write(\"B \");",
+          "});",
+          "app.Run(async context =>",
+          "{",
+          "    Console.Write(\"C \");",
+          "    await context.Response.WriteAsync(\"Kész\");",
+          "});"
+        ]
+      },
+      "options": [
+        { "text": "`A B C`", "correct": false, "why": "A `B` csak akkor kerül sorra, amikor a `next` hívása, vagyis a második middleware már végzett." },
+        { "text": "`A C B`", "correct": true, "why": "Az első middleware a `next` hívásával átadja a kérést a másodiknak, utána a saját folytatása is lefut." },
+        { "text": "`C A B`", "correct": false, "why": "A middleware-ek a regisztrálásuk sorrendjében kapják meg a kérést, tehát az `A` az első." },
+        { "text": "`A C`", "correct": false, "why": "A `next` hívása nem fejezi be az első middleware-t: a `B` is kiíródik." }
+      ],
+      "explanation": "A middleware-ek láncot alkotnak. A `next` előtti rész a kérés beérkezésekor fut le, a `next` utáni pedig visszafelé, amikor a lánc többi része már elkészült.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "15.1" },
+      "checkedAt": "lefuttatva: .NET 10, egy kérés, a konzolon: A C B"
+    },
+    {
+      "id": "backend-orm-007",
+      "type": "single",
+      "level": 2,
+      "question": "Egy API-ban a cikkeket csak `editor` szerepkörű felhasználó törölheti. Egy `reader` szerepkörű felhasználó érvényes tokennel küldi el a törlési kérést. Melyik állapotkód mondja ki pontosan, hogy mi a baj?",
+      "options": [
+        { "text": "`401`", "correct": false, "why": "Ez azt jelenti, hogy nincs érvényes hitelesítő adat a kérésben; itt viszont a kiszolgáló tudja, ki a felhasználó." },
+        { "text": "`403`", "correct": true, "why": "A hitelesítés sikerült, de a felhasználónak ehhez a művelethez nincs joga." },
+        { "text": "`404`", "correct": false, "why": "Ez a nem létező cikk kódja. Van API, amelyik a jogosultság hiányát is ezzel leplezi, de akkor éppen a valódi ok nem derül ki." },
+        { "text": "`400`", "correct": false, "why": "A kérés formája és adata helyes, a küldőjének nincs joga hozzá." }
+      ],
+      "explanation": "A hitelesítés (authentication) azt dönti el, ki vagy; ha nem sikerül, a kód `401`. A jogosultság (authorization) azt, hogy mit tehetsz; ha nincs meg, a kód `403`.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "D.1" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-15.5"
+    },
+    {
+      "id": "backend-orm-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy API nem az adatbázistáblának megfelelő osztályt (entitást) fogadja és adja vissza, hanem külön DTO-kat. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Amelyik mező nincs benne a bemeneti DTO-ban, annak a kliens nem adhat értéket.", "correct": true, "why": "Ha az API az entitást fogadná, a kliens olyan mezőt is beállíthatna, amelyet nem szabad, például azt, hogy a rendelés ki van fizetve." },
+        { "text": "Minden DTO-hoz tartoznia kell egy táblának az adatbázisban.", "correct": false, "why": "Táblája az entitásnak van; a DTO csak azt írja le, milyen adat utazik a kliens és a kiszolgáló között." },
+        { "text": "A tábla új oszlopa nem jelenik meg magától a visszaküldött adatok között.", "correct": true, "why": "Csak az kerül ki, amit a DTO felsorol." },
+        { "text": "A kliens által küldött adatokat DTO esetén már nem kell ellenőrizni.", "correct": false, "why": "A DTO a mezőket és a típusukat rögzíti; azt, hogy az érték elfogadható-e, továbbra is ellenőrizni kell." },
+        { "text": "Egy DTO több táblából származó adatot is tartalmazhat.", "correct": true, "why": "Például egy könyv címe mellett a szerzője nevét." }
+      ],
+      "explanation": "A DTO (data transfer object) az API és a kliens közötti megállapodás. Az adatbázis szerkezete így elrejthető, és külön módosítható.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "3.5" },
+      "checkedAt": "https://learn.microsoft.com/en-us/aspnet/web-api/overview/data/using-web-api-with-entity-framework/part-5"
+    },
+    {
+      "id": "backend-orm-009",
+      "type": "single",
+      "level": 3,
+      "question": "Az adatbázisban 50 szerző van, a `context` az ORM kapcsolata az adatbázissal. Hány SQL-lekérdezést futtat le ez a kód?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<Author> authors = context.Authors.ToList();",
+          "",
+          "foreach (Author author in authors)",
+          "{",
+          "    int count = context.Books.Count(b => b.AuthorId == author.Id);",
+          "    Console.WriteLine($\"{author.Name}: {count}\");",
+          "}"
+        ]
+      },
+      "options": [
+        { "text": "1", "correct": false, "why": "Ehhez a könyvek számát is az első lekérdezésnek kellene kiszámolnia." },
+        { "text": "2", "correct": false, "why": "Ehhez a könyveket is egyszerre, még a ciklus előtt kellene lekérdezni." },
+        { "text": "50", "correct": false, "why": "Kimaradt az első lekérdezés, amelyik a szerzőket olvassa be." },
+        { "text": "51", "correct": true, "why": "Egy lekérdezés a szerzőkért, aztán a ciklusban minden szerzőnél még egy." }
+      ],
+      "explanation": "Ez az N+1 probléma: a lekérdezések száma a sorok számával együtt nő. A megoldás egyetlen lekérdezés, amelyik a darabszámot is visszaadja.",
+      "learnMore": { "note": "aspnet-mvc", "chapter": "12.1" },
+      "checkedAt": "lefuttatva: .NET 10, EF Core 10.0.16, SQL Server 2022, 50 szerzővel, a naplóban 51 lekérdezés"
+    },
+    {
+      "id": "backend-orm-010",
+      "type": "multiple",
+      "level": 3,
+      "question": "Két fejlesztő migrációkkal kezeli az adatbázis szerkezetét, mindkettő a saját gépén futó adatbázissal dolgozik. Az egyik új, nem kötelező oszlopot vesz fel a `Books` táblába: migrációt készít, lefuttatja, és feltölti a kódot a közös repóba. A másik letölti a kódot, elindítja az alkalmazást, és hibát kap: nincs ilyen oszlop. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A második fejlesztőnek a saját adatbázisán is le kell futtatnia a migrációt.", "correct": true, "why": "A repóval csak a változás leírása érkezett meg, az ő adatbázisa még a régi." },
+        { "text": "Az ORM az első lekérdezéskor magától létrehozza a hiányzó oszlopot.", "correct": false, "why": "A lekérdezés nem módosítja a tábla szerkezetét; a hibaüzenet is ezt mutatja." },
+        { "text": "A migráció futtatása után a táblában lévő könyvek megmaradnak.", "correct": true, "why": "A migráció a meglévő táblát egészíti ki; az új oszlop értéke a régi soroknál `NULL`." },
+        { "text": "Az első fejlesztőnek az adatbázisát is fel kellett volna töltenie a repóba.", "correct": false, "why": "Az adatbázis tartalma nem a repóba való; a szerkezet változását a migráció viszi át." },
+        { "text": "Az éles adatbázis szerkezetét is ezzel a migrációval lehet frissíteni.", "correct": true, "why": "Minden adatbázis ugyanazokat a lépéseket kapja meg, ugyanabban a sorrendben." }
+      ],
+      "explanation": "A migráció az adatbázis szerkezetének egy lépése, kódban leírva. A kóddal együtt utazik, de minden adatbázison külön le kell futtatni.",
+      "learnMore": { "note": "aspnet-web-api", "chapter": "6.2" },
+      "checkedAt": "lefuttatva: EF Core 10.0.16, SQL Server 2022: futtatás előtt „Invalid column name”, utána a sorok megmaradtak"
+    }
+  ]
+}

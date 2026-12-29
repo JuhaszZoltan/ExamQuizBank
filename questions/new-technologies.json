@@ -1,0 +1,150 @@
+{
+  "topic": "new-technologies",
+  "questions": [
+    {
+      "id": "new-technologies-001",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik felhőszolgáltatás mit ad a felhasználónak?",
+      "pairs": [
+        { "left": "IaaS", "right": "virtuális gépet és tárhelyet, amelyre saját rendszert telepíthet" },
+        { "left": "PaaS", "right": "kész futtatókörnyezetet a saját programjához" },
+        { "left": "SaaS", "right": "kész alkalmazást, például böngészőben használható levelezést" }
+      ],
+      "extra": ["saját szervert a cég géptermében"],
+      "explanation": "A szolgáltató az IaaS-nél az infrastruktúrát, a PaaS-nál a futtatókörnyezetet is, a SaaS-nál a teljes alkalmazást üzemelteti.",
+      "learnMore": { "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf", "title": "NIST SP 800-145: Definition of Cloud Computing" },
+      "checkedAt": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    },
+    {
+      "id": "new-technologies-002",
+      "type": "single",
+      "level": 1,
+      "question": "Mit nevezünk a dolgok internetének (IoT)?",
+      "options": [
+        { "text": "Hálózatra kötött, adatot gyűjtő és továbbító tárgyakat", "correct": true, "why": "Például okosóra, okostermosztát vagy egy gyári gép érzékelői." },
+        { "text": "Interneten keresztül rendelhető elektronikai eszközöket", "correct": false, "why": "Az értékesítés módja nem számít, az a lényeg, hogy az eszköz kommunikál." },
+        { "text": "Internetes tárhelyen megosztott dokumentumokat és képeket", "correct": false, "why": "Ez felhőalapú tárolás." },
+        { "text": "Interneten futtatott, több gépet kiszolgáló programokat", "correct": false, "why": "Ez felhőszolgáltatás, nem az eszközök hálózata." }
+      ],
+      "explanation": "Az IoT-eszköz érzékelővel, szoftverrel és hálózati kapcsolattal ellátott tárgy, amely kevés emberi közreműködéssel gyűjt és küld adatot.",
+      "learnMore": { "url": "https://ibm.com/topics/internet-of-things", "title": "IBM: What is the Internet of Things?" },
+      "checkedAt": "https://ibm.com/topics/internet-of-things"
+    },
+    {
+      "id": "new-technologies-003",
+      "type": "single",
+      "level": 2,
+      "question": "Mi a lényeges különbség a konténer és a virtuális gép között?",
+      "options": [
+        { "text": "A konténerek a gazdagép kernelét közösen használják", "correct": true, "why": "Ezért kisebbek és gyorsabban indulnak; a virtuális gépben teljes operációs rendszer fut." },
+        { "text": "A konténerek csak felhőszolgáltatónál futtathatók", "correct": false, "why": "Saját gépen is futnak, például Dockerrel." },
+        { "text": "Minden konténerhez külön hardverre van szükség", "correct": false, "why": "Egy gépen sok konténer futhat egymás mellett." },
+        { "text": "A konténerekben teljes operációs rendszer indul el", "correct": false, "why": "Ez a virtuális gépre igaz." }
+      ],
+      "explanation": "A virtuális gép a hardvert virtualizálja, és saját operációs rendszert futtat. A konténer csak az alkalmazást és a függőségeit csomagolja össze.",
+      "learnMore": { "url": "https://redhat.com/en/topics/containers/containers-vs-vms", "title": "Red Hat: Containers vs VMs" },
+      "checkedAt": "https://docs.redhat.com/en/documentation/Red_Hat_Enterprise_Linux/7/html/7.0_release_notes/sect-red_hat_enterprise_linux-7.0_release_notes-linux_containers_with_docker_format-comparison_with_virtual_machines"
+    },
+    {
+      "id": "new-technologies-004",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi a szervervirtualizáció előnye ahhoz képest, hogy minden szolgáltatás külön fizikai gépen fut? Jelöld be az összes valódi előnyt!",
+      "options": [
+        { "text": "Egy gépen több, elkülönített operációs rendszer futhat.", "correct": true, "why": "Így jobban kihasználható a hardver." },
+        { "text": "Egy virtuális gép fájljai átmásolhatók egy másik kiszolgálóra.", "correct": true, "why": "A virtuális gép nincs egyetlen fizikai géphez kötve, ezért könnyebb költöztetni és menteni." },
+        { "text": "A programok gyorsabban futnak, mint közvetlenül a hardveren.", "correct": false, "why": "A virtualizációs réteg is fogyaszt erőforrást, ezért gyorsulás nem várható tőle." },
+        { "text": "A virtuális gépekre nem kell biztonsági frissítést telepíteni.", "correct": false, "why": "A bennük futó operációs rendszert ugyanúgy frissíteni kell." }
+      ],
+      "explanation": "A virtualizáció fő haszna a jobb kihasználtság, az elkülönítés és a könnyebb költöztetés, nem a nagyobb sebesség.",
+      "learnMore": { "url": "https://www.redhat.com/en/topics/virtualization/what-is-a-Hypervisor", "title": "Red Hat: What is a hypervisor?" },
+      "checkedAt": "https://www.redhat.com/en/topics/virtualization/what-is-a-Hypervisor; a költöztethetőség a virtuális lemez fájl voltából következik"
+    },
+    {
+      "id": "new-technologies-005",
+      "type": "single",
+      "level": 1,
+      "question": "Miben tér el a gépi tanulás a hagyományos programozástól?",
+      "options": [
+        { "text": "A szabályokat a rendszer példákból tanulja meg", "correct": true, "why": "A modell a tanítóadatok mintázataiból tanul, nem kézzel írt szabályokból." },
+        { "text": "A programot egy másik program fordítja gépi kódra", "correct": false, "why": "Ez a fordítóprogram (compiler) működése, a hagyományos programoknál is így van." },
+        { "text": "A program futás közben sosem ad hibás eredményt", "correct": false, "why": "A modell becslést ad, és tévedhet." },
+        { "text": "A számítógép adatok nélkül, magától jön rá mindenre", "correct": false, "why": "Adat nélkül nincs mit tanulni; a jó tanítóadat a legfontosabb." }
+      ],
+      "explanation": "A gépi tanulásnál példaadatokkal tanítunk be egy modellt, amely új adatokra ad előrejelzést.",
+      "learnMore": { "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml", "title": "Google: What is Machine Learning?" },
+      "checkedAt": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+    },
+    {
+      "id": "new-technologies-006",
+      "type": "fill",
+      "level": 2,
+      "question": "Azt a szoftvert, amely a virtuális gépeket létrehozza, futtatja, és elosztja köztük a fizikai gép erőforrásait, így hívjuk: ____.",
+      "answers": ["hipervizor", "hypervisor", "hipervízor"],
+      "explanation": "Az 1-es típusú hipervizor közvetlenül a hardveren fut (szerverek), a 2-es típusú egy operációs rendszeren belül, programként (például VirtualBox).",
+      "learnMore": { "url": "https://www.redhat.com/en/topics/virtualization/what-is-a-Hypervisor", "title": "Red Hat: What is a hypervisor?" },
+      "checkedAt": "https://www.redhat.com/en/topics/virtualization/what-is-a-Hypervisor"
+    },
+    {
+      "id": "new-technologies-007",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik elemnek mi a szerepe egy okosotthon fűtésvezérlésében?",
+      "pairs": [
+        { "left": "érzékelő (szenzor)", "right": "megméri a szoba hőmérsékletét" },
+        { "left": "mikrokontroller", "right": "a mért érték alapján eldönti, kell-e fűteni" },
+        { "left": "beavatkozó (aktuátor)", "right": "kinyitja vagy elzárja a radiátor szelepét" },
+        { "left": "felhőszolgáltatás", "right": "tárolja a mérések előzményeit, és távolról elérhetővé teszi őket" }
+      ],
+      "explanation": "Az IoT-rendszer köre: mérés, döntés, beavatkozás; a felhő az adatok tárolását és a távoli elérést adja.",
+      "learnMore": { "url": "https://ibm.com/topics/internet-of-things", "title": "IBM: What is the Internet of Things?" },
+      "checkedAt": "https://ibm.com/topics/internet-of-things (érzékelő, beavatkozó); a mikrokontroller szerepe: PTT 3.3.1.6.8"
+    },
+    {
+      "id": "new-technologies-008",
+      "type": "single",
+      "level": 3,
+      "question": "Egy képfelismerő modell a tanítóképek 99%-át jól osztályozza, az új képeknek viszont csak a 61%-át. Mi a legvalószínűbb magyarázat?",
+      "options": [
+        { "text": "A modell túltanult a tanítóképeken", "correct": true, "why": "A tanítópéldák egyedi részleteit jegyezte meg, nem az általános mintázatot." },
+        { "text": "A modell túl keveset tanult, tovább kell tanítani", "correct": false, "why": "Alultanulásnál a tanítóképeken is gyenge volna az eredmény; további tanítás a túltanulást növelheti." },
+        { "text": "A modell új képeknél lassabban számol a kelleténél", "correct": false, "why": "A számítás sebessége nem befolyásolja, hogy helyes-e a válasz." },
+        { "text": "A modell az új képeket is megtanulta, és összekeverte", "correct": false, "why": "Használat közben a modell alapesetben nem tanul." }
+      ],
+      "explanation": "A túltanulás (overfitting) jele a nagy különbség a tanító- és az új adatokon mért pontosság között. Segíthet a több és változatosabb tanítóadat vagy egy egyszerűbb modell.",
+      "learnMore": { "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting", "title": "Google: Overfitting" },
+      "checkedAt": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    {
+      "id": "new-technologies-009",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy cég nyelvi modellre épülő csevegőprogramot tervez az ügyfélszolgálatára. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Magabiztosan hangzó, de téves választ is adhat, ezért ellenőrizni kell.", "correct": true, "why": "A modell valószínű szöveget állít elő, nem ellenőrzött tényeket keres ki." },
+        { "text": "Tisztázni kell, mi történik az ügyfelek beírt személyes adataival.", "correct": true, "why": "Az adat külső szolgáltatóhoz kerülhet, ezért adatvédelmi szerződés és szabályozás kell." },
+        { "text": "A cég belső szabályait külön megadás nélkül is ismeri.", "correct": false, "why": "A nem nyilvános szabályokat nem ismerheti; ezeket meg kell adni neki." },
+        { "text": "Ha forrást is megad, a válasz már nem lehet téves.", "correct": false, "why": "A modell nem létező forrást is megadhat, vagy tévesen idézhet egy valódit." }
+      ],
+      "explanation": "A nyelvi modell hasznos eszköz, de a válaszait ellenőrizni kell, és személyes vagy titkos adat csak szabályozott módon kerülhet bele.",
+      "learnMore": { "url": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf", "title": "NIST: Generative AI Profile" },
+      "checkedAt": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf"
+    },
+    {
+      "id": "new-technologies-010",
+      "type": "single",
+      "level": 2,
+      "question": "Egy kórház a betegadatokat a saját géptermében, zárt felhőben tárolja, az időpontfoglaló oldalát bérelt, nyilvános felhőben futtatja, és a kettőt összekapcsolja. Melyik felhőmodell ez?",
+      "options": [
+        { "text": "Hibrid felhő", "correct": true, "why": "Privát és nyilvános felhő összekapcsolva, mindkettő megtartva az önállóságát." },
+        { "text": "Privát felhő", "correct": false, "why": "Csak a betegadatokat tároló rész az." },
+        { "text": "Nyilvános felhő", "correct": false, "why": "Csak az időpontfoglaló oldal fut ilyenen." },
+        { "text": "Közösségi felhő", "correct": false, "why": "Azt több, hasonló igényű szervezet közösen használja." }
+      ],
+      "explanation": "A hibrid felhő két vagy több különálló felhőt kapcsol össze: az érzékeny adat bent marad, a változó terhelésű rész bérelt erőforráson fut.",
+      "learnMore": { "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf", "title": "NIST SP 800-145: Definition of Cloud Computing" },
+      "checkedAt": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    }
+  ]
+}

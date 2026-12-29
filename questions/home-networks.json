@@ -1,0 +1,151 @@
+{
+  "topic": "home-networks",
+  "questions": [
+    {
+      "id": "home-networks-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mi az SSID?",
+      "options": [
+        { "text": "A vezeték nélküli hálózat neve", "correct": true, "why": "Ezt látod a telefonodon, amikor hálózatot választasz." },
+        { "text": "A vezeték nélküli hálózat jelszava", "correct": false, "why": "A jelszó (hálózati kulcs) külön beállítás; az SSID-t a router alapesetben nyilvánosan hirdeti." },
+        { "text": "A router gyárilag beállított hardvercíme", "correct": false, "why": "Ez a MAC-cím." },
+        { "text": "A Wi-Fi titkosításának szabványa", "correct": false, "why": "Ez például a WPA2 vagy a WPA3." }
+      ],
+      "explanation": "Az SSID (service set identifier) a Wi-Fi-hálózat neve. A gyári nevet érdemes átírni, mert elárulhatja a router típusát.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/windows/set-up-a-wireless-network-97914e31-3aa4-406d-cef6-f1629e2c3721", "title": "Microsoft: Vezeték nélküli hálózat beállítása" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/set-up-a-wireless-network-97914e31-3aa4-406d-cef6-f1629e2c3721"
+    },
+    {
+      "id": "home-networks-002",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik protokoll mire való?",
+      "pairs": [
+        { "left": "DNS", "right": "a tartománynévhez megadja az IP-címet" },
+        { "left": "DHCP", "right": "automatikusan kiosztja az IP-beállításokat" },
+        { "left": "HTTPS", "right": "titkosítva továbbítja a weboldalakat" },
+        { "left": "SMTP", "right": "elküldi az e-mailt a levelezőszervernek" }
+      ],
+      "extra": ["letölti az e-maileket a szerverről"],
+      "explanation": "A DNS nevet fordít címre, a DHCP címet oszt, a HTTPS weboldalt, az SMTP kimenő levelet továbbít. A levelek letöltésére az IMAP és a POP3 való.",
+      "learnMore": { "url": "https://www.ibm.com/think/insights/dhcp-vs-dns", "title": "IBM: DHCP vs. DNS" },
+      "checkedAt": "https://www.ibm.com/think/insights/dhcp-vs-dns; https://www.cloudflare.com/learning/email-security/what-is-smtp/"
+    },
+    {
+      "id": "home-networks-003",
+      "type": "single",
+      "level": 2,
+      "question": "Egy windowsos laptop nem éri el az internetet, az IPv4-címe 169.254.23.7. Mire következtetsz ebből?",
+      "options": [
+        { "text": "A gép nem kapott címet DHCP-szervertől", "correct": true, "why": "Ilyenkor a Windows saját magának ad címet a 169.254.0.0/16 tartományból." },
+        { "text": "A gép nem éri el a DNS-szervert", "correct": false, "why": "Hibás DNS mellett is rendes címe volna a gépnek; csak a nevek feloldása nem menne." },
+        { "text": "A szolgáltató letiltotta az előfizetést", "correct": false, "why": "A belső címet ekkor is kiosztaná az otthoni router." },
+        { "text": "Két gép ugyanazt az IP-címet kapta", "correct": false, "why": "Címütközésnél a Windows külön figyelmeztet; a 169.254-es cím a DHCP hiányára utal." }
+      ],
+      "explanation": "A 169.254.x.x (APIPA) cím azt jelzi, hogy a DHCP nem válaszolt. Nézd meg a kábelt vagy a Wi-Fi-kapcsolatot, és azt, hogy a routeren be van-e kapcsolva a DHCP.",
+      "learnMore": { "url": "https://support.microsoft.com/kb/220874", "title": "Microsoft: Automatic TCP/IP addressing without a DHCP server" },
+      "checkedAt": "https://support.microsoft.com/kb/220874"
+    },
+    {
+      "id": "home-networks-004",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik IPv4-cím privát, vagyis belső hálózatban használható? Jelöld be az összeset!",
+      "options": [
+        { "text": "`10.20.30.40`", "correct": true, "why": "A 10.0.0.0/8 tartomány teljes egészében privát." },
+        { "text": "`172.20.1.5`", "correct": true, "why": "A privát tartomány 172.16.0.0-tól 172.31.255.255-ig tart." },
+        { "text": "`172.40.1.5`", "correct": false, "why": "A 172-vel kezdődő címek közül csak a 172.16–172.31 közöttiek privátak." },
+        { "text": "`193.168.1.5`", "correct": false, "why": "A privát tartomány 192.168-cal kezdődik, nem 193.168-cal." }
+      ],
+      "explanation": "A három privát tartomány: 10.0.0.0/8, 172.16.0.0/12 és 192.168.0.0/16. Az interneten ezeket nem továbbítják, ezért kell a routeren címfordítás (NAT).",
+      "learnMore": { "url": "https://www.rfc-editor.org/rfc/rfc1918", "title": "RFC 1918: Private address space" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc1918"
+    },
+    {
+      "id": "home-networks-005",
+      "type": "single",
+      "level": 2,
+      "question": "A lakás távoli szobájában az 5 GHz-es Wi-Fi alig fogható, a 2,4 GHz-es viszont igen. Mi ennek az oka?",
+      "options": [
+        { "text": "A 2,4 GHz-es jel jobban áthatol a falakon", "correct": true, "why": "A kisebb frekvenciájú jel kevésbé gyengül, ezért messzebbre jut." },
+        { "text": "A 2,4 GHz-es sávot kevesebb eszköz használja", "correct": false, "why": "Épp ellenkezőleg: a 2,4 GHz-es sáv a zsúfoltabb." },
+        { "text": "A 2,4 GHz-es sáv gyorsabb adatátvitelt ad", "correct": false, "why": "Az 5 GHz-es sáv a gyorsabb, de rövidebb a hatótávolsága." },
+        { "text": "Az 5 GHz-es sáv csak kábellel együtt használható", "correct": false, "why": "Mindkét sáv vezeték nélküli." }
+      ],
+      "explanation": "2,4 GHz: nagyobb hatótávolság, kisebb sebesség, több zavarás. 5 GHz: nagyobb sebesség, kisebb hatótávolság.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html", "title": "Intel: 2.4 GHz vs. 5 GHz" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html"
+    },
+    {
+      "id": "home-networks-006",
+      "type": "fill",
+      "level": 2,
+      "question": "A `192.168.1.0/24` hálózat szórási (broadcast) címe: ____.",
+      "answers": ["192.168.1.255"],
+      "explanation": "A /24 azt jelenti, hogy az utolsó 8 bit azonosítja az eszközt. A szórási címben ezek mindegyike 1-es, azaz 255.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html", "title": "Cisco: IP Addressing and Subnetting for New Users" },
+      "checkedAt": "számítás: a 8 hosztbit mind 1 → 255; Python ipaddress modullal is ellenőrizve"
+    },
+    {
+      "id": "home-networks-007",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszköznek mi a szerepe egy otthoni vagy irodai hálózatban?",
+      "pairs": [
+        { "left": "modem", "right": "a szolgáltató jelét alakítja át a helyi hálózat számára" },
+        { "left": "forgalomirányító (router)", "right": "összeköti a helyi hálózatot az internettel" },
+        { "left": "kapcsoló (switch)", "right": "a vezetékes eszközöket köti össze a helyi hálózaton belül" },
+        { "left": "hozzáférési pont (access point)", "right": "a vezeték nélküli eszközöket kapcsolja a hálózathoz" }
+      ],
+      "explanation": "Az otthoni „Wi-Fi router” egy dobozban router, kapcsoló és hozzáférési pont, gyakran modem is.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/networking-basics.html", "title": "Cisco: Networking basics" },
+      "checkedAt": "https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/networking-basics.html; modem: https://beej.us/guide/bgnet0/html/split/network-hardware.html"
+    },
+    {
+      "id": "home-networks-008",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gépről a `ping 8.8.8.8` sikeres, de egyetlen weboldal sem nyílik meg a neve alapján. Hol keresed a hibát?",
+      "options": [
+        { "text": "A DNS-szerver beállításánál", "correct": true, "why": "Az internet cím alapján elérhető, csak a nevek feloldása nem működik." },
+        { "text": "A hálózati kábel csatlakozásánál", "correct": false, "why": "Rossz kábellel a ping sem érne célba." },
+        { "text": "Az alapértelmezett átjárónál", "correct": false, "why": "Hibás átjáróval a 8.8.8.8 sem volna elérhető, mert más hálózatban van." },
+        { "text": "A DHCP-szerver címtartományánál", "correct": false, "why": "A gépnek működő címe van, különben a ping nem menne." }
+      ],
+      "explanation": "A ping rétegenként szűkíti a hibát: ha a külső IP-cím elérhető, a kábel, a cím és az átjáró jó; ami marad, az a névfeloldás.",
+      "learnMore": { "url": "https://www.ibm.com/think/insights/dhcp-vs-dns", "title": "IBM: DHCP vs. DNS" },
+      "checkedAt": "következtetés: a DNS nevet fordít címre (https://www.ibm.com/think/insights/dhcp-vs-dns), a ping IP-címmel nem használja"
+    },
+    {
+      "id": "home-networks-009",
+      "type": "multiple",
+      "level": 3,
+      "question": "Az A gép címe `192.168.1.10/24`, a B gépé `192.168.2.20/24`. Mindkettőnél `192.168.1.1` az alapértelmezett átjáró, és ugyanarra az egyszerű kapcsolóra csatlakoznak. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A két gép két különböző hálózatban van.", "correct": true, "why": "A /24 miatt az első három szám azonosítja a hálózatot: 192.168.1 és 192.168.2." },
+        { "text": "A B gép átjárója hibásan van beállítva.", "correct": true, "why": "Az átjárónak a gép saját hálózatában kell lennie, a 192.168.1.1 viszont az A hálózatában van." },
+        { "text": "Közvetlenül elérik egymást, mert közös a kapcsolójuk.", "correct": false, "why": "A gép a maszk alapján dönt: más hálózatba szánt csomagot az átjárónak küld, nem közvetlenül a címzettnek." },
+        { "text": "A hiba a DNS-szerver címének átírásával javítható.", "correct": false, "why": "A DNS a nevek feloldását végzi, az IP-címzés hibáján nem segít." }
+      ],
+      "explanation": "Az azonos kapcsoló nem jelent azonos hálózatot: azt az IP-cím és az alhálózati maszk együtt dönti el.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html", "title": "Cisco: IP Addressing and Subnetting for New Users" },
+      "checkedAt": "számítás: Python ipaddress: 192.168.1.10/24 és 192.168.2.20/24 hálózata eltér, 192.168.1.1 nincs a 192.168.2.0/24-ben"
+    },
+    {
+      "id": "home-networks-010",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik paranccsal nézed meg Windowson a gép IP-címét és alapértelmezett átjáróját?",
+      "options": [
+        { "text": "`ipconfig`", "correct": true, "why": "A hálózati csatolók címét, maszkját és átjáróját írja ki." },
+        { "text": "`ping`", "correct": false, "why": "Azt vizsgálja, hogy egy másik eszköz elérhető-e." },
+        { "text": "`tracert`", "correct": false, "why": "A célig vezető út állomásait sorolja fel." },
+        { "text": "`nslookup`", "correct": false, "why": "Egy név IP-címét kérdezi le a DNS-szervertől." }
+      ],
+      "explanation": "Az `ipconfig` a saját beállításokat mutatja, az `ipconfig /all` a DNS-szervert és a MAC-címet is.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/administration/windows-commands/ipconfig", "title": "Microsoft Learn: ipconfig" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+    }
+  ]
+}

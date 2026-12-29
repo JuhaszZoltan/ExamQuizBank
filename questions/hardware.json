@@ -1,0 +1,152 @@
+{
+  "topic": "hardware",
+  "questions": [
+    {
+      "id": "hardware-001",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik alkatrésznek mi a szerepe a számítógépben?",
+      "pairs": [
+        { "left": "processzor (CPU)", "right": "végrehajtja a programok utasításait" },
+        { "left": "memória (RAM)", "right": "a futó programokat és adataikat tárolja, amíg a gép be van kapcsolva" },
+        { "left": "SSD", "right": "kikapcsolás után is megőrzi az adatokat" },
+        { "left": "tápegység", "right": "a hálózati váltakozó feszültségből egyenfeszültséget állít elő" }
+      ],
+      "extra": ["összeköti az alkatrészeket, és helyet ad a csatlakozóiknak"],
+      "explanation": "A processzor számol, a memória átmenetileg, az SSD tartósan tárol, a tápegység az alkatrészek egyenfeszültségét adja. Az alkatrészeket az alaplap köti össze.",
+      "learnMore": { "url": "https://e115.engr.ncsu.edu/hardware/processors", "title": "NC State University: CPU, GPU, ROM, and RAM" },
+      "checkedAt": "https://e115.engr.ncsu.edu/hardware/processors; SSD: https://www.kingston.com/en/blog/pc-performance/ssd-vs-hdd; tápegység: alapfogalom (PTT 3.3.1.6.2)"
+    },
+    {
+      "id": "hardware-002",
+      "type": "single",
+      "level": 1,
+      "question": "Milyen memóriamodul való a laptopok memóriafoglalatába?",
+      "options": [
+        { "text": "SO-DIMM", "correct": true, "why": "Körülbelül feleakkora, mint az asztali gépek modulja, ezért elfér a laptopban." },
+        { "text": "DIMM", "correct": false, "why": "Ez az asztali gépek nagyobb modulja, a laptop foglalatába nem fér be." },
+        { "text": "M.2", "correct": false, "why": "Ez bővítőkártyák foglalata, leggyakrabban SSD kerül bele." },
+        { "text": "SATA", "correct": false, "why": "Ez háttértárak csatolója, memóriát nem lehet rákötni." }
+      ],
+      "explanation": "A laptopokba a kisebb, SO-DIMM méretű modul való. Sok vékony laptopban viszont a memória az alaplapra van forrasztva, és nem bővíthető.",
+      "learnMore": { "url": "https://www.corsair.com/us/en/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/", "title": "Corsair: DIMM vs SODIMM" },
+      "checkedAt": "https://www.corsair.com/us/en/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/"
+    },
+    {
+      "id": "hardware-003",
+      "type": "single",
+      "level": 1,
+      "question": "Mit csinál az UEFI (régebbi gépeken a BIOS) közvetlenül a bekapcsolás után?",
+      "options": [
+        { "text": "Előkészíti a hardvert, majd indítja a rendszerbetöltőt", "correct": true, "why": "A firmware az első program, amely lefut; ez adja át a vezérlést az operációs rendszer betöltőjének." },
+        { "text": "Betölti a felhasználó beállításait, majd bejelentkezteti", "correct": false, "why": "Ez már az operációs rendszer feladata, jóval később." },
+        { "text": "Letölti a frissítéseket, majd telepíti a meghajtókat", "correct": false, "why": "Ezt a futó operációs rendszer végzi." },
+        { "text": "Ellenőrzi a fájlrendszert, majd kijavítja a hibáit", "correct": false, "why": "A fájlrendszer hibáit az operációs rendszer eszközei javítják." }
+      ],
+      "explanation": "A bekapcsolás után a firmware fut le először: előkészíti a hardvert, és elindítja az operációs rendszer betöltőjét.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/boot-and-uefi", "title": "Microsoft Learn: Boot and UEFI" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/boot-and-uefi"
+    },
+    {
+      "id": "hardware-004",
+      "type": "single",
+      "level": 2,
+      "question": "Egy irodai gép sok megnyitott program mellett nagyon lelassul. A Feladatkezelő szerint a memória 97%-os, a processzor 15%-os terhelésű. Melyik bővítés segít a legtöbbet?",
+      "options": [
+        { "text": "Több memória (RAM)", "correct": true, "why": "A memória telt be, ezért a rendszer a sokkal lassabb háttértárra lapoz." },
+        { "text": "Gyorsabb processzor", "correct": false, "why": "A processzor 15%-on áll, nem az a szűk keresztmetszet." },
+        { "text": "Nagyobb kapacitású SSD", "correct": false, "why": "A tárhely mérete nem pótolja a hiányzó memóriát." },
+        { "text": "Erősebb videokártya", "correct": false, "why": "Irodai programoknál nem a képszámítás lassít." }
+      ],
+      "explanation": "Bővítés előtt meg kell keresni a szűk keresztmetszetet. Ha a memória betelik, a rendszer a háttértár lapozófájlját használja, és lelassul.",
+      "learnMore": { "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file", "title": "Microsoft Learn: Introduction to page files" },
+      "checkedAt": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file"
+    },
+    {
+      "id": "hardware-005",
+      "type": "fill",
+      "level": 2,
+      "question": "Áramkimaradáskor akkumulátorról táplálja tovább a számítógépet. Az eszköz nevének angol rövidítése: ____.",
+      "answers": ["UPS"],
+      "explanation": "A UPS (uninterruptible power supply, szünetmentes tápegység) annyi időt ad, hogy menteni lehessen a munkát, és szabályosan le lehessen állítani a gépet.",
+      "learnMore": { "url": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/9-common-power-problems.html", "title": "Eaton: 9 common power problems" },
+      "checkedAt": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/9-common-power-problems.html"
+    },
+    {
+      "id": "hardware-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz az SSD-re a hagyományos merevlemezhez (HDD) képest? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Nincs benne mozgó alkatrész.", "correct": true, "why": "Flash memóriában tárol, ezért az ütést is jobban bírja." },
+        { "text": "Sokkal gyorsabban olvas véletlenszerűen elhelyezkedő adatokat.", "correct": true, "why": "Nem kell megvárnia, hogy az olvasófej és a lemez a helyére érjen." },
+        { "text": "Áram nélkül azonnal elveszíti a tartalmát.", "correct": false, "why": "A flash memória nem felejtő; ez a RAM-ra igaz." },
+        { "text": "Kizárólag M.2-es foglalatba szerelhető.", "correct": false, "why": "Sok SSD 2,5 hüvelykes, és SATA-kábellel csatlakozik." }
+      ],
+      "explanation": "Az SSD félvezetős (flash) tároló: gyors, csendes, nincs benne mozgó alkatrész, és áram nélkül is megőrzi az adatokat.",
+      "learnMore": { "url": "https://www.kingston.com/en/blog/pc-performance/ssd-vs-hdd", "title": "Kingston: SSD vs HDD" },
+      "checkedAt": "https://www.kingston.com/en/blog/pc-performance/ssd-vs-hdd"
+    },
+    {
+      "id": "hardware-007",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik nyomtató hogyan viszi fel a képet a papírra?",
+      "pairs": [
+        { "left": "lézernyomtató", "right": "festékport éget rá a papírra hővel" },
+        { "left": "tintasugaras nyomtató", "right": "apró folyékony festékcseppeket lövell ki" },
+        { "left": "mátrixnyomtató", "right": "tűkkel üt át egy festékszalagot" },
+        { "left": "hőnyomtató (blokknyomtató)", "right": "a hőérzékeny papírt melegíti, amely elsötétedik" }
+      ],
+      "extra": ["megolvasztott műanyagot rétegez egymásra"],
+      "explanation": "A lézernyomtató tonerrel, a tintasugaras tintával, a mátrixnyomtató festékszalaggal dolgozik, a blokknyomtatóhoz csak hőpapír kell. A műanyagot rétegező gép a 3D nyomtató.",
+      "learnMore": { "url": "https://kb.iu.edu/d/agta", "title": "Indiana University: Common types of printers" },
+      "checkedAt": "https://kb.iu.edu/d/agta; https://www.zebra.com/us/en/resource-library/faq/what-is-a-thermal-printer.html"
+    },
+    {
+      "id": "hardware-008",
+      "type": "single",
+      "level": 3,
+      "question": "Egy laptop USB-C portján a töltés és a pendrive is működik, de USB-C–HDMI átalakítóval nem ad képet. Ugyanaz az átalakító, kábel és monitor egy másik laptoppal jó. Mi a legvalószínűbb ok?",
+      "options": [
+        { "text": "A laptop USB-C portja nem támogatja a képkimenetet", "correct": true, "why": "Az USB-C csak a csatlakozó alakja; a képhez a portnak a DisplayPort Alternate Mode-ot is tudnia kell." },
+        { "text": "Az USB-C csatlakozót fordítva dugták be a portba", "correct": false, "why": "Az USB-C mindkét irányban bedugható." },
+        { "text": "A laptop töltője nem elég erős egy külső monitorhoz", "correct": false, "why": "A monitor a saját tápegységéről működik." },
+        { "text": "A monitor HDMI bemenete vagy a kábele meghibásodott", "correct": false, "why": "Ezt a másik laptoppal végzett próba kizárja." }
+      ],
+      "explanation": "Két egyforma USB-C port tudása eltérhet: adatátvitel, töltés, képkimenet. A gép leírásából derül ki, melyiket támogatja.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/windows/fix-usb-c-problems-in-windows-f4e0e529-74f5-cdae-3194-43743f30eed2", "title": "Microsoft: USB-C-vel kapcsolatos problémák megoldása" },
+      "checkedAt": "https://support.microsoft.com/en-au/windows/fix-usb-c-problems-in-windows-f4e0e529-74f5-cdae-3194-43743f30eed2"
+    },
+    {
+      "id": "hardware-009",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy hálózati adattárolóban három 4 TB-os lemez van RAID 5 tömbben. Az egyik lemez meghibásodik. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Az adatok továbbra is elérhetők.", "correct": true, "why": "A RAID 5 egy lemez kiesését viseli el: a hiányzó adatot a paritásból számolja ki." },
+        { "text": "A tömb hasznos kapacitása 8 TB.", "correct": true, "why": "Egy lemeznyi hely a paritásé: (3 − 1) · 4 TB = 8 TB." },
+        { "text": "Még egy lemez kiesését is elviseli adatvesztés nélkül.", "correct": false, "why": "Amíg a hibás lemezt ki nem cserélik és a tömb újra nem épül, a következő hiba adatvesztést okoz." },
+        { "text": "A RAID miatt nincs szükség külön biztonsági mentésre.", "correct": false, "why": "A RAID a lemezhibától véd, a törléstől, a zsarolóvírustól vagy a tűztől nem." }
+      ],
+      "explanation": "A RAID 5 egy lemeznyi helyet áldoz a paritásra, és egy lemez kiesését viseli el. A mentést nem helyettesíti.",
+      "learnMore": { "url": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html", "title": "Synology: Choose a RAID Type" },
+      "checkedAt": "https://kb.synology.com/helpfile/DSM/6.2.3/dsm/enu/StorageManager/storage_pool_what_is_raid.html"
+    },
+    {
+      "id": "hardware-010",
+      "type": "single",
+      "level": 2,
+      "question": "Egy család a közös fényképeit minden gépről és telefonról el szeretné érni az otthoni hálózaton, akkor is, ha a számítógépek ki vannak kapcsolva. Melyik eszköz való erre?",
+      "options": [
+        { "text": "NAS", "correct": true, "why": "A hálózati adattároló önállóan, számítógép nélkül működik, és a hálózat minden eszközéről elérhető." },
+        { "text": "USB-s külső merevlemez", "correct": false, "why": "Egyszerre egy géphez csatlakozik; ha az ki van kapcsolva, a többi nem éri el." },
+        { "text": "Dokkolóállomás", "correct": false, "why": "Egy laptop csatlakozóit bővíti, nem tárol adatot." },
+        { "text": "KVM-kapcsoló", "correct": false, "why": "Több gépet lehet vele egy billentyűzetről, egérről és monitorról kezelni." }
+      ],
+      "explanation": "A NAS (network attached storage) a hálózatra kötött, önállóan működő tároló.",
+      "learnMore": { "url": "https://www.synology.com/en-global/dsm/solution/what-is-nas/for-home", "title": "Synology: What is NAS?" },
+      "checkedAt": "https://www.synology.com/en-global/dsm/solution/what-is-nas/for-home"
+    }
+  ]
+}

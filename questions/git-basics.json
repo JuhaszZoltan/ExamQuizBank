@@ -1,0 +1,326 @@
+{
+  "topic": "git-basics",
+  "questions": [
+    {
+      "id": "git-basics-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való egy verziókezelő rendszer (version control system)?",
+      "options": [
+        {
+          "text": "Nyilvántartja a fájlok változásait, és egy korábbi állapot is visszahozható belőle.",
+          "correct": true,
+          "why": "Minden commit megőrzi, mi változott, mikor és ki módosította."
+        },
+        {
+          "text": "Folyamatosan egyformán tartja a csapat gépein a megnyitott fájlokat.",
+          "correct": false,
+          "why": "Ez a felhőtárhely vagy a közös szerkesztés dolga; a Git csak akkor küld és fogad, amikor kéred."
+        },
+        {
+          "text": "Naponta magától biztonsági másolatot készít a projektről egy szerverre.",
+          "correct": false,
+          "why": "A verziókezelő nem ment magától: te döntöd el, mikor készül commit, és mikor töltöd fel."
+        },
+        {
+          "text": "Összegyűjti és frissíti a programhoz szükséges külső csomagokat.",
+          "correct": false,
+          "why": "Ez a csomagkezelő (például NuGet, npm, pip) feladata."
+        }
+      ],
+      "explanation": "A verziókezelő a projekt előtörténetét őrzi: visszanézheted, összehasonlíthatod és visszaállíthatod a korábbi állapotokat.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.1"
+      },
+      "checkedAt": "https://git-scm.com/docs/gittutorial"
+    },
+    {
+      "id": "git-basics-002",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a különbség a Git és a GitHub között?",
+      "options": [
+        {
+          "text": "A Git a gépeden futó program, a GitHub egy webes szolgáltatás a repók tárolására.",
+          "correct": true,
+          "why": "A Git internet és fiók nélkül is működik; a GitHub a Gittel kezelt repók távoli példányát tárolja."
+        },
+        {
+          "text": "A Git a parancssoros, a GitHub pedig a grafikus felületű változata ugyanannak a programnak.",
+          "correct": false,
+          "why": "Két külön dolog. Grafikus felületet a Githez például a Visual Studio vagy a VS Code ad."
+        },
+        {
+          "text": "A Git az ingyenes, a GitHub a fizetős kiadása ugyanannak.",
+          "correct": false,
+          "why": "A GitHub alapszolgáltatása is ingyenes, és nem a Git egyik kiadása."
+        },
+        {
+          "text": "A Git egyéni munkára való, csapatban csak a GitHub használható.",
+          "correct": false,
+          "why": "A Git csapatmunkára is készült, és a távoli repó máshol is lehet, például GitLabon vagy saját szerveren."
+        }
+      ],
+      "explanation": "A Git a verziókezelő, a GitHub az egyik hely, ahol a Git-repók távoli példánya tárolható és megosztható.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "2.1"
+      },
+      "checkedAt": "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
+    },
+    {
+      "id": "git-basics-003",
+      "type": "single",
+      "level": 2,
+      "question": "Commitoltad a mai munkádat, de a GitHub oldalán nem látszik. Mi a legvalószínűbb ok?",
+      "options": [
+        {
+          "text": "A commit csak a helyi repóba került be, a `git push` még hátravan.",
+          "correct": true,
+          "why": "A commit a gépeden ment; a távoli repóba a push viszi fel."
+        },
+        {
+          "text": "A commit után a `git add` paranccsal kell megosztani a fájlokat.",
+          "correct": false,
+          "why": "A `git add` a commit előtti lépés: kijelöli, mi kerüljön bele. Feltölteni nem tud."
+        },
+        {
+          "text": "A commit a többieknél csak akkor jelenik meg, ha ők is lefuttatják a `git commit` parancsot.",
+          "correct": false,
+          "why": "A te commitod nem függ mások commitjától, csak attól, hogy feltöltötted-e."
+        },
+        {
+          "text": "A GitHub csak a befejezett, lezárt projektek commitjait mutatja meg.",
+          "correct": false,
+          "why": "A GitHub minden feltöltött commitot mutat, a félkész projektét is."
+        }
+      ],
+      "explanation": "A commit helyi művelet. Más akkor látja, ha `git push` paranccsal feltöltöd a távoli repóba.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "2.1"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-004",
+      "type": "single",
+      "level": 2,
+      "question": "Mit érdemes felsorolni egy projekt `.gitignore` fájljában?",
+      "options": [
+        {
+          "text": "A fordításkor keletkező mappákat, például: `bin`, `obj`.",
+          "correct": true,
+          "why": "Ezek a forráskódból bármikor újra előállnak, a repóban csak zavarnának."
+        },
+        {
+          "text": "A nagyobb forrásfájlokat, hogy a feltöltés gyorsabb legyen.",
+          "correct": false,
+          "why": "A forráskód a projekt lényege; ha kimarad, a klónozott projekt nem fordul le."
+        },
+        {
+          "text": "A csapattársak által írt fájlokat, hogy ne legyen ütközés.",
+          "correct": false,
+          "why": "Így a saját repódból hiányozna a közös munka; az ütközést ágakkal és gyakori pullal lehet megelőzni."
+        },
+        {
+          "text": "A `README.md` fájlt, mert nem része a programnak.",
+          "correct": false,
+          "why": "A leírásnak a repóban a helye: ebből derül ki, mi ez, és hogyan indítható."
+        }
+      ],
+      "explanation": "A `.gitignore` azt sorolja fel, amit a Git ne kövessen: a fordítás melléktermékeit, a letöltött csomagokat, a helyi beállításokat.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.3"
+      },
+      "checkedAt": "https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "git-basics-005",
+      "type": "single",
+      "level": 3,
+      "question": "Anna és Bence reggel ugyanazt a repót klónozta. Anna már feltöltött egy új commitot az alapágra. Bence is commitol ugyanott, de a `git push` hibát jelez: elutasítva (rejected). Mit tegyen?",
+      "options": [
+        {
+          "text": "Hozza le Anna commitját (`git pull`), majd ismételje meg a pusht.",
+          "correct": true,
+          "why": "A pull után Bence gépén mindkét commit megvan, így a feltöltés már nem veszítene el semmit."
+        },
+        {
+          "text": "Küldje fel a commitját kényszerítve (`git push --force`).",
+          "correct": false,
+          "why": "Ez felülírná a távoli ágat, és Anna commitja eltűnne róla."
+        },
+        {
+          "text": "Commitoljon még egyszer, mert az elutasított commit elveszett.",
+          "correct": false,
+          "why": "A commit a helyi repóban változatlanul megvan, csak a feltöltése nem sikerült."
+        },
+        {
+          "text": "Kérje meg Annát, hogy ő is ismételje meg a pusht.",
+          "correct": false,
+          "why": "Anna commitja már fent van; Bence gépéről hiányzik."
+        }
+      ],
+      "explanation": "A Git elutasítja a pusht, ha a távoli ágon olyan commit van, amely nálad még nincs meg. Előbb pull, utána push.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.5"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "A projekted távoli repója a GitHubon van. Jelöld be az összes műveletet, amelyhez internetkapcsolat kell!",
+      "options": [
+        {
+          "text": "`git push`",
+          "correct": true,
+          "why": "A helyi commitokat küldi fel a távoli repóba."
+        },
+        {
+          "text": "`git pull`",
+          "correct": true,
+          "why": "A távoli repó új commitjait hozza le."
+        },
+        {
+          "text": "`git commit`",
+          "correct": false,
+          "why": "A helyi repóba ment, ehhez nem kell hálózat."
+        },
+        {
+          "text": "`git log`",
+          "correct": false,
+          "why": "A helyi repóban tárolt előtörténetet listázza."
+        }
+      ],
+      "explanation": "Csak az a művelet használ hálózatot, amely a távoli repóval beszél: clone, fetch, pull, push.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "1.2"
+      },
+      "checkedAt": "lefuttatva: git 2.43, elérhetetlen távoli repóval"
+    },
+    {
+      "id": "git-basics-007",
+      "type": "multiple",
+      "level": 2,
+      "question": "A csapatotok e-mail helyett csatornákra osztott üzenőprogramot (például Slack, Microsoft Teams) kezd használni. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Témánként vagy projektenként külön csatornát nyithattok.",
+          "correct": true,
+          "why": "Így egy téma üzenetei együtt maradnak, nem keverednek a többivel."
+        },
+        {
+          "text": "A csatorna korábbi üzeneteiben kulcsszóra is kereshettek.",
+          "correct": true,
+          "why": "A megbeszéltek visszakereshetők, nem kell levelezések között kutatni."
+        },
+        {
+          "text": "A program követi a forráskód változásait, így kiváltja a Gitet.",
+          "correct": false,
+          "why": "Fájlt meg lehet osztani benne, de sorokra bontott előtörténetet, ágakat, összefésülést nem ad."
+        },
+        {
+          "text": "A csatornában csak az vehet részt, aki éppen be van jelentkezve.",
+          "correct": false,
+          "why": "Az üzenet megmarad, és az is elolvassa, aki később lép be."
+        }
+      ],
+      "explanation": "A csatorna egy téma közös, visszakereshető beszélgetése. A kód változásait továbbra is a verziókezelő tartja nyilván.",
+      "learnMore": {
+        "url": "https://slack.com/help/articles/360017938993-What-is-a-channel",
+        "title": "Slack: What is a channel? (angol)"
+      },
+      "checkedAt": "https://slack.com/help/articles/360017938993-What-is-a-channel"
+    },
+    {
+      "id": "git-basics-008",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszköz mire való egy fejlesztőcsapatban?",
+      "pairs": [
+        {
+          "left": "Git",
+          "right": "a fájlok változásainak nyilvántartása a saját gépen"
+        },
+        {
+          "left": "GitHub",
+          "right": "a repók távoli tárolása és megosztása"
+        },
+        {
+          "left": "Trello",
+          "right": "feladatkártyák rendezése oszlopokba"
+        },
+        {
+          "left": "Microsoft Teams",
+          "right": "csevegés és videóértekezlet"
+        }
+      ],
+      "extra": [
+        "a forráskód lefordítása futtatható programmá"
+      ],
+      "explanation": "Egy csapat többféle eszközt használ egyszerre: külön a kódhoz, a feladatokhoz és a megbeszélésekhez.",
+      "learnMore": {
+        "url": "https://trello.com/guide/trello-101",
+        "title": "Trello 101 (angol)"
+      },
+      "checkedAt": "https://trello.com/guide/trello-101; https://git-scm.com/docs/gittutorial"
+    },
+    {
+      "id": "git-basics-009",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Git-művelet mit csinál?",
+      "pairs": [
+        {
+          "left": "commit",
+          "right": "elmenti a kijelölt módosításokat a helyi repóba"
+        },
+        {
+          "left": "push",
+          "right": "feltölti a helyi commitokat a távoli repóba"
+        },
+        {
+          "left": "pull",
+          "right": "lehozza és beolvasztja a távoli repó új commitjait"
+        },
+        {
+          "left": "clone",
+          "right": "teljes másolatot készít egy távoli repóról a gépedre"
+        }
+      ],
+      "extra": [
+        "visszavonja az utolsó commitot"
+      ],
+      "explanation": "Első alkalommal klónozol, utána a napi menet: pull, munka, commit, push.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "2.1"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-basics-010",
+      "type": "fill",
+      "level": 3,
+      "question": "A távoli repóban 5 commit van, egyetlen ágon. Klónozod, készítesz 2 új commitot, de nem töltöd fel őket. Közben a csapattársad feltölt 1 commitot. A te gépeden a `git log` most ____ commitot mutat.",
+      "answers": [
+        "7",
+        "hét",
+        "het"
+      ],
+      "explanation": "A helyi repóban az 5 klónozott és a 2 saját commit van meg: 5 + 2 = 7. A csapattársad commitja csak pull (vagy fetch és merge) után kerül hozzád.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.5"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    }
+  ]
+}

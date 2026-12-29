@@ -1,0 +1,152 @@
+{
+  "topic": "network-security",
+  "questions": [
+    {
+      "id": "network-security-001",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik kártevőre melyik leírás illik?",
+      "pairs": [
+        { "left": "vírus", "right": "más programokhoz fűzi magát, és azok futtatásakor terjed" },
+        { "left": "féreg", "right": "a hálózaton önállóan, felhasználói közreműködés nélkül terjed" },
+        { "left": "trójai", "right": "hasznos programnak álcázza magát" },
+        { "left": "zsarolóvírus", "right": "titkosítja a fájlokat, és pénzt kér a visszaállításukért" }
+      ],
+      "extra": ["észrevétlenül gyűjti és továbbítja a felhasználó adatait"],
+      "explanation": "A vírus gazdaprogrammal, a féreg önállóan terjed, a trójai megtéveszt, a zsarolóvírus titkosít. Az adatokat titokban gyűjtő kártevő a kémprogram.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2022/07/Malwarek_tipusai_CTI_jelentes.pdf", "title": "NKI: Malware-ek típusai" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2022/07/Malwarek_tipusai_CTI_jelentes.pdf"
+    },
+    {
+      "id": "network-security-002",
+      "type": "single",
+      "level": 1,
+      "question": "E-mailt kapsz a bankod nevében: egy órán belül lépj be a megadott linken, különben zárolják a számládat. Milyen támadás ez?",
+      "options": [
+        { "text": "Adathalászat (phishing)", "correct": true, "why": "Megbízható félnek adja ki magát, sürget, és a belépési adataidat akarja megszerezni." },
+        { "text": "Túlterheléses támadás (DoS)", "correct": false, "why": "Az egy szolgáltatást bénít meg tömeges kéréssel." },
+        { "text": "Jelszópróbálgatás (brute force)", "correct": false, "why": "Az a jelszavak sorozatos próbálgatása." },
+        { "text": "SQL-befecskendezés (SQL injection)", "correct": false, "why": "Az egy webalkalmazás adatbázisát támadja a beviteli mezőkön át." }
+      ],
+      "explanation": "Az adathalászat jele a sürgetés, a fenyegetés és a gyanús link. A bank oldalát mindig a saját könyvjelződből vagy a cím begépelésével nyisd meg.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2022/06/Adathalaszat_CTI_jelentes.pdf", "title": "NKI: Adathalászat" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2022/06/Adathalaszat_CTI_jelentes.pdf"
+    },
+    {
+      "id": "network-security-003",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a tűzfal feladata?",
+      "options": [
+        { "text": "Szabályok szerint engedi vagy tiltja a forgalmat", "correct": true, "why": "Így a nem kívánt kapcsolatok el sem érik a gépet vagy a hálózatot." },
+        { "text": "Megkeresi és eltávolítja a gépen lévő fertőzött fájlokat", "correct": false, "why": "Ez a víruskereső feladata." },
+        { "text": "Titkosítja a gép merevlemezén tárolt személyes adatokat", "correct": false, "why": "Erre lemeztitkosítás való, például a BitLocker." },
+        { "text": "Biztonsági másolatot készít a hálózat fontos fájljairól", "correct": false, "why": "Ez a mentési rendszer feladata." }
+      ],
+      "explanation": "A tűzfal a hálózati forgalmat szűri, a víruskereső a fájlokat és a programokat. A kettő kiegészíti egymást.",
+      "learnMore": { "url": "https://www.eset.com/hu/tuzfal/", "title": "ESET: Tűzfal" },
+      "checkedAt": "https://www.eset.com/hu/tuzfal/"
+    },
+    {
+      "id": "network-security-004",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy webszervert HTTPS-en keresztül kell elérni, az alapértelmezett porton. A tűzfalon a ____-as TCP-portot kell engedélyezni.",
+      "answers": ["443"],
+      "explanation": "A HTTPS alapértelmezett portja a 443, a titkosítatlan HTTP-é a 80. A tűzfalon csak a szükséges portok legyenek nyitva.",
+      "learnMore": { "url": "https://www.rfc-editor.org/rfc/rfc9110", "title": "RFC 9110: HTTP Semantics" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.2"
+    },
+    {
+      "id": "network-security-005",
+      "type": "single",
+      "level": 2,
+      "question": "Melyik jelszó a legerősebb?",
+      "options": [
+        { "text": "`lakat-teve-orgona-hajnal-73`", "correct": true, "why": "Hosszú, és egymástól független szavakból áll. A hosszúság számít a legtöbbet." },
+        { "text": "`P@ssw0rd!`", "correct": false, "why": "A betűcserés ismert szavakat a támadók szótárai is tartalmazzák." },
+        { "text": "`Budapest2027`", "correct": false, "why": "A név és az évszám kiszámítható párosítás." },
+        { "text": "`xK7#q`", "correct": false, "why": "Véletlenszerű, de öt karakterrel gyorsan végigpróbálható." }
+      ],
+      "explanation": "Az erős jelszó hosszú, egyedi és nem kitalálható. Minden fiókhoz másikat használj; ezek tárolására jelszókezelő való.",
+      "learnMore": { "url": "https://pages.nist.gov/800-63-4/sp800-63b/passwords", "title": "NIST SP 800-63B: Strength of Passwords" },
+      "checkedAt": "https://pages.nist.gov/800-63-4/sp800-63b/passwords"
+    },
+    {
+      "id": "network-security-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik párosítás számít valódi kétfaktoros hitelesítésnek? Jelöld be az összeset!",
+      "options": [
+        { "text": "Jelszó és a telefonos hitelesítő alkalmazás kódja", "correct": true, "why": "Az egyiket tudod, a másikhoz a telefonodnak nálad kell lennie." },
+        { "text": "PIN-kód és ujjlenyomat", "correct": true, "why": "Az egyiket tudod, a másik a tested jellemzője." },
+        { "text": "Jelszó és biztonsági kérdés", "correct": false, "why": "Mindkettő olyasmi, amit tudsz, ezért egy faktornak számít." },
+        { "text": "Ujjlenyomat és arcfelismerés", "correct": false, "why": "Mindkettő biometrikus jellemző, ezért egy faktornak számít." }
+      ],
+      "explanation": "Három faktor létezik: amit tudsz, amid van, és ami te vagy. A kétfaktoros hitelesítéshez két **különböző** kell.",
+      "learnMore": { "url": "https://www.microsoft.com/hu-hu/security/business/security-101/what-is-multifactor-authentication-mfa", "title": "Microsoft: Mi az a többtényezős hitelesítés?" },
+      "checkedAt": "https://www.microsoft.com/hu-hu/security/business/security-101/what-is-multifactor-authentication-mfa"
+    },
+    {
+      "id": "network-security-007",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik támadásra melyik leírás illik?",
+      "pairs": [
+        { "left": "DDoS", "right": "sok gépről egyszerre érkező kérésekkel túlterheli a szolgáltatást" },
+        { "left": "közbeékelődés (man-in-the-middle)", "right": "a két fél közé állva lehallgatja vagy módosítja az üzeneteiket" },
+        { "left": "próbálgatás (brute force)", "right": "sorra veszi a lehetséges jelszavakat, amíg az egyik jó nem lesz" },
+        { "left": "SQL-befecskendezés (SQL injection)", "right": "adatbázis-parancsot ír egy űrlap beviteli mezőjébe" }
+      ],
+      "extra": ["megtévesztő e-maillel jelszót kér a felhasználótól"],
+      "explanation": "Más támadás ellen más véd: a DDoS ellen forgalomszűrés, a közbeékelődés ellen titkosítás, a próbálgatás ellen a kísérletek korlátozása, az SQL-befecskendezés ellen paraméterezett lekérdezés.",
+      "learnMore": { "url": "https://www.cloudflare.com/learning/security/threats/common-cyber-attacks", "title": "Cloudflare: Common cyber attacks" },
+      "checkedAt": "https://www.cloudflare.com/learning/security/threats/common-cyber-attacks"
+    },
+    {
+      "id": "network-security-008",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy irodai gépen egy üzenet jelenik meg: a fájlokat titkosították, fizetni kell értük. A hálózaton más gépek és egy közös meghajtó is van. Mi a teendő ilyenkor? Jelöld be az összes helyes lépést!",
+      "options": [
+        { "text": "Azonnal leválasztod a gépet a hálózatról.", "correct": true, "why": "Így a zsarolóvírus nem éri el a közös meghajtót és a többi gépet." },
+        { "text": "Értesíted a rendszergazdát vagy a biztonsági felelőst.", "correct": true, "why": "Más gép is érintett lehet, és az eset kezelését össze kell hangolni." },
+        { "text": "Csatlakoztatod a mentést tartalmazó lemezt, és visszatöltöd.", "correct": false, "why": "A még fertőzött gépen a mentés is titkosítva lenne. Előbb a gépet kell megtisztítani vagy újratelepíteni." },
+        { "text": "Kifizeted a kért összeget, mielőtt lejár a határidő.", "correct": false, "why": "A fizetés nem garantálja, hogy visszakapod az adatokat." }
+      ],
+      "explanation": "Sorrend: elszigetelés, jelentés, a gép megtisztítása vagy újratelepítése, és csak utána visszaállítás a mentésből.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2020/07/Zsarol%C3%B3v%C3%ADrusok.pdf", "title": "NKI: Zsarolóvírusok" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2020/07/Zsarol%C3%B3v%C3%ADrusok.pdf; fizetés: https://www.cloudflare.com/learning/security/threats/common-cyber-attacks"
+    },
+    {
+      "id": "network-security-009",
+      "type": "single",
+      "level": 3,
+      "question": "Jelszó nélküli, nyilvános Wi-Fin egy HTTPS-t használó oldalra lépsz be, a böngésző nem jelez tanúsítványhibát. Mit láthat az, aki a Wi-Fi forgalmát lehallgatja?",
+      "options": [
+        { "text": "Azt, hogy melyik webhelyre lépsz be, a jelszavadat nem", "correct": true, "why": "A HTTPS a tartalmat titkosítja; a kapcsolat címzettje és ideje általában látható marad." },
+        { "text": "A webhely nevét és a jelszavadat is, mert a Wi-Fi nyílt", "correct": false, "why": "A Wi-Fi titkosítása hiányzik, de a HTTPS a böngésző és a szerver között ettől függetlenül titkosít." },
+        { "text": "Semmit sem, mert a HTTPS a teljes hálózati forgalmat elrejti", "correct": false, "why": "A HTTPS a tartalmat védi, azt nem rejti el, hogy kivel kommunikálsz." },
+        { "text": "Csak a jelszavadat, mert azt a belépéskor el kell küldeni", "correct": false, "why": "A jelszó is a titkosított kapcsolaton belül utazik." }
+      ],
+      "explanation": "A HTTPS a tartalmat védi, a kapcsolat tényét nem. Ha azt is el akarod rejteni a helyi hálózat elől, VPN kell.",
+      "learnMore": { "url": "https://www.eff.org/deeplinks/2020/01/why-public-wi-fi-lot-safer-you-think", "title": "EFF: Why Public Wi-Fi is a Lot Safer Than You Think" },
+      "checkedAt": "https://www.eff.org/deeplinks/2020/01/why-public-wi-fi-lot-safer-you-think"
+    },
+    {
+      "id": "network-security-010",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik beállítás a legbiztonságosabb egy otthoni Wi-Fi-hálózathoz, ha minden eszköz támogatja?",
+      "options": [
+        { "text": "WPA3", "correct": true, "why": "Ez a legújabb és legerősebb a felsoroltak közül." },
+        { "text": "WEP", "correct": false, "why": "Elavult, percek alatt feltörhető." },
+        { "text": "WPA2 TKIP-pel", "correct": false, "why": "A TKIP elavult titkosítás; WPA2-nél az AES a megfelelő." },
+        { "text": "Nyílt hálózat rejtett SSID-vel", "correct": false, "why": "Az elrejtett név könnyen kideríthető, és a forgalom titkosítatlan marad." }
+      ],
+      "explanation": "Otthon WPA3-at, régebbi eszközökhöz WPA2-t (AES) állíts be, hosszú jelszóval.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/Experience/Connectivity-Networking/wi-fi-network-not-secure-in-windows", "title": "Microsoft: Wi-Fi hálózat nem biztonságos a Windowsban" },
+      "checkedAt": "https://support.microsoft.com/en-US/Windows/Experience/Connectivity-Networking/wi-fi-network-not-secure-in-windows; https://support.microsoft.com/en-us/windows/set-up-a-wireless-network-97914e31-3aa4-406d-cef6-f1629e2c3721"
+    }
+  ]
+}

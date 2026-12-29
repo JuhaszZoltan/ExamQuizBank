@@ -1,0 +1,151 @@
+{
+  "topic": "business-networks",
+  "questions": [
+    {
+      "id": "business-networks-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mi alapján dönti el egy hagyományos (2. rétegbeli) kapcsoló, hogy melyik portján küldje tovább a keretet?",
+      "options": [
+        { "text": "A cél MAC-címe alapján", "correct": true, "why": "A kapcsoló a MAC-táblájában keresi meg, melyik porton érhető el a címzett." },
+        { "text": "A cél IP-címe alapján", "correct": false, "why": "IP-cím alapján a forgalomirányító továbbít." },
+        { "text": "A cél portszáma alapján", "correct": false, "why": "A TCP- vagy UDP-portszám a fogadó gépen azonosítja az alkalmazást." },
+        { "text": "A cél tartományneve alapján", "correct": false, "why": "A nevet még a küldő gép fordítja IP-címre a DNS segítségével." }
+      ],
+      "explanation": "A kapcsoló a beérkező keretek forráscíméből tanulja meg, melyik porton ki található. Ha a címzettet nem ismeri, a keretet a beérkezési port kivételével mindenhová kiküldi.",
+      "learnMore": { "url": "https://community.cisco.com/t5/networking-knowledge-base/network-switching-operation/ta-p/4193160", "title": "Cisco Community: Network Switching Operation" },
+      "checkedAt": "https://community.cisco.com/t5/networking-knowledge-base/network-switching-operation/ta-p/4193160"
+    },
+    {
+      "id": "business-networks-002",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszköz mire való egy cég hálózati szekrényében (rack)?",
+      "pairs": [
+        { "left": "rendezőpanel (patch panel)", "right": "a fali aljzatok kábelei itt végződnek" },
+        { "left": "kapcsoló (switch)", "right": "a helyi hálózat eszközeit köti össze" },
+        { "left": "forgalomirányító (router)", "right": "különböző hálózatok között továbbít" },
+        { "left": "szünetmentes tápegység (UPS)", "right": "áramkimaradáskor is működteti az eszközöket" }
+      ],
+      "explanation": "A rendezőpanelnek köszönhetően az átkötéshez elég egy rövid kábelt áthelyezni, a falban futó vezetékekhez nem kell nyúlni.",
+      "learnMore": { "url": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm", "title": "Oracle: Elements of a Structured Cabling System" },
+      "checkedAt": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm; https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/networking-basics.html"
+    },
+    {
+      "id": "business-networks-003",
+      "type": "single",
+      "level": 1,
+      "question": "Egy új, vállalati kapcsolónak még nincs IP-címe. Hogyan éred el az első beállításhoz?",
+      "options": [
+        { "text": "Konzolkábellel, terminálprogramból", "correct": true, "why": "A konzolport hálózati beállítás nélkül is működik (sávon kívüli elérés)." },
+        { "text": "SSH-kapcsolattal, terminálprogramból", "correct": false, "why": "Az SSH-hoz a kapcsolónak már IP-cím kell." },
+        { "text": "Böngészőből, a kapcsoló weboldalán", "correct": false, "why": "A webes felülethez is működő IP-cím kell." },
+        { "text": "Távoli asztallal, a rendszergazda gépéről", "correct": false, "why": "A távoli asztal windowsos gépek elérésére való, és szintén hálózatot igényel." }
+      ],
+      "explanation": "Az első beállítás a konzolporton történik. Ha már van IP-cím és felhasználó, utána SSH-val távolról is kezelhető az eszköz.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3582-day-zero-setup-catalyst-1200-1300-switches-using-cli.html", "title": "Cisco: Day Zero Setup using CLI" },
+      "checkedAt": "https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3582-day-zero-setup-catalyst-1200-1300-switches-using-cli.html"
+    },
+    {
+      "id": "business-networks-004",
+      "type": "single",
+      "level": 2,
+      "question": "Egy cégnél a pénzügy és a vendégek gépei ugyanazon a kapcsolón, de külön VLAN-ban vannak. Mi kell ahhoz, hogy a két VLAN között forgalom haladhasson?",
+      "options": [
+        { "text": "Egy forgalomirányító vagy 3. rétegbeli kapcsoló", "correct": true, "why": "A VLAN-ok külön hálózatok, köztük csak forgalomirányítás teremt kapcsolatot." },
+        { "text": "Egy keresztkötésű kábel a két VLAN portjai között", "correct": false, "why": "A két hálózat címzése ettől még eltér, a kábel pedig megszüntetné az elválasztást." },
+        { "text": "Egy közös DHCP-szerver mindkét VLAN gépeihez", "correct": false, "why": "A DHCP címet oszt, hálózatok között nem továbbít." },
+        { "text": "Egy második kapcsoló, külön a vendégek gépeinek", "correct": false, "why": "Ez tovább különíti a hálózatokat, nem köti össze őket." }
+      ],
+      "explanation": "A VLAN egy fizikai kapcsolón több, egymástól elválasztott logikai hálózatot hoz létre. A köztük folyó forgalmat a forgalomirányítón lehet szabályozni.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html", "title": "Cisco: Configure InterVLAN Routing" },
+      "checkedAt": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html"
+    },
+    {
+      "id": "business-networks-005",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy osztálynak egyetlen, 50 gépes alhálózat kell. A legkisebb IPv4-alhálózat, amelybe beleférnek, előtagja: /____.",
+      "answers": ["26", "/26"],
+      "explanation": "A /26-ban 6 hosztbit marad: 2⁶ − 2 = 62 kiosztható cím. A /27-ben csak 30 volna.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html", "title": "Cisco: IP Addressing and Subnetting for New Users" },
+      "checkedAt": "számítás: 2^6 − 2 = 62 ≥ 50; 2^5 − 2 = 30 < 50"
+    },
+    {
+      "id": "business-networks-006",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gép címe `10.0.5.70/26`. Melyik cím van vele azonos alhálózatban?",
+      "options": [
+        { "text": "`10.0.5.126`", "correct": true, "why": "A /26-os alhálózatok 64-esével követik egymást; ez a gép a 64–127 tartományban van." },
+        { "text": "`10.0.5.60`", "correct": false, "why": "Ez az előző alhálózat (0–63) címe." },
+        { "text": "`10.0.5.130`", "correct": false, "why": "Ez a következő alhálózat (128–191) címe." },
+        { "text": "`10.0.6.70`", "correct": false, "why": "Az utolsó szám egyezik, de a harmadik eltér, ezért ez egy másik hálózat." }
+      ],
+      "explanation": "A /26 maszk 255.255.255.192, a lépésköz 256 − 192 = 64. A 70 a 64-gyel kezdődő alhálózatba esik.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html", "title": "Cisco: IP Addressing and Subnetting for New Users" },
+      "checkedAt": "számítás: Python ipaddress: 10.0.5.70/26 → 10.0.5.64–10.0.5.127"
+    },
+    {
+      "id": "business-networks-007",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy forgalomirányítót távolról kezelsz. Mi igaz az SSH-ra és a Telnetre? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Az SSH a teljes adatforgalmat titkosítja.", "correct": true, "why": "A lehallgatott csomagokból a jelszó és a parancsok sem olvashatók ki." },
+        { "text": "Mindkettő parancssoros távoli elérést ad.", "correct": true, "why": "A használatuk hasonló, a biztonságuk tér el." },
+        { "text": "A Telnet a jelszót titkosítva küldi, a többi adatot nem.", "correct": false, "why": "A Telnet mindent titkosítatlanul küld, a jelszót is." },
+        { "text": "Az SSH csak konzolkábellel működik.", "correct": false, "why": "Az SSH hálózaton keresztül működik; a konzolkábel a helyi elérés eszköze." }
+      ],
+      "explanation": "Távoli kezelésre SSH-t használj, a Telnetet pedig tiltsd le.",
+      "learnMore": { "url": "https://www.oreilly.com/library/view/ccnp-routing-and/9780133149883/ch16lev3sec3.html", "title": "O'Reilly: Secure Shell Versus Telnet" },
+      "checkedAt": "https://www.oreilly.com/library/view/ccnp-routing-and/9780133149883/ch16lev3sec3.html"
+    },
+    {
+      "id": "business-networks-008",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy forgalomirányítón ezt a kimenetet kapod. Mi állapítható meg belőle? Jelöld be az összes igaz állítást!",
+      "code": { "language": "text", "lines": ["Router# show ip interface brief", "Interface  IP-Address     OK? Method Status                 Protocol", "Gi0/0      192.168.10.1   YES manual up                     up", "Gi0/1      192.168.20.1   YES manual administratively down  down"] },
+      "options": [
+        { "text": "A `Gi0/1` interfészt szoftveresen kapcsolták ki.", "correct": true, "why": "Az `administratively down` a `shutdown` állapotot jelzi; a `no shutdown` parancs kapcsolja be." },
+        { "text": "A `Gi0/0` interfész működik.", "correct": true, "why": "Mindkét oszlopban `up` áll: a fizikai kapcsolat és a protokoll is él." },
+        { "text": "A `Gi0/1` interfészből kihúzták a kábelt.", "correct": false, "why": "Kihúzott kábelnél `down` állna, `administratively` nélkül." },
+        { "text": "A `Gi0/1` interfésznek nincs IP-címe.", "correct": false, "why": "Van: 192.168.20.1. Cím nélkül az oszlopban `unassigned` állna." }
+      ],
+      "explanation": "Az `administratively down` nem kábelhiba, hanem beállítás. A forgalomirányító interfészei alapból kikapcsolt állapotban vannak.",
+      "learnMore": { "url": "https://www.cisco.com/E-Learning/bulk/public/tac/cim/cib/using_cisco_ios_software/cmdrefs/shutdown.htm", "title": "Cisco: shutdown (interface)" },
+      "checkedAt": "https://www.cisco.com/E-Learning/bulk/public/tac/cim/cib/using_cisco_ios_software/cmdrefs/shutdown.htm"
+    },
+    {
+      "id": "business-networks-009",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik azonosító mit jelöl a hálózaton?",
+      "pairs": [
+        { "left": "MAC-cím", "right": "a hálózati kártyát a helyi hálózaton" },
+        { "left": "IP-cím", "right": "az eszközt a hálózatok közötti forgalomban" },
+        { "left": "portszám", "right": "az alkalmazást a gépen belül" },
+        { "left": "VLAN-azonosító", "right": "a kapcsolón kialakított logikai hálózatot" }
+      ],
+      "explanation": "A keret a MAC-cím, a csomag az IP-cím alapján jut célba, a portszám pedig megmondja, melyik alkalmazásé az adat.",
+      "learnMore": { "url": "https://community.cisco.com/t5/networking-knowledge-base/network-switching-operation/ta-p/4193160", "title": "Cisco Community: Network Switching Operation" },
+      "checkedAt": "alapfogalmak (PTT 3.3.2.6.4–3.3.2.6.6); MAC-cím és VLAN: https://community.cisco.com/t5/networking-knowledge-base/network-switching-operation/ta-p/4193160"
+    },
+    {
+      "id": "business-networks-010",
+      "type": "single",
+      "level": 1,
+      "question": "Két irodaépület között 300 méteres hálózati kapcsolatot kell kiépíteni. Melyik kábelt választod?",
+      "options": [
+        { "text": "Optikai kábelt", "correct": true, "why": "Több száz méteren is nagy sebességet ad, és az elektromos zavarokra nem érzékeny." },
+        { "text": "Cat 6 UTP-kábelt", "correct": false, "why": "A sodrott érpáras Ethernet szakasza legfeljebb 100 méter lehet." },
+        { "text": "Árnyékolt Cat 6 kábelt", "correct": false, "why": "Az árnyékolás a zavarok ellen véd, a 100 méteres határt nem növeli." },
+        { "text": "Konzolkábelt", "correct": false, "why": "Ez eszközök beállítására való, hálózati forgalmat nem visz." }
+      ],
+      "explanation": "Rézkábelen egy Ethernet-szakasz legfeljebb 100 méter. Ennél nagyobb távolságra optikai kábel kell.",
+      "learnMore": { "url": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm", "title": "Oracle: Elements of a Structured Cabling System" },
+      "checkedAt": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm"
+    }
+  ]
+}

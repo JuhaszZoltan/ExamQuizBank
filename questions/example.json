@@ -1,0 +1,62 @@
+{
+  "topic": "example",
+  "questions": [
+    {
+      "id": "example-001",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik kulcsszóval szűröd a **csoportokat** egy `GROUP BY` után?",
+      "options": [
+        { "text": "`HAVING`", "correct": true, "why": "A csoportosítás után fut le, ezért összesítő függvény is állhat benne." },
+        { "text": "`WHERE`", "correct": false, "why": "A sorokat szűri, még a csoportosítás előtt; összesítő függvény nem állhat benne." },
+        { "text": "`ORDER BY`", "correct": false, "why": "Csak sorba rendez, egyetlen csoportot sem hagy ki." },
+        { "text": "`DISTINCT`", "correct": false, "why": "Az egyforma eredménysorokat vonja össze, feltételt nem lehet neki adni." }
+      ],
+      "explanation": "Előbb a `WHERE` szűri a sorokat, utána jön a csoportosítás, végül a `HAVING` szűri a csoportokat.",
+      "learnMore": { "note": "sql-databases", "chapter": "4.3" },
+      "checkedAt": "https://mariadb.com/kb/en/select/"
+    },
+    {
+      "id": "example-002",
+      "type": "multiple",
+      "level": 2,
+      "question": "Jelöld be az összes igaz állítást a következő kódról!",
+      "code": { "language": "js", "lines": ["const numbers = [3, 10, 2];", "numbers.sort();", "console.log(numbers[0]);"] },
+      "options": [
+        { "text": "A konzolon `10` jelenik meg.", "correct": true, "why": "A `sort()` alapból szövegként hasonlít, és a `\"10\"` a `\"2\"` elé kerül." },
+        { "text": "A `sort()` az eredeti tömböt rendezi át.", "correct": true, "why": "Helyben rendez; másolathoz a `toSorted()` kell." },
+        { "text": "A konzolon `2` jelenik meg.", "correct": false, "why": "Ehhez számként kellene hasonlítani: `sort((a, b) => a - b)`." },
+        { "text": "Hibát ad, mert a `numbers` konstans.", "correct": false, "why": "A `const` csak az újabb értékadást tiltja, a tömb tartalma módosítható." }
+      ],
+      "explanation": "Összehasonlító függvény nélkül a `sort()` szövegként rendez.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort", "title": "MDN: Array.prototype.sort()" },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "example-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik HTTP-metódus mire való egy REST API-ban?",
+      "pairs": [
+        { "left": "`GET`", "right": "adatok lekérése" },
+        { "left": "`POST`", "right": "új elem létrehozása" },
+        { "left": "`PUT`", "right": "meglévő elem teljes cseréje" },
+        { "left": "`DELETE`", "right": "elem törlése" }
+      ],
+      "extra": ["egy meglévő elem néhány mezőjének módosítása"],
+      "explanation": "A metódus megmondja, mit tesz a kérés az erőforrással; az URL azt, hogy melyikkel.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods", "title": "MDN: HTTP request methods" },
+      "checkedAt": "https://www.rfc-editor.org/rfc/rfc9110#section-9"
+    },
+    {
+      "id": "example-004",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy `/24`-es IPv4-alhálózatban legfeljebb ____ eszköznek (hosztnak) adhatsz címet.",
+      "answers": ["254"],
+      "explanation": "A 8 hosztbit 256 címet ad; ebből az első a hálózat címe, az utolsó a szórási (broadcast) cím.",
+      "learnMore": { "url": "https://www.rfc-editor.org/rfc/rfc4632", "title": "RFC 4632: CIDR" },
+      "checkedAt": "2^8 - 2 = 254"
+    }
+  ]
+}

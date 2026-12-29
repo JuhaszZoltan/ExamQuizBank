@@ -1,0 +1,43 @@
+{
+  "basic": {
+    "title": "Ágazati alapvizsga: Informatikai és távközlési alapok",
+    "source": "KKK 7.2",
+    "minutes": 30,
+    "pointsPerQuestion": 2,
+    "passPercent": 40,
+    "types": ["single", "multiple", "matching", "fill"],
+    "topics": [
+      { "id": "electronics", "title": "Elektronikai alapok", "count": 1 },
+      { "id": "operating-systems", "title": "Operációs rendszerek telepítése és beállítása", "count": 3 },
+      { "id": "hardware", "title": "A PC, a mobil eszközök és az irodai környezet", "count": 2 },
+      { "id": "maintenance", "title": "Karbantartás", "count": 1 },
+      { "id": "home-networks", "title": "Hálózati alapok, otthoni és irodai hálózat", "count": 1 },
+      { "id": "business-networks", "title": "Kis- és középvállalati hálózat", "count": 1 },
+      { "id": "network-security", "title": "Hálózatbiztonság", "count": 1 },
+      { "id": "new-technologies", "title": "Új technológiák és trendek", "count": 3 },
+      { "id": "git-basics", "title": "Git és csoportmunka-eszközök", "count": 1 },
+      { "id": "project-management", "title": "Projektmenedzsment", "count": 1 }
+    ]
+  },
+  "final": {
+    "title": "Szakmai vizsga: Szoftverfejlesztő és -tesztelő szakmai ismeret",
+    "source": "KKK 8.3",
+    "note": "A KKK a pontok arányát adja meg témánként (5% vagy 10%). A darabszám akkor felel meg ennek, ha minden kérdés egyforma pontot ér.",
+    "minutes": 45,
+    "passPercent": 40,
+    "types": ["single", "multiple", "matching"],
+    "topics": [
+      { "id": "git", "title": "Csoportmunka-eszközök, Git", "count": 2 },
+      { "id": "html-css", "title": "HTML5, CSS3", "count": 2 },
+      { "id": "javascript", "title": "JavaScript, ECMAScript", "count": 2 },
+      { "id": "clean-code", "title": "A tiszta kód alapelvei", "count": 2 },
+      { "id": "databases", "title": "Adatbázis-tervezés, adatbázis-kezelés, SQL", "count": 2 },
+      { "id": "mobile", "title": "Mobilalkalmazás-fejlesztés", "count": 1 },
+      { "id": "js-frameworks", "title": "Frontend: JavaScript-keretrendszerek", "count": 2 },
+      { "id": "backend-orm", "title": "Backend: nyelvek, keretrendszerek, ORM", "count": 2 },
+      { "id": "oop", "title": "Objektumorientált programozás", "count": 2 },
+      { "id": "cms", "title": "Tartalomkezelő rendszerek (CMS)", "count": 1 },
+      { "id": "testing", "title": "Tesztelés", "count": 2 }
+    ]
+  }
+}

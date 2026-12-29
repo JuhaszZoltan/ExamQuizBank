@@ -1,0 +1,363 @@
+{
+  "topic": "git",
+  "questions": [
+    {
+      "id": "git-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való a pull request?",
+      "options": [
+        {
+          "text": "Kéred egy ág beolvasztását, és a csapat előtte átnézheti a változásokat.",
+          "correct": true,
+          "why": "A változások soronként megnézhetők és megbeszélhetők, mielőtt a közös ágba kerülnek."
+        },
+        {
+          "text": "Lehozod a távoli repó legújabb commitjait, és beolvasztod őket a saját ágadba.",
+          "correct": false,
+          "why": "Ez a `git pull`. A hasonló név megtévesztő."
+        },
+        {
+          "text": "Engedélyt kérsz a repó gazdájától, hogy klónozhasd a repót.",
+          "correct": false,
+          "why": "Publikus repót bárki klónozhat; privát repóhoz közreműködőnek kell felvenni."
+        },
+        {
+          "text": "Saját másolatot készítesz a fiókodba más repójáról.",
+          "correct": false,
+          "why": "Ez a fork. Pull requestet utána, a másolatból is küldhetsz."
+        }
+      ],
+      "explanation": "A pull request beolvasztási kérelem: itt történik a kódátnézés (code review), mielőtt a munkaág az alapágba kerül.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.6"
+      },
+      "checkedAt": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews"
+    },
+    {
+      "id": "git-002",
+      "type": "single",
+      "level": 1,
+      "question": "Mit csinál a `git fetch`?",
+      "options": [
+        {
+          "text": "Letölti a távoli repó új commitjait, de a fájljaidat nem módosítja.",
+          "correct": true,
+          "why": "Utána megnézheted, mi változott, és te döntesz a beolvasztásról."
+        },
+        {
+          "text": "Letölti a távoli repó új commitjait, és rögtön be is olvasztja őket.",
+          "correct": false,
+          "why": "Ez a `git pull`: fetch és utána merge (vagy rebase)."
+        },
+        {
+          "text": "Feltölti a helyi ágak új commitjait a távoli repóba.",
+          "correct": false,
+          "why": "Ez a `git push`."
+        },
+        {
+          "text": "Letölti a távoli repót egy új, üres mappába.",
+          "correct": false,
+          "why": "Ez a `git clone`; a fetch egy már meglévő helyi repóban fut."
+        }
+      ],
+      "explanation": "A fetch csak tájékozódik: a helyi ágad és a munkakönyvtárad változatlan marad, amíg be nem olvasztod az újdonságot.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.5"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-003",
+      "type": "single",
+      "level": 2,
+      "question": "Két ágon is dolgoztatok, most összefésülitek őket. Melyik esetben keletkezik ütközés (merge conflict)?",
+      "options": [
+        {
+          "text": "Ha ugyanazt a sort a két ágon eltérően írtátok át.",
+          "correct": true,
+          "why": "A Git nem tudja eldönteni, melyik változat kell, ezért rátok bízza."
+        },
+        {
+          "text": "Ha ugyanannak a fájlnak az elejét, illetve a végét írtátok át.",
+          "correct": false,
+          "why": "Egymástól távoli sorokat a Git magától összefésül, akkor is, ha egy fájlban vannak."
+        },
+        {
+          "text": "Ha a két ágon nem ugyanannyi commit készült a szétválás óta.",
+          "correct": false,
+          "why": "A commitok száma nem számít, csak az, hogy mit változtattak."
+        },
+        {
+          "text": "Ha az egyik ágon olyan új fájl van, amely a másikon nincs.",
+          "correct": false,
+          "why": "Az új fájl egyszerűen bekerül az eredménybe."
+        }
+      ],
+      "explanation": "Ütközés akkor van, ha ugyanazt a sort (vagy egymás melletti sorokat) két ágon kétféleképpen módosították.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.7"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-004",
+      "type": "single",
+      "level": 2,
+      "question": "A `main` ágon állsz, és lefuttattad a `git merge sale` parancsot. A fájlban ezt látod. Hogyan fejezed be az összefésülést?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "<<<<<<< HEAD",
+          "int price = 100;",
+          "=======",
+          "int price = 120;",
+          ">>>>>>> sale"
+        ]
+      },
+      "options": [
+        {
+          "text": "Kialakítod a végleges sort, törlöd a jelölősorokat, majd `git add` és `git commit`.",
+          "correct": true,
+          "why": "Te döntöd el, mi maradjon; az add jelzi, hogy az ütközés megoldva, a commit lezárja az összefésülést."
+        },
+        {
+          "text": "Azonnal commitolsz: a jelölősorokat a Git a commitkor magától kiveszi a fájlból.",
+          "correct": false,
+          "why": "A Git nem veszi ki őket: a jelölősorok bekerülnének a commitba, és a program nem fordulna le."
+        },
+        {
+          "text": "Újra kiadod a `git merge sale` parancsot.",
+          "correct": false,
+          "why": "Hibát kapsz: amíg feloldatlan ütközés van, nem indul új összefésülés."
+        },
+        {
+          "text": "Törlöd a `HEAD` alatti sort, mert mindig az a régebbi változat.",
+          "correct": false,
+          "why": "A `HEAD` annak az ágnak a változata, amelyiken állsz. Nem feltétlenül régebbi, és lehet, hogy az kell."
+        }
+      ],
+      "explanation": "A `<<<<<<<` és a `=======` között a jelenlegi ág, a `=======` és a `>>>>>>>` között a beolvasztott ág változata áll.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-005",
+      "type": "single",
+      "level": 2,
+      "question": "A közös `main` ágra felkerült egy hibás commit, és a csapattársaid már le is hozták. Melyik paranccsal vonod vissza úgy, hogy a többiek munkáját ne zavard meg?",
+      "options": [
+        {
+          "text": "`git revert`",
+          "correct": true,
+          "why": "Új commitot készít, amely a hibás commit ellenkezőjét végzi el; a többiek egy sima pullal megkapják."
+        },
+        {
+          "text": "`git reset --hard`",
+          "correct": false,
+          "why": "A helyi ágadat tekeri vissza. A javításhoz kényszerített push kellene, és az összekuszálná a többiek repóját."
+        },
+        {
+          "text": "`git commit --amend`",
+          "correct": false,
+          "why": "Lecseréli az utolsó commitot egy másikra; feltöltött commitnál ez is átírja a közös előtörténetet."
+        },
+        {
+          "text": "`git restore`",
+          "correct": false,
+          "why": "A még nem commitolt módosításokat dobja el, a commitot nem vonja vissza."
+        }
+      ],
+      "explanation": "Amit már feltöltöttél, azt nem törlöd az előtörténetből, hanem egy új committal javítod.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "9.5"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://git-scm.com/docs/git-revert.html"
+    },
+    {
+      "id": "git-006",
+      "type": "single",
+      "level": 3,
+      "question": "A `bin` mappát tegnap véletlenül commitoltad. Ma beírtad a `.gitignore` fájlba, commitoltad, majd újrafordítottad a programot. Mit tapasztalsz?",
+      "options": [
+        {
+          "text": "A `git status` továbbra is módosítottnak jelzi a `bin` fájljait.",
+          "correct": true,
+          "why": "A `.gitignore` csak a még nem követett fájlokra hat; ezeket a Git már követi."
+        },
+        {
+          "text": "A `git status` már nem jelzi a `bin` fájljainak módosulását.",
+          "correct": false,
+          "why": "Ehhez előbb ki kellene venni őket a követésből: `git rm -r --cached bin`, majd commit."
+        },
+        {
+          "text": "A Git a következő commitkor magától kiveszi a repóból a `bin` mappát.",
+          "correct": false,
+          "why": "A `.gitignore` semmit nem távolít el a repóból."
+        },
+        {
+          "text": "A Git a gépedről is törli a `bin` mappát, mert már nincs rá szükség.",
+          "correct": false,
+          "why": "A `.gitignore` a fájljaidhoz nem nyúl."
+        }
+      ],
+      "explanation": "Amit a Git már követ, arra a `.gitignore` nem hat. A megoldás: `git rm -r --cached bin`, utána commit; a mappa a gépeden megmarad.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "6.8"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "git-007",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy publikus repóba feltöltöttél egy fájlt, benne egy működő API-kulccsal. Észreveszed, törlöd belőle a kulcsot, commitolsz és pusholsz. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A kulcs a repó előtörténetében továbbra is megtalálható.",
+          "correct": true,
+          "why": "A régi commit megőrizte a fájl korábbi tartalmát, bárki megnézheti."
+        },
+        {
+          "text": "A kulcsot érvényteleníteni kell, és újat kell kérni helyette.",
+          "correct": true,
+          "why": "Amit egyszer nyilvánosan feltöltöttek, azt kiszivárgottnak kell tekinteni."
+        },
+        {
+          "text": "A kulcs biztonságban van, mert a legújabb commitban már nem szerepel.",
+          "correct": false,
+          "why": "A korábbi commitok ugyanúgy nyilvánosak, mint a legújabb."
+        },
+        {
+          "text": "Ha a fájl bekerül a `.gitignore`-ba, a kulcs a régi commitokból is eltűnik.",
+          "correct": false,
+          "why": "A `.gitignore` a jövőbeli követésre hat, az előtörténetet nem írja át."
+        }
+      ],
+      "explanation": "A commit az előtörténetben marad, ezért a törlő commit nem elég. Az első lépés mindig a kulcs érvénytelenítése.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+        "title": "GitHub Docs: Removing sensitive data from a repository (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43; https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    },
+    {
+      "id": "git-008",
+      "type": "multiple",
+      "level": 3,
+      "question": "A `main` ágon állsz, nincs nem commitolt módosításod. Lefuttatod ezeket a parancsokat. Jelöld be az összes állítást, amely ezután igaz!",
+      "code": {
+        "language": "shell",
+        "lines": [
+          "git switch -c search",
+          "echo \"new\" > search.txt",
+          "git add search.txt",
+          "git commit -m \"Add search\"",
+          "git switch main"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `search.txt` most nem látszik a projekt mappájában.",
+          "correct": true,
+          "why": "A `main` ágra váltva a mappa a `main` állapotát mutatja, és ott ez a fájl nincs meg."
+        },
+        {
+          "text": "A `search` ágon eggyel több commit van, mint a `main` ágon.",
+          "correct": true,
+          "why": "A `search` a `main` állapotából indult, és egy új commitot kapott."
+        },
+        {
+          "text": "A commit elveszett, mert az ágváltás előtt nem volt `git merge`.",
+          "correct": false,
+          "why": "A commit a `search` ágon megvan; `git switch search` után a fájl is újra látszik."
+        },
+        {
+          "text": "A `search` ág a távoli repóban is létrejött.",
+          "correct": false,
+          "why": "Ehhez `git push` kellene; az ág egyelőre csak a gépeden van."
+        }
+      ],
+      "explanation": "Az új commit azon az ágon jön létre, amelyiken állsz. Ágváltáskor a mappa tartalma az adott ág állapotára cserélődik.",
+      "learnMore": {
+        "note": "git-github",
+        "chapter": "8.1"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    },
+    {
+      "id": "git-009",
+      "type": "matching",
+      "level": 1,
+      "question": "Egy fejlesztőcsapatban melyik helyzethez melyik eszköz illik?",
+      "pairs": [
+        {
+          "left": "Látni akarjátok, ki min dolgozik, és mi van már kész.",
+          "right": "feladattábla (például Trello)"
+        },
+        {
+          "left": "Gyors kérdésed van az egész csapathoz.",
+          "right": "közös csatorna (például Slack, Teams)"
+        },
+        {
+          "left": "Átnézetnéd a kódodat, mielőtt a közös ágba kerül.",
+          "right": "pull request"
+        },
+        {
+          "left": "Bejelentenéd a program egy hibáját a repóban.",
+          "right": "GitHub Issues"
+        }
+      ],
+      "extra": [
+        "`.gitignore`"
+      ],
+      "explanation": "A feladatok, a megbeszélések, a kódátnézés és a hibajegyek külön helyre valók, így később mind visszakereshető.",
+      "learnMore": {
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues",
+        "title": "GitHub Docs: About issues (angol)"
+      },
+      "checkedAt": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues; https://trello.com/guide/trello-101"
+    },
+    {
+      "id": "git-010",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Git-fogalom mit jelent?",
+      "pairs": [
+        {
+          "left": "`origin`",
+          "right": "a távoli repó szokásos neve"
+        },
+        {
+          "left": "`HEAD`",
+          "right": "az a pont az előtörténetben, ahol éppen állsz"
+        },
+        {
+          "left": "staging area",
+          "right": "a következő commitba kijelölt módosítások helye"
+        },
+        {
+          "left": "tag",
+          "right": "egy commithoz rendelt állandó név, például `v1.0`"
+        }
+      ],
+      "extra": [
+        "egy ág, amelyet a csapat már törölt"
+      ],
+      "explanation": "Az ág neve minden új committal továbblép, a tag (címke) viszont ugyanazon a commiton marad, ezért jelölik vele a kiadott verziókat.",
+      "learnMore": {
+        "url": "https://git-scm.com/docs/gittutorial",
+        "title": "Git: gittutorial (angol)"
+      },
+      "checkedAt": "lefuttatva: git 2.43"
+    }
+  ]
+}

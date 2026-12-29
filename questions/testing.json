@@ -1,0 +1,373 @@
+{
+  "topic": "testing",
+  "questions": [
+    {
+      "id": "testing-001",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik tesztszint mit vizsgál?",
+      "pairs": [
+        {
+          "left": "egységteszt",
+          "right": "egyetlen metódus vagy osztály működését, a többi résztől elkülönítve"
+        },
+        {
+          "left": "integrációs teszt",
+          "right": "a már külön kipróbált részek együttműködését"
+        },
+        {
+          "left": "rendszerteszt",
+          "right": "a teljes, összerakott programot a követelmények alapján"
+        },
+        {
+          "left": "átvételi teszt",
+          "right": "azt, hogy a program megfelel-e a megrendelő igényeinek"
+        }
+      ],
+      "extra": [
+        "a bejelentett hiba okát a kódban, lépésenkénti futtatással"
+      ],
+      "explanation": "A szintek a kis résztől az egész felé haladnak: egy egység, az egységek kapcsolata, a teljes rendszer, végül az, hogy a megrendelő használatba veheti-e.",
+      "learnMore": {
+        "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+        "title": "ISTQB alapszintű tananyag, 2.2.1 (angolul)"
+      },
+      "checkedAt": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (2.2.1); PTT 3.7.4.6.4"
+    },
+    {
+      "id": "testing-002",
+      "type": "single",
+      "level": 1,
+      "question": "A fejlesztő a saját gépén is elő akarja idézni a hibajegyben leírt hibát. A hibajegy melyik részéből tudja meg, hogyan?",
+      "options": [
+        {
+          "text": "az elvárt eredményből",
+          "correct": false,
+          "why": "Ez azt mondja meg, minek kellett volna történnie, nem azt, hogyan jutsz el a hibáig."
+        },
+        {
+          "text": "a lépések leírásából",
+          "correct": true,
+          "why": "A lépések és a bemenő adatok alapján ugyanaz a helyzet másik gépen is előállítható."
+        },
+        {
+          "text": "a súlyosság megadásából",
+          "correct": false,
+          "why": "A súlyosság a hiba hatásáról szól, a hibajegyek sorba rendezéséhez kell."
+        },
+        {
+          "text": "a képernyőképből",
+          "correct": false,
+          "why": "A hiba eredményét mutatja; az odáig vezető lépések nem látszanak rajta."
+        }
+      ],
+      "explanation": "A jó hibajegyből más is meg tudja ismételni a hibát. Ehhez a pontos lépések és a bemenő adatok kellenek, az elvárt és a tényleges eredmény pedig megmutatja, mi a baj.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "10.1"
+      },
+      "checkedAt": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html"
+    },
+    {
+      "id": "testing-003",
+      "type": "single",
+      "level": 1,
+      "question": "Egy egységteszt az előkészítés, végrehajtás, ellenőrzés (*arrange, act, assert*) mintát követi. Mi történik a **végrehajtás** részben?",
+      "options": [
+        {
+          "text": "A teszt létrehozza a szükséges objektumokat.",
+          "correct": false,
+          "why": "Ez az előkészítés (*arrange*)."
+        },
+        {
+          "text": "A teszt összeveti az elvárt és a kapott értéket.",
+          "correct": false,
+          "why": "Ez az ellenőrzés (*assert*)."
+        },
+        {
+          "text": "A teszt meghívja a vizsgált metódust.",
+          "correct": true,
+          "why": "Itt fut le az a művelet, amelyre a teszt kíváncsi."
+        },
+        {
+          "text": "A tesztfuttató kiírja, hogy a teszt sikeres-e.",
+          "correct": false,
+          "why": "Ez a teszt lefutása után történik, a mintának nem része."
+        }
+      ],
+      "explanation": "Előkészítés: létrejönnek az adatok és az objektumok. Végrehajtás: lefut a vizsgált művelet. Ellenőrzés: a teszt összeveti az elvárt és a tényleges eredményt.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "1.4"
+      },
+      "checkedAt": "https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices; PTT 3.7.4.6.4"
+    },
+    {
+      "id": "testing-004",
+      "type": "single",
+      "level": 1,
+      "question": "Tesztvezérelt fejlesztéssel (TDD) készítesz egy új metódust. Mi az első lépésed?",
+      "options": [
+        {
+          "text": "Megírod a metódust, és utána teszteket készítesz hozzá.",
+          "correct": false,
+          "why": "Így a teszt a kész kódhoz igazodik; a TDD-ben a teszt van előbb."
+        },
+        {
+          "text": "Írsz egy tesztet, amely még elbukik.",
+          "correct": true,
+          "why": "A bukás mutatja, hogy a teszt tényleg vizsgál valamit, és hogy mi a következő feladat."
+        },
+        {
+          "text": "Átrendezed a meglévő kódot, hogy olvashatóbb legyen.",
+          "correct": false,
+          "why": "A rendrakás a kör vége, amikor a teszt már zöld."
+        },
+        {
+          "text": "Megírod az osztály összes tesztjét egyszerre.",
+          "correct": false,
+          "why": "A TDD kis körökben halad: egyszerre egy új, elbukó teszt készül."
+        }
+      ],
+      "explanation": "A TDD köre: piros (elbukó teszt), zöld (a legegyszerűbb kód, amellyel a teszt átmegy), rendrakás (a kód átalakítása úgy, hogy a tesztek zöldek maradnak).",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "9.1"
+      },
+      "checkedAt": "https://martinfowler.com/bliki/TestDrivenDevelopment.html; PTT 3.7.5.6.3"
+    },
+    {
+      "id": "testing-005",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik tesztfajta melyik kérdésre keresi a választ?",
+      "pairs": [
+        {
+          "left": "terheléses teszt",
+          "right": "Elfogadható a válaszidő ezer egyidejű felhasználónál is?"
+        },
+        {
+          "left": "biztonsági teszt",
+          "right": "Hozzáférhet valaki más felhasználó adataihoz?"
+        },
+        {
+          "left": "használhatósági teszt",
+          "right": "Eligazodik a felületen, aki most látja először?"
+        },
+        {
+          "left": "kompatibilitási teszt",
+          "right": "Más böngészőben is ugyanúgy működik az oldal?"
+        }
+      ],
+      "extra": [
+        "Jó összeget ad vissza az áfát számoló metódus?"
+      ],
+      "explanation": "Ezek a tesztek nem azt nézik, mit csinál a program, hanem azt, milyen jól: gyorsan, biztonságosan, érthetően és különböző környezetekben is. Közös nevük: nem funkcionális teszt.",
+      "learnMore": {
+        "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+        "title": "ISTQB alapszintű tananyag, 2.2.2 (angolul)"
+      },
+      "checkedAt": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (2.2.2, az ISO/IEC 25010 minőségi jellemzői)"
+    },
+    {
+      "id": "testing-006",
+      "type": "single",
+      "level": 2,
+      "question": "Egy űrlap a **3–20 karakter** hosszú felhasználóneveket fogadja el. Melyik négy hosszúsággal próbálod ki mindkét határ mindkét oldalát?",
+      "options": [
+        {
+          "text": "2, 3, 20, 21",
+          "correct": true,
+          "why": "A 2 és a 21 még éppen rossz, a 3 és a 20 már éppen jó."
+        },
+        {
+          "text": "3, 4, 19, 20",
+          "correct": false,
+          "why": "Mind a négy érvényes: nem derül ki, elutasítja-e a program a 2 és a 21 karaktert."
+        },
+        {
+          "text": "2, 4, 19, 21",
+          "correct": false,
+          "why": "Éppen a két határ, a 3 és a 20 hiányzik."
+        },
+        {
+          "text": "0, 3, 20, 99",
+          "correct": false,
+          "why": "A 0 és a 99 messze van a határtól: ha a program a 2 vagy a 21 karaktert is elfogadja, nem veszed észre."
+        }
+      ],
+      "explanation": "A hibák gyakran a határon vannak, például `>` áll `>=` helyett. Ezért minden határnál két szomszédos érték kell: az utolsó elutasított és az első elfogadott, illetve fordítva.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "2.2"
+      },
+      "checkedAt": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (4.2.2, kétértékű határérték-elemzés)"
+    },
+    {
+      "id": "testing-007",
+      "type": "single",
+      "level": 2,
+      "question": "Egy csapat minden módosítás után automatikusan lefuttatja az összes korábbi tesztet. Mit tud meg ebből?",
+      "options": [
+        {
+          "text": "Azt, hogy a program már nem tartalmaz hibát.",
+          "correct": false,
+          "why": "A teszt a hiba jelenlétét mutathatja ki, a hiánya így nem bizonyítható."
+        },
+        {
+          "text": "Azt, hogy az új funkció megfelel-e a megrendelőnek.",
+          "correct": false,
+          "why": "A korábbi tesztek az új funkcióról még nem tudnak; a megrendelő igényeit az átvételi teszt nézi."
+        },
+        {
+          "text": "Azt, hogy a kód melyik sora okozza a hibát.",
+          "correct": false,
+          "why": "A piros teszt csak jelzi a bajt; a hiba okát hibakereséssel (*debugging*) találod meg."
+        },
+        {
+          "text": "Azt, hogy elromlott-e valami, ami eddig jó volt.",
+          "correct": true,
+          "why": "A módosítás mellékhatása így azonnal kiderül, legalábbis ott, ahol van teszt."
+        }
+      ],
+      "explanation": "Ez a regressziós tesztelés. Azért érdemes automatizálni, mert ugyanazt a sok tesztet újra és újra le kell futtatni.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "10.1"
+      },
+      "checkedAt": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (2.2.3, 1.3)"
+    },
+    {
+      "id": "testing-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "**Fekete dobozos** teszteseteket tervezel. Jelöld be az összes információt, amelyre építhetsz!",
+      "options": [
+        {
+          "text": "a metódus elágazásaira",
+          "correct": false,
+          "why": "Ehhez ismerni kell a kódot, ez tehát fehér dobozos megközelítés."
+        },
+        {
+          "text": "a követelmények leírására",
+          "correct": true,
+          "why": "A leírás megmondja, milyen bemenetre milyen eredményt kell adnia a programnak."
+        },
+        {
+          "text": "a bemenő adatok megengedett tartományára",
+          "correct": true,
+          "why": "A tartomány kívülről is ismert szabály; ebből jönnek az ekvivalenciaosztályok és a határértékek."
+        },
+        {
+          "text": "a tesztek által még nem futtatott sorokra",
+          "correct": false,
+          "why": "A lefedettség a kód belsejéről szól, ez fehér dobozos szempont."
+        }
+      ],
+      "explanation": "A fekete dobozos tesztelés a program elvárt viselkedéséből indul ki, a belső felépítését nem nézi. A fehér dobozos a kód szerkezetére épül.",
+      "learnMore": {
+        "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+        "title": "ISTQB alapszintű tananyag, 2.2.2 és 4.1 (angolul)"
+      },
+      "checkedAt": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (2.2.2, 4.1)"
+    },
+    {
+      "id": "testing-009",
+      "type": "single",
+      "level": 3,
+      "question": "Egyetlen teszt fut le: `Points(20, true)`, az elvárt érték `30`. A teszt sikeres. Mi igaz a kódra?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "static int Points(int score, bool isLate)",
+          "{",
+          "    int points = score * 2;",
+          "    if (isLate)",
+          "    {",
+          "        points = points - 10;",
+          "    }",
+          "    return points;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Minden utasítás lefutott, és a feltétel volt igaz is, hamis is.",
+          "correct": false,
+          "why": "Egyetlen hívásban a feltétel csak egyszer értékelődik ki, itt igazra."
+        },
+        {
+          "text": "Minden utasítás lefutott, de a feltétel csak igaz volt.",
+          "correct": true,
+          "why": "A `true` miatt az `if` törzse is lefut, a kihagyott ágat viszont semmi sem vizsgálja."
+        },
+        {
+          "text": "Nem futott le minden utasítás, és a feltétel csak igaz volt.",
+          "correct": false,
+          "why": "A kihagyott ágban nincs utasítás, ezért minden meglévő utasítás lefutott."
+        },
+        {
+          "text": "Nem futott le minden utasítás, de a feltétel volt igaz is, hamis is.",
+          "correct": false,
+          "why": "Fordítva van: az utasítások mind lefutottak, a feltétel viszont csak igaz volt."
+        }
+      ],
+      "explanation": "Az utasításlefedettség itt 100%, mégsem futott le minden eset: `isLate = false` értékkel senki sem próbálta ki a metódust. Az áglefedettség ezért szigorúbb mérce.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "10.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10, xUnit (a teszt zöld, minden sor lefut); az ágakról: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf (4.3.2)"
+    },
+    {
+      "id": "testing-010",
+      "type": "multiple",
+      "level": 3,
+      "question": "A két teszt **ugyanazt** a `names` listát használja, amely az első teszt előtt üres. A tesztek közben semmi sem üríti ki. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "void AddOne()",
+          "{",
+          "    names.Add(\"Anna\");",
+          "    Assert.Equal(1, names.Count);",
+          "}",
+          "",
+          "void AddTwo()",
+          "{",
+          "    names.Add(\"Béla\"); names.Add(\"Csilla\");",
+          "    Assert.Equal(2, names.Count);",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Külön-külön futtatva mindkét teszt sikeres.",
+          "correct": true,
+          "why": "Ilyenkor a lista üresen indul, tehát 1, illetve 2 elem lesz benne."
+        },
+        {
+          "text": "Együtt futtatva mindig az a teszt bukik el, amelyik később fut.",
+          "correct": true,
+          "why": "A később futó teszt a másik neveit is a listában találja, ezért 3 elemet számol."
+        },
+        {
+          "text": "Együtt futtatva a sorrendtől függetlenül az `AddTwo` bukik el.",
+          "correct": false,
+          "why": "Ha az `AddTwo` fut előbb, akkor az sikeres, és az `AddOne` talál 3 elemet."
+        },
+        {
+          "text": "Ha rögzíted a futás sorrendjét, mindkét teszt sikeres lesz.",
+          "correct": false,
+          "why": "Bármelyik sorrendben a második teszt bukik el; a listát kell mindkét tesztnek újra létrehozni."
+        }
+      ],
+      "explanation": "Az egységtesztek nem függhetnek egymástól. Ha minden teszt új listával indul, bármelyik lefut egyedül is, és a sorrend sem számít.",
+      "learnMore": {
+        "note": "xunit",
+        "chapter": "5.5"
+      },
+      "checkedAt": "lefuttatva: .NET 10, xUnit 2.9.3 (külön mindkettő zöld, együtt a második piros); a másik sorrend: 2 után 3 elem"
+    }
+  ]
+}

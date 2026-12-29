@@ -1,0 +1,394 @@
+{
+  "topic": "oop",
+  "questions": [
+    {
+      "id": "oop-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mi igaz az osztály és az objektum viszonyára?",
+      "options": [
+        {
+          "text": "Az objektum a leírás, az osztály egy belőle készült példány.",
+          "correct": false,
+          "why": "Fordítva: az osztály a leírás, az objektum a példány."
+        },
+        {
+          "text": "Az osztály a leírás, az objektum egy belőle készült példány.",
+          "correct": true,
+          "why": "Az osztály megadja, milyen adatai és műveletei lesznek a példányoknak; az adatok értéke objektumonként más."
+        },
+        {
+          "text": "Egy osztályból a program futása alatt csak egy objektum lehet.",
+          "correct": false,
+          "why": "Bármennyi készülhet; minden `new` újat hoz létre."
+        },
+        {
+          "text": "Az osztályban csak adat van, az objektumban csak metódus.",
+          "correct": false,
+          "why": "Az adatokat és a metódusokat is az osztály írja le, és mindkettő az objektumon át használható."
+        }
+      ],
+      "explanation": "Az osztály a tervrajz, az objektum a belőle készült darab. Egy tervrajzból sok darab készülhet.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-002",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik alapfogalmat melyik leírás magyarázza meg?",
+      "pairs": [
+        {
+          "left": "egységbe zárás",
+          "right": "az adat és a rajta dolgozó metódusok együtt vannak, kívülről csak a megengedett műveletek érhetők el"
+        },
+        {
+          "left": "öröklődés",
+          "right": "egy osztály megkapja egy másik adatait és metódusait, és kiegészítheti őket"
+        },
+        {
+          "left": "polimorfizmus",
+          "right": "ugyanaz a hívás az objektum valódi típusától függően mást csinál"
+        },
+        {
+          "left": "absztrakció",
+          "right": "a valóságból csak azt írjuk le, ami a feladathoz kell"
+        }
+      ],
+      "extra": [
+        "egy osztálynak több azonos nevű metódusa van, eltérő paraméterekkel"
+      ],
+      "explanation": "Ez az objektumorientált programozás négy alapelve. A kakukktojás a túlterhelés: hasznos eszköz, de nem alapelv.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "23.1"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+    },
+    {
+      "id": "oop-003",
+      "type": "single",
+      "level": 1,
+      "question": "Mikor fut le egy osztály konstruktora?",
+      "options": [
+        {
+          "text": "Amikor a program elindul, minden osztályé egyszer.",
+          "correct": false,
+          "why": "Az osztály puszta léte még nem hoz létre objektumot."
+        },
+        {
+          "text": "Amikor egy metódus paraméterként megkapja az objektumot.",
+          "correct": false,
+          "why": "Ilyenkor a metódus a már létező objektumra kap hivatkozást, új nem készül."
+        },
+        {
+          "text": "Amikor az objektumot értékül adod egy másik változónak.",
+          "correct": false,
+          "why": "Ettől két változó hivatkozik ugyanarra az objektumra, új nem készül."
+        },
+        {
+          "text": "Amikor a `new` új objektumot hoz létre az osztályból.",
+          "correct": true,
+          "why": "A konstruktor dolga, hogy az új objektum érvényes kezdőértékekkel induljon."
+        }
+      ],
+      "explanation": "A konstruktor objektumonként egyszer fut le, a létrehozásakor.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-004",
+      "type": "single",
+      "level": 1,
+      "question": "Egy számla egyenlegét csak az `Account` osztály saját metódusai változtathatják meg, a leszármazottai sem férnek hozzá. Milyen legyen a `balance` mező láthatósága?",
+      "options": [
+        {
+          "text": "`protected`",
+          "correct": false,
+          "why": "Ezt a leszármazottak is elérik."
+        },
+        {
+          "text": "`private`",
+          "correct": true,
+          "why": "Csak az osztály saját kódja éri el."
+        },
+        {
+          "text": "`public`",
+          "correct": false,
+          "why": "Ezt a program bármelyik része átírhatja."
+        },
+        {
+          "text": "`internal`",
+          "correct": false,
+          "why": "C#-ban ezt a projekt bármelyik osztálya eléri."
+        }
+      ],
+      "explanation": "Az egységbe zárás alapja: az adat `private`, és csak olyan metóduson át változik, amely a szabályokat is ellenőrzi.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "18.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); CS0122"
+    },
+    {
+      "id": "oop-005",
+      "type": "single",
+      "level": 2,
+      "question": "Mire példa a `Printer` osztály két metódusa?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Printer",
+          "{",
+          "    public void Print(string text) { /* … */ }",
+          "    public void Print(string text, int copies) { /* … */ }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Felülírásra: a második metódus lecseréli az elsőt.",
+          "correct": false,
+          "why": "A felülíráshoz (overriding) leszármazott kell, és azonos paraméterlista."
+        },
+        {
+          "text": "Fordítási hibára: egy osztályban nem lehet két azonos név.",
+          "correct": false,
+          "why": "Lehet, ha a paraméterlistájuk eltér."
+        },
+        {
+          "text": "Túlterhelésre: azonos név, eltérő paraméterlista.",
+          "correct": true,
+          "why": "A fordító a hívás paraméterei alapján választja ki, melyik fusson le."
+        },
+        {
+          "text": "Öröklődésre: a második metódus az elsőből származik.",
+          "correct": false,
+          "why": "Osztályok között van öröklődés, két metódus között nincs."
+        }
+      ],
+      "explanation": "Túlterhelés (overloading): egy osztály, azonos név, más paraméterek. Felülírás (overriding): leszármazott osztály, azonos név és azonos paraméterek.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "19.1"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-006",
+      "type": "single",
+      "level": 3,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "List<Employee> staff = [new Employee(), new Manager(), new Manager()];",
+          "int total = 0;",
+          "foreach (Employee person in staff)",
+          "{",
+          "    total += person.Pay();",
+          "}",
+          "Console.WriteLine(total);",
+          "",
+          "class Employee { public virtual int Pay() => 100; }",
+          "class Manager : Employee { public override int Pay() => base.Pay() + 50; }"
+        ]
+      },
+      "options": [
+        {
+          "text": "`200`",
+          "correct": false,
+          "why": "Ez akkor jönne ki, ha a vezetőnél csak az 50 számítana, de a `base.Pay()` az ős 100-asát is hozzáadja."
+        },
+        {
+          "text": "`300`",
+          "correct": false,
+          "why": "Ez akkor jönne ki, ha a változó típusa (`Employee`) döntene, és mindhárom hívás az ős metódusát futtatná."
+        },
+        {
+          "text": "`400`",
+          "correct": true,
+          "why": "100 + 150 + 150: mindig az objektum valódi típusának a metódusa fut le."
+        },
+        {
+          "text": "Semmit, mert `Employee` listába nem kerülhet `Manager`.",
+          "correct": false,
+          "why": "Kerülhet: a leszármazott mindenhol használható, ahol az ős."
+        }
+      ],
+      "explanation": "Virtuális metódusnál a futás közbeni típus dönt, nem a változóé. Ez a polimorfizmus.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "23.3"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-007",
+      "type": "single",
+      "level": 2,
+      "question": "A `Point` saját osztály, nem struktúra. Mit ír ki a program?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "Point a = new Point(1, 2);",
+          "Point b = a;",
+          "b.X = 10;",
+          "Console.WriteLine(a.X);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`1`, mert az `a` változóhoz nem nyúltunk hozzá.",
+          "correct": false,
+          "why": "A változóhoz nem, de az objektumhoz igen, amelyre az `a` is hivatkozik."
+        },
+        {
+          "text": "`10`, mert a két változó ugyanarra az objektumra hivatkozik.",
+          "correct": true,
+          "why": "Az értékadás a hivatkozást másolta le, az objektumból csak egy van."
+        },
+        {
+          "text": "`0`, mert az értékadáskor új, üres objektum készült.",
+          "correct": false,
+          "why": "Új objektumot csak a `new` hoz létre; itt egyetlen `new` van."
+        },
+        {
+          "text": "Semmit, mert egy objektumhoz nem tartozhat két változó.",
+          "correct": false,
+          "why": "Bármennyi változó hivatkozhat ugyanarra az objektumra."
+        }
+      ],
+      "explanation": "Az osztály referenciatípus: az értékadás nem másolja le az objektumot, csak a rá mutató hivatkozást.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "oop-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz az absztrakt osztályra? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Nem lehet belőle közvetlenül objektumot létrehozni.",
+          "correct": true,
+          "why": "Csak ősnek való; objektum a leszármazottaiból készül."
+        },
+        {
+          "text": "Lehet benne kész, törzzsel rendelkező metódus is.",
+          "correct": true,
+          "why": "Ez az egyik haszna: a közös működést egyszer kell megírni."
+        },
+        {
+          "text": "Lehet konstruktora, bár közvetlenül nem készül belőle objektum.",
+          "correct": true,
+          "why": "A leszármazott konstruktora hívja meg, hogy a közös adatok is értéket kapjanak."
+        },
+        {
+          "text": "A leszármazottnak minden metódusát újra kell írnia.",
+          "correct": false,
+          "why": "Csak az absztraktakat kell megírnia, a kész metódusokat örökli."
+        }
+      ],
+      "explanation": "Az absztrakt osztály félig kész: ami közös, az megvan benne, ami fajtánként más, azt a leszármazottra bízza.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "23.2"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members; lefuttatva: .NET 10 (SDK 10.0.115), CS0144, CS0534"
+    },
+    {
+      "id": "oop-009",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik helyzethez melyik eszköz illik?",
+      "pairs": [
+        {
+          "left": "A teherautó is jármű: minden megvan benne, ami egy járműben, és raktere is van.",
+          "right": "öröklődés"
+        },
+        {
+          "left": "Az autónak motorja van, és a motor kicserélhető egy másikra.",
+          "right": "tartalmazás (kompozíció)"
+        },
+        {
+          "left": "A madár és a repülőgép is tud repülni, de más közös nincs bennük.",
+          "right": "interfész"
+        },
+        {
+          "left": "Az eddig eladott összes jegy száma nem egyetlen jegy adata.",
+          "right": "statikus tag"
+        }
+      ],
+      "extra": [
+        "konstruktor"
+      ],
+      "explanation": "Mondd ki a mondatot: „ez egyfajta…” öröklődés, „ennek van…” tartalmazás, „ez is tud…” interfész, „az összesnek együtt…” statikus tag.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop; a jegyzet 20.1, 22.4 és 24.3 feladata"
+    },
+    {
+      "id": "oop-010",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy csapatban legfeljebb öt játékos lehet. Mi igaz erre a kódra? Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class Team",
+          "{",
+          "    private readonly List<string> players = [];",
+          "    public List<string> Players => players;",
+          "    public void Add(string name)",
+          "    {",
+          "        if (players.Count < 5)",
+          "        {",
+          "            players.Add(name);",
+          "        }",
+          "    }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `team.Players.Add(…)` hívással hatodik játékos is bekerülhet.",
+          "correct": true,
+          "why": "A tulajdonság magát a listát adja ki, így az `Add` metódus feltétele megkerülhető."
+        },
+        {
+          "text": "Ha a `Players` a lista másolatát adná vissza, a szabályt nem lehetne kijátszani.",
+          "correct": true,
+          "why": "A másolatba tett név az eredeti listát nem változtatja meg."
+        },
+        {
+          "text": "A mező `private`, ezért a lista kívülről nem módosítható.",
+          "correct": false,
+          "why": "A mező neve nem látszik, de a `Players` ugyanazt a listát adja ki."
+        },
+        {
+          "text": "A `readonly` miatt az `Add` metódus sem tud nevet tenni a listába.",
+          "correct": false,
+          "why": "A `readonly` csak azt tiltja, hogy a mező másik listára mutasson; a lista tartalma változhat."
+        }
+      ],
+      "explanation": "Az egységbe zárás nem a `private` szón múlik: ha a belső listát kiadod, a szabályaidat bárki megkerülheti.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "19.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    }
+  ]
+}

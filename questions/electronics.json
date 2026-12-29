@@ -1,0 +1,152 @@
+{
+  "topic": "electronics",
+  "questions": [
+    {
+      "id": "electronics-001",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik mennyiségnek mi a mértékegysége?",
+      "pairs": [
+        { "left": "feszültség", "right": "volt (V)" },
+        { "left": "áramerősség", "right": "amper (A)" },
+        { "left": "ellenállás", "right": "ohm (Ω)" },
+        { "left": "teljesítmény", "right": "watt (W)" }
+      ],
+      "extra": ["farad (F)"],
+      "explanation": "A feszültség egysége a volt, az áramerősségé az amper, az ellenállásé az ohm, a teljesítményé a watt. A farad a kondenzátor kapacitásának egysége.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/electric-power/calculating-power", "title": "SparkFun: Calculating Power" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/electric-power/calculating-power"
+    },
+    {
+      "id": "electronics-002",
+      "type": "single",
+      "level": 1,
+      "question": "Hogyan kötöd be a multimétert, ha egy fogyasztó áramát szeretnéd megmérni?",
+      "options": [
+        { "text": "A fogyasztóval sorosan, az áramkört megszakítva", "correct": true, "why": "Így a fogyasztó teljes árama a műszeren is átfolyik." },
+        { "text": "A fogyasztóval párhuzamosan, a két kivezetésére", "correct": false, "why": "Így feszültséget mérünk. Árammérő állásban ez rövidzárat okozna, mert a műszer ellenállása nagyon kicsi." },
+        { "text": "A tápegységgel párhuzamosan, a két kapcsára", "correct": false, "why": "Árammérő állásban ez rövidre zárja a tápegységet." },
+        { "text": "A fogyasztó két kivezetésére, kikapcsolt táppal", "correct": false, "why": "Így ellenállást mérünk; kikapcsolt táp mellett nem folyik áram." }
+      ],
+      "explanation": "Áramot sorosan, feszültséget párhuzamosan mérünk.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-multimeter.shtml", "title": "Science Buddies: How to Use a Multimeter" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-multimeter.shtml"
+    },
+    {
+      "id": "electronics-003",
+      "type": "single",
+      "level": 2,
+      "question": "Egy 12 V-os tápegység 3 A áramot ad le. Mekkora a leadott teljesítmény?",
+      "options": [
+        { "text": "36 W", "correct": true, "why": "P = U · I = 12 V · 3 A = 36 W." },
+        { "text": "4 W", "correct": false, "why": "Ez a feszültség és az áram hányadosa; az az ellenállást adja (4 Ω)." },
+        { "text": "15 W", "correct": false, "why": "A két értéket nem összeadni kell, hanem összeszorozni." },
+        { "text": "108 W", "correct": false, "why": "Ez U · I², de az áram csak az első hatványon szerepel a képletben." }
+      ],
+      "explanation": "A villamos teljesítmény a feszültség és az áramerősség szorzata: P = U · I.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/electric-power/calculating-power", "title": "SparkFun: Calculating Power" },
+      "checkedAt": "számítás: 12 · 3 = 36; képlet: https://learn.sparkfun.com/tutorials/electric-power/calculating-power"
+    },
+    {
+      "id": "electronics-004",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy 4 kΩ-os ellenállásra 12 V feszültséget kapcsolsz. A rajta átfolyó áram ____ mA.",
+      "answers": ["3", "3,0", "3.0"],
+      "explanation": "Ohm törvénye szerint I = U / R = 12 V / 4000 Ω = 0,003 A, azaz 3 mA. Ha a feszültséget voltban, az ellenállást kiloohmban írod be, az eredményt rögtön milliamperben kapod.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/an-ohms-law-experiment", "title": "SparkFun: An Ohm's Law Experiment" },
+      "checkedAt": "számítás: 12 / 4000 = 0,003 A = 3 mA"
+    },
+    {
+      "id": "electronics-005",
+      "type": "single",
+      "level": 1,
+      "question": "Miért kötünk egy LED-del sorba ellenállást?",
+      "options": [
+        { "text": "Hogy korlátozza a LED-en átfolyó áramot", "correct": true, "why": "Ellenállás nélkül a LED árama a megengedett fölé nőhet, és a LED tönkremegy." },
+        { "text": "Hogy megnövelje a LED-re jutó feszültséget", "correct": false, "why": "Az ellenálláson feszültség esik, a LED-re emiatt kevesebb jut, nem több." },
+        { "text": "Hogy a LED fordított polaritással is világítson", "correct": false, "why": "A LED dióda: csak az egyik irányban vezet, ezen az ellenállás nem változtat." },
+        { "text": "Hogy a LED kikapcsolás után is világítson még", "correct": false, "why": "Ehhez energiát tároló alkatrész kellene, például kondenzátor." }
+      ],
+      "explanation": "A LED nyitófeszültsége közel állandó, ezért az áramát a sorba kötött előtét-ellenállás állítja be.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/an-ohms-law-experiment", "title": "SparkFun: An Ohm's Law Experiment" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/an-ohms-law-experiment"
+    },
+    {
+      "id": "electronics-006",
+      "type": "single",
+      "level": 3,
+      "question": "Egy LED nyitófeszültsége 2 V, a kívánt árama 20 mA. Mekkora előtét-ellenállás kell hozzá 5 V-os tápfeszültségen?",
+      "options": [
+        { "text": "150 Ω", "correct": true, "why": "Az ellenállásra 5 V − 2 V = 3 V jut, és 3 V / 0,02 A = 150 Ω." },
+        { "text": "250 Ω", "correct": false, "why": "Ez a teljes tápfeszültséggel számol (5 V / 0,02 A), pedig abból 2 V a LED-en esik." },
+        { "text": "100 Ω", "correct": false, "why": "Ez a LED feszültségével számol (2 V / 0,02 A), nem az ellenállásra jutóval." },
+        { "text": "350 Ω", "correct": false, "why": "Itt a két feszültséget összeadtuk (7 V / 0,02 A), pedig a különbségük jut az ellenállásra." }
+      ],
+      "explanation": "Az előtét-ellenállás értéke a tápfeszültség és a LED nyitófeszültségének különbsége, osztva a LED áramával.",
+      "learnMore": { "url": "https://www.sparkfun.com/tutorials/219", "title": "SparkFun: LED Current Limiting Resistors" },
+      "checkedAt": "számítás: (5 − 2) / 0,02 = 150; módszer: https://www.sparkfun.com/tutorials/219"
+    },
+    {
+      "id": "electronics-007",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik alkatrész mit csinál az áramkörben?",
+      "pairs": [
+        { "left": "ellenállás", "right": "korlátozza az áramot" },
+        { "left": "kondenzátor", "right": "elektromos töltést tárol" },
+        { "left": "dióda", "right": "csak egy irányban engedi át az áramot" },
+        { "left": "tranzisztor", "right": "kis jellel nagyobb áramot kapcsol vagy erősít" }
+      ],
+      "extra": ["elektromos jelből hangot állít elő"],
+      "explanation": "Az ellenállás korlátoz, a kondenzátor tárol, a dióda egyirányúsít, a tranzisztor kapcsol vagy erősít. Hangot a hangszóró ad.",
+      "learnMore": { "url": "https://core-electronics.com.au/guides/analogue-electronics/analog-electronics-crash-course/", "title": "Core Electronics: Analog Electronics Crash Course" },
+      "checkedAt": "https://core-electronics.com.au/guides/analogue-electronics/analog-electronics-crash-course/"
+    },
+    {
+      "id": "electronics-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Két egyforma ellenállást sorosan kapcsolsz egy elemre. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Mindkét ellenálláson ugyanakkora áram folyik át.", "correct": true, "why": "Soros kapcsolásban egyetlen útja van az áramnak." },
+        { "text": "Az eredő ellenállás az egyik ellenállás kétszerese.", "correct": true, "why": "Sorosan kapcsolt ellenállások értéke összeadódik." },
+        { "text": "Mindkét ellenálláson az elem teljes feszültsége mérhető.", "correct": false, "why": "Ez a párhuzamos kapcsolásra igaz. Sorosan a feszültség megoszlik, itt fele-fele arányban." },
+        { "text": "Az elemből több áram folyik, mint egyetlen ellenállással.", "correct": false, "why": "Az eredő ellenállás nagyobb, ezért kevesebb áram folyik." }
+      ],
+      "explanation": "Sorosan az áram közös, az ellenállások összeadódnak, a feszültség megoszlik.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits", "title": "SparkFun: Series and Parallel Circuits" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits"
+    },
+    {
+      "id": "electronics-009",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy áramkörbe beforrasztott ellenállás értékét szeretnéd multiméterrel megmérni. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Mérés előtt áramtalanítani kell az áramkört.", "correct": true, "why": "A műszer a saját elemével mér; a külső feszültség meghamisítja az eredményt, és a műszert is tönkreteheti." },
+        { "text": "A többi alkatrész meghamisíthatja a mért értéket.", "correct": true, "why": "A mérőáram a párhuzamos ágakon is folyik. Pontos méréshez legalább az egyik lábat le kell választani." },
+        { "text": "A piros mérőzsinórt a tápfeszültség felőli lábra kell tenni.", "correct": false, "why": "Az ellenállásnak nincs polaritása, a két zsinór felcserélhető." },
+        { "text": "Az áramkörnek működnie kell, különben a műszer nullát mutat.", "correct": false, "why": "Az ellenállásméréshez szükséges áramot a multiméter saját eleme adja, ezért épp kikapcsolt áramkörön mérünk." }
+      ],
+      "explanation": "Ellenállást mindig feszültségmentes áramkörben mérünk, pontos méréshez a kiszerelt vagy leválasztott alkatrészen.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-multimeter.shtml", "title": "Science Buddies: How to Use a Multimeter" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-multimeter.shtml"
+    },
+    {
+      "id": "electronics-010",
+      "type": "single",
+      "level": 3,
+      "question": "Egy fotoellenállást és egy 10 kΩ-os ellenállást sorosan kapcsolsz 5 V-ra. A fotoellenállás sötétben nagyobb ellenállású, mint fényben. Mi történik a fotoellenálláson mérhető feszültséggel, ha besötétedik?",
+      "options": [
+        { "text": "Nő, mert az 5 V nagyobb része jut rá", "correct": true, "why": "Soros kapcsolásban a feszültség az ellenállások arányában oszlik meg." },
+        { "text": "Csökken, mert kisebb áram folyik át rajta", "correct": false, "why": "Az áram valóban csökken, de a fotoellenállás ennél nagyobb arányban nő, ezért a rajta eső feszültség nő." },
+        { "text": "Nem változik, mert a tápfeszültség állandó", "correct": false, "why": "A két feszültség összege állandó, a megoszlásuk nem." },
+        { "text": "Nő, mert a kapcsolás árama is megnő sötétben", "correct": false, "why": "Az eredő ellenállás sötétben nagyobb, ezért az áram csökken." }
+      ],
+      "explanation": "A két ellenállás feszültségosztót alkot: a nagyobb ellenállásra jut a feszültség nagyobb része. Így lesz a fény változásából mérhető feszültség.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-dividers/all", "title": "SparkFun: Voltage Dividers" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/voltage-dividers/all"
+    }
+  ]
+}

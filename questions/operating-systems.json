@@ -1,0 +1,154 @@
+{
+  "topic": "operating-systems",
+  "questions": [
+    {
+      "id": "operating-systems-001",
+      "type": "single",
+      "level": 1,
+      "question": "Mi az eszközmeghajtó (driver) feladata?",
+      "options": [
+        { "text": "Lehetővé teszi, hogy a rendszer kezelje a hardvert", "correct": true, "why": "Az operációs rendszer a meghajtón keresztül kommunikál az eszközzel." },
+        { "text": "Figyeli a hardver hőmérsékletét, és hibánál jelez", "correct": false, "why": "Ezt külön felügyeleti program végzi, igaz, ehhez az is meghajtót használ." },
+        { "text": "Tárolja a hardver gyári beállításait kikapcsolás után", "correct": false, "why": "A gép alapbeállításait a firmware (UEFI/BIOS) őrzi, nem a meghajtó." },
+        { "text": "Megvédi a hardvert a kártékony programok támadásától", "correct": false, "why": "Ez a víruskereső és az operációs rendszer védelmi funkcióinak dolga." }
+      ],
+      "explanation": "A driver az a szoftver, amelyen keresztül az operációs rendszer és egy hardvereszköz kommunikál.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-hardware/drivers/gettingstarted/what-is-a-driver-", "title": "Microsoft Learn: Mi az illesztőprogram?" },
+      "checkedAt": "https://learn.microsoft.com/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
+    },
+    {
+      "id": "operating-systems-002",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Linux-parancs mire való?",
+      "pairs": [
+        { "left": "`ls`", "right": "a könyvtár tartalmának listázása" },
+        { "left": "`cp`", "right": "fájl másolása" },
+        { "left": "`mkdir`", "right": "új könyvtár létrehozása" },
+        { "left": "`chmod`", "right": "fájl jogosultságainak módosítása" },
+        { "left": "`grep`", "right": "szöveg keresése fájlban" }
+      ],
+      "extra": ["fájl átnevezése vagy áthelyezése"],
+      "explanation": "A parancsok neve rövidítés: list, copy, make directory, change mode. Átnevezni és áthelyezni az `mv` (move) paranccsal lehet.",
+      "learnMore": { "url": "https://ubuntu.com/server/docs/reference/cli-cheatsheet/", "title": "Ubuntu: Command-line cheat sheet" },
+      "checkedAt": "https://ubuntu.com/server/docs/reference/cli-cheatsheet/"
+    },
+    {
+      "id": "operating-systems-003",
+      "type": "single",
+      "level": 2,
+      "question": "Egy pendrive-ot Windowson és macOS-en is írni és olvasni szeretnél, és 6 GB-os fájl is kerül rá. Melyik fájlrendszert választod?",
+      "options": [
+        { "text": "exFAT", "correct": true, "why": "Mindkét rendszer írja és olvassa, és nem ütközik a 4 GB-os fájlméretkorlátba." },
+        { "text": "FAT32", "correct": false, "why": "Mindkét rendszer kezeli, de egy fájl legfeljebb 4 GB lehet rajta." },
+        { "text": "NTFS", "correct": false, "why": "A Windows saját fájlrendszere; a macOS alapból csak olvasni tudja." },
+        { "text": "ext4", "correct": false, "why": "Linuxos fájlrendszer; sem a Windows, sem a macOS nem kezeli alapból." }
+      ],
+      "explanation": "Az exFAT hordozható adattárolókra való: a Windows és a macOS is kezeli, és 4 GB-nál nagyobb fájlt is tárol.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows/win32/fileio/filesystem-functionality-comparison", "title": "Microsoft Learn: Fájlrendszer funkcióinak összehasonlítása" },
+      "checkedAt": "https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison; https://support.apple.com/guide/disk-utility/dsku19ed921c"
+    },
+    {
+      "id": "operating-systems-004",
+      "type": "fill",
+      "level": 2,
+      "question": "Linuxon az `rw-r-----` jogosultság háromjegyű számmal megadva: ____.",
+      "answers": ["640", "0640"],
+      "explanation": "Az olvasás 4, az írás 2, a futtatás 1. A tulajdonos 4 + 2 = 6, a csoport 4, mindenki más 0.",
+      "learnMore": { "url": "https://help.ubuntu.com/community/FilePermissions", "title": "Ubuntu: File Permissions" },
+      "checkedAt": "https://help.ubuntu.com/community/FilePermissions"
+    },
+    {
+      "id": "operating-systems-005",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik Windows-eszközt nyitod meg az adott feladathoz?",
+      "pairs": [
+        { "left": "Feladatkezelő", "right": "egy lefagyott program leállítása" },
+        { "left": "Eszközkezelő", "right": "egy hardver illesztőprogramjának frissítése" },
+        { "left": "Lemezkezelés", "right": "egy partíció méretének módosítása" },
+        { "left": "Eseménynapló", "right": "egy korábbi rendszerhiba részleteinek megkeresése" }
+      ],
+      "extra": ["egy felhasználó jelszavának módosítása"],
+      "explanation": "A Feladatkezelő a futó folyamatokat, az Eszközkezelő a hardvert, a Lemezkezelés a partíciókat, az Eseménynapló a naplózott eseményeket mutatja.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/overview-of-disk-management", "title": "Microsoft Learn: A Lemezkezelés áttekintése" },
+      "checkedAt": "https://learn.microsoft.com/windows-server/storage/disk-management/overview-of-disk-management; https://www.professormesser.com/?p=477430; Feladatkezelő: https://support.microsoft.com/windows/b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    },
+    {
+      "id": "operating-systems-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy gépen a régi Windows helyére újabb változatot telepítesz, tiszta telepítéssel, a rendszerpartíció formázásával. Mit kell **előtte** elvégezned? Jelöld be az összes szükséges lépést!",
+      "options": [
+        { "text": "Menteni a felhasználó fájljait egy másik meghajtóra", "correct": true, "why": "A formázás a partíció teljes tartalmát törli." },
+        { "text": "Ellenőrizni, hogy a gép megfelel-e az új rendszer gépigényének", "correct": true, "why": "Az újabb változatnak nagyobb lehet a gépigénye. Ha a hardver nem felel meg, a telepítés elakad, vagy a rendszer rosszul működik." },
+        { "text": "Eltávolítani a telepített programokat egyenként", "correct": false, "why": "Fölösleges: a formázás a programokat is törli." },
+        { "text": "Töredezettségmentesíteni a rendszerpartíciót", "correct": false, "why": "Fölösleges: a formázás után nem marad töredezett fájl." }
+      ],
+      "explanation": "A tiszta telepítés mindent töröl a partícióról, ezért a mentés és a gépigény ellenőrzése az első lépés.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-hu/help/4000735", "title": "Microsoft: A Windows újratelepítése a telepítési adathordozóval" },
+      "checkedAt": "https://support.microsoft.com/en-us/help/4000735"
+    },
+    {
+      "id": "operating-systems-007",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gép egyetlen lemezét teljesen kitölti a Windows NTFS-partíciója, de félig üres. Linuxot szeretnél telepíteni **a Windows mellé**. Mit kell tenned először a lemezzel?",
+      "options": [
+        { "text": "Zsugorítani a Windows partícióját", "correct": true, "why": "Így a partíció végén lefoglalatlan terület keletkezik, ahová a Linux partíciói kerülhetnek." },
+        { "text": "Átalakítani a partíciót ext4 fájlrendszerűre", "correct": false, "why": "Ettől a Windows nem indulna el, és hely sem szabadulna fel a másik rendszernek." },
+        { "text": "Törölni a Windows partícióját, és újat létrehozni", "correct": false, "why": "Ezzel a Windows és az összes adat elveszne, pedig mindkét rendszerre szükség van." },
+        { "text": "Létrehozni egy mappát a Linux számára a C: meghajtón", "correct": false, "why": "A szokásos telepítéshez külön partíció kell, nem egy mappa az NTFS-partíción belül." }
+      ],
+      "explanation": "Két rendszer egy lemezen külön partíción él. A zsugorítás a meglévő fájlok megtartásával szabadít fel helyet; előtte azért készíts mentést.",
+      "learnMore": { "url": "https://learn.microsoft.com/hu-hu/windows-server/storage/disk-management/shrink-a-basic-volume", "title": "Microsoft Learn: Alapszintű kötet zsugorítása" },
+      "checkedAt": "https://learn.microsoft.com/windows-server/storage/disk-management/shrink-a-basic-volume"
+    },
+    {
+      "id": "operating-systems-008",
+      "type": "single",
+      "level": 2,
+      "question": "Egy új illesztőprogram telepítése óta hibázik a Windows, ezért visszaállítod a tegnapi visszaállítási pontot. Mi történik a ma írt dokumentumoddal?",
+      "options": [
+        { "text": "Megmarad, mert a személyes fájlokat nem érinti", "correct": true, "why": "A rendszer-visszaállítás a rendszerfájlokat, a beállításokat és a programokat állítja vissza." },
+        { "text": "Törlődik, mert tegnap még nem létezett a gépen", "correct": false, "why": "Ez a lemezkép visszaállítására igaz; a visszaállítási pont nem a teljes lemezt menti." },
+        { "text": "A tegnapi állapotába kerül, ha akkor már megvolt", "correct": false, "why": "Fájlok korábbi változatához fájlmentés kell, például fájlelőzmények." },
+        { "text": "A Lomtárba kerül, és onnan állíthatod vissza", "correct": false, "why": "A rendszer-visszaállítás nem mozgat személyes fájlokat." }
+      ],
+      "explanation": "A visszaállítási pont nem biztonsági mentés: a rendszert állítja vissza, a dokumentumaidat nem védi.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/system-restore", "title": "Microsoft: Rendszer-visszaállítás" },
+      "checkedAt": "https://support.microsoft.com/hu-HU/Windows/experience/backup-recovery/system-restore"
+    },
+    {
+      "id": "operating-systems-009",
+      "type": "multiple",
+      "level": 3,
+      "question": "Béla a `tanar` csoport tagja, de nem ő a fájl tulajdonosa, és nem rendszergazda. Mit tehet a `mentes.sh` fájllal? Jelöld be az összeset!",
+      "code": { "language": "text", "lines": ["$ ls -l mentes.sh", "-rwxr-x--- 1 anna tanar 812 márc 14 09:20 mentes.sh"] },
+      "options": [
+        { "text": "Elolvashatja a tartalmát.", "correct": true, "why": "A csoport jogai: `r-x`; az `r` az olvasás." },
+        { "text": "Futtathatja.", "correct": true, "why": "A csoport jogai között szerepel az `x`, a futtatás." },
+        { "text": "Módosíthatja a tartalmát.", "correct": false, "why": "Ehhez `w` kellene a csoportnál; írni csak a tulajdonos, Anna tud." },
+        { "text": "Módosíthatja a jogosultságait `chmod` paranccsal.", "correct": false, "why": "Jogosultságot csak a tulajdonos és a rendszergazda módosíthat." }
+      ],
+      "explanation": "A `-rwxr-x---` három hármasa sorban a tulajdonosé, a csoporté és a többieké. Bélára a középső, az `r-x` vonatkozik.",
+      "learnMore": { "url": "https://help.ubuntu.com/community/FilePermissions", "title": "Ubuntu: File Permissions" },
+      "checkedAt": "https://help.ubuntu.com/community/FilePermissions"
+    },
+    {
+      "id": "operating-systems-010",
+      "type": "single",
+      "level": 1,
+      "question": "Egy számológép-alkalmazás az androidos telefonodon a névjegyeidhez kér hozzáférést. Mi a helyes lépés?",
+      "options": [
+        { "text": "Elutasítod, mert a működéséhez nincs rá szüksége", "correct": true, "why": "Csak olyan engedélyt adj meg, amely az alkalmazás feladatához kell." },
+        { "text": "Megadod, mert engedély nélkül nem indulna el", "correct": false, "why": "Az engedély megtagadása csak az adott funkciót tiltja le." },
+        { "text": "Megadod, mert később már nem lehet visszavonni", "correct": false, "why": "Az engedélyek a beállításokban bármikor módosíthatók, ezért ez nem érv." },
+        { "text": "Megadod, ha az alkalmazás a hivatalos áruházból való", "correct": false, "why": "Az áruház szűr, de az ott lévő alkalmazás is kérhet fölösleges adatot." }
+      ],
+      "explanation": "Az alkalmazás csak annyi jogot kapjon, amennyi a feladatához kell. Az engedély később is megadható és visszavonható.",
+      "learnMore": { "url": "https://support.google.com/android/answer/9431959?hl=hu", "title": "Android Súgó: Alkalmazásengedélyek módosítása" },
+      "checkedAt": "https://support.google.com/android/answer/9431959"
+    }
+  ]
+}

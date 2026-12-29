@@ -1,0 +1,158 @@
+{
+  "topic": "js-frameworks",
+  "questions": [
+    {
+      "id": "js-frameworks-001",
+      "type": "single",
+      "level": 1,
+      "question": "Egy egyoldalas alkalmazásban (SPA) a menüben a **Termékek** oldalról a **Kapcsolat** oldalra lépsz. Mi történik ilyenkor?",
+      "options": [
+        { "text": "A JavaScript kicseréli a tartalmat, a HTML-oldal nem töltődik újra.", "correct": true, "why": "A váltást a böngészőben futó router végzi. A szervertől legfeljebb adatot vagy egy később betöltött programrészt kér." },
+        { "text": "A böngésző új kérést küld, és a szerver a Kapcsolat oldal kész HTML-jét adja vissza.", "correct": false, "why": "Így a hagyományos, többoldalas webhely működik." },
+        { "text": "A böngésző az induláskor letöltött `kapcsolat.html` fájlt nyitja meg.", "correct": false, "why": "Egy SPA-nak egyetlen HTML-oldala van, a nézeteket a JavaScript állítja elő." },
+        { "text": "Az oldal a Kapcsolat részhez görget, mert minden tartalom egymás alatt van.", "correct": false, "why": "Ez az egyetlen hosszú lapból álló webhely (one-page). Az SPA-ban egyszerre csak az aktuális nézet van az oldalon." }
+      ],
+      "explanation": "Az SPA egyszer tölti le a HTML-oldalt és a programot, utána a JavaScript cseréli a nézeteket, a router pedig a címsort is átírja.",
+      "learnMore": { "note": "angular", "chapter": "0.5" },
+      "checkedAt": "lefuttatva: React 19, Chromium; a kattintás nem indított új oldalkérést"
+    },
+    {
+      "id": "js-frameworks-002",
+      "type": "single",
+      "level": 1,
+      "question": "Klónoztál egy frontend projektet a GitHubról. A `package.json` megvan, a `node_modules` mappa hiányzik. Melyik paranccsal töltöd le a projekt csomagjait?",
+      "options": [
+        { "text": "`npm install`", "correct": true, "why": "A `package.json` és a `package-lock.json` alapján letölti a csomagokat a `node_modules` mappába." },
+        { "text": "`npm init`", "correct": false, "why": "Új `package.json` fájlt készít egy induló projekthez, csomagot nem tölt le." },
+        { "text": "`npm run build`", "correct": false, "why": "A kiadható változatot készítené el, de a letöltött csomagok nélkül hibával leáll." },
+        { "text": "`git pull`", "correct": false, "why": "A repó újabb commitjait hozza le. A `node_modules` szándékosan nincs a repóban." }
+      ],
+      "explanation": "A `node_modules` nem kerül verziókövetés alá, mert a `package.json` és a `package-lock.json` alapján bármikor újra letölthető.",
+      "learnMore": { "url": "https://docs.npmjs.com/downloading-and-installing-packages-locally/", "title": "npm: Downloading and installing packages locally" },
+      "checkedAt": "lefuttatva: npm, node_modules nélkül az npm run build leáll, npm install után megvan a mappa"
+    },
+    {
+      "id": "js-frameworks-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik fogalom mit jelent a JavaScript-keretrendszerekben?",
+      "pairs": [
+        { "left": "komponens", "right": "a felület önálló, újra felhasználható darabja" },
+        { "left": "állapot (state)", "right": "változó adat, amelyhez a felület magától igazodik" },
+        { "left": "prop (bemenet)", "right": "érték, amelyet a szülő ad át a gyerekének" },
+        { "left": "router", "right": "a címsor alapján kiválasztja a megjelenő nézetet" }
+      ],
+      "extra": ["letölti és frissíti a projekt csomagjait"],
+      "explanation": "A felület komponensekből épül. A komponens a saját állapotából és a szülőtől kapott értékekből rajzolja ki magát, a router pedig azt dönti el, melyik nézet látszik. A csomagokat a csomagkezelő (pl. npm) tölti le.",
+      "learnMore": { "note": "angular", "chapter": "0.4" },
+      "checkedAt": "https://react.dev/learn, https://vuejs.org/guide/introduction.html"
+    },
+    {
+      "id": "js-frameworks-004",
+      "type": "single",
+      "level": 1,
+      "question": "Egy űrlapmezőt **kétirányú adatkötéssel** (two-way binding) kapcsolsz össze a komponens egyik adatával. Mit jelent ez?",
+      "options": [
+        { "text": "A begépelt szöveg bekerül az adatba, az adat változása pedig látszik a mezőben.", "correct": true, "why": "Mindkét irányt a keretrendszer intézi, például a Vue-ban a `v-model`." },
+        { "text": "A begépelt szöveg egyszerre kerül be a komponensbe és a szerver adatbázisába.", "correct": false, "why": "Az adatkötés a böngészőn belül marad. A mentéshez külön kérést kell küldeni." },
+        { "text": "Az adat megjelenik a mezőben, de a gépelés nem változtatja meg az adatot.", "correct": false, "why": "Ez egyirányú adatkötés: az adat csak a felület felé halad." },
+        { "text": "Két mező ugyanazt az adatot mutatja, de csak az egyikben lehet szerkeszteni.", "correct": false, "why": "A „két irány” nem két mezőt jelent, hanem azt, hogy az adat a mezőbe és onnan vissza is eljut." }
+      ],
+      "explanation": "Egyirányú kötésnél az adat csak megjelenik, kétirányúnál a felhasználó módosítása vissza is kerül az adatba.",
+      "learnMore": { "url": "https://vuejs.org/guide/essentials/forms.html", "title": "Vue: Form Input Bindings" },
+      "checkedAt": "lefuttatva: Vue 3, v-model mindkét irányban"
+    },
+    {
+      "id": "js-frameworks-005",
+      "type": "single",
+      "level": 2,
+      "question": "A `SearchBox` komponensbe gépelt szöveg alapján a mellette lévő `ProductList` komponens szűri a termékeket. A kettő testvér, a szülőjük a `ProductPage`. Hol érdemes tárolni a keresett szöveget?",
+      "options": [
+        { "text": "A `ProductPage`-ben, amely mindkét gyerekének átadja.", "correct": true, "why": "Az adatnak egy gazdája van, a legközelebbi közös szülő. A `SearchBox` szól neki, ha változott a szöveg." },
+        { "text": "A `SearchBox`-ban, ahonnan a `ProductList` közvetlenül kiolvassa.", "correct": false, "why": "A testvérek nem látják egymás állapotát, az adat a szülőn keresztül jut át." },
+        { "text": "A `ProductList`-ben, mert a szűréshez ott van szükség rá.", "correct": false, "why": "Ide a `SearchBox` nem tudná közvetlenül beírni a begépelt szöveget." },
+        { "text": "Mindkettőben külön, hogy egymástól függetlenek maradjanak.", "correct": false, "why": "Két példány könnyen eltér egymástól: a mezőben más szöveg állna, mint amire a lista szűr." }
+      ],
+      "explanation": "Ha két komponensnek ugyanaz az adat kell, a legközelebbi közös szülőjükbe kerül (lifting state up). Lefelé értékként, felfelé eseményként halad az információ.",
+      "learnMore": { "url": "https://react.dev/learn/sharing-state-between-components", "title": "React: Sharing State Between Components" },
+      "checkedAt": "https://react.dev/learn/sharing-state-between-components"
+    },
+    {
+      "id": "js-frameworks-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy TypeScriptben írt, a böngészőben futó React-, Vue- vagy Angular-projektből elkészíted a kiadható változatot (build). Mi igaz az eredményre? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Egyszerű webszerver is kiszolgálhatja, mert HTML-, CSS- és JavaScript-fájlokból áll.", "correct": true, "why": "A szervernek csak fájlokat kell adnia, a program a látogató böngészőjében fut." },
+        { "text": "A JavaScript-kód tömörített, ezért kisebb, de nehezen olvasható.", "correct": true, "why": "A build kiveszi a felesleges szóközöket és lerövidíti a változóneveket (minify), így kevesebbet kell letölteni." },
+        { "text": "A kódba írt titkos API-kulcsot a látogató már nem tudja kiolvasni.", "correct": false, "why": "A tömörítés nem titkosítás: a szövegek benne maradnak. Titkos kulcs csak a szerveren lehet." },
+        { "text": "A webszerverre a `node_modules` mappát is fel kell másolni.", "correct": false, "why": "A szükséges csomagok kódja már benne van az elkészült JavaScript-fájlokban." },
+        { "text": "A böngésző az eredeti `.ts` fájlokat tölti le és futtatja.", "correct": false, "why": "A böngésző JavaScriptet futtat, a TypeScript-kódot a build alakítja át." }
+      ],
+      "explanation": "A build a forráskódból és a csomagokból kevés, tömörített fájlt készít. Ami ezekben van, azt a látogató is el tudja olvasni.",
+      "learnMore": { "note": "angular", "chapter": "13.1" },
+      "checkedAt": "lefuttatva: Vite + React + TypeScript; a kulcs szövege olvasható maradt a kész fájlban"
+    },
+    {
+      "id": "js-frameworks-007",
+      "type": "matching",
+      "level": 2,
+      "question": "Egy komponens a szülőjétől kapja meg egy város nevét, és percenként lekéri az ottani időjárást. Melyik feladat az életciklus melyik pillanatához tartozik?",
+      "pairs": [
+        { "left": "az első lekérés és az időzítő elindítása", "right": "a komponens megjelenik az oldalon (mount)" },
+        { "left": "azonnali lekérés az új városhoz", "right": "megváltozik a szülőtől kapott érték (update)" },
+        { "left": "az időzítő leállítása", "right": "a komponens eltűnik az oldalról (unmount)" }
+      ],
+      "extra": ["elkészül a program kiadható változata (build)"],
+      "explanation": "Amit a komponens megjelenéskor elindít, azt eltűnéskor le is kell állítania, különben az időzítő a háttérben tovább küldi a kéréseket.",
+      "learnMore": { "url": "https://vuejs.org/guide/essentials/lifecycle", "title": "Vue: Lifecycle Hooks" },
+      "checkedAt": "lefuttatva: Vue 3, onMounted, watch, onUnmounted sorrendje"
+    },
+    {
+      "id": "js-frameworks-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy komponens megjelenéskor `fetch`-csel kéri le a termékek listáját egy REST API-tól. Mi igaz? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "A komponens már a szerver válasza előtt megjelenik, ezért a várakozást is jelezni kell.", "correct": true, "why": "A kérés aszinkron: a felület addig is látszik és használható." },
+        { "text": "404-es válasznál a `fetch` nem dob hibát, ezért a `response.ok` értékét is vizsgálni kell.", "correct": true, "why": "Válasz érkezett, tehát a `fetch` szerint a kérés sikerült. A `404` csak az állapotkódban látszik." },
+        { "text": "Ha a szerver nem érhető el, a `fetch` üres listát ad vissza.", "correct": false, "why": "Ilyenkor hibát dob, ezt `try…catch` kapja el." },
+        { "text": "Ha Reactról Vue-ra váltasz, az API-t is át kell írni.", "correct": false, "why": "Az API HTTP-kéréseket fogad és jellemzően JSON-t ad vissza. Nem tudja, milyen kliens kérdezi." }
+      ],
+      "explanation": "Lekérésnél három állapotra kell felületet készíteni: várakozás, hiba és megérkezett adat.",
+      "learnMore": { "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", "title": "MDN: Using the Fetch API" },
+      "checkedAt": "lefuttatva: Chromium, 404-es válasz és leállított szerver"
+    },
+    {
+      "id": "js-frameworks-009",
+      "type": "single",
+      "level": 3,
+      "question": "Háromszor rákattintasz ennek a React-komponensnek a gombjára. Mi látszik rajta utána, és miért?",
+      "code": {"language": "jsx", "lines": ["function Counter() {", "  let count = 0;", "  const add = () => { count = count + 1; };", "", "  return <button onClick={add}>Kattintás: {count}</button>;", "}"]},
+      "options": [
+        { "text": "`Kattintás: 0`, mert a React nem tud a változó átírásáról.", "correct": true, "why": "A `count` közönséges változó, az átírása nem indít újrarajzolást." },
+        { "text": "`Kattintás: 0`, mert az `add` után hiányzik a zárójelpár, így nem fut le.", "correct": false, "why": "Az `add` minden kattintáskor lefut. Az `onClick`-nek magát a függvényt kell átadni, nem az eredményét." },
+        { "text": "`Kattintás: 1`, mert a `count` minden kattintás előtt visszaáll nullára.", "correct": false, "why": "Kattintáskor a komponens nem fut le újra, a változó értéke a háttérben 3 lesz." },
+        { "text": "`Kattintás: 3`, mert a gomb szövege mindig követi a `count` értékét.", "correct": false, "why": "Csak akkor követné, ha a `count` állapot (state) lenne." }
+      ],
+      "explanation": "A keretrendszer az állapotként tárolt adat változására rajzolja újra a felületet. Ezért kell a Reactban a `useState`, a Vue-ban a `ref`, az Angularban a `signal`.",
+      "learnMore": { "url": "https://react.dev/learn/state-a-components-memory", "title": "React: State: A Component's Memory" },
+      "checkedAt": "lefuttatva: React 19; a gomb szövege 0 maradt, az add háromszor lefutott"
+    },
+    {
+      "id": "js-frameworks-010",
+      "type": "single",
+      "level": 3,
+      "question": "Feltöltöttél egy SPA-t egy webszerverre. A menüből a `/products/5` cím rendben megnyílik, de ha ott frissíted az oldalt (F5), a böngésző 404-es hibaoldalt mutat. Mi az oka?",
+      "options": [
+        { "text": "A szerver `/products/5` nevű fájlt keres, pedig az `index.html`-t kellene visszaadnia.", "correct": true, "why": "A frissítés valódi kérés a szerverhez, ahol ilyen fájl nincs. A router csak az `index.html` betöltése után tud elindulni." },
+        { "text": "A routerben nincs megadva a `/products/5` címhez tartozó útvonal.", "correct": false, "why": "Akkor a menüből sem nyílna meg." },
+        { "text": "A frissítés törli az állapotot, így a termék adata már nincs a memóriában.", "correct": false, "why": "Az állapot valóban elvész, de a komponens újra lekérné az adatot. Ettől nem lesz 404-es az oldal." },
+        { "text": "A REST API nem találja az 5-ös terméket, és ezt a hibát adja tovább.", "correct": false, "why": "Az előbb még megtalálta, és az API hibája az alkalmazáson belül jelenne meg, nem a böngésző hibaoldalaként." }
+      ],
+      "explanation": "Kattintáskor a router a böngészőben vált nézetet, frissítéskor viszont a szerver kapja meg a címet. Ezért a szervert úgy kell beállítani, hogy az ismeretlen címekre az `index.html`-t adja.",
+      "learnMore": { "note": "angular", "chapter": "13.3" },
+      "checkedAt": "lefuttatva: egyszerű fájlkiszolgálóval; kattintásra megnyílik, frissítésre 404"
+    }
+  ]
+}

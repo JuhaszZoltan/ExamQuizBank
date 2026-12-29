@@ -1,0 +1,364 @@
+{
+  "topic": "cms",
+  "questions": [
+    {
+      "id": "cms-001",
+      "type": "single",
+      "level": 1,
+      "question": "Miben hasonlít egymásra a WordPress, a Joomla és a Drupal?",
+      "options": [
+        {
+          "text": "A tartalom webes felületen, kódolás nélkül is szerkeszthető.",
+          "correct": true,
+          "why": "Ez a tartalomkezelő rendszerek közös célja."
+        },
+        {
+          "text": "Kész, statikus HTML-fájlokat készítenek a szövegszerkesztőben.",
+          "correct": false,
+          "why": "A tartalom adatbázisban van, az oldal kéréskor áll össze belőle."
+        },
+        {
+          "text": "JavaScript-keretrendszerek, amelyek a böngészőben futnak.",
+          "correct": false,
+          "why": "Mindhárom a kiszolgálón fut, PHP nyelven."
+        },
+        {
+          "text": "A webhely forráskódjának változatait tartják nyilván.",
+          "correct": false,
+          "why": "Ez a verziókezelő, például a Git feladata."
+        }
+      ],
+      "explanation": "A tartalomkezelő rendszer (CMS) szétválasztja a tartalmat és a megjelenést: a szerkesztő a tartalommal foglalkozik, a kinézetet a téma adja.",
+      "learnMore": {
+        "url": "https://www.joomla.org/about-joomla.html",
+        "title": "Joomla!: What is a CMS?"
+      },
+      "checkedAt": "https://www.joomla.org/about-joomla.html, https://classic.drupal.org/about, https://wordpress.org/about/requirements/"
+    },
+    {
+      "id": "cms-002",
+      "type": "single",
+      "level": 1,
+      "question": "Egy WordPress-webhelyre „Kapcsolat” részt készítesz, amely mindig érvényes, és nem a hírek közé való. Melyik tartalomtípust választod?",
+      "options": [
+        {
+          "text": "oldal (page)",
+          "correct": true,
+          "why": "Az állandó, dátumtól független tartalomhoz való."
+        },
+        {
+          "text": "bejegyzés (post)",
+          "correct": false,
+          "why": "Dátumhoz kötött, és a hírek listájában jelenne meg."
+        },
+        {
+          "text": "kategória (category)",
+          "correct": false,
+          "why": "Csak a bejegyzéseket csoportosítja, saját oldaltartalom szerkesztésére nem való."
+        },
+        {
+          "text": "médiafájl (media)",
+          "correct": false,
+          "why": "Képek és letölthető fájlok kerülnek ide, szöveges oldal nem."
+        }
+      ],
+      "explanation": "A bejegyzések (post) időrendben követik egymást, az oldalak (page) az állandó tartalomé.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/create-pages/",
+        "title": "WordPress: Create Pages"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/create-pages/"
+    },
+    {
+      "id": "cms-003",
+      "type": "single",
+      "level": 2,
+      "question": "Egy WordPress-webhelyhez saját időpontfoglalót írsz. A megrendelő évente új kinézetet szeretne, de a foglalónak mindig működnie kell. Hová kerüljön a kódja?",
+      "options": [
+        {
+          "text": "saját beépülőbe (plugin)",
+          "correct": true,
+          "why": "A beépülő a témától függetlenül működik tovább."
+        },
+        {
+          "text": "a téma `functions.php` fájljába",
+          "correct": false,
+          "why": "Ez a fájl a téma része: témaváltáskor a foglaló is eltűnne."
+        },
+        {
+          "text": "a WordPress saját fájljai közé",
+          "correct": false,
+          "why": "A következő frissítés felülírná a módosítást."
+        },
+        {
+          "text": "a téma `style.css` fájljába",
+          "correct": false,
+          "why": "Ide stílusok kerülnek, program nem."
+        }
+      ],
+      "explanation": "A téma a kinézetért felel, a beépülő a működésért. Ami témaváltás után is kell, az beépülőbe való.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/core-concepts/custom-functionality/",
+        "title": "WordPress Theme Handbook: Custom Functionality"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/core-concepts/custom-functionality/, https://developer.wordpress.org/plugins/intro/"
+    },
+    {
+      "id": "cms-004",
+      "type": "single",
+      "level": 2,
+      "question": "Egy kész WordPress-téma néhány sablonját át akarod alakítani, de a téma később is kap frissítéseket. Mi a jó megoldás?",
+      "options": [
+        {
+          "text": "Gyermektémát készítesz, és abba kerülnek a módosított fájlok.",
+          "correct": true,
+          "why": "A szülőtéma frissülhet, a változtatásaid megmaradnak."
+        },
+        {
+          "text": "A téma fájljait írod át, mert a frissítés csak az új fájlokat tölti le.",
+          "correct": false,
+          "why": "A frissítés a téma teljes tartalmát lecseréli, a módosításaid elvesznek."
+        },
+        {
+          "text": "A téma fájljait írod át, és a témához többé nem engedsz frissítést.",
+          "correct": false,
+          "why": "Így a biztonsági javítások is kimaradnak."
+        },
+        {
+          "text": "A módosított sablonokat bejegyzésként veszed fel az adminisztrációs felületen.",
+          "correct": false,
+          "why": "A bejegyzés tartalom: a sablonfájlok helyét nem veszi át."
+        }
+      ],
+      "explanation": "A gyermektéma (child theme) a szülőtémára épül, és csak a módosított fájlokat tartalmazza. A szülő frissítése ezeket nem érinti.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/themes/advanced-topics/child-themes/",
+        "title": "WordPress Theme Handbook: Child Themes"
+      },
+      "checkedAt": "https://developer.wordpress.org/themes/advanced-topics/child-themes/"
+    },
+    {
+      "id": "cms-005",
+      "type": "single",
+      "level": 3,
+      "question": "Ez a kód egy bekapcsolt WordPress-beépülőben van. Mit lát a látogató egy bejegyzés oldalán?",
+      "code": {
+        "language": "php",
+        "lines": [
+          "add_filter(\"the_content\", \"add_signature\");",
+          "",
+          "function add_signature($content) {",
+          "    $content = $content . \"<p>Írta: Kiss Anna</p>\";",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A bejegyzés szövege eltűnik, az aláírás sem látszik.",
+          "correct": true,
+          "why": "A függvény nem ad vissza értéket, ezért a tartalom helyére semmi nem kerül."
+        },
+        {
+          "text": "A bejegyzés szövege után megjelenik az aláírás.",
+          "correct": false,
+          "why": "Ehhez a függvény végén `return $content;` kellene."
+        },
+        {
+          "text": "A bejegyzés szövege változatlan, aláírás nélkül.",
+          "correct": false,
+          "why": "A szűrő eredménye lép az eredeti szöveg helyébe, akkor is, ha üres."
+        },
+        {
+          "text": "Csak az aláírás látszik, a bejegyzés szövege nem.",
+          "correct": false,
+          "why": "A `$content` tartalmazza mindkettőt, de a függvényből egyik sem jut ki."
+        }
+      ],
+      "explanation": "A szűrő (filter) megkap egy értéket, és **vissza kell adnia** a módosítottat. Ha nincs `return`, a WordPress üres értékkel dolgozik tovább. Az action ezzel szemben nem ad vissza semmit.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/hooks/filters/",
+        "title": "WordPress Plugin Handbook: Filters"
+      },
+      "checkedAt": "https://developer.wordpress.org/reference/hooks/the_content/; az apply_filters hívási lánca saját PHP-utánzattal lefuttatva (nem élő WordPressen)"
+    },
+    {
+      "id": "cms-006",
+      "type": "single",
+      "level": 3,
+      "question": "Egy WordPress-webhely teljes mappáját átmásolod egy új szerverre, ahol üres adatbázist állítasz be hozzá. Mi **hiányzik** az új helyen?",
+      "options": [
+        {
+          "text": "a bejegyzések és az oldalak szövege",
+          "correct": true,
+          "why": "A szövegek az adatbázisban vannak, nem a fájlok között."
+        },
+        {
+          "text": "a feltöltött képek fájljai",
+          "correct": false,
+          "why": "A `wp-content/uploads` mappában vannak, ezért átkerültek."
+        },
+        {
+          "text": "a beépülők programkódja",
+          "correct": false,
+          "why": "A `wp-content/plugins` mappában van, ezért átkerült."
+        },
+        {
+          "text": "a téma sablonfájljai",
+          "correct": false,
+          "why": "A `wp-content/themes` mappában vannak, ezért átkerültek."
+        }
+      ],
+      "explanation": "A WordPress két helyen tárol: a fájlok között a program, a téma, a beépülők és a feltöltött képek, az adatbázisban a szövegek, a felhasználók és a beállítások. Költöztetéskor mindkettőt vinni kell.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/",
+        "title": "WordPress: Migrating WordPress"
+      },
+      "checkedAt": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/"
+    },
+    {
+      "id": "cms-007",
+      "type": "multiple",
+      "level": 1,
+      "question": "Saját szerverre telepíted a WordPresst. Minek kell ott **mindenképpen** működnie? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "egy webszervernek, például Apache-nak vagy Nginxnek",
+          "correct": true,
+          "why": "Ez fogadja a böngésző kéréseit."
+        },
+        {
+          "text": "a PHP értelmezőjének",
+          "correct": true,
+          "why": "A WordPress, a témák és a beépülők PHP-kódja ezzel fut."
+        },
+        {
+          "text": "egy MySQL- vagy MariaDB-adatbázisnak",
+          "correct": true,
+          "why": "Ebben vannak a bejegyzések, a felhasználók és a beállítások."
+        },
+        {
+          "text": "a Node.js futtatókörnyezetnek",
+          "correct": false,
+          "why": "Fejlesztéshez hasznos lehet, a kész webhely futásához nem kell."
+        },
+        {
+          "text": "a .NET futtatókörnyezetnek",
+          "correct": false,
+          "why": "A WordPress nem .NET-alkalmazás."
+        }
+      ],
+      "explanation": "A WordPress PHP-ban írt program, a tartalmát pedig MySQL vagy MariaDB adatbázisban tárolja. A webszerver, például az Apache vagy az Nginx, a kéréseket fogadja.",
+      "learnMore": {
+        "url": "https://wordpress.org/about/requirements/",
+        "title": "WordPress: Requirements"
+      },
+      "checkedAt": "https://wordpress.org/about/requirements/"
+    },
+    {
+      "id": "cms-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Saját WordPress-beépülőt készítesz. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A fő PHP-fájl elején megjegyzésben áll a beépülő neve.",
+          "correct": true,
+          "why": "A `Plugin Name:` sor alapján ismeri fel a WordPress."
+        },
+        {
+          "text": "Horgokkal (hook) kapcsolódik a WordPress működéséhez.",
+          "correct": true,
+          "why": "Az action és a filter arra való, hogy a rendszer fájljait ne kelljen átírni."
+        },
+        {
+          "text": "Csak bekapcsolás (activate) után fut a kódja.",
+          "correct": true,
+          "why": "A felmásolt, de be nem kapcsolt beépülő nem csinál semmit."
+        },
+        {
+          "text": "A telepítéséhez a WordPress saját fájljait kell módosítani.",
+          "correct": false,
+          "why": "A beépülő a `wp-content/plugins` mappába kerül, a rendszer fájljai érintetlenek maradnak."
+        },
+        {
+          "text": "Kikapcsoláskor (deactivate) a fájljai is törlődnek.",
+          "correct": false,
+          "why": "A kikapcsolás csak leállítja; a fájlokat a külön elvégzett törlés távolítja el."
+        }
+      ],
+      "explanation": "A legegyszerűbb beépülő egyetlen PHP-fájl, az elején a nevét megadó megjegyzéssel. A rendszer működésébe horgokon (hook) át kapcsolódik be.",
+      "learnMore": {
+        "url": "https://developer.wordpress.org/plugins/plugin-basics/",
+        "title": "WordPress Plugin Handbook: Plugin Basics"
+      },
+      "checkedAt": "https://developer.wordpress.org/plugins/plugin-basics/, https://developer.wordpress.org/plugins/plugin-basics/header-requirements/"
+    },
+    {
+      "id": "cms-009",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik WordPress-fogalom mit jelent?",
+      "pairs": [
+        {
+          "left": "téma (theme)",
+          "right": "a webhely kinézetét és elrendezését adja"
+        },
+        {
+          "left": "beépülő (plugin)",
+          "right": "új funkciót ad a rendszerhez"
+        },
+        {
+          "left": "widget",
+          "right": "kis tartalmi elem, például az oldalsávban"
+        },
+        {
+          "left": "kategória (category)",
+          "right": "a bejegyzéseket csoportosítja, alá-fölé rendelve is"
+        }
+      ],
+      "extra": [
+        "a felhasználók jogosultságait határozza meg"
+      ],
+      "explanation": "A téma a kinézet, a beépülő a működés; a widget az oldalt egészíti ki, a kategória a bejegyzéseket rendezi.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/wordpress-semantics/",
+        "title": "WordPress: WordPress Semantics"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/wordpress-semantics/"
+    },
+    {
+      "id": "cms-010",
+      "type": "matching",
+      "level": 2,
+      "question": "Mit tehet meg az egyes alapértelmezett szerepkörök tagja egy WordPress-webhelyen?",
+      "pairs": [
+        {
+          "left": "adminisztrátor (administrator)",
+          "right": "beépülőket és témákat is telepíthet"
+        },
+        {
+          "left": "szerkesztő (editor)",
+          "right": "mások bejegyzéseit is közzéteheti, de beépülőt nem telepíthet"
+        },
+        {
+          "left": "szerző (author)",
+          "right": "csak a saját bejegyzéseit teheti közzé"
+        },
+        {
+          "left": "közreműködő (contributor)",
+          "right": "írhat bejegyzést, de nem teheti közzé"
+        },
+        {
+          "left": "feliratkozó (subscriber)",
+          "right": "csak a saját profilját kezelheti"
+        }
+      ],
+      "explanation": "Mindenki csak annyi jogot kapjon, amennyi a munkájához kell: a hírek írójának nem kell adminisztrátornak lennie.",
+      "learnMore": {
+        "url": "https://wordpress.org/documentation/article/roles-and-capabilities/",
+        "title": "WordPress: Roles and Capabilities"
+      },
+      "checkedAt": "https://wordpress.org/documentation/article/roles-and-capabilities/"
+    }
+  ]
+}

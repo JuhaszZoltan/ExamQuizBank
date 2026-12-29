@@ -1,0 +1,423 @@
+{
+  "topic": "html-css",
+  "questions": [
+    {
+      "id": "html-css-001",
+      "type": "single",
+      "level": 1,
+      "question": "A stílusokat Sass nyelven, `.scss` fájlban írod. Hogyan kerülnek a böngészőbe?",
+      "options": [
+        {
+          "text": "Egy program előbb közönséges CSS-re fordítja.",
+          "correct": true,
+          "why": "A böngésző csak a lefordított `.css` fájlt kapja meg."
+        },
+        {
+          "text": "A böngésző a `.scss` fájlt közvetlenül értelmezi.",
+          "correct": false,
+          "why": "A böngészők a CSS-t ismerik, a Sass nyelvét nem."
+        },
+        {
+          "text": "A HTML-fájl `<style>` elemébe kell átmásolni.",
+          "correct": false,
+          "why": "A `<style>` elemben is csak CSS állhat, Sass-kód nem."
+        },
+        {
+          "text": "A kiszolgáló minden kérésnél HTML-lé alakítja.",
+          "correct": false,
+          "why": "A fordítás eredménye CSS, nem HTML, és elég egyszer, fejlesztéskor elvégezni."
+        }
+      ],
+      "explanation": "A Sass preprocesszor: a bővített nyelven írt fájlból közönséges CSS-t készít, és az oldal ezt a CSS-t tölti be.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.1"
+      },
+      "checkedAt": "https://sass-lang.com/guide/"
+    },
+    {
+      "id": "html-css-002",
+      "type": "single",
+      "level": 1,
+      "question": "Mire való ez a sor az oldal `<head>` részében?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        ]
+      },
+      "options": [
+        {
+          "text": "Az oldal a készülék szélességéhez igazodik.",
+          "correct": true,
+          "why": "A `width=device-width` ezt kéri: enélkül a telefon kicsinyítve mutatná az oldalt."
+        },
+        {
+          "text": "A képek mérete automatikusan a képernyőhöz igazodik.",
+          "correct": false,
+          "why": "Ehhez CSS kell, például `max-width: 100%` a képekre."
+        },
+        {
+          "text": "A látogató nem tudja kézzel nagyítani az oldalt.",
+          "correct": false,
+          "why": "Az `initial-scale=1` csak a kezdő nagyítás, a nagyítást nem tiltja."
+        },
+        {
+          "text": "Az oldal telefonon külön, mobilos stíluslapot tölt be.",
+          "correct": false,
+          "why": "Stíluslapot a `<link>` tölt be, ez a sor egyetlen fájlt sem."
+        }
+      ],
+      "explanation": "A `viewport` beállítása nélkül a telefon egy széles, asztali oldalt képzel el, és azt kicsinyíti le.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "14.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+    },
+    {
+      "id": "html-css-003",
+      "type": "single",
+      "level": 2,
+      "question": "Milyen színű lesz a „Kezdőlap” link?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  .menu a { color: green; }",
+          "  a.active { color: red; }",
+          "  a { color: black; }",
+          "</style>",
+          "<nav class=\"menu\">",
+          "  <a class=\"active\" href=\"index.html\">Kezdőlap</a>",
+          "</nav>"
+        ]
+      },
+      "options": [
+        {
+          "text": "piros",
+          "correct": true,
+          "why": "Ugyanolyan erős, mint a `.menu a`, de később áll."
+        },
+        {
+          "text": "zöld",
+          "correct": false,
+          "why": "A `.menu a` nem erősebb az `a.active` szelektornál, és előbb áll nála."
+        },
+        {
+          "text": "fekete",
+          "correct": false,
+          "why": "Az utolsó szabály csak egyforma fajsúlynál győzne, a sima `a` viszont gyengébb a másik kettőnél."
+        },
+        {
+          "text": "kék",
+          "correct": false,
+          "why": "A böngésző alapszínét bármelyik saját szabály felülírja."
+        }
+      ],
+      "explanation": "A `.menu a` és az `a.active` fajsúlya egyforma: egy osztály és egy elem. Egyenlőségnél a később álló szabály győz; a sima `a` gyengébb, ezért hiába áll a végén.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "7.4"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-004",
+      "type": "single",
+      "level": 2,
+      "question": "A stíluslapban nincs `box-sizing` beállítás. Milyen széles a doboz a szegélyével együtt?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".box {",
+          "  width: 200px;",
+          "  padding: 20px;",
+          "  border: 5px solid black;",
+          "  margin: 10px;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "250 képpont",
+          "correct": true,
+          "why": "A tartalomhoz mindkét oldalon hozzáadódik a belső margó és a szegély."
+        },
+        {
+          "text": "200 képpont",
+          "correct": false,
+          "why": "Ez akkor lenne igaz, ha `box-sizing: border-box` állna a szabályban."
+        },
+        {
+          "text": "270 képpont",
+          "correct": false,
+          "why": "A külső margó helyet foglal, de már nem része a doboznak."
+        },
+        {
+          "text": "225 képpont",
+          "correct": false,
+          "why": "A belső margó és a szegély a bal és a jobb oldalon is hozzáadódik."
+        }
+      ],
+      "explanation": "Alapesetben a `width` csak a tartalom szélessége: 200 + 2 × 20 + 2 × 5 = 250. A `box-sizing: border-box` esetén a teljes doboz lenne 200 képpont.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "9.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-005",
+      "type": "single",
+      "level": 3,
+      "question": "Hány oszlopban jelennek meg a kártyák egy 1200 képpont széles ablakban?",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".cards {",
+          "  display: grid;",
+          "  grid-template-columns: 1fr;",
+          "}",
+          "@media (min-width: 900px) {",
+          "  .cards { grid-template-columns: repeat(3, 1fr); }",
+          "}",
+          "@media (min-width: 600px) {",
+          "  .cards { grid-template-columns: repeat(2, 1fr); }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "kettő",
+          "correct": true,
+          "why": "1200 képpontnál mindkét feltétel igaz, és a kétoszlopos szabály áll később."
+        },
+        {
+          "text": "három",
+          "correct": false,
+          "why": "Ez a szabály is érvényes, de a később álló, 600 képpontos felülírja."
+        },
+        {
+          "text": "egy",
+          "correct": false,
+          "why": "Az alapszabályt a médialekérdezések felülírják, mert később állnak."
+        },
+        {
+          "text": "öt",
+          "correct": false,
+          "why": "A szabályok nem adódnak össze: ugyanannak a tulajdonságnak egyetlen értéke lehet."
+        }
+      ],
+      "explanation": "A médialekérdezés nem ad nagyobb fajsúlyt. Ha több feltétel is igaz, a később álló szabály győz, ezért a nagyobb töréspontnak kell hátrébb lennie.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "14.4"
+      },
+      "checkedAt": "lefuttatva: Chromium, 1200 képpont"
+    },
+    {
+      "id": "html-css-006",
+      "type": "single",
+      "level": 3,
+      "question": "Hová kerül az „ÚJ” felirat?",
+      "code": {
+        "language": "html",
+        "lines": [
+          "<style>",
+          "  main { position: relative; }",
+          "  .badge { position: absolute; top: 0; right: 0; }",
+          "</style>",
+          "<main>",
+          "  <h1>Ajánlataink</h1>",
+          "  <div class=\"card\">",
+          "    <span class=\"badge\">ÚJ</span> Orchidea",
+          "  </div>",
+          "</main>"
+        ]
+      },
+      "options": [
+        {
+          "text": "a `main` jobb felső sarkába",
+          "correct": true,
+          "why": "A `main` a legközelebbi ős, amelynek pozíciója van."
+        },
+        {
+          "text": "a kártya jobb felső sarkába",
+          "correct": false,
+          "why": "Ehhez a `.card` szabályában is kellene pozíció, például `relative`."
+        },
+        {
+          "text": "az ablak jobb felső sarkába",
+          "correct": false,
+          "why": "Az ablakhoz a `fixed` igazít; az `absolute` is csak akkor kerülne oda, ha egyetlen ősének sem lenne pozíciója."
+        },
+        {
+          "text": "az Orchidea szó jobb oldalára",
+          "correct": false,
+          "why": "A szöveg folyásából az `absolute` elem kikerül, a mellette álló szöveg nem számít."
+        }
+      ],
+      "explanation": "Az `absolute` elem a legközelebbi olyan ősétől számol, amelynek van pozíciója. Ha a kártyához akarod igazítani, a kártyának kell `position: relative`.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "12.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-007",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz az `<img>` elem `alt` attribútumára? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A képernyőolvasó ezt olvassa fel a kép helyett.",
+          "correct": true,
+          "why": "Ezért kell leírnia, mi látszik a képen."
+        },
+        {
+          "text": "Akkor jelenik meg, ha a kép nem tölthető be.",
+          "correct": true,
+          "why": "A böngésző a kép helyére írja ki."
+        },
+        {
+          "text": "Díszítőképnél üresen kell hagyni: `alt=\"\"`.",
+          "correct": true,
+          "why": "Az üres érték azt jelenti, hogy a kép nem hordoz információt, a képernyőolvasó átugorhatja."
+        },
+        {
+          "text": "Akkor jelenik meg, ha az egeret a kép fölé viszed.",
+          "correct": false,
+          "why": "Ezt a `title` attribútum teszi."
+        },
+        {
+          "text": "Képaláírás (`figcaption`) mellett nincs rá szükség.",
+          "correct": false,
+          "why": "Az aláírás a képet egészíti ki, nem helyettesíti; az `alt` mellette is kell."
+        }
+      ],
+      "explanation": "Az `alt` a képet helyettesíti: annak szól, aki nem látja. Az egér alatt megjelenő szöveg a `title` attribútum dolga.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "2.2"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#alt"
+    },
+    {
+      "id": "html-css-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "A `.menu` elemben három különböző magasságú link van, és kényelmesen elférnek. Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "css",
+        "lines": [
+          ".menu {",
+          "  display: flex;",
+          "  justify-content: space-between;",
+          "  align-items: center;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A linkek egymás mellé, egy sorba kerülnek.",
+          "correct": true,
+          "why": "A `flex-direction` alapértéke `row`."
+        },
+        {
+          "text": "Az első link a bal, az utolsó a jobb szélre kerül.",
+          "correct": true,
+          "why": "A `space-between` a szabad helyet az elemek közé osztja, a szélekre nem tesz."
+        },
+        {
+          "text": "A linkek függőlegesen középre igazodnak egymáshoz.",
+          "correct": true,
+          "why": "Az `align-items: center` a másik irányban igazít."
+        },
+        {
+          "text": "Keskeny ablakban a linkek maguktól új sorba törnek.",
+          "correct": false,
+          "why": "Ehhez `flex-wrap: wrap` kell, az alapérték `nowrap`."
+        },
+        {
+          "text": "A linkek egyforma szélesek lesznek.",
+          "correct": false,
+          "why": "A szélességük a tartalmuké marad; egyformák `flex: 1`-gyel lennének."
+        }
+      ],
+      "explanation": "A `justify-content` a sor irányában, az `align-items` rá merőlegesen igazít, és mindkettő csak a közvetlen gyerekekre hat.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "13.1"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    },
+    {
+      "id": "html-css-009",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik elem mire való?",
+      "pairs": [
+        {
+          "left": "`<nav>`",
+          "right": "a fontosabb linkek, például a menü"
+        },
+        {
+          "left": "`<article>`",
+          "right": "önmagában is érthető tartalom, például egy hír"
+        },
+        {
+          "left": "`<aside>`",
+          "right": "kiegészítés, amely csak lazán kapcsolódik a tartalomhoz"
+        },
+        {
+          "left": "`<footer>`",
+          "right": "az oldal vagy egy része végén álló adatok, például a szerző"
+        }
+      ],
+      "extra": [
+        "doboz jelentés nélkül, csak a formázáshoz"
+      ],
+      "explanation": "A szemantikus elem neve elárulja a szerepét; ebből tájékozódik a képernyőolvasó és a kereső is.",
+      "learnMore": {
+        "note": "web-basics",
+        "chapter": "4.1"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+    },
+    {
+      "id": "html-css-010",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik szelektor melyik elemekre illik?",
+      "pairs": [
+        {
+          "left": "`section p`",
+          "right": "a `section`-ön belül bárhol lévő `p`"
+        },
+        {
+          "left": "`section > p`",
+          "right": "a `section` közvetlen gyereke, ha `p`"
+        },
+        {
+          "left": "`section + p`",
+          "right": "a `section` után közvetlenül álló `p` testvér"
+        },
+        {
+          "left": "`section ~ p`",
+          "right": "a `section` utáni összes `p` testvér"
+        }
+      ],
+      "extra": [
+        "a `section` és a `p` elemek mind"
+      ],
+      "explanation": "A szóköz bármilyen mélységet jelent, a `>` csak a közvetlen gyereket, a `+` a közvetlenül következő, a `~` az összes későbbi testvért.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "12.2"
+      },
+      "checkedAt": "lefuttatva: Chromium"
+    }
+  ]
+}

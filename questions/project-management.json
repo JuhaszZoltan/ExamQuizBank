@@ -1,0 +1,343 @@
+{
+  "topic": "project-management",
+  "questions": [
+    {
+      "id": "project-management-001",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik tevékenység **projekt**?",
+      "options": [
+        {
+          "text": "Az iskola új weboldalának elkészítése szeptember 1-jéig",
+          "correct": true,
+          "why": "Egyszeri, van célja, határideje és kézzelfogható eredménye."
+        },
+        {
+          "text": "Az iskolai szerver adatainak mentése minden éjszaka",
+          "correct": false,
+          "why": "Ismétlődő üzemeltetési feladat, nincs kitűzött vége."
+        },
+        {
+          "text": "A felhasználók hibabejelentéseinek fogadása munkaidőben",
+          "correct": false,
+          "why": "Folyamatos szolgáltatás, nem egyszeri vállalkozás."
+        },
+        {
+          "text": "A nyomtatók festékkazettáinak cseréje, amikor kiürülnek",
+          "correct": false,
+          "why": "Rendszeresen visszatérő karbantartás."
+        }
+      ],
+      "explanation": "A projekt egyszeri vállalkozás: egyedi célja, kezdete, vége és korlátozott erőforrása van. Az ismétlődő munka üzemeltetés.",
+      "learnMore": {
+        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
+        "title": "Wikipédia: Projektmenedzsment"
+      },
+      "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment; https://www.mek.oszk.hu/14000/14009/14009.pdf"
+    },
+    {
+      "id": "project-management-002",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a mérföldkő (milestone) egy projekt ütemtervében?",
+      "options": [
+        {
+          "text": "Egy fontos pont, például egy szakasz lezárása",
+          "correct": true,
+          "why": "Itt ellenőrizhető, hogy a projekt a terv szerint halad-e."
+        },
+        {
+          "text": "A leghosszabb ideig tartó feladat",
+          "correct": false,
+          "why": "A mérföldkő időpontot jelöl, nem hosszú munkát."
+        },
+        {
+          "text": "A költségkeret felső határa",
+          "correct": false,
+          "why": "Ez a költségvetés része, nem az ütemtervé."
+        },
+        {
+          "text": "Az egy főre jutó napi munkamennyiség",
+          "correct": false,
+          "why": "Ez a terhelés, az erőforrás-tervezéshez tartozik."
+        }
+      ],
+      "explanation": "A mérföldkő a projekt egy kitüntetett időpontja. Jó példa: „a működő prototípus bemutatása a megrendelőnek”.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/work-management/project-management/project-milestones",
+        "title": "Atlassian: Project milestones (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/work-management/project-management/project-milestones"
+    },
+    {
+      "id": "project-management-003",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a projektvezető (projektmenedzser) fő feladata?",
+      "options": [
+        {
+          "text": "Összehangolja a feladatokat, az embereket és a határidőket.",
+          "correct": true,
+          "why": "Azért felel, hogy a projekt elérje a célját."
+        },
+        {
+          "text": "Elvégzi a szakmailag legnehezebb részfeladatokat.",
+          "correct": false,
+          "why": "A szakmai munka a csapattagoké; a projektvezető az együttműködést szervezi."
+        },
+        {
+          "text": "Biztosítja a projekt költségeinek fedezetét.",
+          "correct": false,
+          "why": "Ez a megrendelő vagy a támogató (szponzor) szerepe; a projektvezető a kerettel gazdálkodik."
+        },
+        {
+          "text": "A projekt végén átveszi és használatba veszi az elkészült terméket.",
+          "correct": false,
+          "why": "Ez a megrendelő és a felhasználók szerepe."
+        }
+      ],
+      "explanation": "A projektvezető tervez, szervez és követi a haladást; a részfeladatokat a csapat tagjai végzik el.",
+      "learnMore": {
+        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
+        "title": "Wikipédia: Projektmenedzsment"
+      },
+      "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
+    },
+    {
+      "id": "project-management-004",
+      "type": "single",
+      "level": 2,
+      "question": "A megrendelő a projekt felénél két új funkciót kér. A határidő, a költségkeret és a csapat létszáma nem változhat. Mi a reális válasz?",
+      "options": [
+        {
+          "text": "Vállalható, ha cserébe más, kevésbé fontos funkció kimarad.",
+          "correct": true,
+          "why": "Ha az idő és a költség rögzített, csak a terjedelem (a megvalósított funkciók köre) mozdulhat."
+        },
+        {
+          "text": "Vállalható, ha a csapat részletesebb ütemtervet készít hozzá.",
+          "correct": false,
+          "why": "A pontosabb terv nem ad több munkaidőt."
+        },
+        {
+          "text": "Vállalható, ha a tesztelés kimarad, mert az nem része a terméknek.",
+          "correct": false,
+          "why": "A tesztelés elhagyása a minőséget rontja, és a hibák javítása később többe kerül."
+        },
+        {
+          "text": "Nem vállalható, mert egy elindult projekt terve már nem módosítható.",
+          "correct": false,
+          "why": "A terv módosítható, de a változás hatását át kell gondolni, és meg kell egyezni róla."
+        }
+      ],
+      "explanation": "Az idő, a költség és a terjedelem összefügg: ha az egyik nő, a másik kettő közül legalább az egyiknek engednie kell.",
+      "learnMore": {
+        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
+        "title": "Wikipédia: Projektmenedzsment"
+      },
+      "checkedAt": "https://hu.wikipedia.org/wiki/Projektmenedzsment"
+    },
+    {
+      "id": "project-management-005",
+      "type": "single",
+      "level": 3,
+      "question": "Egy 10 hetes projekt munkáját és költségét egyenletesen osztották el a hetekre. Az 5. hét végén a feladatok 30%-a kész, és a költségkeret 70%-a elfogyott. Hogyan áll a projekt?",
+      "options": [
+        {
+          "text": "Késik, és a tervezettnél többet költött.",
+          "correct": true,
+          "why": "A félidőben 50% munka és 50% költség volna a terv; a munka kevesebb, a költség több."
+        },
+        {
+          "text": "Késik, de a költsége a terv szerint alakul.",
+          "correct": false,
+          "why": "A terv szerint eddig a keret fele fogyott volna el, nem a 70%-a."
+        },
+        {
+          "text": "Időben halad, de a tervezettnél többet költött.",
+          "correct": false,
+          "why": "Félidőben a feladatok felének kellene készen lennie, nem 30%-nak."
+        },
+        {
+          "text": "A terv szerint halad, mert az idő fele még hátravan.",
+          "correct": false,
+          "why": "Nem a hátralévő idő számít, hanem a terv és a tény különbsége."
+        }
+      ],
+      "explanation": "A követés lényege a terv és a tény összevetése: külön a haladásé és külön a költségé.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "50% terv: 30% < 50% (késés), 70% > 50% (túlköltés)"
+    },
+    {
+      "id": "project-management-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy mobilalkalmazás fejlesztését tervezitek. Jelöld be a projekt összes erőforrását!",
+      "options": [
+        {
+          "text": "A két fejlesztő munkaideje",
+          "correct": true,
+          "why": "Emberi erőforrás."
+        },
+        {
+          "text": "A teszteléshez használt telefonok",
+          "correct": true,
+          "why": "Tárgyi erőforrás (eszköz)."
+        },
+        {
+          "text": "Az alkalmazás átadásának határideje",
+          "correct": false,
+          "why": "Ez időkorlát: a tervnek alkalmazkodnia kell hozzá, de nem használható fel a munkához."
+        },
+        {
+          "text": "Az elkészült, letölthető alkalmazás",
+          "correct": false,
+          "why": "Ez a projekt eredménye (terméke)."
+        }
+      ],
+      "explanation": "Erőforrás az, amit a projekt a munkához felhasznál: ember, eszköz, anyag, pénz.",
+      "learnMore": {
+        "url": "https://www.mek.oszk.hu/14000/14009/14009.pdf",
+        "title": "Verók Attila: IKT projektmenedzsment I. (MEK)"
+      },
+      "checkedAt": "https://www.mek.oszk.hu/14000/14009/14009.pdf"
+    },
+    {
+      "id": "project-management-007",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy weboldal elkészítésének négy feladata van. Jelöld be az összes feladatpárt, amelynek két tagja egy időben végezhető!",
+      "code": {
+        "language": "text",
+        "lines": [
+          "Látványterv:            bármikor kezdhető",
+          "Szövegek megírása:      bármikor kezdhető",
+          "Oldalak elkészítése:    a látványterv után",
+          "Feltöltés:              az oldalak és a szövegek után"
+        ]
+      },
+      "options": [
+        {
+          "text": "a látványterv és a szövegek megírása",
+          "correct": true,
+          "why": "Egyiknek sincs előfeltétele."
+        },
+        {
+          "text": "az oldalak elkészítése és a szövegek megírása",
+          "correct": true,
+          "why": "Az oldalak csak a látványtervre várnak, a szövegekre nem."
+        },
+        {
+          "text": "a látványterv és az oldalak elkészítése",
+          "correct": false,
+          "why": "Az oldalak elkészítése csak a kész látványterv után indulhat."
+        },
+        {
+          "text": "a szövegek megírása és a feltöltés",
+          "correct": false,
+          "why": "A feltöltéshez a szövegeknek már készen kell lenniük."
+        }
+      ],
+      "explanation": "Két feladat akkor végezhető párhuzamosan, ha egyik sem épül a másik eredményére, közvetve sem.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "a megadott függőségekből levezetve"
+    },
+    {
+      "id": "project-management-008",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik tevékenység a projekt melyik lépéséhez tartozik?",
+      "pairs": [
+        {
+          "left": "Kezdeményezés",
+          "right": "a cél megfogalmazása és elfogadtatása"
+        },
+        {
+          "left": "Végrehajtás",
+          "right": "a kiosztott részfeladatok elvégzése"
+        },
+        {
+          "left": "Ellenőrzés",
+          "right": "az elért eredmény összevetése a tervvel"
+        },
+        {
+          "left": "Zárás",
+          "right": "az eredmény átadása, a tapasztalatok összegzése"
+        }
+      ],
+      "extra": [
+        "a kész rendszer napi üzemeltetése"
+      ],
+      "explanation": "A projekt a kezdeményezéstől a zárásig tart; közben a haladást folyamatosan követni és dokumentálni kell. Az üzemeltetés már nem a projekt része.",
+      "learnMore": {
+        "url": "https://hu.wikipedia.org/wiki/Projektmenedzsment",
+        "title": "Wikipédia: Projektmenedzsment"
+      },
+      "checkedAt": "KKK 6. fejezet, 14. sor (a lépések); https://hu.wikipedia.org/wiki/Projektmenedzsment"
+    },
+    {
+      "id": "project-management-009",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik kérdésre melyik dokumentumból kapsz választ?",
+      "pairs": [
+        {
+          "left": "Mikor kezdődik, és meddig tart egy-egy feladat?",
+          "right": "Gantt-diagram"
+        },
+        {
+          "left": "Melyik feladat vár, melyik készül, és melyik van kész?",
+          "right": "Kanban-tábla"
+        },
+        {
+          "left": "Mi hátráltathatja a projektet, és mit teszünk ellene?",
+          "right": "kockázatok listája"
+        },
+        {
+          "left": "Miben állapodtunk meg a keddi megbeszélésen?",
+          "right": "emlékeztető (jegyzőkönyv)"
+        }
+      ],
+      "extra": [
+        "felhasználói kézikönyv"
+      ],
+      "explanation": "A Gantt-diagram az időt, a Kanban-tábla a feladatok pillanatnyi állapotát mutatja.",
+      "learnMore": {
+        "url": "https://www.atlassian.com/agile/kanban/boards",
+        "title": "Atlassian: What is a kanban board? (angol)"
+      },
+      "checkedAt": "https://www.atlassian.com/agile/kanban/boards; https://www.mek.oszk.hu/14000/14009/14009.pdf"
+    },
+    {
+      "id": "project-management-010",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy projekt négy feladatból áll, és minden feladatra van szabad ember. A projekt legkevesebb ____ nap alatt készülhet el.",
+      "code": {
+        "language": "text",
+        "lines": [
+          "A: 3 nap, azonnal kezdhető",
+          "B: 5 nap, az A után",
+          "C: 2 nap, az A után",
+          "D: 1 nap, a B és a C után"
+        ]
+      },
+      "answers": [
+        "9",
+        "kilenc"
+      ],
+      "explanation": "A leghosszabb egymásra épülő lánc számít (kritikus út): A, B, D, vagyis 3 + 5 + 1 = 9 nap. A C feladat a B-vel egy időben elkészül.",
+      "learnMore": {
+        "url": "https://asana.com/resources/critical-path-method",
+        "title": "Asana: Critical path method (angol)"
+      },
+      "checkedAt": "3 + max(5, 2) + 1 = 9"
+    }
+  ]
+}

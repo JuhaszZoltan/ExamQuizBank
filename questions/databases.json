@@ -1,0 +1,355 @@
+{
+  "topic": "databases",
+  "questions": [
+    {
+      "id": "databases-001",
+      "type": "single",
+      "level": 1,
+      "question": "A `loans` (kölcsönzések) tábla `book_id` oszlopába csak olyan szám kerülhessen, amely a `books` tábla `id` oszlopában is megvan. Mit állítasz be a `book_id` oszlopon?",
+      "options": [
+        {
+          "text": "`PRIMARY KEY`",
+          "correct": false,
+          "why": "A saját tábláján belül azonosítja a sort, egy másik táblához nem hasonlít semmit. Ráadásul így egy könyvet csak egyszer lehetne kikölcsönözni."
+        },
+        {
+          "text": "`FOREIGN KEY`",
+          "correct": true,
+          "why": "Az idegen kulcs a másik tábla kulcsára mutat, és az adatbázis visszautasítja azt az értéket, amelyik ott nincs meg."
+        },
+        {
+          "text": "`UNIQUE`",
+          "correct": false,
+          "why": "Csak az ismétlődést zárja ki; egy nem létező könyv számát elfogadja."
+        },
+        {
+          "text": "`NOT NULL`",
+          "correct": false,
+          "why": "Csak azt írja elő, hogy legyen kitöltve; bármilyen szám megfelel neki."
+        }
+      ],
+      "explanation": "Az idegen kulcs őrzi a hivatkozások épségét: nem lehet olyan sorra mutatni, amelyik nem létezik.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "8.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-002",
+      "type": "single",
+      "level": 1,
+      "question": "Egy diák több szakkörre járhat, és egy szakkörnek több tagja van. Hol tárolod, hogy ki melyik szakkör tagja?",
+      "options": [
+        {
+          "text": "A diákok táblájában, `club1`, `club2` és `club3` oszlopokban.",
+          "correct": false,
+          "why": "A negyedik szakkörnek már nincs hely, és a „ki jár sakkra?” kérdéshez három oszlopot kell végignézni."
+        },
+        {
+          "text": "A diákok táblájában, egy oszlopban, vesszővel felsorolva.",
+          "correct": false,
+          "why": "Egy mezőben több érték áll: nem lehet rá idegen kulcsot tenni, és nehéz benne keresni."
+        },
+        {
+          "text": "Külön táblában, soronként egy diák és egy szakkör azonosítójával.",
+          "correct": true,
+          "why": "Ez a kapcsolótábla: annyi sora van, ahány tagság."
+        },
+        {
+          "text": "A szakkörök táblájában, egy `student_id` nevű oszlopban.",
+          "correct": false,
+          "why": "Így egy szakkörnek csak egyetlen tagja lehetne."
+        }
+      ],
+      "explanation": "A több-több kapcsolathoz kapcsolótábla kell, amely mindkét tábla kulcsát tartalmazza.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "11.2"
+      },
+      "checkedAt": "fogalom; a négy megoldás összevetése a jegyzet 11.1–11.2. részében, a táblák lefuttatva MariaDB 12.3-on"
+    },
+    {
+      "id": "databases-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik SQL-utasítás mit csinál?",
+      "pairs": [
+        {
+          "left": "`INSERT`",
+          "right": "új sort vesz fel a táblába"
+        },
+        {
+          "left": "`UPDATE`",
+          "right": "meglévő sorok értékeit írja át"
+        },
+        {
+          "left": "`DELETE`",
+          "right": "sorokat töröl, a tábla megmarad"
+        },
+        {
+          "left": "`ALTER TABLE`",
+          "right": "a tábla oszlopait, szerkezetét módosítja"
+        }
+      ],
+      "extra": [
+        "a táblát a szerkezetével együtt törli"
+      ],
+      "explanation": "Az `INSERT`, az `UPDATE` és a `DELETE` az adatokkal dolgozik, az `ALTER TABLE` a tábla szerkezetével. A teljes tábla törlése a `DROP TABLE`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "9"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-004",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik lekérdezés adja meg a három legdrágább terméket MySQL-ben?",
+      "options": [
+        {
+          "text": "`SELECT name FROM products ORDER BY price LIMIT 3`",
+          "correct": false,
+          "why": "Az `ORDER BY` alapból növekvő, ezért ez a három legolcsóbb."
+        },
+        {
+          "text": "`SELECT name FROM products LIMIT 3 ORDER BY price DESC`",
+          "correct": false,
+          "why": "Szintaktikai hiba: a `LIMIT` a lekérdezés végén áll, az `ORDER BY` után."
+        },
+        {
+          "text": "`SELECT name FROM products ORDER BY price DESC LIMIT 3`",
+          "correct": true,
+          "why": "Csökkenő sorrendbe rendez, és az első három sort tartja meg."
+        },
+        {
+          "text": "`SELECT MAX(price) FROM products GROUP BY name LIMIT 3`",
+          "correct": false,
+          "why": "Minden névhez egy ár tartozik, és rendezés nélkül bármelyik három sor jöhet."
+        }
+      ],
+      "explanation": "Előbb rendezni kell (`DESC`: csökkenő), utána jön a `LIMIT`. Rendezés nélkül az „első három” nem jelent semmit.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.6"
+      },
+      "checkedAt": "lefuttatva: MySQL 8.4, MariaDB 12.3"
+    },
+    {
+      "id": "databases-005",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ad vissza ez a lekérdezés?",
+      "code": {
+        "language": "sql",
+        "lines": [
+          "SELECT city, COUNT(*) AS customer_count",
+          "FROM customers",
+          "WHERE registered_on >= '2026-01-01'",
+          "GROUP BY city",
+          "HAVING COUNT(*) >= 10;"
+        ]
+      },
+      "options": [
+        {
+          "text": "Azokat a városokat, ahol 2026 eleje óta legalább tíz vevő regisztrált.",
+          "correct": true,
+          "why": "A `WHERE` előbb kiválogatja a 2026 eleje óta regisztrált vevőket, a `HAVING` már csak őket számolja."
+        },
+        {
+          "text": "Azokat a városokat, ahol összesen legalább tíz vevő van, és regisztrált valaki 2026 eleje óta.",
+          "correct": false,
+          "why": "A régebbi vevőket a `WHERE` már a számolás előtt kihagyta, ezért nem számítanak bele a tízbe."
+        },
+        {
+          "text": "A 2026 eleje óta regisztrált vevőket, feltéve, hogy legalább tízen vannak.",
+          "correct": false,
+          "why": "A `GROUP BY city` miatt városonként egy sor jön, nem vevőnként."
+        },
+        {
+          "text": "A tíz várost, ahol 2026 eleje óta a legtöbb vevő regisztrált.",
+          "correct": false,
+          "why": "Ehhez `ORDER BY … DESC` és `LIMIT 10` kellene; a `HAVING` feltétel, nem darabszám-korlát."
+        }
+      ],
+      "explanation": "A sorrend: `WHERE` (sorok), `GROUP BY` (csoportok), `HAVING` (csoportok szűrése).",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "4.3"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-006",
+      "type": "multiple",
+      "level": 2,
+      "question": "A `customers` tábla `phone` oszlopa néhány vevőnél `NULL`. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A `COUNT(phone)` kisebb számot ad, mint a `COUNT(*)`.",
+          "correct": true,
+          "why": "A `COUNT(oszlop)` a `NULL` értékeket kihagyja, a `COUNT(*)` minden sort megszámol."
+        },
+        {
+          "text": "A hiányzó telefonszámokat a `WHERE phone IS NULL` találja meg.",
+          "correct": true,
+          "why": "A `NULL` vizsgálatára az `IS NULL` és az `IS NOT NULL` való."
+        },
+        {
+          "text": "A hiányzó telefonszámokat a `WHERE phone = NULL` találja meg.",
+          "correct": false,
+          "why": "A `NULL`-lal végzett összehasonlítás eredménye ismeretlen, ezért egy sor sem jön, hibaüzenet nélkül."
+        },
+        {
+          "text": "A `WHERE phone <> '1234'` a hiányzó telefonszámú vevőket is visszaadja.",
+          "correct": false,
+          "why": "Az ismeretlen értékről nem tudni, hogy más-e, ezért ezek a sorok kimaradnak."
+        }
+      ],
+      "explanation": "A `NULL` azt jelenti: nincs adat. Semmivel sem egyenlő, és semmitől sem különbözik, ezért külön vizsgálat kell hozzá.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "2.4"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    },
+    {
+      "id": "databases-007",
+      "type": "single",
+      "level": 2,
+      "question": "Az `order_items` tábla oszlopai: `order_id`, `product_id`, `product_name`, `quantity`. Az elsődleges kulcs az `order_id` és a `product_id` együtt. Miért nincs a tábla második normálformában?",
+      "options": [
+        {
+          "text": "Mert a `quantity` csak a kulcs egyik felétől, az `order_id`-től függ.",
+          "correct": false,
+          "why": "A darabszámhoz mindkettő kell: melyik rendelés és melyik termék."
+        },
+        {
+          "text": "Mert a `product_name` csak a kulcs egyik felétől, a `product_id`-től függ.",
+          "correct": true,
+          "why": "A termék neve minden rendelésben ugyanaz, ezért a termékek táblájába való."
+        },
+        {
+          "text": "Mert az elsődleges kulcs két oszlopból áll, pedig csak egyből állhatna.",
+          "correct": false,
+          "why": "Az összetett kulcs szabályos, a kapcsolótáblákban megszokott."
+        },
+        {
+          "text": "Mert ugyanaz az `order_id` a táblában több sorban is előfordulhat.",
+          "correct": false,
+          "why": "Ez így helyes: egy rendelésnek több tétele van. Csak a párnak kell egyedinek lennie."
+        }
+      ],
+      "explanation": "Második normálformában minden nem kulcs oszlop a teljes kulcstól függ, nem csak az egyik részétől.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "12.4"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+    },
+    {
+      "id": "databases-008",
+      "type": "single",
+      "level": 2,
+      "question": "Egy átutalás két `UPDATE`: az egyik számláról levonja, a másikhoz hozzáadja az összeget. Hogyan éred el, hogy hiba esetén se vesszen el pénz?",
+      "options": [
+        {
+          "text": "A két `UPDATE` közé egy `COMMIT` utasítást teszel.",
+          "correct": false,
+          "why": "Ezzel a levonás már végleges; ha a jóváírás hibára fut, a pénz eltűnt."
+        },
+        {
+          "text": "Egy tranzakcióba teszed őket, és hibánál `ROLLBACK` jön.",
+          "correct": true,
+          "why": "A tranzakció oszthatatlan: vagy mindkét módosítás érvényes lesz, vagy egyik sem."
+        },
+        {
+          "text": "Előbb a jóváírást futtatod le, és csak utána a levonást.",
+          "correct": false,
+          "why": "A hiba így is a kettő között történhet, csak most a banknál hiányzik a pénz."
+        },
+        {
+          "text": "Az egyenleg oszlopára `CHECK (balance >= 0)` szabályt teszel.",
+          "correct": false,
+          "why": "Ez a mínuszba fordulást akadályozza meg, a félbemaradt átutalást nem."
+        }
+      ],
+      "explanation": "Ami csak együtt érvényes, az egy tranzakcióba kerül: a végén `COMMIT`, hiba esetén `ROLLBACK`.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "14.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4 (InnoDB)"
+    },
+    {
+      "id": "databases-009",
+      "type": "multiple",
+      "level": 3,
+      "question": "Az `orders` tábla egymillió soros, és a `WHERE customer_id = 42` feltételű lekérdezés lassú. Indexet teszel a `customer_id` oszlopra. Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "A lekérdezésnek nem kell végigolvasnia az egész táblát.",
+          "correct": true,
+          "why": "Az index rendezett, ezért a 42-es vevő sorai közvetlenül megtalálhatók."
+        },
+        {
+          "text": "Egy új rendelés beszúrása valamivel több munka lesz.",
+          "correct": true,
+          "why": "Minden beszúrásnál az indexet is frissíteni kell."
+        },
+        {
+          "text": "A `WHERE total > 50000` feltételű keresés is felgyorsul.",
+          "correct": false,
+          "why": "Az index a vevő szerint rendezett, az összegről semmit nem tud."
+        },
+        {
+          "text": "Egy vevőnek ettől kezdve csak egyetlen rendelése lehet.",
+          "correct": false,
+          "why": "Ezt a `UNIQUE` index írná elő; a sima index megengedi az ismétlődést."
+        },
+        {
+          "text": "A lekérdezés eredményébe új sorok is bekerülhetnek.",
+          "correct": false,
+          "why": "Az index csak a keresés útját változtatja meg, az eredményt soha."
+        }
+      ],
+      "explanation": "Az index a saját oszlopa szerinti keresést gyorsítja, cserébe helyet foglal, és lassítja az írást.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "13.2"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, egymillió sor, EXPLAIN; https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html"
+    },
+    {
+      "id": "databases-010",
+      "type": "matching",
+      "level": 3,
+      "question": "Három osztály van: az elsőbe két diák jár, a másodikba egy, a harmadikba még senki. További két diáknak nincs osztálya (`class_id` értéke `NULL`). Melyik összekapcsolás hány sort ad, ha a feltétel mindenhol `ON s.class_id = c.id`?",
+      "pairs": [
+        {
+          "left": "`students s INNER JOIN classes c`",
+          "right": "3 sor"
+        },
+        {
+          "left": "`classes c LEFT JOIN students s`",
+          "right": "4 sor"
+        },
+        {
+          "left": "`students s LEFT JOIN classes c`",
+          "right": "5 sor"
+        }
+      ],
+      "extra": [
+        "6 sor",
+        "15 sor"
+      ],
+      "explanation": "Az `INNER JOIN` csak a párokat adja (2 + 1). A `LEFT JOIN` a bal oldali tábla pár nélküli sorait is megtartja: itt egy üres osztályt, illetve két osztály nélküli diákot.",
+      "learnMore": {
+        "note": "sql-databases",
+        "chapter": "6.1"
+      },
+      "checkedAt": "lefuttatva: MariaDB 12.3, MySQL 8.4, SQL Server 2025, SQLite"
+    }
+  ]
+}

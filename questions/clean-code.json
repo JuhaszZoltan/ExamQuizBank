@@ -1,0 +1,399 @@
+{
+  "topic": "clean-code",
+  "questions": [
+    {
+      "id": "clean-code-001",
+      "type": "single",
+      "level": 1,
+      "question": "Egy logikai változó azt tárolja, hogy a rendelést kifizették-e. Melyik a legbeszédesebb név?",
+      "options": [
+        {
+          "text": "`isPaid`",
+          "correct": true,
+          "why": "Állításként olvasható, és a feltételben is mondat lesz belőle: ha ki van fizetve."
+        },
+        {
+          "text": "`paymentFlag`",
+          "correct": false,
+          "why": "Annyit elárul, hogy a fizetésről szól, de azt nem, hogy az igaz érték mit jelent."
+        },
+        {
+          "text": "`checkPayment`",
+          "correct": false,
+          "why": "Igével kezdődik, ezért metódusnak látszik, amely ellenőriz valamit."
+        },
+        {
+          "text": "`isNotUnpaid`",
+          "correct": false,
+          "why": "A kettős tagadást minden olvasáskor vissza kell fejteni."
+        }
+      ],
+      "explanation": "A logikai változó neve legyen állító mondat (`is…`, `has…`, `can…`), amelyből kiderül, mit jelent az igaz érték.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.3"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/names-of-type-members"
+    },
+    {
+      "id": "clean-code-002",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik megjegyzés segít a legtöbbet annak, aki fél év múlva olvassa a kódot?",
+      "options": [
+        {
+          "text": "`// Eggyel növeljük a számláló értékét.`",
+          "correct": false,
+          "why": "Megismétli azt, ami a kódsorból is látszik."
+        },
+        {
+          "text": "`// A bank 18 óra után már nem könyvel, ezért jön a másnap.`",
+          "correct": true,
+          "why": "Az okot írja le, amelyet a kódból nem lehet kiolvasni."
+        },
+        {
+          "text": "`// Módosítva: március 12., a díj számítása megváltozott.`",
+          "correct": false,
+          "why": "A változások története a verziókezelőben van, a kódban csak elavul."
+        },
+        {
+          "text": "`// decimal fee = amount * 0.01m;  (a régi számítás)`",
+          "correct": false,
+          "why": "Kikommentelt kód: zavarja az olvasót, a régi változatot a verziókezelő úgyis megőrzi."
+        }
+      ],
+      "explanation": "A kód megmondja, **mi** történik; megjegyzés oda kell, ahol a **miért** nem látszik.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.7"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 4. fejezet (Comments)"
+    },
+    {
+      "id": "clean-code-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik elv mit kér a fejlesztőtől?",
+      "pairs": [
+        {
+          "left": "DRY (*Don’t Repeat Yourself*)",
+          "right": "egy szabály egyetlen helyen szerepeljen a kódban"
+        },
+        {
+          "left": "YAGNI (*You Aren’t Gonna Need It*)",
+          "right": "ne írd meg előre azt, amire csak talán lesz szükség"
+        },
+        {
+          "left": "KISS (*Keep It Simple, Stupid*)",
+          "right": "az egyszerűbb megoldást válaszd, ha az is elég"
+        },
+        {
+          "left": "cserkészszabály (*boy scout rule*)",
+          "right": "hagyd a kódot kicsit tisztábban, mint ahogy találtad"
+        }
+      ],
+      "extra": [
+        "minden metódus fölé írj megjegyzést"
+      ],
+      "explanation": "Mind a négy a későbbi módosítást könnyíti meg: kevesebb kódot és kevesebb helyet kell hozzá megérteni.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.2"
+      },
+      "checkedAt": "https://martinfowler.com/bliki/Yagni.html"
+    },
+    {
+      "id": "clean-code-004",
+      "type": "single",
+      "level": 1,
+      "question": "A 15 000 forintos határ a program több pontján is szerepel. Melyik a legjobb javítás?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "if (basketTotal >= 15000)",
+          "{",
+          "    shippingFee = 0;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Mindenhol megjegyzés kerül a szám mellé, hogy mit jelent.",
+          "correct": false,
+          "why": "Érthetőbb lesz, de ha a határ változik, továbbra is minden helyen át kell írni."
+        },
+        {
+          "text": "Mindenhol `15_000` alakban szerepel, így könnyebb elolvasni.",
+          "correct": false,
+          "why": "A számjegyek tagolása nem mondja meg, mit jelent a szám, és az ismétlés is megmarad."
+        },
+        {
+          "text": "Nevesített konstans lesz belőle, például `FreeShippingLimit`.",
+          "correct": true,
+          "why": "A név elmondja a szám jelentését, és az értéket egyetlen helyen kell módosítani."
+        },
+        {
+          "text": "Minden metódus elején egy helyi változó kapja meg az értékét.",
+          "correct": false,
+          "why": "A név segíthet, de a szám ugyanannyi helyen szerepel, mint eddig."
+        }
+      ],
+      "explanation": "A kódba írt, magyarázat nélküli számot bűvös számnak (magic number) hívják; a gyógyszere a beszédes nevű konstans.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "8.5"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 17. fejezet (G25: Replace Magic Numbers with Named Constants)"
+    },
+    {
+      "id": "clean-code-005",
+      "type": "single",
+      "level": 2,
+      "question": "Mi a legnagyobb baj ezzel a metódussal?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "bool IsSeatFree(int seat)",
+          "{",
+          "    if (reserved.Contains(seat))",
+          "    {",
+          "        return false;",
+          "    }",
+          "    reserved.Add(seat);",
+          "    return true;",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "Két `return` utasítás van benne, pedig csak egy lehetne.",
+          "correct": false,
+          "why": "A korai kilépés rövid metódusban gyakran olvashatóbb is; ez nem hiba."
+        },
+        {
+          "text": "A neve kérdést ígér, de közben le is foglalja a helyet.",
+          "correct": true,
+          "why": "Aki csak megkérdezi, szabad-e a hely, akaratlanul lefoglalja: rejtett mellékhatás."
+        },
+        {
+          "text": "Nincs fölötte megjegyzés, amely a lépéseit leírja.",
+          "correct": false,
+          "why": "A lépések a kódból kiolvashatók; a félrevezető nevet a megjegyzés nem javítja ki."
+        },
+        {
+          "text": "Hamis értéket ad vissza, pedig kivételt kellene dobnia.",
+          "correct": false,
+          "why": "A foglalt hely nem hiba, hanem az egyik lehetséges válasz a kérdésre."
+        }
+      ],
+      "explanation": "Egy metódus vagy kérdezzen, vagy változtasson valamit. Ha mindkettőt teszi, a neve is mondja meg (például `TryReserve`).",
+      "learnMore": {
+        "url": "https://martinfowler.com/bliki/CommandQuerySeparation.html",
+        "title": "Martin Fowler: Command Query Separation"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115); a második hívás ugyanarra a helyre hamisat ad"
+    },
+    {
+      "id": "clean-code-006",
+      "type": "single",
+      "level": 2,
+      "question": "A `SaveOrder` metódus mentés közben kivételt dob. Mit lát a felhasználó?",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "try",
+          "{",
+          "    SaveOrder(order);",
+          "}",
+          "catch (Exception)",
+          "{",
+          "}",
+          "Console.WriteLine(\"A rendelés mentve.\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "A kivétel üzenetét, és a program leáll.",
+          "correct": false,
+          "why": "Ez akkor történne, ha senki sem kapná el a kivételt."
+        },
+        {
+          "text": "Semmit, mert a hiba után a program kilép.",
+          "correct": false,
+          "why": "Az elkapott kivétel után a program a `catch` blokk utáni sorral folytatódik."
+        },
+        {
+          "text": "Azt, hogy a rendelés mentve van.",
+          "correct": true,
+          "why": "Az üres `catch` elnyeli a hibát, a program pedig sikerről számol be."
+        },
+        {
+          "text": "Azt, hogy a mentést újra megpróbálja.",
+          "correct": false,
+          "why": "Újrapróbálás magától nincs, azt a programozónak kell megírnia."
+        }
+      ],
+      "explanation": "Az elnyelt kivétel rosszabb, mint a leállás: a hibáról senki sem tud. Csak azt a kivételt kapd el, amellyel kezdeni is tudsz valamit.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "10.2"
+      },
+      "checkedAt": "lefuttatva: .NET 10 (SDK 10.0.115)"
+    },
+    {
+      "id": "clean-code-007",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy hosszú metódus egyik részét kiemeled egy külön, beszédes nevű metódusba. Mi igaz erre a lépésre? Jelöld be az összes igaz állítást!",
+      "options": [
+        {
+          "text": "Refaktorálás: a program kívülről látható viselkedése nem változik.",
+          "correct": true,
+          "why": "Ez a refaktorálás meghatározása: csak a kód belső szerkezete lesz jobb."
+        },
+        {
+          "text": "Ha a tesztek lefedik ezt a részt, megmutatják, ha közben valami elromlott.",
+          "correct": true,
+          "why": "A viselkedés ugyanaz maradt, ezért a régi teszteknek változatlanul át kell menniük."
+        },
+        {
+          "text": "A hívás helyén a metódus neve elmondja, mi történik, a részletek nélkül is.",
+          "correct": true,
+          "why": "Aki nem kíváncsi a részletekre, annak elég egyetlen sort elolvasnia."
+        },
+        {
+          "text": "Csak akkor érdemes megtenni, ha a részletet több helyről is meghívod.",
+          "correct": false,
+          "why": "Egyetlen hívásnál is megéri: a név elmondja, mit csinál a részlet."
+        },
+        {
+          "text": "A kiemelt metódus fölé kötelező leírni, melyik sorokból készült.",
+          "correct": false,
+          "why": "Az előzményt a verziókezelő őrzi, a kód olvasójának nincs rá szüksége."
+        }
+      ],
+      "explanation": "A metódus kiemelése (extract method) a leggyakoribb refaktorálás: ugyanaz a működés, olvashatóbb szerkezet.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "5.1"
+      },
+      "checkedAt": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html"
+    },
+    {
+      "id": "clean-code-008",
+      "type": "multiple",
+      "level": 3,
+      "question": "Mi nehezíti meg ennek az osztálynak az egységtesztelését? Jelöld be az összeset!",
+      "code": {
+        "language": "csharp",
+        "lines": [
+          "class ReminderService",
+          "{",
+          "    public void Send(Booking booking)",
+          "    {",
+          "        if (booking.Date == DateTime.Today.AddDays(1))",
+          "        {",
+          "            new EmailSender().Send(booking.Email, \"Holnap várunk!\");",
+          "        }",
+          "    }",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "A mai napot maga kérdezi le, ezért az eredmény a futtatás napjától függ.",
+          "correct": true,
+          "why": "Ugyanaz a teszt ma átmegy, holnap elbukik. A napot kapja meg kívülről."
+        },
+        {
+          "text": "A levélküldőt maga hozza létre, ezért a teszt is valódi levelet küldene.",
+          "correct": true,
+          "why": "Ha a küldőt interfészként kívülről kapná, a teszt egy helyettesítőt adhatna neki."
+        },
+        {
+          "text": "A foglalást paraméterként kapja, ezért nem adható neki tesztadat.",
+          "correct": false,
+          "why": "Éppen fordítva: amit paraméterként kap, azt a teszt tetszőlegesen megválaszthatja."
+        },
+        {
+          "text": "Nincs visszatérési értéke, és ilyen metódust nem lehet tesztelni.",
+          "correct": false,
+          "why": "Lehet: azt kell ellenőrizni, mit változtatott meg, vagy mit hívott meg."
+        }
+      ],
+      "explanation": "Amit egy osztály maga szerez be (idő, levélküldő, fájl), azt a teszt nem tudja kicserélni. Amit kívülről kap, azt igen: ez a függőség megfordítása.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "25.5"
+      },
+      "checkedAt": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+    },
+    {
+      "id": "clean-code-009",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik kódproblémát melyik átalakítás javítja?",
+      "pairs": [
+        {
+          "left": "ugyanaz a számítás három metódusban is szerepel",
+          "right": "kiemelés egyetlen közös metódusba"
+        },
+        {
+          "left": "a `d` nevű változó a hátralévő napok számát tárolja",
+          "right": "átnevezés, például `daysLeft`"
+        },
+        {
+          "left": "öt feltétel van egymásba ágyazva, a lényeg a legbelsőben",
+          "right": "korai kilépés a kivételes esetekben"
+        },
+        {
+          "left": "a metódus hét összetartozó adatot vár (név, utca, város, …)",
+          "right": "a paraméterekből egy osztály lesz"
+        }
+      ],
+      "extra": [
+        "részletes megjegyzés minden sor fölé"
+      ],
+      "explanation": "A visszatérő kódproblémákat (code smell) és a javításukat érdemes párban megtanulni: ha felismered az egyiket, a másik adja magát.",
+      "learnMore": {
+        "url": "https://refactoring.com/catalog/",
+        "title": "Refactoring: Catalog of Refactorings"
+      },
+      "checkedAt": "https://refactoring.com/catalog/"
+    },
+    {
+      "id": "clean-code-010",
+      "type": "single",
+      "level": 3,
+      "question": "Egy webáruház kedvezményeit egyetlen hosszú `switch` számolja. Havonta jön új kedvezmény, és az új ág miatt már kétszer elromlott egy régi. Melyik átalakítás szünteti meg az okot?",
+      "options": [
+        {
+          "text": "A `switch` minden ága egy-egy külön, beszédes nevű metódust hív meg.",
+          "correct": false,
+          "why": "Olvashatóbb lesz, de új kedvezménynél továbbra is a közös `switch` utasítást kell átírni."
+        },
+        {
+          "text": "Az ágak fölé megjegyzés kerül, amely leírja a kedvezmény pontos szabályát.",
+          "correct": false,
+          "why": "A megjegyzés nem védi meg a régi ágakat attól, hogy valaki elrontsa őket."
+        },
+        {
+          "text": "A `switch` helyett `if` és `else if` ágak vizsgálják a kedvezmény típusát.",
+          "correct": false,
+          "why": "Ugyanaz a szerkezet más alakban: az új eset ugyanúgy a közös kódba kerül."
+        },
+        {
+          "text": "Minden kedvezmény külön osztály lesz, közös interfész mögött.",
+          "correct": true,
+          "why": "Az új kedvezmény új osztály: a működő, kipróbált kódhoz nem kell hozzányúlni."
+        }
+      ],
+      "explanation": "Ez a nyílt–zárt elv (open–closed principle): új viselkedés új kóddal kerüljön a programba, ne a régi átírásával.",
+      "learnMore": {
+        "note": "csharp-console",
+        "chapter": "24.2"
+      },
+      "checkedAt": "Robert C. Martin: Clean Code, 10. fejezet (Classes), Organizing for Change"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "topic": "javascript",
+  "questions": [
+    {
+      "id": "javascript-001",
+      "type": "single",
+      "level": 1,
+      "question": "Egy objektumot szövegként kell elküldened a szervernek. Melyik hívás alakítja JSON-szöveggé?",
+      "options": [
+        {
+          "text": "`JSON.stringify(order)`",
+          "correct": true,
+          "why": "Szöveget ad vissza, például `{\"id\":1}`."
+        },
+        {
+          "text": "`JSON.parse(order)`",
+          "correct": false,
+          "why": "Ez a fordítottja: JSON-szövegből készít objektumot."
+        },
+        {
+          "text": "`order.toString()`",
+          "correct": false,
+          "why": "Az eredménye `[object Object]`, az adatok elvesznek."
+        },
+        {
+          "text": "`structuredClone(order)`",
+          "correct": false,
+          "why": "Másolatot készít az objektumról, nem szöveget."
+        }
+      ],
+      "explanation": "A `JSON.stringify` objektumból szöveget, a `JSON.parse` szövegből objektumot készít.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "4.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-002",
+      "type": "single",
+      "level": 1,
+      "question": "Egy űrlapot JavaScripttel dolgozol fel, de a küldés gombra az oldal újratöltődik. Melyik sor hiányzik a `submit` esemény kezelőjéből?",
+      "options": [
+        {
+          "text": "`event.preventDefault();`",
+          "correct": true,
+          "why": "Ez tiltja le a böngésző saját műveletét, az űrlap elküldését."
+        },
+        {
+          "text": "`event.stopPropagation();`",
+          "correct": false,
+          "why": "Ez csak azt akadályozza meg, hogy a szülőelemek is értesüljenek az eseményről."
+        },
+        {
+          "text": "`form.reset();`",
+          "correct": false,
+          "why": "Ez a mezőket állítja vissza, a küldést nem állítja le."
+        },
+        {
+          "text": "`form.checkValidity();`",
+          "correct": false,
+          "why": "Ez csak megmondja, jók-e a mezők, a küldést nem állítja le."
+        }
+      ],
+      "explanation": "A `preventDefault()` az esemény alapértelmezett következményét állítja le: űrlapnál a küldést, linknél az átlépést.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "7.5"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault"
+    },
+    {
+      "id": "javascript-003",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const cities = [\"Eger\", \"Pécs\"];",
+          "for (const x in cities) {",
+          "  console.log(x);",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`0`, majd `1`",
+          "correct": true,
+          "why": "A `for … in` az indexeket adja."
+        },
+        {
+          "text": "`Eger`, majd `Pécs`",
+          "correct": false,
+          "why": "Ezt a `for … of` írná ki."
+        },
+        {
+          "text": "`1`, majd `2`",
+          "correct": false,
+          "why": "A tömb számozása nullától indul."
+        },
+        {
+          "text": "kétszer azt, hogy `undefined`",
+          "correct": false,
+          "why": "Az `x` minden körben kap értéket, csak nem az elemet."
+        }
+      ],
+      "explanation": "A `for … in` a kulcsokon megy végig, tömbnél ezek a sorszámok. Az elemekhez `for … of` kell.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "2.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-004",
+      "type": "single",
+      "level": 2,
+      "question": "Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const volume = 0;",
+          "console.log(volume || 50, volume ?? 50);"
+        ]
+      },
+      "options": [
+        {
+          "text": "`50 0`",
+          "correct": true,
+          "why": "A 0 hamisnak számít, ezért a `||` lecseréli; a `??` megtartja."
+        },
+        {
+          "text": "`0 0`",
+          "correct": false,
+          "why": "A `||` a nullát hamisnak veszi, és az 50-et adja vissza."
+        },
+        {
+          "text": "`50 50`",
+          "correct": false,
+          "why": "A `??` csak `null` és `undefined` esetén adná az 50-et."
+        },
+        {
+          "text": "`0 50`",
+          "correct": false,
+          "why": "Éppen fordítva: a `||` cseréli le a nullát, a `??` nem."
+        }
+      ],
+      "explanation": "A `||` minden hamisnak számító érték helyett a másikat adja, a `??` csak a `null` és az `undefined` helyett.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-005",
+      "type": "single",
+      "level": 3,
+      "question": "Milyen sorrendben jelennek meg a betűk a konzolon?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "console.log(\"A\");",
+          "setTimeout(() => console.log(\"B\"), 0);",
+          "Promise.resolve().then(() => console.log(\"C\"));",
+          "console.log(\"D\");"
+        ]
+      },
+      "options": [
+        {
+          "text": "A, D, C, B",
+          "correct": true,
+          "why": "Az `A` és a `D` azonnal, utána a Promise folytatása, végül az időzítő."
+        },
+        {
+          "text": "A, B, C, D",
+          "correct": false,
+          "why": "A `setTimeout` és a `then` függvénye nem a helyén fut le, hanem később."
+        },
+        {
+          "text": "A, D, B, C",
+          "correct": false,
+          "why": "A Promise folytatása megelőzi az időzítőt, akkor is, ha az nulla ezredmásodperces."
+        },
+        {
+          "text": "A, C, D, B",
+          "correct": false,
+          "why": "A `then` függvénye a már teljesült Promise-nál is megvárja a futó kód végét."
+        }
+      ],
+      "explanation": "Előbb lefut az összes közönséges utasítás, utána a teljesült Promise-ok folytatása, és csak aztán az időzítők, a nulla ezredmásodperces is.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.1"
+      },
+      "checkedAt": "lefuttatva: Node 22 és Chromium"
+    },
+    {
+      "id": "javascript-006",
+      "type": "single",
+      "level": 3,
+      "question": "A szerver működik, de a kért címre 404-es választ ad. Mit ír ki a program?",
+      "code": {
+        "language": "js",
+        "lines": [
+          "try {",
+          "  const response = await fetch(\"/api/books/999\");",
+          "  console.log(\"válasz\", response.ok);",
+          "} catch {",
+          "  console.log(\"hiba\");",
+          "}"
+        ]
+      },
+      "options": [
+        {
+          "text": "`válasz false`",
+          "correct": true,
+          "why": "A szerver válasza megérkezett, csak az `ok` értéke hamis."
+        },
+        {
+          "text": "`válasz true`",
+          "correct": false,
+          "why": "Az `ok` csak a 200 és 299 közötti állapotkódoknál igaz."
+        },
+        {
+          "text": "`hiba`",
+          "correct": false,
+          "why": "A 404 is válasz, ezért a `fetch` nem dob kivételt."
+        },
+        {
+          "text": "`válasz 404`",
+          "correct": false,
+          "why": "A számot a `response.status` adná, az `ok` logikai érték."
+        }
+      ],
+      "explanation": "A `fetch` csak akkor dob kivételt, ha nem érkezik válasz, például nincs hálózat. A hibás állapotkódot a `response.ok` vagy a `response.status` alapján neked kell kezelned.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "10.2"
+      },
+      "checkedAt": "lefuttatva: Node 22, helyi szerverrel"
+    },
+    {
+      "id": "javascript-007",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mely értékek számítanak hamisnak egy `if` feltételében? Jelöld be az összeset!",
+      "options": [
+        {
+          "text": "`0`",
+          "correct": true,
+          "why": "A nulla az egyetlen közönséges szám, amely hamisnak számít."
+        },
+        {
+          "text": "`\"\"`",
+          "correct": true,
+          "why": "Az üres szöveg hamis, minden más szöveg igaz."
+        },
+        {
+          "text": "`null`",
+          "correct": true,
+          "why": "A szándékosan üres érték hamisnak számít, ahogy az `undefined` is."
+        },
+        {
+          "text": "`\"0\"`",
+          "correct": false,
+          "why": "Ez egy karakterből álló, tehát nem üres szöveg."
+        },
+        {
+          "text": "`[]`",
+          "correct": false,
+          "why": "A tömb objektum, és minden objektum igaznak számít, az üres is."
+        }
+      ],
+      "explanation": "Hamisnak számít a `false`, a `0`, az üres szöveg, a `null`, az `undefined` és a `NaN`. Szinte minden más igaz, az üres tömb és a `\"0\"` szöveg is.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "1.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-008",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a program lefutása után? Jelöld be az összes igaz állítást!",
+      "code": {
+        "language": "js",
+        "lines": [
+          "const user = { name: \"Anna\", address: { city: \"Eger\" } };",
+          "const copy = { ...user };",
+          "copy.name = \"Béla\";",
+          "copy.address.city = \"Pécs\";"
+        ]
+      },
+      "options": [
+        {
+          "text": "A `user.name` értéke `\"Anna\"`.",
+          "correct": true,
+          "why": "A név a másolat saját mezője, az eredetit nem érinti."
+        },
+        {
+          "text": "A `user.address.city` értéke `\"Pécs\"`.",
+          "correct": true,
+          "why": "A két objektum ugyanarra a címre hivatkozik."
+        },
+        {
+          "text": "A `user.address.city` értéke `\"Eger\"`.",
+          "correct": false,
+          "why": "Ehhez a belső objektumot is másolni kellett volna, például `structuredClone`-nal."
+        },
+        {
+          "text": "A `copy === user` kifejezés igaz.",
+          "correct": false,
+          "why": "A `{ ...user }` új objektumot hoz létre."
+        },
+        {
+          "text": "A harmadik sor hibát ad a `const` miatt.",
+          "correct": false,
+          "why": "A `const` csak az új értékadást tiltja, az objektum mezői módosíthatók."
+        }
+      ],
+      "explanation": "A `...` csak a legfelső szintet másolja. A belső objektumból nem készül másolat, azt mindkét változó ugyanúgy látja.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "4.1"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    },
+    {
+      "id": "javascript-009",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik hívás mit csinál a weboldalon?",
+      "pairs": [
+        {
+          "left": "`document.querySelector(…)`",
+          "right": "megkeresi az első elemet, amelyre a szelektor illik"
+        },
+        {
+          "left": "`document.createElement(…)`",
+          "right": "új elemet készít, amely még nem látszik az oldalon"
+        },
+        {
+          "left": "`list.append(…)`",
+          "right": "egy elemet a lista végére tesz"
+        },
+        {
+          "left": "`button.addEventListener(…)`",
+          "right": "függvényt rendel egy eseményhez"
+        }
+      ],
+      "extra": [
+        "megkeresi az összes elemet, amelyre a szelektor illik"
+      ],
+      "explanation": "Kikeresed vagy létrehozod az elemet, beállítod, beteszed az oldalba, és eseménykezelőt kötsz hozzá.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "5.3"
+      },
+      "checkedAt": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+    },
+    {
+      "id": "javascript-010",
+      "type": "matching",
+      "level": 2,
+      "question": "Mi a kifejezés értéke, ha `const n = [1, 2, 3];`?",
+      "pairs": [
+        {
+          "left": "`n.map((x) => x > 1)`",
+          "right": "`[false, true, true]`"
+        },
+        {
+          "left": "`n.filter((x) => x > 1)`",
+          "right": "`[2, 3]`"
+        },
+        {
+          "left": "`n.find((x) => x > 1)`",
+          "right": "`2`"
+        },
+        {
+          "left": "`n.some((x) => x > 1)`",
+          "right": "`true`"
+        }
+      ],
+      "extra": [
+        "`[2]`"
+      ],
+      "explanation": "A `map` ugyanannyi elemű új tömböt ad, a `filter` a megfelelő elemek tömbjét, a `find` egyetlen elemet, a `some` igaz vagy hamis értéket.",
+      "learnMore": {
+        "note": "javascript",
+        "chapter": "3.3"
+      },
+      "checkedAt": "lefuttatva: Node 22"
+    }
+  ]
+}

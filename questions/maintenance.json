@@ -1,0 +1,151 @@
+{
+  "topic": "maintenance",
+  "questions": [
+    {
+      "id": "maintenance-001",
+      "type": "single",
+      "level": 1,
+      "question": "Miért kell rendszeresen kiportalanítani egy asztali számítógépet?",
+      "options": [
+        { "text": "Mert a por rontja a hűtést, és melegednek az alkatrészek", "correct": true, "why": "A por eltömi a hűtőbordát, és lassítja a ventilátort." },
+        { "text": "Mert a por megtölti a háttértárat, és lassul az olvasás", "correct": false, "why": "A háttértár adatokkal telik meg; a por a tárhelyet nem érinti." },
+        { "text": "Mert a por gyengíti a memóriában tárolt adatok jelét", "correct": false, "why": "A por nem a tárolt adatokra hat; a gond a rosszabb hűtés." },
+        { "text": "Mert a por miatt elévül az alkatrészekre adott garancia", "correct": false, "why": "A garancia ideje nem a portól függ." }
+      ],
+      "explanation": "A por hőszigetelőként viselkedik, és akadályozza a légáramlást. A tisztítás a túlmelegedést előzi meg.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/support/articles/000005791/processors.html", "title": "Intel: Overheating Symptoms and Troubleshooting" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/support/articles/000005791/processors.html"
+    },
+    {
+      "id": "maintenance-002",
+      "type": "single",
+      "level": 1,
+      "question": "Memóriát cserélsz egy számítógépben. Mivel véded az alkatrészt az elektrosztatikus kisüléstől (ESD)?",
+      "options": [
+        { "text": "Földelt antisztatikus csuklópánttal", "correct": true, "why": "Kiegyenlíti a tested és a gép töltését, így nem keletkezik kisülés." },
+        { "text": "Vastag, száraz gyapjúkesztyűvel", "correct": false, "why": "A gyapjú dörzsöléskor feltöltődik, ezért növeli a veszélyt." },
+        { "text": "Az alkatrész előzetes megnedvesítésével", "correct": false, "why": "A nedvesség rövidzárat és korróziót okozhat." },
+        { "text": "Bekapcsolva hagyott számítógéppel", "correct": false, "why": "Feszültség alatt lévő gépben tilos szerelni: áramütés és rövidzár veszélye áll fenn." }
+      ],
+      "explanation": "A test feltöltődése észrevétlenül is tönkretehet egy alkatrészt. Földelt csuklópánt vagy antisztatikus alátét egyenlíti ki a töltést.",
+      "learnMore": { "url": "https://www.dell.com/support/article/SLN292300", "title": "Dell: ESD protection" },
+      "checkedAt": "https://www.dell.com/support/article/SLN292300"
+    },
+    {
+      "id": "maintenance-003",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszközt vagy anyagot mire használod karbantartáskor?",
+      "pairs": [
+        { "left": "sűrített levegő", "right": "por kifújása a hűtőbordából" },
+        { "left": "izopropil-alkohol", "right": "régi hővezető paszta eltávolítása" },
+        { "left": "hővezető paszta", "right": "a processzor és a hűtő közti rés kitöltése" },
+        { "left": "mikroszálas kendő", "right": "a kijelző letörlése" }
+      ],
+      "extra": ["kiszóródott toner összegyűjtése"],
+      "explanation": "A sűrített levegő a port, az izopropil-alkohol a régi pasztát távolítja el; az új paszta a hőátadást javítja. A kijelzőt puha, nem karcoló kendővel töröld.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-apply-thermal-paste.html", "title": "Intel: How to Apply Thermal Paste" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-apply-thermal-paste.html"
+    },
+    {
+      "id": "maintenance-004",
+      "type": "single",
+      "level": 1,
+      "question": "Egy számítógép tápegysége kigyulladt, és nem tudod áramtalanítani. Melyik oltóanyag való a tűz oltására?",
+      "options": [
+        { "text": "Szén-dioxid (CO₂)", "correct": true, "why": "Nem vezeti az áramot, és nem hagy maradékot a berendezésben." },
+        { "text": "Vízzel oltó készülék", "correct": false, "why": "A víz vezeti az áramot, ezért áramütést okozhat." },
+        { "text": "Vizes takaró", "correct": false, "why": "A nedves anyag is vezeti az áramot, és közel kellene menned hozzá." },
+        { "text": "Sűrített levegő", "correct": false, "why": "Oxigént juttat a tűzhöz, ezért szítja a lángot." }
+      ],
+      "explanation": "Feszültség alatt lévő berendezést vízzel oltani tilos. Ha nem tudsz áramtalanítani, szén-dioxiddal oltó készülék való rá; áramtalanítás után a porral oltó is megfelel. Tűz esetén mindig hívd a 112-t.",
+      "learnMore": { "url": "https://otb.katasztrofavedelem.hu/application/uploads/documents/2024-11/84889.pdf", "title": "BM OKF: Tűzjelzés és alapvető tűzoltási tennivalók" },
+      "checkedAt": "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/about"
+    },
+    {
+      "id": "maintenance-005",
+      "type": "multiple",
+      "level": 2,
+      "question": "Lézernyomtatót tisztítasz, amelyben toner szóródott ki. Jelöld be az összes helyes lépést!",
+      "options": [
+        { "text": "Kikapcsolod, kihúzod, és megvárod, amíg a beégetőmű kihűl.", "correct": true, "why": "A beégetőmű működés közben forró, égési sérülést okozhat." },
+        { "text": "A kiszóródott tonert puha, nedves kendővel törlöd fel.", "correct": true, "why": "Így a finom por nem kerül a levegőbe." },
+        { "text": "A kiszóródott tonert háztartási porszívóval szívod fel.", "correct": false, "why": "A finom por átjut a szűrőn, és a porszívóban robbanásveszélyes; ehhez külön erre való porszívó kell." },
+        { "text": "A kivett dobegységet a tisztítás idejére napfényre teszed.", "correct": false, "why": "A dob fényérzékeny, az erős fény rontja a nyomtatás minőségét." }
+      ],
+      "explanation": "A lézernyomtatónál három dologra kell figyelni: a forró beégetőműre, a finom tonerporra és a fényérzékeny dobra.",
+      "learnMore": { "url": "https://oip.manual.canon/USRMA-0015-zz-SS-enUV/contents/02060030.html", "title": "Canon: Handling Toner Cartridges" },
+      "checkedAt": "https://oip.manual.canon/USRMA-0015-zz-SS-enUV/contents/02060030.html; beégetőmű: https://xerox.com/technical_product_documentation/C325/User_Guide/en_EN/Xerox/Xerox/0001445160.html"
+    },
+    {
+      "id": "maintenance-006",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik hálózati feszültséghiba mit jelent?",
+      "pairs": [
+        { "left": "áramkimaradás (blackout)", "right": "a feszültség teljesen megszűnik" },
+        { "left": "tartós feszültségcsökkenés (brownout)", "right": "a feszültség percekig vagy órákig a névleges alatt marad" },
+        { "left": "túlfeszültség (surge)", "right": "a feszültség nagyon rövid időre a névleges fölé ugrik" },
+        { "left": "zaj (line noise)", "right": "nagyfrekvenciás zavarjel rakódik a feszültségre" }
+      ],
+      "explanation": "A hibák ellen más-más eszköz véd: a rövid túlfeszültség ellen túlfeszültségvédő, a kimaradás és a tartós csökkenés ellen szünetmentes tápegység.",
+      "learnMore": { "url": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/9-common-power-problems.html", "title": "Eaton: 9 common power problems" },
+      "checkedAt": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/9-common-power-problems.html"
+    },
+    {
+      "id": "maintenance-007",
+      "type": "single",
+      "level": 2,
+      "question": "Hibakeresés közben összegyűjtötted a tüneteket, és van egy elképzelésed a hiba okáról. Mi a következő lépés?",
+      "options": [
+        { "text": "Igazolni, hogy tényleg az okozza-e", "correct": true, "why": "Amíg az ok nincs igazolva, a javítás csak találgatás." },
+        { "text": "Kicserélni a gyanús alkatrészt egy újra", "correct": false, "why": "Ez már a javítás; előbb igazolni kell, hogy jó-e az elképzelés." },
+        { "text": "Leírni a hibát és a megoldását a naplóba", "correct": false, "why": "A dokumentálás az utolsó lépés, amikor a megoldás már ismert." },
+        { "text": "Kipróbálni a rendszer összes funkcióját", "correct": false, "why": "A teljes működést a javítás után kell ellenőrizni." }
+      ],
+      "explanation": "A sorrend: a hiba azonosítása, feltételezés az okról, a feltételezés ellenőrzése, terv, javítás, a teljes működés ellenőrzése, dokumentálás.",
+      "learnMore": { "url": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", "title": "CompTIA: Troubleshooting methodology" },
+      "checkedAt": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/"
+    },
+    {
+      "id": "maintenance-008",
+      "type": "single",
+      "level": 3,
+      "question": "Egy gép szövegszerkesztéskor hibátlan, de játék közben negyedóra után mindig kikapcsol. Ha azonnal újraindítják a játékot, már pár perc alatt leáll. Mit ellenőrzöl először?",
+      "options": [
+        { "text": "A hűtőbordát és a ventilátort", "correct": true, "why": "A terheléstől függő, melegen gyorsabban jelentkező leállás túlmelegedésre utal." },
+        { "text": "Az alaplapi gombelem feszültségét", "correct": false, "why": "A lemerült elem az óra és a beállítások elvesztését okozza, nem a terhelés alatti leállást." },
+        { "text": "A háttértár szabad helyét", "correct": false, "why": "A betelt háttértár lassulást és hibaüzenetet okoz, nem kikapcsolást." },
+        { "text": "A monitor kábelét", "correct": false, "why": "A laza kábel miatt a kép tűnik el, a gép nem kapcsol ki." }
+      ],
+      "explanation": "A gép védekezésből kapcsol ki, ha túlmelegszik. Árulkodó, hogy terhelésre jelentkezik, és meleg géppel hamarabb.",
+      "learnMore": { "url": "https://www.intel.com/content/www/us/en/support/articles/000005791/processors.html", "title": "Intel: Overheating Symptoms and Troubleshooting" },
+      "checkedAt": "https://www.intel.com/content/www/us/en/support/articles/000005791/processors.html"
+    },
+    {
+      "id": "maintenance-009",
+      "type": "fill",
+      "level": 2,
+      "question": "A 3-2-1 mentési szabály szerint az adataidból legalább három példány legyen, legalább kétféle adathordozón, és ezek közül legalább ____ más helyszínen.",
+      "answers": ["1", "egy"],
+      "explanation": "Három példány, két adathordozó, egy távoli helyszínen: így egy tűz vagy lopás sem viszi el az összes másolatot.",
+      "learnMore": { "url": "https://nki.gov.hu/wp-content/uploads/2020/07/Zsarol%C3%B3v%C3%ADrusok.pdf", "title": "NKI: Zsarolóvírusok" },
+      "checkedAt": "https://nki.gov.hu/wp-content/uploads/2020/07/Zsarol%C3%B3v%C3%ADrusok.pdf"
+    },
+    {
+      "id": "maintenance-010",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy pár éves, SSD-s windowsos gép egyre lassabban indul, és az SSD 98%-ig tele van. Mely lépések gyorsíthatják biztonságosan? Jelöld be az összeset!",
+      "options": [
+        { "text": "Letiltod a nem használt programok automatikus indulását.", "correct": true, "why": "Az induláskor betöltődő programok lassítják a rendszerindítást, és végig foglalják az erőforrásokat." },
+        { "text": "Törlöd az ideiglenes fájlokat és a nem használt programokat.", "correct": true, "why": "A rendszernek szabad hely kell a működéshez és a frissítésekhez." },
+        { "text": "Kikapcsolod a víruskeresőt, hogy ne terhelje a gépet.", "correct": false, "why": "A gép védtelen marad; a lassulás oka itt a betelt tár és a sok induló program." },
+        { "text": "Kézzel törlöd a régi fájlokat a `C:\\Windows` mappából.", "correct": false, "why": "A rendszer működéséhez szükséges fájl is elveszhet; erre a beépített tárhelykezelő való." }
+      ],
+      "explanation": "A szoftveres karbantartás célja a szabad hely és a kevesebb fölösleges induló program, a védelem megtartásával.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows", "title": "Microsoft: Tippek a windowsos PC-k teljesítményének növeléséhez" },
+      "checkedAt": "https://support.microsoft.com/windows/b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    }
+  ]
+}
