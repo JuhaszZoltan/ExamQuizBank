@@ -147,6 +147,593 @@
       "explanation": "A két ellenállás feszültségosztót alkot: a nagyobb ellenállásra jut a feszültség nagyobb része. Így lesz a fény változásából mérhető feszültség.",
       "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-dividers/all", "title": "SparkFun: Voltage Dividers" },
       "checkedAt": "https://learn.sparkfun.com/tutorials/voltage-dividers/all"
+    },
+    {
+      "id": "electronics-011",
+      "type": "single",
+      "level": 1,
+      "question": "Miért építjük meg egy új kapcsolás első változatát próbapanelen (breadboard)?",
+      "options": [
+        { "text": "Mert forrasztás nélkül, gyorsan átalakítható", "correct": true, "why": "Az alkatrészek lábait csak be kell dugni, a hibát pár másodperc alatt kijavítod." },
+        { "text": "Mert így nem kell hozzá áramforrás", "correct": false, "why": "A próbapanel nem ad áramot, tápforrás ugyanúgy kell." },
+        { "text": "Mert erősebb áramot bír, mint a nyomtatott panel", "correct": false, "why": "Éppen kisebb áramra való, az érintkezői gyengébbek." },
+        { "text": "Mert ez a végleges, tartós megoldás", "correct": false, "why": "A bedugott vezetékek könnyen kimozdulnak; tartós használatra forrasztott panel való." }
+      ],
+      "explanation": "Ha a próbapanelen működik a kapcsolás, akkor érdemes megforrasztani.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml", "title": "Science Buddies: How to Use a Breadboard" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml"
+    },
+    {
+      "id": "electronics-012",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik forrasztás sikerült jól?",
+      "options": [
+        { "text": "Kúp alakú, sima, a lábat és a forrpontot is befedi", "correct": true, "why": "Az ón mindkét felületre ráfolyt, így jól vezet és erős." },
+        { "text": "Gömbbé állt össze a láb tetején", "correct": false, "why": "Az ón nem folyt rá a hideg felületre: ez hidegforrasztás, rosszul vezet." },
+        { "text": "Két szomszédos lábat is összeköt", "correct": false, "why": "Ez ónhíd, rövidzárat okoz." },
+        { "text": "Alig van rajta ón, a láb mozog", "correct": false, "why": "A kevés ón gyenge, bizonytalan kapcsolat." }
+      ],
+      "explanation": "A pákával a forrpontot és a lábat melegítsd, az ónt pedig hozzájuk érintsd, ne a pákához.",
+      "learnMore": { "url": "https://www.ifixit.com/News/6864/how-to-solder", "title": "iFixit: How to Solder" },
+      "checkedAt": "https://www.ifixit.com/News/6864/how-to-solder"
+    },
+    {
+      "id": "electronics-013",
+      "type": "single",
+      "level": 1,
+      "question": "Egy kábelben szakadást keresel multiméterrel. Melyik állásba kapcsolod?",
+      "options": [
+        { "text": "Folytonosságmérés", "correct": true, "why": "Ha a két vég között ép a vezeték, a műszer sípol." },
+        { "text": "Váltakozó feszültség mérése", "correct": false, "why": "A kihúzott kábelen nincs feszültség, ezért nem mondana semmit." },
+        { "text": "Hőmérsékletmérés", "correct": false, "why": "A szakadás nem változtatja meg a kábel hőmérsékletét." },
+        { "text": "Kapacitásmérés", "correct": false, "why": "Ez kondenzátorok vizsgálatára való." }
+      ],
+      "explanation": "Mérés előtt húzd ki a kábelt, és kapcsold ki az áramkört.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/continuity", "title": "SparkFun: Multimeter – continuity" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/continuity"
+    },
+    {
+      "id": "electronics-014",
+      "type": "single",
+      "level": 1,
+      "question": "Fordítva kötsz be egy LED-et egy kis feszültségű, helyesen méretezett áramkörbe. Mi történik?",
+      "options": [
+        { "text": "Nem világít", "correct": true, "why": "A LED dióda, csak az egyik irányban engedi át az áramot." },
+        { "text": "Ugyanúgy világít", "correct": false, "why": "Ez a hagyományos izzóra igaz, annak mindegy az irány." },
+        { "text": "Másik színnel világít", "correct": false, "why": "A színt a LED anyaga adja, nem a bekötés iránya." },
+        { "text": "Kétszer olyan erősen világít", "correct": false, "why": "Fordított irányban gyakorlatilag nem folyik rajta áram." }
+      ],
+      "explanation": "Ha egy LED nem világít, először a bekötés irányát nézd meg.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml", "title": "Science Buddies: How to Use a Breadboard" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml"
+    },
+    {
+      "id": "electronics-015",
+      "type": "single",
+      "level": 1,
+      "question": "LabVIEW-ban olyan elemet teszel az előlapra (Front Panel), amellyel a felhasználó megad egy számot. Mi ez?",
+      "options": [
+        { "text": "Control", "correct": true, "why": "A vezérlő bemenet: az adatot a felhasználótól a program felé viszi." },
+        { "text": "Indicator", "correct": false, "why": "A kijelző kimenet: a program eredményét mutatja." },
+        { "text": "Wire", "correct": false, "why": "A vezeték az adatot viszi a blokkdiagramon, az előlapon nem látszik." },
+        { "text": "Loop", "correct": false, "why": "A ciklus a blokkdiagramon ismétli a programrészt." }
+      ],
+      "explanation": "Az előlap a felület, a blokkdiagram a program.",
+      "learnMore": { "url": "https://www.ni.com/en-us/support/documentation/supplemental/08/labview-front-panel-explained.html", "title": "NI: LabVIEW Front Panel Explained" },
+      "checkedAt": "https://www.ni.com/en-us/support/documentation/supplemental/08/labview-front-panel-explained.html"
+    },
+    {
+      "id": "electronics-016",
+      "type": "single",
+      "level": 1,
+      "question": "Melyik jel digitális?",
+      "options": [
+        { "text": "Egy kapcsoló állapota: be vagy ki", "correct": true, "why": "Csak meghatározott értékeket vehet fel, itt kettőt." },
+        { "text": "Egy mikrofon feszültsége beszéd közben", "correct": false, "why": "Folyamatosan változik, bármilyen értéket felvehet, tehát analóg." },
+        { "text": "A higanyos hőmérő szintje", "correct": false, "why": "A higanyszál hossza folyamatosan változik." },
+        { "text": "Egy forgatógombbal állított feszültség", "correct": false, "why": "A gomb elforgatásával a feszültség fokozatmentesen változik." }
+      ],
+      "explanation": "A világ jelei többnyire analógok, a számítógépnek ezért át kell alakítani őket.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion", "title": "SparkFun: Analog to Digital Conversion" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion"
+    },
+    {
+      "id": "electronics-017",
+      "type": "single",
+      "level": 1,
+      "question": "Forrasztás közben a páka hegye elfeketedett, és nem tapad rá az ón. Mit teszel?",
+      "options": [
+        { "text": "Megtisztítod, és friss ónnal vonod be", "correct": true, "why": "Az ónréteg megvédi a hegyet az oxidációtól, és jobban átadja a hőt." },
+        { "text": "Lereszeled a hegyét", "correct": false, "why": "A reszelő leszedi a védőbevonatot, a hegy hamar tönkremegy." },
+        { "text": "A legmagasabb hőfokra állítod", "correct": false, "why": "A nagyobb hő gyorsítja az oxidációt." },
+        { "text": "Hideg vízbe mártod", "correct": false, "why": "A hirtelen lehűlés megrepesztheti a hegyet, és balesetveszélyes is." }
+      ],
+      "explanation": "Munka végén is hagyj ónt a páka hegyén.",
+      "learnMore": { "url": "https://www.ifixit.com/News/6864/how-to-solder", "title": "iFixit: How to Solder" },
+      "checkedAt": "https://www.ifixit.com/News/6864/how-to-solder"
+    },
+    {
+      "id": "electronics-018",
+      "type": "single",
+      "level": 2,
+      "question": "Egy ellenálláson eső feszültséget szeretnéd megmérni működő áramkörben. Hogyan kötöd be a multimétert?",
+      "options": [
+        { "text": "Az ellenállás két végére, vele párhuzamosan", "correct": true, "why": "A feszültség két pont között mérhető, az áramkört nem kell megszakítani." },
+        { "text": "Az áramkört megszakítva, vele sorosan", "correct": false, "why": "Így áramot kell mérni; feszültségmérő állásban a nagy belső ellenállás miatt az áramkör leállna." },
+        { "text": "Az egyik mérőzsinórt a levegőben hagyva", "correct": false, "why": "Egyetlen ponton nem mérhető feszültség, mindig két pont kell." },
+        { "text": "Az ellenállás kiforrasztása után", "correct": false, "why": "Kiforrasztva nem folyik át rajta áram, nincs rajta feszültség." }
+      ],
+      "explanation": "Az árammérő állásban hagyott műszert tilos így bekötni, mert rövidre zárja a két pontot.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage", "title": "SparkFun: Multimeter – measuring voltage" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage"
+    },
+    {
+      "id": "electronics-019",
+      "type": "single",
+      "level": 2,
+      "question": "Két 100 Ω-os ellenállást párhuzamosan kapcsolsz. Mekkora az eredő ellenállás?",
+      "options": [
+        { "text": "50 Ω", "correct": true, "why": "Két egyforma ellenállás párhuzamosan a felét adja: 100 / 2." },
+        { "text": "200 Ω", "correct": false, "why": "Ennyi soros kapcsolásnál lenne." },
+        { "text": "100 Ω", "correct": false, "why": "Az áramnak két útja van, ezért az eredő kisebb, mint bármelyik." },
+        { "text": "10 000 Ω", "correct": false, "why": "Ez a két érték szorzata, amelyet még el kell osztani az összegükkel." }
+      ],
+      "explanation": "Párhuzamosan mindig kisebb az eredő, mint a legkisebb ellenállás.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/calculating-equivalent-resistances-in-parallel-circuits", "title": "SparkFun: Resistances in parallel circuits" },
+      "checkedAt": "számítás: 100 · 100 / (100 + 100) = 50"
+    },
+    {
+      "id": "electronics-020",
+      "type": "single",
+      "level": 2,
+      "question": "Egy NTC-termisztort a kezedben felmelegítesz, közben ohmmérővel méred. Mit látsz?",
+      "options": [
+        { "text": "Csökken az ellenállása", "correct": true, "why": "Az NTC negatív hőmérsékleti együtthatót jelent: melegen jobban vezet." },
+        { "text": "Nő az ellenállása", "correct": false, "why": "Ez a PTC-termisztorra igaz." },
+        { "text": "Nem változik", "correct": false, "why": "Éppen azért érzékelő, mert az ellenállása függ a hőmérséklettől." },
+        { "text": "Feszültséget kezd termelni", "correct": false, "why": "Ez a hőelem tulajdonsága, a termisztornak tápfeszültség kell." }
+      ],
+      "explanation": "Számítógépes méréshez feszültségosztóba kötik, így a hőmérséklet változásából feszültségváltozás lesz.",
+      "learnMore": { "url": "https://www.murata.com/en-eu/products/thermistor/library/basic/fundamentals", "title": "Murata: Thermistor fundamentals" },
+      "checkedAt": "https://www.murata.com/en-eu/products/thermistor/library/basic/fundamentals"
+    },
+    {
+      "id": "electronics-021",
+      "type": "single",
+      "level": 2,
+      "question": "A hőmérséklet-mérés grafikonja a valós érték körül gyorsan, kicsit ugrál. Mivel simítod ki?",
+      "options": [
+        { "text": "Aluláteresztő szűrővel", "correct": true, "why": "A lassú változást átengedi, a gyors zajt csillapítja." },
+        { "text": "Felüláteresztő szűrővel", "correct": false, "why": "Ez éppen a gyors zajt hagyná meg, a lassú hőmérsékletet pedig eltüntetné." },
+        { "text": "Erősítővel", "correct": false, "why": "Az erősítő a zajt is ugyanannyiszor nagyobbá teszi." },
+        { "text": "Magasabb tápfeszültséggel", "correct": false, "why": "A tápfeszültség emelése nem szűri a zajt." }
+      ],
+      "explanation": "A szűrés a jelkondicionálás része. LabVIEW-ban a Filter Express VI-jal is beállítható.",
+      "learnMore": { "url": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/", "title": "UCD Physics: Data acquisition concepts" },
+      "checkedAt": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/ ; általános ismeret"
+    },
+    {
+      "id": "electronics-022",
+      "type": "single",
+      "level": 2,
+      "question": "Miért nem kötünk egy motort közvetlenül a mikrovezérlő kimenetére, miért kell közé tranzisztor?",
+      "options": [
+        { "text": "Mert a kimenet csak kis áramot tud adni", "correct": true, "why": "A tranzisztort a kis áram kapcsolja, a motor nagy áramát pedig a tápegység adja." },
+        { "text": "Mert a motor csak váltakozó árammal működik", "correct": false, "why": "A kis hobbimotorok többsége egyenáramú, és a tranzisztor nem készít váltakozó áramot." },
+        { "text": "Mert a tranzisztor méri a motor fordulatszámát", "correct": false, "why": "A tranzisztor kapcsol vagy erősít, fordulatszámot nem mér." },
+        { "text": "Mert a mikrovezérlő kimenete mindig 230 V-os", "correct": false, "why": "A mikrovezérlő jellemzően 3,3 V-tal vagy 5 V-tal dolgozik." }
+      ],
+      "explanation": "A motorral párhuzamosan dióda is kell, mert kikapcsoláskor feszültséglökést ad.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/driving-motors-with-arduino/all", "title": "SparkFun: Driving Motors with Arduino" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/driving-motors-with-arduino/all"
+    },
+    {
+      "id": "electronics-023",
+      "type": "single",
+      "level": 2,
+      "question": "Egy elektrolitkondenzátor oldalán csík és „−” jel látható. Mit jelent?",
+      "options": [
+        { "text": "Az a lába a negatív, fordítva nem szabad bekötni", "correct": true, "why": "A polarizált kondenzátor fordított feszültségnél tönkremegy, akár fel is robbanhat." },
+        { "text": "Csak nulla fok alatt használható", "correct": false, "why": "A jel a polaritásra vonatkozik, nem a hőmérsékletre." },
+        { "text": "Negatív értékű a kapacitása", "correct": false, "why": "A kapacitás mindig pozitív." },
+        { "text": "Lemerült, cserélni kell", "correct": false, "why": "A jelölés gyárilag rajta van, az állapotáról nem árulkodik." }
+      ],
+      "explanation": "A kerámiakondenzátoroknak nincs polaritása, azokat bármelyik irányban be lehet kötni.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/capacitors", "title": "SparkFun: Capacitors" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/capacitors"
+    },
+    {
+      "id": "electronics-024",
+      "type": "single",
+      "level": 2,
+      "question": "LabVIEW-ban egy hőmérőt folyamatosan szeretnél figyelni, amíg a felhasználó meg nem nyomja a STOP gombot. Mibe teszed a mérést?",
+      "options": [
+        { "text": "While Loop-ba, a STOP gombot a feltételéhez kötve", "correct": true, "why": "A ciklus addig ismétel, amíg a feltétel igaz nem lesz." },
+        { "text": "Case-szerkezetbe, két ággal", "correct": false, "why": "A Case egyetlen futáson belül választ az ágak közül, nem ismétel." },
+        { "text": "For Loop-ba, egyetlen ismétléssel", "correct": false, "why": "Ez egyszer mérne, és utána leállna." },
+        { "text": "Semmibe, mert minden VI magától ismétlődik", "correct": false, "why": "A VI ciklus nélkül egyszer fut le." }
+      ],
+      "explanation": "A ciklusba időzítés is kell (például Wait), különben fölöslegesen terheli a processzort.",
+      "learnMore": { "url": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf", "title": "NI: Introduction to LabVIEW" },
+      "checkedAt": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf"
+    },
+    {
+      "id": "electronics-025",
+      "type": "single",
+      "level": 2,
+      "question": "Feszültségmérés közben a digitális multiméter csak egy „1”-est vagy „OL” feliratot mutat. Mit teszel?",
+      "options": [
+        { "text": "Nagyobb méréshatárra kapcsolsz", "correct": true, "why": "A mért érték nagyobb, mint amit a beállított tartomány meg tud jeleníteni." },
+        { "text": "Leírod, hogy a feszültség 1 V", "correct": false, "why": "Ilyenkor az 1-es nem mért érték, hanem a túlcsordulás jele." },
+        { "text": "Felcseréled a két mérőzsinórt", "correct": false, "why": "Fordított bekötésnél negatív számot látnál, nem túlcsordulást." },
+        { "text": "Kisebb méréshatárra kapcsolsz", "correct": false, "why": "Azzal az eltérés csak nagyobb lenne." }
+      ],
+      "explanation": "Ismeretlen feszültségnél a legnagyobb méréshatárral kezdj, és onnan haladj lefelé.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage", "title": "SparkFun: Multimeter – measuring voltage" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage"
+    },
+    {
+      "id": "electronics-026",
+      "type": "single",
+      "level": 3,
+      "question": "Egy 10 bites A/D átalakító 0–5 V-ot mér, a kimenete 0 és 1023 közötti szám. Kb. mekkora feszültséget jelent az 512?",
+      "options": [
+        { "text": "2,5 V", "correct": true, "why": "Az 512 a tartomány fele, az 5 V fele pedig 2,5 V." },
+        { "text": "5,12 V", "correct": false, "why": "Ez nagyobb a mérhető legnagyobb feszültségnél." },
+        { "text": "0,512 V", "correct": false, "why": "A kiolvasott szám nem millivoltban van." },
+        { "text": "1,25 V", "correct": false, "why": "Ehhez kb. 256-ot kellene kiolvasni." }
+      ],
+      "explanation": "Feszültség = kiolvasott szám · 5 V / 1023.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion", "title": "SparkFun: Analog to Digital Conversion" },
+      "checkedAt": "számítás: 512 · 5 / 1023 = 2,502"
+    },
+    {
+      "id": "electronics-027",
+      "type": "single",
+      "level": 3,
+      "question": "Egy 100 Hz-es szinuszjelet másodpercenként 110 mintával mérsz, és a grafikonon egy lassú, kb. 10 Hz-es hullám látszik. Mi történt?",
+      "options": [
+        { "text": "Túl ritka a mintavétel, hamis jel jelent meg", "correct": true, "why": "A jel frekvenciájának legalább kétszeresével kell mintát venni, itt több mint 200-zal." },
+        { "text": "Az érzékelő tizedére lassította a jelet", "correct": false, "why": "Az érzékelő nem változtat frekvenciát; más mintavétellel a 100 Hz látszana." },
+        { "text": "Túl sok minta készült, ezért elmosódott a jel", "correct": false, "why": "Éppen kevés minta készült: periódusonként alig több, mint egy." },
+        { "text": "A 100 Hz-es jel minden mérőműszeren 10 Hz-nek látszik", "correct": false, "why": "Elég sűrű mintavétellel helyesen látszik." }
+      ],
+      "explanation": "Ez az aliasing (átlapolódás). Ellene sűrűbb mintavétel vagy a mérés előtti szűrés véd.",
+      "learnMore": { "url": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/", "title": "UCD Physics: Data acquisition concepts" },
+      "checkedAt": "numerikusan ellenőrizve: a 100 Hz-es szinusz 110 Hz-es mintái megegyeznek egy −10 Hz-es szinusz mintáival"
+    },
+    {
+      "id": "electronics-028",
+      "type": "single",
+      "level": 3,
+      "question": "Egy nyomógomb a mikrovezérlő bemenetét a földre köti, a bemenetet pedig felhúzó ellenállás (pull-up) köti a tápfeszültségre. Mit olvasol be, amikor **nem** nyomják a gombot?",
+      "options": [
+        { "text": "Magas szintet (HIGH)", "correct": true, "why": "Áram nem folyik, ezért az ellenállás a tápfeszültség szintjére húzza a bemenetet." },
+        { "text": "Alacsony szintet (LOW)", "correct": false, "why": "Ezt lenyomott gombnál olvasod, mert akkor a bemenet a földdel van összekötve." },
+        { "text": "Véletlenszerűen hol egyiket, hol másikat", "correct": false, "why": "Ez felhúzó ellenállás nélkül lenne így, éppen ezért kell." },
+        { "text": "Mindig pontosan a tápfeszültség felét", "correct": false, "why": "Ahhoz két egyforma ellenállásból álló feszültségosztó kellene." }
+      ],
+      "explanation": "Ezért kell a programban fordítva gondolkodni: a LOW jelenti a megnyomott gombot.",
+      "learnMore": { "url": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup", "title": "Arduino: Digital Input Pull-Up Resistor" },
+      "checkedAt": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup"
+    },
+    {
+      "id": "electronics-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy USB-port 5 V-on legfeljebb 0,5 A-t adhat. Melyik eszköz működhet róla a határ túllépése nélkül?",
+      "options": [
+        { "text": "2 W-os lámpa", "correct": true, "why": "2 W / 5 V = 0,4 A, ez a határ alatt van." },
+        { "text": "3 W-os ventilátor", "correct": false, "why": "3 W / 5 V = 0,6 A, ez már túl sok." },
+        { "text": "5 W-os hangszóró", "correct": false, "why": "5 W / 5 V = 1 A, a megengedett kétszerese." },
+        { "text": "10 W-os táblagép töltése", "correct": false, "why": "10 W / 5 V = 2 A, a megengedett négyszerese." }
+      ],
+      "explanation": "A port legfeljebb 5 V · 0,5 A = 2,5 W-ot adhat.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/electric-power/calculating-power", "title": "SparkFun: Calculating power" },
+      "checkedAt": "számítás: P / U; 2/5 = 0,4; 3/5 = 0,6; 5/5 = 1; 10/5 = 2"
+    },
+    {
+      "id": "electronics-030",
+      "type": "single",
+      "level": 3,
+      "question": "Egy 12 V-ról működő fűtőszálat feleakkora ellenállásúra cserélsz, a feszültség marad. Hogyan változik a teljesítménye?",
+      "options": [
+        { "text": "Kétszeresére nő", "correct": true, "why": "Fele ellenálláson kétszer akkora áram folyik, és P = U · I." },
+        { "text": "Felére csökken", "correct": false, "why": "A kisebb ellenállás nagyobb áramot enged át, tehát több hő keletkezik." },
+        { "text": "Nem változik", "correct": false, "why": "Csak a feszültség maradt ugyanaz, az áram nem." },
+        { "text": "Négyszeresére nő", "correct": false, "why": "Ez akkor lenne, ha a feszültséget dupláznád meg." }
+      ],
+      "explanation": "Ellenőrizd, hogy a tápegység és a vezeték elbírja-e a kétszeres áramot.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/electric-power/calculating-power", "title": "SparkFun: Calculating power" },
+      "checkedAt": "számítás: 12² / 6 = 24 W, 12² / 3 = 48 W"
+    },
+    {
+      "id": "electronics-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Hogyan forrasztasz biztonságosan? Jelöld be az összeset!",
+      "options": [
+        { "text": "Szellőztetsz, vagy elszívót használsz.", "correct": true, "why": "A forrasztás füstjét nem szabad belélegezni." },
+        { "text": "Szünetben a pákát a tartójába teszed.", "correct": true, "why": "A több száz fokos hegy égési sérülést és tüzet okozhat." },
+        { "text": "Forrasztás után kezet mosol.", "correct": true, "why": "Az ón ólmot is tartalmazhat." },
+        { "text": "Feszültség alatt lévő panelen dolgozol, hogy lásd az eredményt.", "correct": false, "why": "Áramütést és rövidzárat okozhat, mindig áramtalaníts." }
+      ],
+      "explanation": "Szemüveget is érdemes viselni, mert a folyósítószer fröccsenhet.",
+      "learnMore": { "url": "https://www.ifixit.com/News/6864/how-to-solder", "title": "iFixit: How to Solder" },
+      "checkedAt": "https://www.ifixit.com/News/6864/how-to-solder"
+    },
+    {
+      "id": "electronics-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik anyag vezeti jól az áramot? Jelöld be az összeset!",
+      "options": [
+        { "text": "réz", "correct": true, "why": "Ebből készül a legtöbb vezeték." },
+        { "text": "alumínium", "correct": true, "why": "Könnyű, távvezetékekben gyakori." },
+        { "text": "üveg", "correct": false, "why": "Szigetelő." },
+        { "text": "száraz fa", "correct": false, "why": "Szigetelő; nedvesen viszont már vezethet." }
+      ],
+      "explanation": "A vezetéket kívülről szigetelő, például műanyag borítja.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/an-ohms-law-experiment", "title": "SparkFun: An Ohm’s Law experiment" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "electronics-033",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik érzékelő alakít át nem villamos mennyiséget villamos jellé? Jelöld be az összeset!",
+      "options": [
+        { "text": "fotoellenállás", "correct": true, "why": "A fény erősségétől függ az ellenállása." },
+        { "text": "mikrofon", "correct": true, "why": "A hangnyomást alakítja feszültséggé." },
+        { "text": "izzólámpa", "correct": false, "why": "Fordítva: villamos energiából ad fényt és hőt." },
+        { "text": "villanymotor", "correct": false, "why": "Ez beavatkozó: villamos energiából mozgást állít elő." }
+      ],
+      "explanation": "Az érzékelő a bemenet, a beavatkozó (motor, lámpa, relé) a kimenet egy vezérlésben.",
+      "learnMore": { "url": "https://www.murata.com/en-eu/products/thermistor/library/basic/fundamentals", "title": "Murata: Thermistor fundamentals" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "electronics-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Két **különböző** ellenállást párhuzamosan kapcsolsz egy elemre. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Mindkettőn ugyanakkora a feszültség.", "correct": true, "why": "Mindkettő közvetlenül az elem két sarkára csatlakozik." },
+        { "text": "A kisebb ellenálláson nagyobb áram folyik.", "correct": true, "why": "Azonos feszültségnél a kisebb ellenállás több áramot enged át." },
+        { "text": "Ha az egyiket kiveszed, a másikon is megszűnik az áram.", "correct": false, "why": "A másik ága ép marad, ezért tovább folyik rajta az áram." },
+        { "text": "Az eredő ellenállás a két érték összege.", "correct": false, "why": "Ez a soros kapcsolásra igaz." }
+      ],
+      "explanation": "A lakás konnektorai is párhuzamosan vannak kötve, ezért működnek egymástól függetlenül.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/calculating-equivalent-resistances-in-parallel-circuits", "title": "SparkFun: Resistances in parallel circuits" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/calculating-equivalent-resistances-in-parallel-circuits"
+    },
+    {
+      "id": "electronics-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a LabVIEW-programokra (VI)? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Egy művelet akkor fut le, ha minden bemenetén megjött az adat.", "correct": true, "why": "Ez az adatfolyam-elv, nem az elhelyezés számít." },
+        { "text": "A vezeték színe az adat típusára utal.", "correct": true, "why": "Például a logikai értékeké zöld, a szövegé rózsaszín." },
+        { "text": "A törött nyíl a futtatás gombon hibát jelez.", "correct": true, "why": "Rákattintva a hibák listája jelenik meg." },
+        { "text": "A műveletek mindig balról jobbra, a rajz szerint futnak.", "correct": false, "why": "Az elhelyezés csak szokás; a sorrendet az adatok érkezése dönti el." }
+      ],
+      "explanation": "Két egymástól független rész akár egyszerre is futhat.",
+      "learnMore": { "url": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf", "title": "NI: Introduction to LabVIEW" },
+      "checkedAt": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf"
+    },
+    {
+      "id": "electronics-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy próbapanelen összerakott LED nem világít. Mi lehet az oka? Jelöld be az összeset!",
+      "options": [
+        { "text": "A LED fordítva van bekötve.", "correct": true, "why": "Záró irányban nem folyik rajta áram." },
+        { "text": "A LED két lába a panel ugyanabban a sorában van.", "correct": true, "why": "Egy sor lyukai össze vannak kötve, így a LED rövidre van zárva." },
+        { "text": "Túl nagy a sorba kötött ellenállás.", "correct": true, "why": "Például 1 MΩ mellett az áram olyan kicsi, hogy a fény nem látszik." },
+        { "text": "A LED-hez hosszabb vezetéket használtál.", "correct": false, "why": "Néhány centis eltérés az ellenálláson gyakorlatilag nem változtat." }
+      ],
+      "explanation": "Multiméterrel a tápfeszültségtől indulva, lépésenként keresd meg, meddig jut el a feszültség.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml", "title": "Science Buddies: How to Use a Breadboard" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml"
+    },
+    {
+      "id": "electronics-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a kondenzátorra? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Kikapcsolás után is maradhat benne töltés.", "correct": true, "why": "Ezért veszélyes a tápegység belsejéhez nyúlni." },
+        { "text": "Kisimítja a feszültség gyors ingadozását.", "correct": true, "why": "Töltést ad, amikor a feszültség esne, és felvesz, amikor nőne." },
+        { "text": "Állandó egyenáramot folyamatosan átereszt.", "correct": false, "why": "Feltöltődés után az egyenáramot megszakítja." },
+        { "text": "Az értékét ohmban adjuk meg.", "correct": false, "why": "A kapacitás egysége a farad, az ohm az ellenállásé." }
+      ],
+      "explanation": "A gyakorlatban mikrofarad, nanofarad és pikofarad nagyságrendű kondenzátorokat használunk.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/capacitors", "title": "SparkFun: Capacitors" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/capacitors"
+    },
+    {
+      "id": "electronics-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy 0–5 V-os jelet 8 bites helyett 12 bites A/D átalakítóval mérsz, ugyanolyan mintavételi frekvenciával. Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Kisebb feszültségváltozás is észrevehető.", "correct": true, "why": "5 / 256 ≈ 0,02 V helyett 5 / 4096 ≈ 0,0012 V egy lépés." },
+        { "text": "16-szor annyi szint különböztethető meg.", "correct": true, "why": "2¹² / 2⁸ = 2⁴ = 16." },
+        { "text": "Másodpercenként több minta készül.", "correct": false, "why": "Azt a mintavételi frekvencia adja, az pedig nem változott." },
+        { "text": "Nagyobb feszültséget is mérhetsz, mint 5 V.", "correct": false, "why": "A méréstartomány ugyanaz maradt, csak finomabb lett a felosztása." }
+      ],
+      "explanation": "A felbontás a feszültség finomságát, a mintavételi frekvencia az időbeli részletességet adja.",
+      "learnMore": { "url": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/", "title": "UCD Physics: Data acquisition concepts" },
+      "checkedAt": "számítás: 5/256 = 0,0195; 5/4096 = 0,00122; 4096/256 = 16"
+    },
+    {
+      "id": "electronics-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik méréshez melyik állásba kapcsolod a multimétert?",
+      "pairs": [
+        { "left": "ceruzaelem feszültsége", "right": "egyenfeszültség (V⎓)" },
+        { "left": "konnektor feszültsége", "right": "váltakozó feszültség (V~)" },
+        { "left": "kiszerelt ellenállás értéke", "right": "Ω" },
+        { "left": "biztosíték épsége", "right": "folytonosság (sípolás)" }
+      ],
+      "extra": ["hőmérséklet (°C)"],
+      "explanation": "A konnektorban csak szakember felügyelete mellett mérj, ép szigetelésű zsinórokkal.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage", "title": "SparkFun: Multimeter – measuring voltage" },
+      "checkedAt": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage ; https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/continuity"
+    },
+    {
+      "id": "electronics-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik érzékelővel mit mérsz?",
+      "pairs": [
+        { "left": "termisztor", "right": "hőmérséklet" },
+        { "left": "fotoellenállás", "right": "fényerősség" },
+        { "left": "gyorsulásmérő", "right": "mozgás, dőlés" },
+        { "left": "nyomógomb", "right": "megnyomták-e" }
+      ],
+      "extra": ["a feszültség színe"],
+      "explanation": "Az érzékelőt mindig a megfigyelt jelenséghez választjuk.",
+      "learnMore": { "url": "https://www.murata.com/en-eu/products/thermistor/library/basic/fundamentals", "title": "Murata: Thermistor fundamentals" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "electronics-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik forrasztóeszköz mire való?",
+      "pairs": [
+        { "left": "forrasztópáka", "right": "felmelegíti a lábat és a forrpontot" },
+        { "left": "forrasztóón", "right": "megolvadva összeköti a két fémet" },
+        { "left": "folyósítószer (flux)", "right": "eltávolítja az oxidréteget, hogy az ón jól tapadjon" },
+        { "left": "ónszippantó", "right": "leszívja a fölösleges, megolvadt ónt" }
+      ],
+      "extra": ["méri a feszültséget"],
+      "explanation": "Sok forrasztóón belsejében eleve van folyósítószer.",
+      "learnMore": { "url": "https://www.ifixit.com/News/6864/how-to-solder", "title": "iFixit: How to Solder" },
+      "checkedAt": "https://www.ifixit.com/News/6864/how-to-solder"
+    },
+    {
+      "id": "electronics-042",
+      "type": "matching",
+      "level": 2,
+      "question": "LabVIEW-ban melyik elem mire való?",
+      "pairs": [
+        { "left": "Front Panel", "right": "a felhasználó felülete" },
+        { "left": "Block Diagram", "right": "a program grafikus kódja" },
+        { "left": "Case Structure", "right": "elágazás feltétel szerint" },
+        { "left": "While Loop", "right": "ismétlés leállási feltételig" },
+        { "left": "Waveform Chart", "right": "a beérkező értékek folyamatos kirajzolása" }
+      ],
+      "explanation": "Egy LabVIEW-program neve VI, vagyis virtuális műszer (virtual instrument).",
+      "learnMore": { "url": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf", "title": "NI: Introduction to LabVIEW" },
+      "checkedAt": "https://www.ni.com/pdf/gettingstarted/introduction_to_labview_tutorial.pdf ; https://www.ni.com/docs/en-US/bundle/labview/page/creating-a-case-structure-to-execute-conditional-code.html"
+    },
+    {
+      "id": "electronics-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik mennyiséggel egyenlő?",
+      "pairs": [
+        { "left": "1 kΩ", "right": "1000 Ω" },
+        { "left": "1 mA", "right": "0,001 A" },
+        { "left": "1 µF", "right": "0,000001 F" },
+        { "left": "1 MHz", "right": "1 000 000 Hz" }
+      ],
+      "extra": ["100 W"],
+      "explanation": "A kilo ezerszeres, a mega milliószoros, a milli ezredrész, a mikro milliomodrész.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/capacitors", "title": "SparkFun: Capacitors" },
+      "checkedAt": "SI-előtagok, definíció"
+    },
+    {
+      "id": "electronics-044",
+      "type": "matching",
+      "level": 2,
+      "question": "LabVIEW-ban melyik adattípus mire való?",
+      "pairs": [
+        { "left": "Boolean", "right": "kapcsoló állapota" },
+        { "left": "DBL", "right": "mért, tizedes jegyeket is tartalmazó hőmérséklet" },
+        { "left": "I32", "right": "a mérések darabszáma" },
+        { "left": "String", "right": "a mérést végző neve" }
+      ],
+      "extra": ["a VI háttérszíne"],
+      "explanation": "Ha két különböző típusú pontot kötsz össze, LabVIEW átalakít (kis piros pont jelzi), vagy hibát jelez.",
+      "learnMore": { "url": "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z0000019LsVSAU", "title": "NI: Wire colors in LabVIEW" },
+      "checkedAt": "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z0000019LsVSAU ; általános ismeret"
+    },
+    {
+      "id": "electronics-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Milyen sorrendben jut el a hőmérséklet a képernyőre egy számítógépes mérésnél?",
+      "pairs": [
+        { "left": "1. lépés", "right": "az érzékelő villamos jelet ad" },
+        { "left": "2. lépés", "right": "a jelet erősítik és szűrik (jelkondicionálás)" },
+        { "left": "3. lépés", "right": "az A/D átalakító számmá alakítja" },
+        { "left": "4. lépés", "right": "a program kirajzolja" }
+      ],
+      "explanation": "A szűrésnek az átalakítás előtt kell lennie, különben a zajt is számokká alakítjuk.",
+      "learnMore": { "url": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/", "title": "UCD Physics: Data acquisition concepts" },
+      "checkedAt": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/"
+    },
+    {
+      "id": "electronics-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Mekkora áram folyik az áramkörben?",
+      "pairs": [
+        { "left": "9 V feszültség, 300 Ω", "right": "30 mA" },
+        { "left": "5 V feszültség, 1 kΩ", "right": "5 mA" },
+        { "left": "12 V feszültség, 6 kΩ", "right": "2 mA" },
+        { "left": "3 V feszültség, 30 Ω", "right": "100 mA" }
+      ],
+      "extra": ["900 mA"],
+      "explanation": "I = U / R. Ha az ellenállás kΩ-ban van, az eredmény mA-ben jön ki.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/an-ohms-law-experiment", "title": "SparkFun: An Ohm’s Law experiment" },
+      "checkedAt": "számítás: 9/300 = 0,030; 5/1000 = 0,005; 12/6000 = 0,002; 3/30 = 0,1 A"
+    },
+    {
+      "id": "electronics-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Az új LED hosszabb lába az ____, ezt kötöd a pozitív oldalra.",
+      "answers": ["anód", "anod"],
+      "explanation": "A rövidebb láb a katód. A legtöbb LED peremén egy lapos rész is jelzi a katód oldalát.",
+      "learnMore": { "url": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml", "title": "Science Buddies: How to Use a Breadboard" },
+      "checkedAt": "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml"
+    },
+    {
+      "id": "electronics-048",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy 100 Ω-os és egy 220 Ω-os ellenállást sorosan kapcsolsz. Az eredő ellenállás ____ Ω.",
+      "answers": ["320"],
+      "explanation": "Soros kapcsolásnál az ellenállások összeadódnak: 100 + 220 = 320.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/calculating-equivalent-resistances-in-series-circuits", "title": "SparkFun: Resistances in series circuits" },
+      "checkedAt": "számítás: 100 + 220 = 320"
+    },
+    {
+      "id": "electronics-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy 8 bites A/D átalakító ____ különböző értéket tud megkülönböztetni.",
+      "answers": ["256"],
+      "explanation": "2⁸ = 256, vagyis a kimenete 0 és 255 közötti szám.",
+      "learnMore": { "url": "https://physicslabs.ucd.ie/documentation/dacq/dacq_concepts/", "title": "UCD Physics: Data acquisition concepts" },
+      "checkedAt": "számítás: 2**8 = 256"
+    },
+    {
+      "id": "electronics-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy 6 Ω-os és egy 3 Ω-os ellenállást párhuzamosan kapcsolsz. Az eredő ellenállás ____ Ω.",
+      "answers": ["2", "kettő", "ketto"],
+      "explanation": "6 · 3 / (6 + 3) = 18 / 9 = 2. Az eredő kisebb, mint a kisebbik ellenállás.",
+      "learnMore": { "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/calculating-equivalent-resistances-in-parallel-circuits", "title": "SparkFun: Resistances in parallel circuits" },
+      "checkedAt": "számítás: 1 / (1/6 + 1/3) = 2"
     }
   ]
 }

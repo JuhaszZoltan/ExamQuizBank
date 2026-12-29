@@ -146,6 +146,595 @@
       "explanation": "A szoftveres karbantartás célja a szabad hely és a kevesebb fölösleges induló program, a védelem megtartásával.",
       "learnMore": { "url": "https://support.microsoft.com/hu-HU/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows", "title": "Microsoft: Tippek a windowsos PC-k teljesítményének növeléséhez" },
       "checkedAt": "https://support.microsoft.com/windows/b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    },
+    {
+      "id": "maintenance-011",
+      "type": "single",
+      "level": 1,
+      "question": "Egy laptop alja kidomborodott, az érintőpad megemelkedett. Mit teszel?",
+      "options": [
+        { "text": "Kikapcsolod, nem töltöd tovább, és szervizbe viszed", "correct": true, "why": "Az akkumulátor felpúposodott: hibás, és ha megsérül, kigyulladhat." },
+        { "text": "Visszanyomod az alját, és használod tovább", "correct": false, "why": "A megnyomott akkumulátor kigyulladhat." },
+        { "text": "Kilyukasztod az akkumulátort, hogy kimenjen belőle a gáz", "correct": false, "why": "A megsértett lítiumos akkumulátor azonnal meggyulladhat." },
+        { "text": "Teljesen feltöltöd, hogy visszanyerje az alakját", "correct": false, "why": "A töltés tovább ronthat rajta, az alakját nem kapja vissza." }
+      ],
+      "explanation": "Az ilyen akkumulátort nem szabad kidobni sem, külön gyűjtőbe kell vinni.",
+      "learnMore": { "url": "https://www.dell.com/support/manuals/en-uk/dell/swollenbattery", "title": "Dell: Handling swollen Lithium-ion batteries" },
+      "checkedAt": "https://www.dell.com/support/manuals/en-uk/dell/swollenbattery"
+    },
+    {
+      "id": "maintenance-012",
+      "type": "single",
+      "level": 1,
+      "question": "Kávét öntöttél a működő laptopod billentyűzetére. Mi az első teendőd?",
+      "options": [
+        { "text": "Azonnal kikapcsolod, és kihúzod a töltőt", "correct": true, "why": "A folyadék áram alatt rövidzárat okoz, kikapcsolva kisebb a kár." },
+        { "text": "Megvárod, amíg megszárad, közben mented a munkádat", "correct": false, "why": "Amíg a gép megy, bármikor zárlatos lehet." },
+        { "text": "Hajszárítóval, forrón megszárítod működés közben", "correct": false, "why": "A hő megolvaszthatja a műanyagot, a gép pedig közben áram alatt van." },
+        { "text": "Megrázod, hogy kifolyjon a kávé", "correct": false, "why": "A rázással a folyadék mélyebbre, az alaplapra jut." }
+      ],
+      "explanation": "Utána fordítsd úgy, hogy a folyadék kifelé folyjon, és bekapcsolás előtt nézesd meg szervizben.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer", "title": "Dell: How to clean and maintain your computer" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer ; általános ismeret"
+    },
+    {
+      "id": "maintenance-013",
+      "type": "single",
+      "level": 1,
+      "question": "Hogyan tisztítod meg biztonságosan egy laptop kijelzőjét?",
+      "options": [
+        { "text": "Kikapcsolva, enyhén nedves mikroszálas kendővel", "correct": true, "why": "A kendő nem karcol, és nem csorog róla víz a keretbe." },
+        { "text": "Ablaktisztítót fújsz közvetlenül a képernyőre", "correct": false, "why": "A lefolyó folyadék a kijelzőbe jut, a vegyszer a bevonatot is kikezdheti." },
+        { "text": "Száraz papírtörlővel, erősen dörzsölve", "correct": false, "why": "A papír rostjai és a nyomás megkarcolhatják a felületet." },
+        { "text": "Bekapcsolva, súrolószeres szivaccsal, körkörösen dörzsölve", "correct": false, "why": "A súrolószer maradandóan megkarcolja a kijelzőt." }
+      ],
+      "explanation": "A folyadékot mindig a kendőre tedd, ne a készülékre.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer", "title": "Dell: How to clean and maintain your computer" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer"
+    },
+    {
+      "id": "maintenance-014",
+      "type": "single",
+      "level": 1,
+      "question": "Hová viszed az elromlott, régi monitorodat?",
+      "options": [
+        { "text": "Hulladékudvarba vagy elektronikai gyűjtőhelyre", "correct": true, "why": "Az elektronikai hulladék veszélyes és hasznosítható anyagokat is tartalmaz." },
+        { "text": "A kék, papírgyűjtő konténerbe", "correct": false, "why": "Oda csak papír való." },
+        { "text": "A háztartási szemétbe, darabokra törve", "correct": false, "why": "Összetörve a káros anyagok is kiszabadulnak." },
+        { "text": "Az utcára, a kuka mellé", "correct": false, "why": "Ez illegális hulladéklerakás." }
+      ],
+      "explanation": "Új készülék vásárlásakor a boltok is átveszik a régit.",
+      "learnMore": { "url": "https://hvg.hu/brandcontent/20250521_Hulladekudvarok-mar-ezt-is-ingyen-leadhatjuk-mohu", "title": "HVG: Hulladékudvarok: már ezt is ingyen leadhatjuk" },
+      "checkedAt": "https://hvg.hu/brandcontent/20250521_Hulladekudvarok-mar-ezt-is-ingyen-leadhatjuk-mohu ; általános ismeret"
+    },
+    {
+      "id": "maintenance-015",
+      "type": "single",
+      "level": 1,
+      "question": "Papír akadt a nyomtatóba. Hogyan veszed ki?",
+      "options": [
+        { "text": "Kikapcsolva, a papírút irányában, lassan kihúzva", "correct": true, "why": "Így nem sérülnek a görgők, és nem szakad be a papír." },
+        { "text": "Működés közben, gyors rántással", "correct": false, "why": "A forgó görgők a kezedet is behúzhatják, a papír pedig elszakad." },
+        { "text": "A papírúttal szemben, erővel visszahúzva", "correct": false, "why": "Visszafelé húzva a görgők és az érzékelők is megsérülhetnek." },
+        { "text": "Csavarhúzóval kipiszkálva, a hengert közben kézzel forgatva", "correct": false, "why": "A fém megkarcolja a hengert, és áramütést is okozhat." }
+      ],
+      "explanation": "Ha gyakran elakad, a rossz papír vagy a kopott, poros behúzógörgő lehet az ok.",
+      "learnMore": { "url": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/", "title": "TechRepublic: Top 10 HP printing problems" },
+      "checkedAt": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/"
+    },
+    {
+      "id": "maintenance-016",
+      "type": "single",
+      "level": 1,
+      "question": "Egy társadat áramütés érte, és még mindig fogja a hibás készüléket. Mit teszel először?",
+      "options": [
+        { "text": "Áramtalanítod a készüléket", "correct": true, "why": "Amíg áram alatt van, a segítőt is megrázza." },
+        { "text": "Megfogod a kezét, és elhúzod", "correct": false, "why": "Így az áram rajtad is átfolyik." },
+        { "text": "Vizet hozol, és lelocsolod", "correct": false, "why": "A víz vezeti az áramot, tovább ront a helyzeten." },
+        { "text": "Megkeresed a készülék használati útmutatójában a teendőket", "correct": false, "why": "Minden másodperc számít, azonnal meg kell szakítani az áramot." }
+      ],
+      "explanation": "Kapcsold le a biztosítékot, vagy húzd ki a dugót, utána hívd a mentőket. Áramütés után akkor is orvos kell, ha a sérült jól érzi magát.",
+      "learnMore": { "url": "https://kozfoglalkoztatas.kormany.hu/download/6/64/03000/221114_TIM%20MV%20Villamosbiztonsagi%20ismeretek.pdf", "title": "Villamos biztonsági ismeretek (kormányzati tájékoztató)" },
+      "checkedAt": "https://kozfoglalkoztatas.kormany.hu/download/6/64/03000/221114_TIM%20MV%20Villamosbiztonsagi%20ismeretek.pdf"
+    },
+    {
+      "id": "maintenance-017",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a megelőző karbantartás célja?",
+      "options": [
+        { "text": "A hibák esélyének csökkentése, mielőtt bekövetkeznének", "correct": true, "why": "A rendszeres tisztítás, frissítés és ellenőrzés olcsóbb, mint a javítás." },
+        { "text": "A már elromlott alkatrészek mielőbbi, szakszerű kicserélése", "correct": false, "why": "Ez a javítás, nem a megelőzés." },
+        { "text": "A gép teljesítményének növelése új alkatrészekkel", "correct": false, "why": "Ez a bővítés." },
+        { "text": "A felhasználók munkájának ellenőrzése", "correct": false, "why": "A karbantartás a gépekről szól, nem az emberek megfigyeléséről." }
+      ],
+      "explanation": "Érdemes ütemtervet és naplót vezetni róla, hogy semmi ne maradjon ki.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer", "title": "Dell: How to clean and maintain your computer" },
+      "checkedAt": "általános ismeret ; PTT 3.3.1.6.3"
+    },
+    {
+      "id": "maintenance-018",
+      "type": "single",
+      "level": 2,
+      "question": "Télen egész éjjel a hideg autóban maradt a laptopod. Bevitted a meleg szobába. Mikor kapcsolod be?",
+      "options": [
+        { "text": "Ha már szobahőmérsékletű, és a pára is elpárolgott róla", "correct": true, "why": "A meleg levegő párája a hideg alkatrészekre csapódik, és zárlatot okozhat." },
+        { "text": "Azonnal, mert működés közben gyorsabban felmelegszik", "correct": false, "why": "Bekapcsoláskor még nedvesek lehetnek az alkatrészek." },
+        { "text": "Miután a radiátorra téve gyorsan felmelegítetted", "correct": false, "why": "A hirtelen, egyenetlen melegítés is károsíthatja." },
+        { "text": "Csak másnap reggel, mert a hidegtől az alaplapi elem is lemerült", "correct": false, "why": "Az elem egy hideg éjszakától nem merül le; a pára a veszély." }
+      ],
+      "explanation": "A gyártók szerint ez akár két óra is lehet.",
+      "learnMore": { "url": "https://download.lenovo.com/pccbbs/pubs/p330_tiny/html_en/en/Operating_environment_%28topic%29_T0000763245.html", "title": "Lenovo: Operating environment" },
+      "checkedAt": "https://download.lenovo.com/pccbbs/pubs/p330_tiny/html_en/en/Operating_environment_%28topic%29_T0000763245.html ; https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use"
+    },
+    {
+      "id": "maintenance-019",
+      "type": "single",
+      "level": 2,
+      "question": "Egy tízéves asztali gép minden kihúzás után rossz dátummal indul, és az UEFI-beállításai is elvesznek. Mit cserélsz ki?",
+      "options": [
+        { "text": "Az alaplapi gombelemet", "correct": true, "why": "Kihúzott gépnél ez táplálja az órát, és őrzi a beállításokat." },
+        { "text": "A memóriamodulokat", "correct": false, "why": "A memória minden kikapcsoláskor elveszíti a tartalmát, a dátumot nem az őrzi." },
+        { "text": "A processzort", "correct": false, "why": "A processzor nem tárol dátumot kikapcsolt állapotban." },
+        { "text": "A merevlemezt", "correct": false, "why": "A dátumot és az UEFI-beállításokat nem a merevlemez őrzi." }
+      ],
+      "explanation": "Az elem jellemzően CR2032-es, és évekig bírja.",
+      "learnMore": { "url": "https://hp.com/us-en/shop/tech-takes/what-is-cmos-battery-how-to-remove-and-replace", "title": "HP: What is a CMOS battery?" },
+      "checkedAt": "https://hp.com/us-en/shop/tech-takes/what-is-cmos-battery-how-to-remove-and-replace"
+    },
+    {
+      "id": "maintenance-020",
+      "type": "single",
+      "level": 2,
+      "question": "Egy gépben SSD van. Kell-e rajta rendszeresen töredezettségmentesítést futtatni?",
+      "options": [
+        { "text": "Nem, mert az SSD-t nem gyorsítja, csak fölösleges írásokkal koptatja", "correct": true, "why": "Az SSD-n nincs mozgó fej, a szétszórt adatot is ugyanolyan gyorsan olvassa." },
+        { "text": "Igen, hetente, mert az SSD töredezik a leggyorsabban", "correct": false, "why": "A töredezettség az SSD-n nem okoz érezhető lassulást." },
+        { "text": "Igen, de csak akkor, ha megtelt", "correct": false, "why": "A megtelt SSD-n a felszabadított hely segít, nem az átrendezés." },
+        { "text": "Nem, mert az SSD-n nem lehet fájlokat módosítani", "correct": false, "why": "Az SSD-n ugyanúgy módosíthatók a fájlok." }
+      ],
+      "explanation": "A Windows a meghajtó típusát felismeri, és az SSD-n mást végez az „optimalizálás” során.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000177397/disk-defragmenter-improves-system-performance", "title": "Dell: Disk Defragmenter" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000177397/disk-defragmenter-improves-system-performance ; általános ismeret"
+    },
+    {
+      "id": "maintenance-021",
+      "type": "single",
+      "level": 2,
+      "question": "A lézernyomtató képe egyenletesen egyre halványabb lett. Mit ellenőrzöl először?",
+      "options": [
+        { "text": "A toner szintjét és a takarékos módot", "correct": true, "why": "A halvány kép leggyakoribb oka a kifogyó toner vagy a bekapcsolt festéktakarékosság." },
+        { "text": "A hálózati kábelt", "correct": false, "why": "A hálózat hibájánál a nyomtatás nem indulna el, a kép nem lenne halvány." },
+        { "text": "A számítógép memóriájának méretét és típusát", "correct": false, "why": "A gép memóriája a festék mennyiségét nem befolyásolja." },
+        { "text": "A papírtálca helyzetét", "correct": false, "why": "A rossz tálca elakadást okoz, nem halványodást." }
+      ],
+      "explanation": "Mindig a legegyszerűbb, legolcsóbb okkal kezdd.",
+      "learnMore": { "url": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/", "title": "TechRepublic: Top 10 HP printing problems" },
+      "checkedAt": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/"
+    },
+    {
+      "id": "maintenance-022",
+      "type": "single",
+      "level": 2,
+      "question": "Egy hetek óta nem használt tintasugaras nyomtató csíkosan nyomtat, a patronok tele vannak. Mit teszel?",
+      "options": [
+        { "text": "Fúvókaellenőrzést, majd fejtisztítást indítasz", "correct": true, "why": "A beszáradt tinta eltömíti a fúvókákat, a tisztítás átmossa őket." },
+        { "text": "Kicseréled a beégetőművet", "correct": false, "why": "Beégetőmű a lézernyomtatóban van." },
+        { "text": "Újratelepíted a Windowst", "correct": false, "why": "A csíkot a nyomtatófej okozza, nem az operációs rendszer." },
+        { "text": "Vastagabb, fényes fotópapírt teszel a tálcába", "correct": false, "why": "A papír vastagsága nem szünteti meg az eltömődést." }
+      ],
+      "explanation": "A nyomtatót a saját gombjával kapcsold ki: ilyenkor lezárja a fejet, és a tinta lassabban szárad be.",
+      "learnMore": { "url": "https://download4.epson.biz/sec_pubs/l3250_series/useg/en/GUID-9234EADD-F457-4FB5-940A-16BB9751EE5B.htm", "title": "Epson: Checking and Cleaning the Print Head" },
+      "checkedAt": "https://download4.epson.biz/sec_pubs/l3250_series/useg/en/GUID-9234EADD-F457-4FB5-940A-16BB9751EE5B.htm"
+    },
+    {
+      "id": "maintenance-023",
+      "type": "single",
+      "level": 2,
+      "question": "Egy külső merevlemez ütemesen kattog, és a fájlok alig nyílnak meg. Az adatokról nincs mentés. Mi a jó döntés?",
+      "options": [
+        { "text": "Leválasztod, és adatmentő szakemberhez viszed", "correct": true, "why": "A kattogás mechanikai hiba jele, minden további pörgetés ronthat rajta." },
+        { "text": "Töredezettségmentesíted", "correct": false, "why": "Az órákig tartó olvasás és írás a hibás lemezt végleg tönkreteheti." },
+        { "text": "Formázod, hogy megjavuljon", "correct": false, "why": "A formázás a mechanikai hibát nem javítja, az adatok elérését viszont megnehezíti." },
+        { "text": "Addig indítod újra, amíg meg nem szűnik", "correct": false, "why": "Minden felpörgés újabb sérülést okozhat a lemez felületén." }
+      ],
+      "explanation": "Ha az adat pótolható, elég a csere. Mindkét esetre a rendszeres mentés a megoldás.",
+      "learnMore": { "url": "https://www.gillware.com/data-recovery-lab/signs-hard-drive-failing/", "title": "Gillware: Signs your hard drive is failing" },
+      "checkedAt": "https://www.gillware.com/data-recovery-lab/signs-hard-drive-failing/"
+    },
+    {
+      "id": "maintenance-024",
+      "type": "single",
+      "level": 2,
+      "question": "Mitől véd egy túlfeszültség-védős elosztó, amitől egy sima hosszabbító nem?",
+      "options": [
+        { "text": "A hálózaton érkező rövid feszültségcsúcsoktól", "correct": true, "why": "A csúcsot elvezeti, mielőtt a gépbe jutna." },
+        { "text": "Az áramkimaradástól", "correct": false, "why": "Ahhoz akkumulátor kellene, az elosztóban nincs." },
+        { "text": "Az elosztó túlterhelésétől, bármennyi eszközt dugsz bele", "correct": false, "why": "A megengedett terhelést ennél is be kell tartani." },
+        { "text": "Attól, hogy az eszközök túl sok áramot fogyasszanak", "correct": false, "why": "A fogyasztást az eszközök szabják meg." }
+      ],
+      "explanation": "A védelem idővel elhasználódik. Sok típuson lámpa jelzi, hogy működik-e még.",
+      "learnMore": { "url": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/dos-donts-for-surge-protectors.html", "title": "Eaton: Dos and don’ts for surge protectors" },
+      "checkedAt": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/dos-donts-for-surge-protectors.html"
+    },
+    {
+      "id": "maintenance-025",
+      "type": "single",
+      "level": 2,
+      "question": "Hibakeresés közben három dolgot gyanítasz: a kábelt, a meghajtóprogramot és a hálózati kártyát. Hogyan próbálod ki őket?",
+      "options": [
+        { "text": "Egyenként, minden változtatás után tesztelve", "correct": true, "why": "Így pontosan tudod, melyik változtatás oldotta meg a hibát." },
+        { "text": "Mindhármat egyszerre kicserélve", "correct": false, "why": "Ha megjavul, nem tudod, mi volt a hiba, és fölöslegesen cseréltél." },
+        { "text": "A legdrágábbal kezdve, mert az a legfontosabb alkatrész", "correct": false, "why": "Az egyszerű, olcsó okokkal érdemes kezdeni." },
+        { "text": "Véletlenszerű sorrendben, feljegyzés nélkül", "correct": false, "why": "Feljegyzés nélkül könnyű kétszer ugyanazt próbálni." }
+      ],
+      "explanation": "A sikertelen változtatást állítsd vissza, mielőtt a következőt kipróbálod.",
+      "learnMore": { "url": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", "title": "CompTIA: Troubleshooting methodology" },
+      "checkedAt": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/"
+    },
+    {
+      "id": "maintenance-026",
+      "type": "single",
+      "level": 3,
+      "question": "Egy asztali gép a bekapcsológombra semmit sem csinál: se fény, se ventilátorhang. Mit ellenőrzöl legelőször?",
+      "options": [
+        { "text": "Van-e áram a konnektorban, és be van-e kapcsolva a tápegység", "correct": true, "why": "Ez a leggyorsabb próba, szétszerelés sem kell hozzá." },
+        { "text": "Jól illeszkedik-e a memóriamodul a foglalatában", "correct": false, "why": "Memóriahibánál is forognának a ventilátorok." },
+        { "text": "Ép-e az operációs rendszer a háttértáron, és friss-e a gép UEFI-je", "correct": false, "why": "A rendszer betöltéséig el sem jut a gép." },
+        { "text": "Jó felbontásra van-e állítva a monitor", "correct": false, "why": "A monitor beállításától a gép még elindulna." }
+      ],
+      "explanation": "Dugj egy lámpát ugyanabba a konnektorba. Ha ég, jöhet a tápkábel, a tápegység kapcsolója, majd maga a tápegység.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000125609", "title": "Dell: No Power, No POST, No Boot, No Video" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000125609"
+    },
+    {
+      "id": "maintenance-027",
+      "type": "single",
+      "level": 3,
+      "question": "Portalanítás után a gép elindul, a ventilátorok forognak, de nincs kép, az alaplap ismétlődően sípol. Tisztítás közben a memóriát is kivetted. Mit teszel először?",
+      "options": [
+        { "text": "Kikapcsolod, és újra behelyezed a memóriát kattanásig", "correct": true, "why": "A hiba közvetlenül a művelet után jelent meg, a sípolás pedig hardverhibát jelez." },
+        { "text": "Új videokártyát vásárolsz, mert a régit a por tönkretette", "correct": false, "why": "Tisztítás előtt volt kép, először azt nézd meg, amihez hozzányúltál." },
+        { "text": "Újratelepíted a Windowst", "correct": false, "why": "A gép el sem jut a rendszer betöltéséig." },
+        { "text": "Kicseréled a monitort egy másikra", "correct": false, "why": "A sípolás a gép hibáját jelzi, a monitor hibájára az alaplap nem sípol." }
+      ],
+      "explanation": "A sípolás kódjának jelentését az alaplap leírásában találod. Hibakereséskor mindig kérdezd meg: mi változott utoljára?",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000125609", "title": "Dell: No Power, No POST, No Boot, No Video" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000125609"
+    },
+    {
+      "id": "maintenance-028",
+      "type": "single",
+      "level": 3,
+      "question": "Egy lézernyomtató képe éles, de a festék a kész lapról az ujjaddal letörölhető. Melyik rész hibás?",
+      "options": [
+        { "text": "a beégetőmű (fuser)", "correct": true, "why": "Ennek a hője és nyomása rögzíti a tonert a papíron." },
+        { "text": "a papírbehúzó görgő", "correct": false, "why": "Ennek hibájánál a papír nem jön be, vagy elakad." },
+        { "text": "a hálózati kártya", "correct": false, "why": "Akkor nem érkezne meg a nyomtatási feladat." },
+        { "text": "a lapadagolós lapolvasó", "correct": false, "why": "A lapolvasó a nyomtatásban nem vesz részt." }
+      ],
+      "explanation": "A beégetőmű használat közben nagyon forró, csere előtt hagyd kihűlni.",
+      "learnMore": { "url": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/", "title": "TechRepublic: Top 10 HP printing problems" },
+      "checkedAt": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/"
+    },
+    {
+      "id": "maintenance-029",
+      "type": "single",
+      "level": 3,
+      "question": "Egy laptop kijelzője fekete, de külső monitoron minden rendben látszik. Mi hibás a legvalószínűbben?",
+      "options": [
+        { "text": "A saját kijelző, annak világítása vagy kábele", "correct": true, "why": "A külső kép bizonyítja, hogy a gép és a grafikus vezérlő működik." },
+        { "text": "A grafikus vezérlő", "correct": false, "why": "Akkor a külső monitoron sem lenne jó a kép." },
+        { "text": "Az operációs rendszer vagy a kijelző meghajtóprogramja", "correct": false, "why": "A rendszer fut, a külső monitoron látszik is." },
+        { "text": "A tápegység", "correct": false, "why": "A laptop kap áramot, különben el sem indulna." }
+      ],
+      "explanation": "Előbb a fényerőt és a kijelzőváltó billentyűt (Windows + P) próbáld ki, mert az ingyen van.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/000134946", "title": "Dell: Laptop display troubleshooting" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/000134946 ; levezetés"
+    },
+    {
+      "id": "maintenance-030",
+      "type": "single",
+      "level": 3,
+      "question": "Egy irodában minden hétfő reggel „nem működik a nyomtató”, de mire odaérsz, már jó. A naplóból kiderül: ekkor húsz gép egyszerre küld nagy anyagot. Mi a tartós megoldás?",
+      "options": [
+        { "text": "A nagy nyomtatások időbeli szétosztása vagy gyorsabb nyomtató", "correct": true, "why": "A nyomtató nem hibás, hanem a csúcsidőben túlterhelt, ezért várakoznak a feladatok." },
+        { "text": "A nyomtató újraindítása minden hétfőn", "correct": false, "why": "Ez a várakozó feladatokat is törölheti, a túlterhelést pedig nem szünteti meg." },
+        { "text": "A nyomtató meghajtóprogramjának törlése mind a húsz gépről", "correct": false, "why": "Meghajtó nélkül egyáltalán nem lehetne nyomtatni." },
+        { "text": "A húsz gép újratelepítése", "correct": false, "why": "A gépek jól működnek, a nyomtatóra várnak." }
+      ],
+      "explanation": "Az időszakos hibánál a napló és az ismétlődés mintája vezet az okhoz.",
+      "learnMore": { "url": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", "title": "CompTIA: Troubleshooting methodology" },
+      "checkedAt": "levezetés"
+    },
+    {
+      "id": "maintenance-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mit teszel, mielőtt kinyitod egy asztali számítógép házát? Jelöld be az összes helyes lépést!",
+      "options": [
+        { "text": "Leállítod, és kihúzod a tápkábelt.", "correct": true, "why": "Kikapcsolva is marad feszültség a gépben, amíg a kábel be van dugva." },
+        { "text": "Leveszed a fém karkötőt és a gyűrűt.", "correct": true, "why": "A fém rövidzárat okozhat, és bele is akadhat valamibe." },
+        { "text": "Lefényképezed, melyik kábel hová csatlakozik.", "correct": true, "why": "Összeszereléskor sok időt takarít meg." },
+        { "text": "Nedves ruhával letörlöd a tápkábel dugóját, amíg be van dugva.", "correct": false, "why": "Nedves tárggyal feszültség alatt lévő részhez nyúlni életveszélyes." }
+      ],
+      "explanation": "A tápegység házát sose nyisd ki: a kondenzátoraiban kihúzás után is veszélyes töltés maradhat.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer", "title": "Dell: How to clean and maintain your computer" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "maintenance-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Hogyan portalanítod szakszerűen a számítógép belsejét? Jelöld be az összes helyes lépést!",
+      "options": [
+        { "text": "A levegős flakont függőlegesen tartva, röviden fújod.", "correct": true, "why": "Megdöntve hideg folyadék jöhet belőle, ami károsítja az alkatrészt." },
+        { "text": "A ventilátor lapátját fújás közben rögzíted, hogy ne pörögjön.", "correct": true, "why": "A levegő túl gyorsan megpörgetné, attól tönkremehet a csapágya." },
+        { "text": "Jól szellőző helyen dolgozol.", "correct": true, "why": "A felszálló port és a flakon gázát nem jó belélegezni." },
+        { "text": "Háztartási porszívóval érintkezve végigmész az alaplapon.", "correct": false, "why": "A porszívó sztatikus feltöltődést okozhat, és le is törhet alkatrészt." }
+      ],
+      "explanation": "A tisztítást kikapcsolt, kihúzott gépen végezd.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer", "title": "Dell: How to clean and maintain your computer" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000124077/general-maintenance-for-maintaining-your-dell-computer ; általános ismeret"
+    },
+    {
+      "id": "maintenance-033",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik tartozik a rendszeres szoftveres karbantartáshoz? Jelöld be az összeset!",
+      "options": [
+        { "text": "az operációs rendszer frissítése", "correct": true, "why": "A hibajavítások és a biztonsági javítások így kerülnek a gépre." },
+        { "text": "a nem használt programok eltávolítása", "correct": true, "why": "Helyet szabadít fel, és kevesebb programot kell frissen tartani." },
+        { "text": "a vírusirtó adatbázisának frissítése", "correct": true, "why": "Enélkül az új kártevőket nem ismeri fel." },
+        { "text": "a hűtőborda portalanítása", "correct": false, "why": "Ez hardveres karbantartás." }
+      ],
+      "explanation": "Ezek nagy része beállítható automatikusra, de néha ellenőrizd, hogy tényleg lefut-e.",
+      "learnMore": { "url": "https://support.microsoft.com/hu-HU/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows", "title": "Microsoft: Tippek a számítógép teljesítményének javításához" },
+      "checkedAt": "általános ismeret ; PTT 3.3.1.6.3"
+    },
+    {
+      "id": "maintenance-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi kíméli egy laptop lítiumion-akkumulátorát? Jelöld be az összeset!",
+      "options": [
+        { "text": "Nem hagyod a napon vagy forró autóban.", "correct": true, "why": "A meleg gyorsítja leginkább az öregedését." },
+        { "text": "Ha mindig töltőn van, bekapcsolod a 80% körüli töltési korlátot.", "correct": true, "why": "A tartósan teljes töltöttség koptatja a cellákat." },
+        { "text": "Hosszú tárolás előtt félig töltöd fel.", "correct": true, "why": "Sem a teljesen töltött, sem a lemerült állapot nem jó tárolásra." },
+        { "text": "Minden nap teljesen lemeríted.", "correct": false, "why": "A mély merítés a lítiumion-akkumulátort öregíti; a régi, nikkeles típusoknál volt szokás." }
+      ],
+      "explanation": "Az akkumulátor így is kopik: néhány év után a kapacitása érezhetően csökken.",
+      "learnMore": { "url": "https://www.asus.com/hu/support/article/604/", "title": "ASUS: Akkumulátor-információk" },
+      "checkedAt": "https://www.asus.com/hu/support/article/604/"
+    },
+    {
+      "id": "maintenance-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Mi igaz a gépek környezetére? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Nagyon száraz levegőben könnyebben keletkezik sztatikus kisülés.", "correct": true, "why": "35% relatív páratartalom alatt már jelentősen nő az esélye." },
+        { "text": "Nagyon párás levegőben korrózió indulhat meg.", "correct": true, "why": "A nedvesség az érintkezőket is megtámadja." },
+        { "text": "A fal mellé szorított gép könnyebben túlmelegszik.", "correct": true, "why": "A szellőzőnyílásoknál nem tud áramlani a levegő." },
+        { "text": "A 45 °C-os szoba kíméli a gépet, mert nem csapódik le a pára.", "correct": false, "why": "Ez a legtöbb gép megengedett üzemi hőmérséklete (kb. 10–35 °C) fölött van." }
+      ],
+      "explanation": "Kiszolgálóknál ezért klímát és páratartalom-mérőt is használnak.",
+      "learnMore": { "url": "https://docs.oracle.com/en/engineered-systems/servers/exadata/x10m/dbmhw/humidity-guidelines-1.html", "title": "Oracle: Humidity guidelines" },
+      "checkedAt": "https://docs.oracle.com/en/engineered-systems/servers/exadata/x10m/dbmhw/humidity-guidelines-1.html ; https://download.lenovo.com/pccbbs/pubs/p330_tiny/html_en/en/Operating_environment_%28topic%29_T0000763245.html"
+    },
+    {
+      "id": "maintenance-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy kolléga telefonon szól: „Nem megy a gépem.” Melyik kérdés viszi előre a hibakeresést? Jelöld be az összeset!",
+      "options": [
+        { "text": "„Mit látsz pontosan a képernyőn?”", "correct": true, "why": "A „nem megy” sokféle hibát jelenthet, a tünet szűkíti a kört." },
+        { "text": "„Mikor működött utoljára, és mi változott azóta?”", "correct": true, "why": "A változás gyakran maga az ok." },
+        { "text": "„Csak nálad van így, vagy a többieknél is?”", "correct": true, "why": "Ebből kiderül, hogy a gép vagy egy közös szolgáltatás hibás." },
+        { "text": "„Miért rontottad el?”", "correct": false, "why": "A vádaskodás nem ad információt, és legközelebb nem mer szólni." }
+      ],
+      "explanation": "Türelmesen, szakszavak nélkül kérdezz, és ismételd vissza, amit megértettél.",
+      "learnMore": { "url": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", "title": "CompTIA: Troubleshooting methodology" },
+      "checkedAt": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/"
+    },
+    {
+      "id": "maintenance-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy túlfeszültség-védős elosztót használsz. Jelöld be az összes helyes szabályt!",
+      "options": [
+        { "text": "Nem dugsz bele másik elosztót.", "correct": true, "why": "A láncba kötött elosztó könnyen túlterhelődik, és tüzet okozhat." },
+        { "text": "Kicseréled, ha a védelmet jelző lámpája kialudt.", "correct": true, "why": "Ilyenkor áramot még adhat, de már nem véd." },
+        { "text": "Hősugárzót nem csatlakoztatsz hozzá.", "correct": true, "why": "A nagy fogyasztású fűtőeszköz túlterhelheti." },
+        { "text": "Szőnyeg alá teszed, hogy ne legyen útban.", "correct": false, "why": "Letakarva túlmelegedhet, és a sérülése sem látszik." }
+      ],
+      "explanation": "Az elosztón feltüntetett legnagyobb terhelést sose lépd túl.",
+      "learnMore": { "url": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/dos-donts-for-surge-protectors.html", "title": "Eaton: Dos and don’ts for surge protectors" },
+      "checkedAt": "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/dos-donts-for-surge-protectors.html"
+    },
+    {
+      "id": "maintenance-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy gépben két memóriamodul van, és a memóriateszt hibát talál. Egyenként kipróbálod őket, ez az eredmény. Jelöld be az összes megalapozott következtetést!",
+      "code": { "language": "text", "lines": ["A modul az 1. foglalatban: nincs hiba", "A modul a 2. foglalatban:  nincs hiba", "B modul az 1. foglalatban: hiba", "B modul a 2. foglalatban:  hiba"] },
+      "options": [
+        { "text": "A B modul hibás.", "correct": true, "why": "Mindkét foglalatban hibát ad." },
+        { "text": "Az 1. és a 2. foglalat is jó.", "correct": true, "why": "Az A modul mindkettőben hibátlanul működik." },
+        { "text": "Az A modullal a gép átmenetileg használható.", "correct": true, "why": "Ez a modul mindkét foglalatban átment a teszten." },
+        { "text": "Az alaplapot ki kell cserélni.", "correct": false, "why": "A hiba a modullal együtt vándorol, nem a foglalathoz kötődik." }
+      ],
+      "explanation": "Ez a kizárás módszere: egyszerre egy tényezőt változtatsz, és nézed, mivel mozog a hiba.",
+      "learnMore": { "url": "https://www.memtest86.com/troubleshooting.htm", "title": "MemTest86: Troubleshooting Memory Errors" },
+      "checkedAt": "levezetés ; https://www.memtest86.com/troubleshooting.htm"
+    },
+    {
+      "id": "maintenance-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik hulladékot hová viszed?",
+      "pairs": [
+        { "left": "kimerült ceruzaelem", "right": "boltokban is megtalálható elemgyűjtőbe" },
+        { "left": "elromlott számítógép", "right": "hulladékudvarba, elektronikai hulladékként" },
+        { "left": "üres tonerkazetta", "right": "a gyártó vagy a szaküzlet patrongyűjtőjébe" },
+        { "left": "a monitor kartondoboza", "right": "szelektív papírgyűjtőbe" }
+      ],
+      "extra": ["a lefolyóba"],
+      "explanation": "Elem, akkumulátor és elektronika sosem kerülhet a háztartási szemétbe.",
+      "learnMore": { "url": "https://hvg.hu/brandcontent/20250521_Hulladekudvarok-mar-ezt-is-ingyen-leadhatjuk-mohu", "title": "HVG: Hulladékudvarok: már ezt is ingyen leadhatjuk" },
+      "checkedAt": "https://hvg.hu/brandcontent/20250521_Hulladekudvarok-mar-ezt-is-ingyen-leadhatjuk-mohu ; általános ismeret"
+    },
+    {
+      "id": "maintenance-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik panasznál mi az első, legegyszerűbb ellenőrzés?",
+      "pairs": [
+        { "left": "„Nincs hang.”", "right": "nincs-e elnémítva a gép" },
+        { "left": "„Nem mozog a vezeték nélküli egér.”", "right": "nem merült-e le az elem" },
+        { "left": "„Fekete a monitor, de a gép zúg.”", "right": "be van-e kapcsolva a monitor, és jó-e a kábele" },
+        { "left": "„Nem jön ki a papír a nyomtatóból.”", "right": "van-e papír a tálcában" }
+      ],
+      "extra": ["nem kell-e új processzor"],
+      "explanation": "A hibák nagy része ilyen egyszerű. Csak utána jöhet a szétszerelés.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000125609", "title": "Dell: No Power, No POST, No Boot, No Video" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000125609 ; általános ismeret"
+    },
+    {
+      "id": "maintenance-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik munkavédelmi szabály mit előz meg?",
+      "pairs": [
+        { "left": "nehéz gépet guggolásból emelsz", "right": "hátsérülés" },
+        { "left": "a kábeleket összefogod, nem hagyod a járófelületen", "right": "elesés" },
+        { "left": "szerelés előtt kihúzod a tápkábelt", "right": "áramütés" },
+        { "left": "védőszemüveget viselsz sűrített levegő használatakor", "right": "szembe kerülő por" }
+      ],
+      "extra": ["adatvesztés"],
+      "explanation": "A szabályok nagy részét balesetek után írták meg, ezért gyorsaságból sem érdemes kihagyni őket.",
+      "learnMore": { "url": "https://kozfoglalkoztatas.kormany.hu/download/6/64/03000/221114_TIM%20MV%20Villamosbiztonsagi%20ismeretek.pdf", "title": "Villamos biztonsági ismeretek (kormányzati tájékoztató)" },
+      "checkedAt": "általános ismeret ; PTT 3.3.1.6.3"
+    },
+    {
+      "id": "maintenance-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik jelenség melyik indítási hibát jelenti?",
+      "pairs": [
+        { "left": "semmi jele, hogy kap áramot", "right": "nincs táplálás (No Power)" },
+        { "left": "bekapcsol, de az önellenőrzésen elakad", "right": "nincs POST (No POST)" },
+        { "left": "az önellenőrzés lefut, a rendszer nem töltődik be", "right": "nincs rendszerindítás (No Boot)" },
+        { "left": "a belépés hangja hallható, a képernyő üres", "right": "nincs kép (No Video)" }
+      ],
+      "extra": ["lassú internetkapcsolat"],
+      "explanation": "Ha tudod, meddig jut el a gép, az alkatrészek nagy részét azonnal kizárhatod.",
+      "learnMore": { "url": "https://www.dell.com/support/kbdoc/en-us/000125609", "title": "Dell: No Power, No POST, No Boot, No Video" },
+      "checkedAt": "https://www.dell.com/support/kbdoc/en-us/000125609"
+    },
+    {
+      "id": "maintenance-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik nyomtatási hibának mi a legvalószínűbb oka?",
+      "pairs": [
+        { "left": "gyakran elakad a papír", "right": "kopott vagy poros behúzógörgő" },
+        { "left": "a lapon halványan megismétlődik a kép (szellemkép)", "right": "elhasználódott dobegység" },
+        { "left": "színes tintasugaras nyomatról hiányzik a sárga", "right": "kifogyott patron vagy eltömődött fúvóka" },
+        { "left": "olvashatatlan jelek a szöveg helyett", "right": "rossz nyomtató-meghajtóprogram" }
+      ],
+      "extra": ["túl erős Wi-Fi-jel"],
+      "explanation": "Tesztoldalt a nyomtató saját menüjéből is nyomtass: ha az jó, a hiba a gépnél vagy a kapcsolatban van.",
+      "learnMore": { "url": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/", "title": "TechRepublic: Top 10 HP printing problems" },
+      "checkedAt": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/ ; https://download4.epson.biz/sec_pubs/l3250_series/useg/en/GUID-9234EADD-F457-4FB5-940A-16BB9751EE5B.htm ; általános ismeret"
+    },
+    {
+      "id": "maintenance-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Hogyan teszed véglegesen hozzáférhetetlenné a bizalmas adatokat?",
+      "pairs": [
+        { "left": "mágnesszalag", "right": "erős mágneses térrel (degausser)" },
+        { "left": "SSD, ha már nem kell", "right": "ipari darálással" },
+        { "left": "nyomtatott lap", "right": "keresztvágásos iratmegsemmisítővel" },
+        { "left": "telefon, amelyet továbbadsz", "right": "gyári visszaállítással, a fiókok kijelentkeztetése után" }
+      ],
+      "extra": ["a fájlok Lomtárba helyezésével"],
+      "explanation": "A megsemmisítésről a cégek jegyzőkönyvet is kérnek.",
+      "learnMore": { "url": "https://www.uthsc.edu/its/cybersecurity/sanitization.php", "title": "UTHSC: Data sanitization" },
+      "checkedAt": "https://www.uthsc.edu/its/cybersecurity/sanitization.php"
+    },
+    {
+      "id": "maintenance-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik telefonhibánál mit próbálsz ki először?",
+      "pairs": [
+        { "left": "nem tölt, a dugó lötyög a csatlakozóban", "right": "áramtalanítva, fa fogpiszkálóval kitisztítod a szöszt" },
+        { "left": "lefagyott, semmire sem reagál", "right": "kényszerített újraindítás a gombokkal" },
+        { "left": "egy alkalmazás mindig összeomlik", "right": "az alkalmazás frissítése vagy újratelepítése" },
+        { "left": "nincs mobilhálózat, pedig van térerő", "right": "a repülőgép üzemmód ki- és bekapcsolása" }
+      ],
+      "extra": ["a kijelző felmelegítése hajszárítóval"],
+      "explanation": "Mentés nélkül ne állítsd vissza a gyári állapotot, mert az mindent töröl.",
+      "learnMore": { "url": "https://www.asus.com/hu/support/article/604/", "title": "ASUS: Akkumulátor-információk" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "maintenance-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Egy gép nem éri el a hálózatot. Melyik próba eredményéből mi következik?",
+      "pairs": [
+        { "left": "másik kábellel jó", "right": "a régi kábel hibás" },
+        { "left": "ugyanaz a kábel másik gépen jó, ezen nem", "right": "a gép hálózati kártyája vagy beállítása hibás" },
+        { "left": "a kapcsoló másik portjában jó", "right": "a kapcsoló eredeti portja hibás" },
+        { "left": "a szomszéd gépek sem érik el", "right": "a kapcsoló vagy a közös kapcsolat hibás" }
+      ],
+      "extra": ["a monitor hibás"],
+      "explanation": "Minden próba egyetlen elemet cserél ki, ezért egyértelmű a tanulsága.",
+      "learnMore": { "url": "https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", "title": "CompTIA: Troubleshooting methodology" },
+      "checkedAt": "levezetés"
+    },
+    {
+      "id": "maintenance-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Tűz, baleset vagy életveszély esetén Magyarországon az egységes segélyhívó szám: ____.",
+      "answers": ["112"],
+      "explanation": "A szám az egész Európai Unióban ingyenes, lezárt telefonról is hívható.",
+      "learnMore": { "url": "https://otb.katasztrofavedelem.hu/application/uploads/documents/2024-11/84889.pdf", "title": "BM OKF: Tűzvédelmi tájékoztató" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "maintenance-048",
+      "type": "fill",
+      "level": 2,
+      "question": "A meghajtók beépített önellenőrző rendszerének ötbetűs angol rövidítése ____, ez előre jelezheti a meghibásodást.",
+      "answers": ["SMART", "S.M.A.R.T.", "S.M.A.R.T"],
+      "explanation": "Self-Monitoring, Analysis and Reporting Technology. Figyelmeztetésénél azonnal ments, de hiba nélkül is történhet meghibásodás.",
+      "learnMore": { "url": "https://www.gillware.com/data-recovery-lab/signs-hard-drive-failing/", "title": "Gillware: Signs your hard drive is failing" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "maintenance-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy tonerkazetta 3000 oldalra elég, az irodában naponta 60 oldalt nyomtatnak. A kazetta kb. ____ munkanapig tart ki.",
+      "answers": ["50", "ötven", "otven"],
+      "explanation": "3000 / 60 = 50. Az új kazettát ennél korábban kell megrendelni, hogy ne álljon le a munka.",
+      "learnMore": { "url": "https://www.techrepublic.com/article/top-10-hp-printing-problems-and-how-to-fix-them/", "title": "TechRepublic: Top 10 HP printing problems" },
+      "checkedAt": "számítás: 3000 / 60 = 50"
+    },
+    {
+      "id": "maintenance-050",
+      "type": "fill",
+      "level": 3,
+      "question": "Egy laptop akkumulátora újonnan 50 Wh-s volt, mára a kapacitása a 70%-ára csökkent. A gép átlagosan 14 W-ot fogyaszt, így egy töltéssel kb. ____ órát működik.",
+      "answers": ["2,5", "2.5"],
+      "explanation": "50 · 0,7 = 35 Wh, 35 / 14 = 2,5 óra. Újonnan ugyanez kb. 3,6 óra volt.",
+      "learnMore": { "url": "https://www.asus.com/hu/support/article/604/", "title": "ASUS: Akkumulátor-információk" },
+      "checkedAt": "számítás: 50 · 0,7 / 14 = 2,5; 50 / 14 = 3,57"
     }
   ]
 }

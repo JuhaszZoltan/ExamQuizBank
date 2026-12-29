@@ -25,7 +25,7 @@
         { "left": "rendezőpanel (patch panel)", "right": "a fali aljzatok kábelei itt végződnek" },
         { "left": "kapcsoló (switch)", "right": "a helyi hálózat eszközeit köti össze" },
         { "left": "forgalomirányító (router)", "right": "különböző hálózatok között továbbít" },
-        { "left": "szünetmentes tápegység (UPS)", "right": "áramkimaradáskor is működteti az eszközöket" }
+        { "left": "szünetmentes tápegység", "right": "áramkimaradáskor is működteti az eszközöket" }
       ],
       "explanation": "A rendezőpanelnek köszönhetően az átkötéshez elég egy rövid kábelt áthelyezni, a falban futó vezetékekhez nem kell nyúlni.",
       "learnMore": { "url": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm", "title": "Oracle: Elements of a Structured Cabling System" },
@@ -146,6 +146,595 @@
       "explanation": "Rézkábelen egy Ethernet-szakasz legfeljebb 100 méter. Ennél nagyobb távolságra optikai kábel kell.",
       "learnMore": { "url": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm", "title": "Oracle: Elements of a Structured Cabling System" },
       "checkedAt": "https://docs.oracle.com/cd/E81005_01/doc.10/e81016/c_network_elements_structured_cabling_system.htm"
+    },
+    {
+      "id": "business-networks-011",
+      "type": "single",
+      "level": 1,
+      "question": "Hol található alapesetben egy gép MAC-címe?",
+      "options": [
+        { "text": "A hálózati kártyájában, a gyártó állítja be", "correct": true, "why": "Ezért két hálózati kártyának (kábeles, Wi-Fi) két különböző MAC-címe van." },
+        { "text": "A DHCP-kiszolgálón, onnan kapja minden induláskor", "correct": false, "why": "A DHCP IP-címet ad, nem MAC-címet." },
+        { "text": "A processzorban, a sorozatszáma alapján", "correct": false, "why": "A MAC-cím a hálózati kártyáé, a processzorhoz nincs köze." },
+        { "text": "A tartománynév-kiszolgálón (DNS)", "correct": false, "why": "A DNS neveket rendel IP-címekhez." }
+      ],
+      "explanation": "A MAC-címet szoftveresen felül lehet bírálni; a telefonok ezt az adatvédelem miatt meg is teszik.",
+      "learnMore": { "url": "https://networkacademy.io/ccna/ethernet/what-is-arp", "title": "NetworkAcademy: What is ARP?" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "business-networks-012",
+      "type": "single",
+      "level": 1,
+      "question": "Mi a forgalomirányító (router) alapfeladata?",
+      "options": [
+        { "text": "Csomagokat továbbít különböző hálózatok között", "correct": true, "why": "A cél IP-címe alapján választ útvonalat." },
+        { "text": "Gépeket köt össze egyetlen hálózaton belül", "correct": false, "why": "Ez a kapcsoló (switch) dolga." },
+        { "text": "Felerősíti a kábelben gyengülő jelet", "correct": false, "why": "Ez a jelismétlő feladata." },
+        { "text": "Vírusokat keres a letöltött fájlokban", "correct": false, "why": "Ez a vírusirtóé." }
+      ],
+      "explanation": "Az otthoni „router” több eszköz egy dobozban: forgalomirányító, kapcsoló, hozzáférési pont és tűzfal.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "business-networks-013",
+      "type": "single",
+      "level": 1,
+      "question": "Megkapod egy iroda hálózatának **fizikai** topológiai ábráját. Mit olvasol le róla?",
+      "options": [
+        { "text": "Hol állnak az eszközök, és mi köti össze őket", "correct": true, "why": "Helyiségek, kábelek, portok: ezt keresed, ha egy kábelt kell megtalálni." },
+        { "text": "Melyik gép melyik alhálózatba tartozik", "correct": false, "why": "Ez a logikai topológia ábráján szerepel." },
+        { "text": "Melyik dolgozó mihez férhet hozzá", "correct": false, "why": "Ez a jogosultsági táblázat." },
+        { "text": "Mennyi adatot töltöttek le tegnap", "correct": false, "why": "Ezt a forgalom megfigyelésére való program mutatja." }
+      ],
+      "explanation": "A fizikai és a logikai ábra eltérhet: egyetlen kapcsolón több, egymástól elkülönített hálózat is lehet.",
+      "learnMore": { "url": "https://www.baeldung.com/cs/network-topologies-explained", "title": "Baeldung: Network Topologies" },
+      "checkedAt": "általános ismeret ; PTT 3.3.2.6.2"
+    },
+    {
+      "id": "business-networks-014",
+      "type": "single",
+      "level": 1,
+      "question": "Egy cég engedi, hogy a dolgozók a saját laptopjukat használják munkára. Hogy hívják ezt?",
+      "options": [
+        { "text": "BYOD", "correct": true, "why": "Bring your own device: hozd a saját eszközöd." },
+        { "text": "SDN", "correct": false, "why": "Ez a hálózat szoftveres, központi vezérlése." },
+        { "text": "LAN", "correct": false, "why": "Ez a helyi hálózat rövidítése." },
+        { "text": "PoE", "correct": false, "why": "Ez a hálózati kábelen keresztüli tápellátás." }
+      ],
+      "explanation": "Kényelmes, de a cég nem felügyeli teljesen ezeket a gépeket, ezért külön hálózat és szabályzat kell hozzájuk.",
+      "learnMore": { "url": "https://www.redhat.com/en/topics/hyperconverged-infrastructure/what-is-software-defined-networking", "title": "Red Hat: What is software-defined networking?" },
+      "checkedAt": "általános ismeret ; PTT 3.3.2.6.2"
+    },
+    {
+      "id": "business-networks-015",
+      "type": "single",
+      "level": 1,
+      "question": "A mennyezetre szerelt hozzáférési pont mellett nincs konnektor, csak hálózati kábel. Honnan kaphat áramot?",
+      "options": [
+        { "text": "A hálózati kábelen, PoE-t adó kapcsolóból", "correct": true, "why": "A PoE az adattal együtt tápfeszültséget is továbbít." },
+        { "text": "A Wi-Fi rádióhullámaiból", "correct": false, "why": "A rádióhullám ehhez nagyságrendekkel kevesebb energiát hordoz." },
+        { "text": "Bármelyik kapcsolóból, külön képesség nélkül", "correct": false, "why": "A kapcsolónak támogatnia kell a PoE-t, vagy külön betápláló (injektor) kell." },
+        { "text": "Az optikai kábelből", "correct": false, "why": "Az üvegszál fényt vezet, áramot nem." }
+      ],
+      "explanation": "Így működik sok IP-kamera és IP-telefon is.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-power-over-ethernet.html", "title": "Cisco: What is Power over Ethernet?" },
+      "checkedAt": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-power-over-ethernet.html"
+    },
+    {
+      "id": "business-networks-016",
+      "type": "single",
+      "level": 1,
+      "question": "Mit jelent, hogy egy kapcsolat teljes duplex (full duplex)?",
+      "options": [
+        { "text": "Mindkét fél egyszerre küldhet és fogadhat", "correct": true, "why": "Ezért nincs ütközés a kapcsoló és a gép között." },
+        { "text": "Egyszerre csak az egyik fél küldhet", "correct": false, "why": "Ez a félduplex, ilyen például az adóvevő rádió." },
+        { "text": "Minden adat két példányban érkezik meg", "correct": false, "why": "A duplex az irányokról szól, nem az ismétlésről." },
+        { "text": "Két kábel köti össze a két eszközt", "correct": false, "why": "Egyetlen kábel is elég hozzá." }
+      ],
+      "explanation": "A mai kapcsolók minden portja teljes duplex, ha a másik oldal is támogatja.",
+      "learnMore": { "url": "https://networklessons.com/switching/collision-domains", "title": "NetworkLessons: Collision Domain" },
+      "checkedAt": "https://networklessons.com/switching/collision-domains"
+    },
+    {
+      "id": "business-networks-017",
+      "type": "single",
+      "level": 1,
+      "question": "Mi történik, ha egy irodában a hálózat egyetlen központi kapcsolója elromlik?",
+      "options": [
+        { "text": "Az összes rá kötött gép elveszíti a hálózatot", "correct": true, "why": "Minden kábel oda fut be, tehát ez az egyetlen közös pont." },
+        { "text": "Csak a legtávolabbi gép esik ki", "correct": false, "why": "A távolság nem számít, mindegyik gép ugyanattól az eszköztől függ." },
+        { "text": "A gépek automatikusan egymáshoz kapcsolódnak", "correct": false, "why": "A kábelek a kapcsolóhoz vezetnek, nem egymáshoz." },
+        { "text": "Csak az internet szűnik meg, a megosztott mappák nem", "correct": false, "why": "A megosztott mappák is a kapcsolón keresztül érhetők el." }
+      ],
+      "explanation": "Ahol a kiesés sokba kerül, ott tartalék kapcsolót és tartalék útvonalat építenek ki.",
+      "learnMore": { "url": "https://www.baeldung.com/cs/network-topologies-explained", "title": "Baeldung: Network Topologies" },
+      "checkedAt": "https://www.baeldung.com/cs/network-topologies-explained"
+    },
+    {
+      "id": "business-networks-018",
+      "type": "single",
+      "level": 2,
+      "question": "A kapcsolóhoz olyan keret érkezik, amelynek a cél MAC-címe még nincs a MAC-táblájában. Mit tesz vele?",
+      "options": [
+        { "text": "Kiküldi minden portján, kivéve ahol érkezett", "correct": true, "why": "Ez az elárasztás: a címzett válaszából a kapcsoló megtanulja, melyik portján van." },
+        { "text": "Eldobja, és hibaüzenetet küld a feladónak", "correct": false, "why": "A kapcsoló nem küld ilyen hibaüzenetet, és ismeretlen címnél sem dobja el a keretet." },
+        { "text": "Megvárja, amíg a rendszergazda felveszi a címet", "correct": false, "why": "A tábla magától töltődik a beérkező keretek feladóiból." },
+        { "text": "Visszaküldi azon a porton, ahol érkezett", "correct": false, "why": "A címzett biztosan nem a feladó, erre a portra éppen nem küldi." }
+      ],
+      "explanation": "A kapcsoló a keretek **feladójának** címéből tanul, a **címzett** címe alapján továbbít.",
+      "learnMore": { "url": "https://www.networkacademy.io/ccna/ethernet/switching-logic", "title": "NetworkAcademy: Switching Logic" },
+      "checkedAt": "https://www.networkacademy.io/ccna/ethernet/switching-logic"
+    },
+    {
+      "id": "business-networks-019",
+      "type": "single",
+      "level": 2,
+      "question": "Egy gép ismeri a szomszédos gép IP-címét, de a MAC-címét nem. Hogyan tudja meg?",
+      "options": [
+        { "text": "ARP-kérést küld a helyi hálózat minden gépének", "correct": true, "why": "Csak a keresett IP-cím tulajdonosa válaszol a MAC-címével." },
+        { "text": "Lekérdezi a DNS-kiszolgálótól", "correct": false, "why": "A DNS nevet fordít IP-címre, MAC-címet nem tárol." },
+        { "text": "Kiszámolja az IP-címből", "correct": false, "why": "A két cím független egymástól." },
+        { "text": "Elkéri az internetszolgáltatótól", "correct": false, "why": "A szolgáltató nem látja a belső hálózat MAC-címeit." }
+      ],
+      "explanation": "A választ a gép egy ideig az ARP-táblájában tárolja; Windowson az `arp -a` írja ki.",
+      "learnMore": { "url": "https://networkacademy.io/ccna/ethernet/what-is-arp", "title": "NetworkAcademy: What is ARP?" },
+      "checkedAt": "https://networkacademy.io/ccna/ethernet/what-is-arp"
+    },
+    {
+      "id": "business-networks-020",
+      "type": "single",
+      "level": 2,
+      "question": "Egy gép egy másik hálózatban lévő kiszolgálónak küld csomagot. Melyik MAC-cím lesz a kiküldött keretben a cél?",
+      "options": [
+        { "text": "Az alapértelmezett átjáróé", "correct": true, "why": "A keret csak a helyi hálózaton él, a következő állomás pedig az átjáró." },
+        { "text": "A távoli kiszolgálóé", "correct": false, "why": "A távoli gép MAC-címét a helyi hálózaton nem lehet megtudni." },
+        { "text": "A szórási MAC-cím", "correct": false, "why": "Szórással csak az ismeretlen MAC-címet kérdezi meg, a csomag maga nem szórással megy." },
+        { "text": "A saját gépé", "correct": false, "why": "A saját címe a keret feladója." }
+      ],
+      "explanation": "A csomagban végig a kiszolgáló IP-címe a cél, a MAC-címek viszont minden szakaszon cserélődnek.",
+      "learnMore": { "url": "https://networkacademy.io/ccna/ethernet/what-is-arp", "title": "NetworkAcademy: What is ARP?" },
+      "checkedAt": "https://networkacademy.io/ccna/ethernet/what-is-arp"
+    },
+    {
+      "id": "business-networks-021",
+      "type": "single",
+      "level": 2,
+      "question": "Beállítottál egy Cisco forgalomirányítót, minden működött. Áramszünet után minden beállítás eltűnt. Mi maradt el?",
+      "options": [
+        { "text": "A futó konfiguráció mentése az NVRAM-ba", "correct": true, "why": "A futó konfiguráció a RAM-ban van, ezért áram nélkül elvész." },
+        { "text": "Az operációs rendszer (IOS) újratelepítése", "correct": false, "why": "Az IOS a flash memóriában van, az áramszünet nem törölte." },
+        { "text": "A forgalomirányító nevének megadása", "correct": false, "why": "Név nélkül is megmaradna a konfiguráció, ha elmentették." },
+        { "text": "A kábelek kihúzása a kikapcsolás előtt", "correct": false, "why": "A kábelek nem befolyásolják a beállítások megőrzését." }
+      ],
+      "explanation": "A mentés parancsa: `copy running-config startup-config`.",
+      "learnMore": { "url": "https://www.tutorialspoint.com/article/types-of-memory-on-a-cisco-device", "title": "Tutorialspoint: Types of Memory on a Cisco Device" },
+      "checkedAt": "https://www.tutorialspoint.com/article/types-of-memory-on-a-cisco-device"
+    },
+    {
+      "id": "business-networks-022",
+      "type": "single",
+      "level": 2,
+      "question": "Egy cégnél 120 windowsos gép van. A dolgozóknak bármelyiken a saját nevükkel kell belépniük, a jelszó- és biztonsági szabályokat pedig egy helyen kell megadni. Mi való erre?",
+      "options": [
+        { "text": "Tartomány központi címtárral (Active Directory)", "correct": true, "why": "A fiókok és a csoportházirendek a tartományvezérlőn vannak, minden gép onnan veszi át." },
+        { "text": "Mind a 120 gépen külön létrehozott helyi fiókok", "correct": false, "why": "Minden változást 120 gépen kellene elvégezni, és a jelszavak is szétcsúsznának." },
+        { "text": "Egyetlen közös fiók, amelyet mindenki használ", "correct": false, "why": "Így nem derül ki, ki mit csinált, és a jelszót kilépéskor mindig cserélni kellene." },
+        { "text": "Nagyobb teljesítményű forgalomirányító", "correct": false, "why": "A forgalomirányító csomagokat továbbít, felhasználókat nem kezel." }
+      ],
+      "explanation": "Néhány gépnél a munkacsoport és a helyi fiók is elég, sok gépnél a tartomány sok munkát takarít meg.",
+      "learnMore": { "url": "https://comptia.org/blog/what-is-active-directory", "title": "CompTIA: What Is Active Directory?" },
+      "checkedAt": "https://comptia.org/blog/what-is-active-directory"
+    },
+    {
+      "id": "business-networks-023",
+      "type": "single",
+      "level": 2,
+      "question": "Cisco forgalomirányítón minden ismeretlen célú csomagot a szolgáltató felé, a `203.0.113.1` címre küldenél. Melyik parancs való erre?",
+      "options": [
+        { "text": "`ip route 0.0.0.0 0.0.0.0 203.0.113.1`", "correct": true, "why": "A csupa nulla cím és maszk minden célra illik: ez az alapértelmezett útvonal." },
+        { "text": "`ip route 203.0.113.1 255.255.255.255 0.0.0.0`", "correct": false, "why": "Ez egyetlen célcímre vonatkozna, és nincs benne érvényes következő állomás." },
+        { "text": "`ip address 203.0.113.1 255.255.255.0`", "correct": false, "why": "Ez egy interfésznek ad címet, útvonalat nem vesz fel." },
+        { "text": "`ip route 255.255.255.255 0.0.0.0 203.0.113.1`", "correct": false, "why": "A csupa 255 a szórási cím, nem a „bármi” jelölése." }
+      ],
+      "explanation": "Az alapértelmezett útvonalat csak akkor használja, ha nincs pontosabb találat az irányítótáblában.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "a parancs szokásos IOS-szintaxisa, eszközön nem próbálva"
+    },
+    {
+      "id": "business-networks-024",
+      "type": "single",
+      "level": 2,
+      "question": "Egy irodában minden gép minden szórási (broadcast) üzenetet megkap, és ez már lassítja a hálózatot. Mi csökkenti ezt?",
+      "options": [
+        { "text": "A hálózat felosztása külön alhálózatokra, VLAN-okra", "correct": true, "why": "A szórás nem jut át a forgalomirányítón, és a VLAN határán is megáll." },
+        { "text": "Még egy kapcsoló ugyanabban a hálózatban", "correct": false, "why": "A kapcsoló a szórást minden portján továbbítja, több kapcsolóval több géphez." },
+        { "text": "Hosszabb hálózati kábelek", "correct": false, "why": "A kábel hossza nem befolyásolja, hová jut el a szórás." },
+        { "text": "Másik DNS-kiszolgáló beállítása", "correct": false, "why": "A DNS nem korlátozza a szórást." }
+      ],
+      "explanation": "Azoknak a gépeknek a körét, amelyekhez egy szórás eljut, szórási tartománynak hívják.",
+      "learnMore": { "url": "https://www.networkacademy.io/ccna/ethernet/switching-logic", "title": "NetworkAcademy: Switching Logic" },
+      "checkedAt": "https://www.networkacademy.io/ccna/ethernet/switching-logic ; általános ismeret"
+    },
+    {
+      "id": "business-networks-025",
+      "type": "single",
+      "level": 2,
+      "question": "Egy kis telephely `/27`-es alhálózatot kap. Legfeljebb hány eszköznek adható benne cím?",
+      "options": [
+        { "text": "30", "correct": true, "why": "2⁵ = 32 cím, ebből a hálózati és a szórási cím nem osztható ki." },
+        { "text": "27", "correct": false, "why": "A 27 az előtag hossza, nem az eszközök száma." },
+        { "text": "32", "correct": false, "why": "Ennyi cím van összesen, de az első és az utolsó nem adható eszköznek." },
+        { "text": "254", "correct": false, "why": "Ennyi a `/24`-es hálózatban van." }
+      ],
+      "explanation": "A gépcímre 32 − 27 = 5 bit marad.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-026",
+      "type": "single",
+      "level": 3,
+      "question": "A forgalomirányító irányítótáblája ez. Merre küldi a `10.1.2.77` címre tartó csomagot?",
+      "code": { "language": "text", "lines": ["10.0.0.0/8    -> A", "10.1.0.0/16   -> B", "10.1.2.0/24   -> C", "0.0.0.0/0     -> D"] },
+      "options": [
+        { "text": "A `C` irányba", "correct": true, "why": "Mind a négy sor illik rá, és ezek közül a leghosszabb előtag (/24) nyer." },
+        { "text": "Az `A` irányba, mert az az első találat", "correct": false, "why": "A sorrend nem számít, a legpontosabb egyezés dönt." },
+        { "text": "Mindhárom nevesített irányba egyszerre", "correct": false, "why": "Egy csomag egyetlen útvonalon megy tovább." },
+        { "text": "A `D` irányba, mert az mindenre illik", "correct": false, "why": "Az alapértelmezett útvonal csak akkor kell, ha nincs pontosabb egyezés." }
+      ],
+      "explanation": "Ez a leghosszabb előtag egyezésének elve (longest prefix match).",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve: mind a négy előtag tartalmazza a 10.1.2.77 címet"
+    },
+    {
+      "id": "business-networks-027",
+      "type": "single",
+      "level": 3,
+      "question": "Egy négyportos kapcsoló MAC-táblája ez. A 2-es porton olyan keret érkezik, amelynek a feladója `BB`, a címzettje `DD`. Mit tesz a kapcsoló?",
+      "code": { "language": "text", "lines": ["MAC-cím   Port", "AA        1", "BB        2", "DD        4"] },
+      "options": [
+        { "text": "Csak a 4-es porton küldi ki", "correct": true, "why": "A `DD` cím a tábla szerint a 4-es porton van." },
+        { "text": "Az 1-es, a 3-as és a 4-es porton is kiküldi", "correct": false, "why": "Ez az elárasztás, de ahhoz a címzettnek ismeretlennek kellene lennie." },
+        { "text": "A 2-es porton küldi vissza", "correct": false, "why": "Azon a porton a feladó van." },
+        { "text": "Eldobja, mert a 3-as port hiányzik a táblából", "correct": false, "why": "A 3-as portnak nincs köze ehhez a kerethez." }
+      ],
+      "explanation": "A 3-as port azért hiányozhat, mert az ott lévő gép még nem küldött semmit, vagy nincs rajta gép.",
+      "learnMore": { "url": "https://www.networkacademy.io/ccna/ethernet/switching-logic", "title": "NetworkAcademy: Switching Logic" },
+      "checkedAt": "levezetés ; a címek rövidített, kitalált értékek"
+    },
+    {
+      "id": "business-networks-028",
+      "type": "single",
+      "level": 3,
+      "question": "A `192.168.20.0/24` hálózatból az első `/25`-ös blokkot már kiosztottad. Melyik a következő szabad, `/26`-os alhálózat?",
+      "options": [
+        { "text": "`192.168.20.128/26`", "correct": true, "why": "A `/25` a 0–127 címeket foglalja el, a következő szabad cím a 128." },
+        { "text": "`192.168.20.64/26`", "correct": false, "why": "Ez a 64–127 tartomány, a már kiosztott blokk második fele." },
+        { "text": "`192.168.20.127/26`", "correct": false, "why": "A 127 az első blokk szórási címe, és nem is lehet /26-os hálózat kezdete." },
+        { "text": "`192.168.21.0/26`", "correct": false, "why": "Ez már nem része a 192.168.20.0/24 hálózatnak." }
+      ],
+      "explanation": "Változó méretű alhálózatoknál (VLSM) a legnagyobb blokkal kezdd, akkor nem lesz átfedés.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-029",
+      "type": "single",
+      "level": 3,
+      "question": "Két forgalomirányító hibásan egymásra mutató alapértelmezett útvonalat használ, ezért egy csomag oda-vissza pattog közöttük. Miért nem kering örökké?",
+      "options": [
+        { "text": "Mert a TTL értéke minden állomáson csökken, és nullánál eldobják", "correct": true, "why": "Az eldobó router ICMP-üzenettel értesíti a feladót." },
+        { "text": "Mert a csomag néhány másodperc után magától megsemmisül a kábelben", "correct": false, "why": "A csomagnak nincs ilyen fizikai élettartama." },
+        { "text": "Mert a kapcsoló felismeri és törli az ismétlődő csomagokat", "correct": false, "why": "A kapcsoló nem figyeli, hogy egy csomag járt-e már ott." },
+        { "text": "Mert a DNS-kiszolgáló új útvonalat ad neki", "correct": false, "why": "A DNS nem irányít csomagokat." }
+      ],
+      "explanation": "A TTL (time to live) az IPv4-fejléc mezője. A tracert is ezt használja az állomások felderítésére.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows"
+    },
+    {
+      "id": "business-networks-030",
+      "type": "single",
+      "level": 3,
+      "question": "Egy kapcsolat egyik oldalán félduplex, a másikon teljes duplex mód van kézzel beállítva. Milyen tünetet látsz?",
+      "options": [
+        { "text": "Működik, de terhelés alatt nagyon lassú, sok a hiba", "correct": true, "why": "A félduplex oldal ütközésnek érzékeli, amikor a másik fél közben küld." },
+        { "text": "Egyáltalán nincs kapcsolat, a port nem világít", "correct": false, "why": "A kapcsolat létrejön, ezért nehéz észrevenni a hibát." },
+        { "text": "Kétszer olyan gyors lesz az egyik irányban", "correct": false, "why": "A hibák miatt mindkét irány lassul." },
+        { "text": "A gépek IP-címe folyamatosan változik", "correct": false, "why": "A duplex mód az IP-címek kiosztását nem érinti." }
+      ],
+      "explanation": "Megoldás: mindkét oldalon automatikus egyeztetés, vagy mindkettőn ugyanaz a kézi beállítás.",
+      "learnMore": { "url": "https://en.wikipedia.org/wiki/Duplex_mismatch", "title": "Wikipedia: Duplex mismatch" },
+      "checkedAt": "https://en.wikipedia.org/wiki/Duplex_mismatch"
+    },
+    {
+      "id": "business-networks-031",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mi igaz az optikai kábelre a rézkábellel (UTP) összehasonlítva? Jelöld be az összes igaz állítást!",
+      "options": [
+        { "text": "Nagyobb távolságot hidal át.", "correct": true, "why": "A rézkábel Ethernet esetén 100 méterig használható, az optika kilométerekig." },
+        { "text": "Az elektromágneses zavar nem hat rá.", "correct": true, "why": "Fényt továbbít, nem elektromos jelet." },
+        { "text": "Ugyanazzal a krimpelőfogóval szerelhető.", "correct": false, "why": "Az üvegszál szereléséhez külön eszköz és gyakorlat kell." },
+        { "text": "PoE-vel áramot is ad a végponti eszköznek.", "correct": false, "why": "Az üvegszál nem vezeti az áramot." }
+      ],
+      "explanation": "Épületek és emeletek között optikát, az asztalokig jellemzően rézkábelt használnak.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-power-over-ethernet.html", "title": "Cisco: What is Power over Ethernet?" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "business-networks-032",
+      "type": "multiple",
+      "level": 1,
+      "question": "Melyik adat van benne egy Ethernet-keret fejlécében? Jelöld be az összeset!",
+      "options": [
+        { "text": "a címzett MAC-címe", "correct": true, "why": "Ez alapján továbbít a kapcsoló." },
+        { "text": "a feladó MAC-címe", "correct": true, "why": "Ebből tanulja meg a kapcsoló, melyik porton van a feladó." },
+        { "text": "a felhasználó neve", "correct": false, "why": "A keret eszközöket azonosít, embereket nem." },
+        { "text": "a weboldal teljes címe", "correct": false, "why": "Az az alkalmazási réteg adata, a keret belsejében utazik." }
+      ],
+      "explanation": "A fejlécben egy típusmező is van, amely megmutatja, mi van a keretben, például IPv4-csomag.",
+      "learnMore": { "url": "https://www.networkacademy.io/ccna/ethernet/switching-logic", "title": "NetworkAcademy: Switching Logic" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "business-networks-033",
+      "type": "multiple",
+      "level": 1,
+      "question": "Mit kell átgondolni egy új irodai hálózat tervezésekor? Jelöld be az összeset!",
+      "options": [
+        { "text": "Hány eszköz csatlakozik most és néhány év múlva?", "correct": true, "why": "Ettől függ a kapcsolók portszáma és az alhálózatok mérete." },
+        { "text": "Hová kerüljenek a hozzáférési pontok?", "correct": true, "why": "A falak és a távolság miatt a lefedettséget előre meg kell tervezni." },
+        { "text": "Mely csoportok forgalmát kell elkülöníteni?", "correct": true, "why": "A vendégek ne érjék el például a pénzügy gépeit." },
+        { "text": "Milyen háttérkép legyen a gépeken?", "correct": false, "why": "Ez a hálózat tervét nem érinti." }
+      ],
+      "explanation": "Ezekből készül a címzési terv és az eszközlista.",
+      "learnMore": { "url": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-power-over-ethernet.html", "title": "Cisco: What is Power over Ethernet?" },
+      "checkedAt": "általános ismeret ; PTT 3.3.2.6.7"
+    },
+    {
+      "id": "business-networks-034",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik érvényes IPv6-cím? Jelöld be az összeset!",
+      "options": [
+        { "text": "`2001:db8::1`", "correct": true, "why": "A `::` a kihagyott, csupa nulla csoportokat jelöli." },
+        { "text": "`fe80::1c2:3ff`", "correct": true, "why": "Az fe80-nal kezdődő cím csak a helyi hálózaton érvényes (link-local)." },
+        { "text": "`2001:db8::1::5`", "correct": false, "why": "A `::` egy címben csak egyszer szerepelhet, különben nem egyértelmű." },
+        { "text": "`2001:db8:g::1`", "correct": false, "why": "Csak hexadecimális számjegyek lehetnek benne, a `g` nem az." }
+      ],
+      "explanation": "Az IPv6-cím 128 bites, nyolc, legfeljebb négyjegyű hexadecimális csoportból áll.",
+      "learnMore": { "url": "https://www.logicmonitor.com/deep-dive/benefits-of-ipv6/ipv6-compression-rules", "title": "LogicMonitor: IPv6 Compression Rules" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-035",
+      "type": "multiple",
+      "level": 2,
+      "question": "Két gép ugyanarra a kapcsolóra csatlakozik, a kábelek jók, a `ping` mégsem kap választ. Mi okozhatja? Jelöld be az összeset!",
+      "options": [
+        { "text": "A két gép külön VLAN-ban van.", "correct": true, "why": "A kapcsoló a VLAN-ok között nem továbbít." },
+        { "text": "A megpingelt gép tűzfala tiltja a választ.", "correct": true, "why": "A gép működik, csak nem felel a pingre." },
+        { "text": "A címük két különböző alhálózatba tartozik.", "correct": true, "why": "Forgalomirányító nélkül nem érik el egymást." },
+        { "text": "Különböző DNS-kiszolgálót használnak.", "correct": false, "why": "IP-cím pingeléséhez nem kell névfeloldás." }
+      ],
+      "explanation": "A világító port csak azt igazolja, hogy a fizikai kapcsolat él. A többi réteget külön kell ellenőrizni.",
+      "learnMore": { "url": "https://support.microsoft.com/en-us/windows/experience/how-to-use-tracert-to-troubleshoot-tcp-ip-problems-in-windows", "title": "Microsoft: How to use TRACERT" },
+      "checkedAt": "levezetés, általános ismeret"
+    },
+    {
+      "id": "business-networks-036",
+      "type": "multiple",
+      "level": 2,
+      "question": "Melyik cím van a `192.168.10.40/28` géppel azonos alhálózatban? Jelöld be az összeset!",
+      "options": [
+        { "text": "`192.168.10.33`", "correct": true, "why": "Az alhálózat a 32–47 tartomány, ennek ez az első kiosztható címe." },
+        { "text": "`192.168.10.46`", "correct": true, "why": "Ez a tartomány utolsó kiosztható címe." },
+        { "text": "`192.168.10.48`", "correct": false, "why": "Ezzel a címmel már a következő alhálózat kezdődik." },
+        { "text": "`192.168.10.31`", "correct": false, "why": "Ez az előző alhálózat szórási címe." }
+      ],
+      "explanation": "A `/28` 16 címes lépésekben oszt: 0, 16, 32, 48… A 40 a 32-vel kezdődő blokkban van.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-037",
+      "type": "multiple",
+      "level": 2,
+      "question": "Egy új forgalomirányítót biztonságosan állítasz be. Jelöld be az összes helyes lépést!",
+      "options": [
+        { "text": "Jelszót állítasz a privilegizált módra (`enable secret`).", "correct": true, "why": "Nélküle bárki módosíthatná a konfigurációt, aki belép." },
+        { "text": "Jelszóval véded a konzolportot is.", "correct": true, "why": "A géphez fizikailag hozzáférők ellen is kell védelem." },
+        { "text": "A nem használt interfészeket kikapcsolva hagyod.", "correct": true, "why": "Így nem lehet rajtuk észrevétlenül csatlakozni." },
+        { "text": "A jelszót a bejelentkezési üzenetbe (banner) írod.", "correct": false, "why": "A bannert mindenki látja, belépés előtt is." }
+      ],
+      "explanation": "A banner figyelmeztetésre való: csak jogosult felhasználó léphet be.",
+      "learnMore": { "url": "https://nsrc.org/workshops/2024/nsrc-preginet-cspc-cndo/references/Cisco_basic_ref_en.pdf", "title": "NSRC: Cisco basic reference" },
+      "checkedAt": "https://nsrc.org/workshops/2024/nsrc-preginet-cspc-cndo/references/Cisco_basic_ref_en.pdf ; https://networklessons.com/cisco/configuring-cisco-router-first-time"
+    },
+    {
+      "id": "business-networks-038",
+      "type": "multiple",
+      "level": 3,
+      "question": "Egy forgalomirányító irányítótáblája ez. Jelöld be az összes igaz állítást!",
+      "code": { "language": "text", "lines": ["S*  0.0.0.0/0 [1/0] via 203.0.113.1", "C   192.168.1.0/24 is directly connected, Gi0/0", "L   192.168.1.1/32 is directly connected, Gi0/0", "C   203.0.113.0/30 is directly connected, Gi0/1", "L   203.0.113.2/32 is directly connected, Gi0/1"] },
+      "options": [
+        { "text": "A `192.168.1.0/24` hálózat közvetlenül csatlakozik hozzá.", "correct": true, "why": "A `C` jelölés (connected) ezt jelenti." },
+        { "text": "Az internet felé a `203.0.113.1` címre küldi a csomagokat.", "correct": true, "why": "Az `S*` sor a statikus alapértelmezett útvonal." },
+        { "text": "A `192.168.7.0/24` hálózatba tartó csomagot eldobja.", "correct": false, "why": "Nincs rá külön sora, ezért az alapértelmezett útvonalon küldi tovább." },
+        { "text": "A `Gi0/0` interfész saját címe `192.168.1.0`.", "correct": false, "why": "A saját címét az `L` sor mutatja: `192.168.1.1`." }
+      ],
+      "explanation": "Ha az interfészt kikapcsolják, a hozzá tartozó `C` és `L` sor is eltűnik a táblából.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "a kimenet kitalált, az IOS „show ip route” szokásos formájában, rövidítve"
+    },
+    {
+      "id": "business-networks-039",
+      "type": "matching",
+      "level": 1,
+      "question": "Az OSI-modell melyik rétege mivel foglalkozik?",
+      "pairs": [
+        { "left": "fizikai réteg", "right": "bitek átvitele kábelen vagy rádión" },
+        { "left": "hálózati réteg", "right": "címzés és útválasztás hálózatok között" },
+        { "left": "szállítási réteg", "right": "adatok kézbesítése a megfelelő programnak, portszámmal" },
+        { "left": "alkalmazási réteg", "right": "a programok által használt protokollok, például HTTP" }
+      ],
+      "extra": ["a képernyő fényerejének beállítása"],
+      "explanation": "A modell segít a hibakeresésben: alulról felfelé haladva kizárhatók a rétegek.",
+      "learnMore": { "url": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/", "title": "bunny.net: OSI model and encapsulation vs. TCP/IP" },
+      "checkedAt": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/"
+    },
+    {
+      "id": "business-networks-040",
+      "type": "matching",
+      "level": 1,
+      "question": "Kihez jut el az üzenet az egyes címzési módoknál?",
+      "pairs": [
+        { "left": "unicast", "right": "egyetlen címzetthez" },
+        { "left": "multicast", "right": "egy csoport feliratkozott tagjaihoz" },
+        { "left": "broadcast", "right": "a helyi hálózat összes eszközéhez" }
+      ],
+      "extra": ["véletlenszerűen kiválasztott idegen hálózathoz"],
+      "explanation": "Egy weboldal letöltése unicast, a DHCP-keresés szórás, a belső tévécsatornák adása gyakran multicast.",
+      "learnMore": { "url": "https://networkacademy.io/ccna/ethernet/what-is-arp", "title": "NetworkAcademy: What is ARP?" },
+      "checkedAt": "általános ismeret"
+    },
+    {
+      "id": "business-networks-041",
+      "type": "matching",
+      "level": 1,
+      "question": "Melyik eszköz milyen adat alapján továbbít?",
+      "pairs": [
+        { "left": "kapcsoló (2. réteg)", "right": "MAC-cím" },
+        { "left": "forgalomirányító", "right": "IP-cím" },
+        { "left": "jelismétlő vagy hub", "right": "semmilyen cím, minden porton ismétel" }
+      ],
+      "extra": ["fájlnév"],
+      "explanation": "A hub mára eltűnt: minden gép minden adatot megkapott, és gyakori volt az ütközés.",
+      "learnMore": { "url": "https://networklessons.com/switching/collision-domains", "title": "NetworkLessons: Collision Domain" },
+      "checkedAt": "https://networklessons.com/switching/collision-domains"
+    },
+    {
+      "id": "business-networks-042",
+      "type": "matching",
+      "level": 2,
+      "question": "Az adatbeágyazás során melyik rétegben hogyan nevezik az adategységet?",
+      "pairs": [
+        { "left": "szállítási réteg (TCP)", "right": "szegmens" },
+        { "left": "hálózati réteg", "right": "csomag" },
+        { "left": "adatkapcsolati réteg", "right": "keret" },
+        { "left": "fizikai réteg", "right": "bit" }
+      ],
+      "extra": ["mappa"],
+      "explanation": "Küldéskor minden réteg a saját fejlécét teszi az adat elé, fogadáskor pedig fordított sorrendben veszi le.",
+      "learnMore": { "url": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/", "title": "bunny.net: OSI model and encapsulation vs. TCP/IP" },
+      "checkedAt": "https://bunny.net/academy/network/what-is-the-OSI-model-and-encapsulation-vs-TCP-IP/"
+    },
+    {
+      "id": "business-networks-043",
+      "type": "matching",
+      "level": 2,
+      "question": "Cisco IOS-ben melyik készenléti jel melyik módot jelzi?",
+      "pairs": [
+        { "left": "`Router>`", "right": "felhasználói mód" },
+        { "left": "`Router#`", "right": "privilegizált mód" },
+        { "left": "`Router(config)#`", "right": "globális konfigurációs mód" },
+        { "left": "`Router(config-if)#`", "right": "interfész beállítása" }
+      ],
+      "extra": ["kikapcsolt forgalomirányító"],
+      "explanation": "Ha egy parancs nem működik, először azt nézd meg, melyik módban vagy.",
+      "learnMore": { "url": "https://networklessons.com/cisco/configuring-cisco-router-first-time", "title": "NetworkLessons: Cisco IOS Router Basic Configuration" },
+      "checkedAt": "https://networklessons.com/cisco/configuring-cisco-router-first-time"
+    },
+    {
+      "id": "business-networks-044",
+      "type": "matching",
+      "level": 2,
+      "question": "Cisco forgalomirányítóban melyik memória mit tárol?",
+      "pairs": [
+        { "left": "RAM", "right": "a futó konfigurációt és az irányítótáblát" },
+        { "left": "NVRAM", "right": "a kezdeti (startup) konfigurációt" },
+        { "left": "flash", "right": "az IOS operációs rendszert" },
+        { "left": "ROM", "right": "az indítóprogramot" }
+      ],
+      "extra": ["a dolgozók e-mailjeit"],
+      "explanation": "Induláskor a ROM programja betölti a flashből az IOS-t, az pedig az NVRAM-ból a konfigurációt.",
+      "learnMore": { "url": "https://www.tutorialspoint.com/article/types-of-memory-on-a-cisco-device", "title": "Tutorialspoint: Types of Memory on a Cisco Device" },
+      "checkedAt": "https://www.tutorialspoint.com/article/types-of-memory-on-a-cisco-device"
+    },
+    {
+      "id": "business-networks-045",
+      "type": "matching",
+      "level": 2,
+      "question": "Melyik Cisco IOS-parancs mit mutat meg?",
+      "pairs": [
+        { "left": "`show running-config`", "right": "a most érvényes beállításokat" },
+        { "left": "`show startup-config`", "right": "az elmentett, induláskor betöltendő beállításokat" },
+        { "left": "`show ip route`", "right": "az irányítótáblát" },
+        { "left": "`show mac address-table`", "right": "a kapcsoló által megtanult MAC-címeket" }
+      ],
+      "extra": ["a dolgozók jelszavait olvasható formában"],
+      "explanation": "A show parancsok csak megjelenítenek, a beállításokon nem változtatnak.",
+      "learnMore": { "url": "https://nsrc.org/workshops/2024/nsrc-preginet-cspc-cndo/references/Cisco_basic_ref_en.pdf", "title": "NSRC: Cisco basic reference" },
+      "checkedAt": "https://nsrc.org/workshops/2024/nsrc-preginet-cspc-cndo/references/Cisco_basic_ref_en.pdf ; a show mac address-table: általános ismeret, eszközön nem próbálva"
+    },
+    {
+      "id": "business-networks-046",
+      "type": "matching",
+      "level": 3,
+      "question": "Mekkora a legkisebb alhálózat, amely elég a megadott számú eszköznek?",
+      "pairs": [
+        { "left": "100 eszköz", "right": "/25" },
+        { "left": "20 eszköz", "right": "/27" },
+        { "left": "10 eszköz", "right": "/28" },
+        { "left": "2 eszköz", "right": "/30" }
+      ],
+      "extra": ["/33"],
+      "explanation": "Az eszközök számához mindig adj hozzá kettőt (hálózati és szórási cím), és keresd a következő 2-hatványt: 128, 32, 16, 4.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "számítással ellenőrizve: 32 − ⌈log₂(n + 2)⌉"
+    },
+    {
+      "id": "business-networks-047",
+      "type": "fill",
+      "level": 1,
+      "question": "Egy MAC-cím 48 bites, ezért ____ hexadecimális számjeggyel írható le.",
+      "answers": ["12", "tizenkettő", "tizenketto"],
+      "explanation": "Egy hexadecimális számjegy 4 bit, 48 / 4 = 12. Például: `00-1A-2B-3C-4D-5E`.",
+      "learnMore": { "url": "https://networkacademy.io/ccna/ethernet/what-is-arp", "title": "NetworkAcademy: What is ARP?" },
+      "checkedAt": "számítás: 48 / 4 = 12"
+    },
+    {
+      "id": "business-networks-048",
+      "type": "fill",
+      "level": 2,
+      "question": "A `/28` előtag maszkja pontozott alakban: 255.255.255.____",
+      "answers": ["240"],
+      "explanation": "Az utolsó bájtban 4 egyes bit van: 11110000₂ = 128 + 64 + 32 + 16 = 240.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-049",
+      "type": "fill",
+      "level": 2,
+      "question": "Egy `/24`-es hálózatból ____ darab `/26`-os alhálózat alakítható ki.",
+      "answers": ["4", "négy", "negy"],
+      "explanation": "Két bittel hosszabb az előtag, ezért 2² = 4 alhálózat lesz, mindegyik 64 címmel.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
+    },
+    {
+      "id": "business-networks-050",
+      "type": "fill",
+      "level": 3,
+      "question": "A `172.16.45.200/20` című gép hálózatának címe: ____",
+      "answers": ["172.16.32.0", "172.16.32.0/20"],
+      "explanation": "A harmadik bájtból 4 bit tartozik a hálózathoz, ezért 16-os lépések vannak: 0, 16, 32, 48. A 45 a 32-vel kezdődő blokkba esik.",
+      "learnMore": { "url": "https://networklessons.com/ip-routing/longest-prefix-match-routing", "title": "NetworkLessons: Longest Prefix Match Routing" },
+      "checkedAt": "Python ipaddress modullal ellenőrizve"
     }
   ]
 }
